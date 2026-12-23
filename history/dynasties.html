@@ -255,13 +255,13 @@ mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2
   .dcard .d-side{border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px;
     flex-direction:row;align-items:center;justify-content:space-between}
 }
-.jump-bar{margin-top:16px}
+.jump-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .jump-btn{
   display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:12.5px;font-weight:600;
   padding:7px 15px;border-radius:999px;color:#fff;background:var(--violet);border:1px solid var(--violet);
   box-shadow:0 6px 18px rgba(124,58,237,.24);transition:.2s;
 }
-.jump-btn:hover{background:#6d28d9;transform:translateY(-2px)}
+.jump-btn:hover{background:#6d28d9;transform:translateY(-2px);box-shadow:0 10px 24px rgba(124,58,237,.32)}
 .sec-title[id]{scroll-margin-top:24px}
 .exam-hub{display:grid;gap:16px;margin-bottom:36px}
 .eh-panel{border:1px solid rgba(15,23,42,.09);border-radius:var(--radius);background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(255,255,255,.8));backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(15,23,42,.05);overflow:hidden}
