@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html data-page-node-id="qErf4tKpkgbL4GBwN1NenY" data-theme="dark" lang="zh-CN">
+<head data-page-node-id="EXe9VXDfXZkAUg1yobrFdy">
+<script data-page-node-id="KWTTN5GVAI8b5qCohIbJHH" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="4lBkDu4whv5C6jgS7RkOgQ" charset="UTF-8">
+<meta data-page-node-id="oD04pVx1ppzTXbZUXQYi6F" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="oDIQkMnfVvYrclyCjzGLDh" data-pnid-children="0vdsnKKUo0HiopVC0f0sDv">生产力 · 生产工具 · 生产关系｜AI 时代的一张图解</title>
+<style data-page-node-id="2buYw6FTaJL03OVAMXbbeb" data-pnid-children="tQY097y7IVhHdUMLUFG8z8">
+:root{
+  --bg:#070b14; --bg2:#0b1120; --panel:rgba(17,26,46,.72); --panel-solid:#111a2e;
+  --panel-hi:rgba(24,36,62,.85); --line:rgba(148,180,235,.16); --line-strong:rgba(148,180,235,.32);
+  --text:#eaf0ff; --text-2:#c3d0ec; --muted:#8ea0c4; --dim:#65789c;
+  --c-force:#4fd1ff; --c-tool:#ffb454; --c-rel:#c28bff; --c-gap:#ff5d7a; --c-ok:#42e3a4;
+  --glow-force:rgba(79,209,255,.22); --glow-tool:rgba(255,180,84,.22); --glow-rel:rgba(194,139,255,.22);
+  --shadow:0 20px 60px rgba(0,0,0,.45); --radius:18px;
+}
+[data-theme="light"]{
+  --bg:#f4f7fd; --bg2:#e9eff9; --panel:rgba(255,255,255,.86); --panel-solid:#ffffff;
+  --panel-hi:rgba(255,255,255,.96); --line:rgba(40,70,130,.14); --line-strong:rgba(40,70,130,.26);
+  --text:#111b33; --text-2:#2d3d5e; --muted:#5d6f92; --dim:#8493b0;
+  --c-force:#0088c2; --c-tool:#c46c00; --c-rel:#7c3aed; --c-gap:#d92d58; --c-ok:#0b9e6d;
+  --glow-force:rgba(0,136,194,.12); --glow-tool:rgba(196,108,0,.12); --glow-rel:rgba(124,58,237,.12);
+  --shadow:0 16px 44px rgba(35,60,110,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  line-height:1.7; overflow-x:hidden; transition:background .35s,color .35s;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(900px 500px at 12% -8%, var(--glow-force), transparent 65%),
+    radial-gradient(800px 460px at 88% 4%, var(--glow-rel), transparent 62%),
+    radial-gradient(700px 500px at 50% 105%, var(--glow-tool), transparent 60%);
+}
+#bgCanvas{position:fixed;inset:0;z-index:0;opacity:.55;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:auto;padding:0 28px}
+/* nav */
+.nav{
+  position:sticky;top:0;z-index:40;backdrop-filter:blur(18px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line);
+}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:62px}
+.brand{font-weight:800;letter-spacing:.02em;font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--c-force);box-shadow:0 0 14px var(--c-force);display:inline-block}
+.navlinks{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:13px;padding:6px 11px;border-radius:8px;white-space:nowrap;transition:.2s}
+.navlinks a:hover,.navlinks a.on{color:var(--text);background:var(--panel-hi)}
+.themeBtn{
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--text-2);
+  border-radius:9px;padding:6px 12px;font-size:12px;cursor:pointer;white-space:nowrap;transition:.2s
+}
+.themeBtn:hover{border-color:var(--c-force);color:var(--text)}
+/* hero */
+.hero{padding:78px 0 54px;position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;
+  color:var(--c-force);border:1px solid var(--line-strong);background:var(--panel);
+  padding:6px 14px;border-radius:999px;margin-bottom:22px;font-weight:600
+}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c-force);box-shadow:0 0 10px var(--c-force)}
+h1{font-size:clamp(32px,5.2vw,58px);line-height:1.18;letter-spacing:-.02em;font-weight:850}
+h1 .g1{background:linear-gradient(100deg,var(--c-force),#a6e9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .g2{background:linear-gradient(100deg,var(--c-tool),#ffd89b);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .g3{background:linear-gradient(100deg,var(--c-rel),#e4c4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin-top:22px;max-width:760px;font-size:17px;color:var(--text-2)}
+.thesis{
+  margin-top:30px;padding:20px 24px;border-radius:var(--radius);border:1px solid color-mix(in srgb,var(--c-gap) 42%,var(--line));
+  background:linear-gradient(120deg,color-mix(in srgb,var(--c-gap) 12%,var(--panel)),var(--panel));
+  display:flex;gap:16px;align-items:flex-start;box-shadow:var(--shadow)
+}
+.thesis .mark{
+  flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--c-gap) 22%,transparent);color:var(--c-gap);font-weight:900;font-size:18px
+}
+.thesis strong{color:var(--c-gap)}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{
+  font-size:12.5px;color:var(--text-2);padding:7px 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;gap:8px
+}
+.chip b{width:7px;height:7px;border-radius:50%;display:inline-block}
+/* sections */
+section{padding:58px 0;scroll-margin-top:70px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+.sec-k{font-size:12px;letter-spacing:.18em;color:var(--c-force);font-weight:700;margin-bottom:6px}
+h2{font-size:clamp(23px,3vw,32px);font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.sec-sub{color:var(--muted);font-size:14px;max-width:560px;margin-top:6px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  backdrop-filter:blur(12px);box-shadow:var(--shadow)
+}
+/* interactive diagram */
+.diag-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;align-items:stretch}
+.diag-box{padding:16px;overflow:hidden}
+.diag-box svg{width:100%;height:auto;display:block}
+.node{cursor:pointer;transition:opacity .2s}
+.node:hover .node-shape{stroke-width:2.6;filter:brightness(1.15)}
+.node .node-shape{transition:.25s}
+.node.active .node-shape{stroke-width:3;filter:drop-shadow(0 0 14px currentColor)}
+.flowdash{stroke-dasharray:7 7;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}
+.detail{padding:24px;display:flex;flex-direction:column;gap:14px}
+.detail .tag{font-size:11px;letter-spacing:.14em;font-weight:700;text-transform:uppercase}
+.detail h3{font-size:22px;font-weight:800}
+.detail .def{font-size:14px;color:var(--text-2)}
+.detail .block{background:var(--panel-hi);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.detail .block .lb{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.08em;margin-bottom:4px}
+.detail .block .tx{font-size:13.5px;color:var(--text-2)}
+.detail .ai{color:var(--c-force)}
+.hintline{font-size:12px;color:var(--dim);margin-top:auto;padding-top:6px}
+/* concept cards */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.concept{padding:24px;position:relative;overflow:hidden}
+.concept::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
+.concept .num{font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:800}
+.concept h3{font-size:21px;margin:8px 0 10px;font-weight:800}
+.concept p{font-size:13.5px;color:var(--text-2)}
+.concept ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.concept li{font-size:13px;color:var(--text-2);padding-left:16px;position:relative}
+.concept li::before{content:"›";position:absolute;left:0;color:var(--accent);font-weight:900}
+.concept .formula{
+  margin-top:16px;padding:10px 12px;border-radius:10px;font-size:12.5px;
+  background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+  color:var(--text)
+}
+.confuse{
+  margin-top:18px;padding:16px 20px;border:1px dashed var(--line-strong);border-radius:14px;
+  background:var(--panel);font-size:13.5px;color:var(--text-2)
+}
+.confuse b{color:var(--c-tool)}
+/* era chart */
+.era-wrap{padding:22px}
+.era-wrap svg{width:100%;height:auto;display:block}
+.era-btns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.era-btn{
+  border:1px solid var(--line);background:var(--panel-hi);color:var(--muted);
+  padding:7px 14px;border-radius:999px;font-size:12.5px;cursor:pointer;transition:.2s
+}
+.era-btn:hover{color:var(--text);border-color:var(--line-strong)}
+.era-btn.on{color:var(--bg);background:var(--c-force);border-color:var(--c-force);font-weight:700}
+.era-note{margin-top:14px;padding:16px 18px;border-radius:12px;background:var(--panel-hi);border:1px solid var(--line);font-size:13.5px;color:var(--text-2)}
+.era-note b{color:var(--text)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:8px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:18px;height:3px;border-radius:2px;display:inline-block}
+/* simulator */
+.sim-grid{display:grid;grid-template-columns:340px 1fr;gap:20px}
+.controls{padding:22px;display:flex;flex-direction:column;gap:20px}
+.ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;font-weight:600;margin-bottom:8px}
+.ctrl label b{font-size:18px;color:var(--c-force);font-variant-numeric:tabular-nums}
+.ctrl small{display:block;color:var(--muted);font-size:11.5px;margin-top:5px;line-height:1.5}
+input[type=range]{width:100%;accent-color:var(--c-force);cursor:pointer;height:6px}
+.presets{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.presets .pt{font-size:11px;color:var(--muted);letter-spacing:.1em;font-weight:700;margin-bottom:2px}
+.preset{
+  text-align:left;border:1px solid var(--line);background:var(--panel-hi);color:var(--text-2);
+  border-radius:9px;padding:8px 11px;font-size:12.5px;cursor:pointer;transition:.2s
+}
+.preset:hover{border-color:var(--c-tool);color:var(--text)}
+.sim-out{padding:22px;display:flex;flex-direction:column;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--panel-hi);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.kpi .k{font-size:11px;color:var(--muted)}
+.kpi .v{font-size:23px;font-weight:850;margin-top:3px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi .s{font-size:11px;color:var(--dim)}
+.bar-title{font-size:13px;font-weight:700;display:flex;justify-content:space-between}
+.bar-title small{font-weight:400;color:var(--muted);font-size:11.5px}
+.stack{height:26px;border-radius:8px;overflow:hidden;display:flex;background:var(--panel-hi);border:1px solid var(--line)}
+.stack div{height:100%;transition:width .35s ease;display:grid;place-items:center;font-size:11px;font-weight:700;color:#08101f;overflow:hidden;white-space:nowrap}
+.bar-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--muted)}
+.bar-legend span{display:flex;align-items:center;gap:6px}
+.bar-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.punch{
+  padding:15px 18px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c-gap) 40%,var(--line));
+  background:color-mix(in srgb,var(--c-gap) 10%,var(--panel-hi));font-size:14px;color:var(--text-2)
+}
+.punch b{color:var(--c-gap)}
+.punch.good{border-color:color-mix(in srgb,var(--c-ok) 45%,var(--line));background:color-mix(in srgb,var(--c-ok) 10%,var(--panel-hi))}
+.punch.good b{color:var(--c-ok)}
+.model-note{font-size:11.5px;color:var(--dim);line-height:1.6}
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  padding:9px 16px;border-radius:10px;font-size:13px;cursor:pointer;transition:.2s;font-weight:600
+}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--text);border-color:var(--c-tool);background:color-mix(in srgb,var(--c-tool) 14%,var(--panel))}
+.case{padding:24px}
+.case-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.case-head h3{font-size:20px;font-weight:800}
+.case-head .pill{font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted)}
+.case-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.case-col{background:var(--panel-hi);border:1px solid var(--line);border-radius:12px;padding:15px}
+.case-col .ct{font-size:11.5px;font-weight:800;letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.case-col .ct i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.case-col p{font-size:13px;color:var(--text-2)}
+.case-col .mini{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+.case-fix{
+  margin-top:14px;padding:14px 16px;border-radius:12px;
+  border:1px solid color-mix(in srgb,var(--c-ok) 35%,var(--line));
+  background:color-mix(in srgb,var(--c-ok) 8%,var(--panel-hi));font-size:13px;color:var(--text-2)
+}
+.case-fix b{color:var(--c-ok)}
+/* chain */
+.chain{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;position:relative}
+.step{padding:16px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);position:relative}
+.step .sn{font-size:11px;font-weight:800;color:var(--c-tool)}
+.step h4{font-size:14px;margin:7px 0 6px;font-weight:800}
+.step p{font-size:12px;color:var(--muted)}
+.step::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--c-tool);font-weight:900;z-index:2}
+.step:last-child::after{display:none}
+.step.hot{border-color:color-mix(in srgb,var(--c-gap) 55%,var(--line));background:color-mix(in srgb,var(--c-gap) 9%,var(--panel))}
+.step.hot .sn{color:var(--c-gap)}
+.breakpoint{
+  margin-top:14px;padding:13px 18px;border-radius:12px;border:1px dashed var(--c-gap);
+  color:var(--text-2);font-size:13.5px;background:color-mix(in srgb,var(--c-gap) 7%,var(--panel))
+}
+.breakpoint b{color:var(--c-gap)}
+/* table */
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:700;background:var(--panel-hi)}
+td{color:var(--text-2)}
+td:first-child{color:var(--text);font-weight:700;white-space:nowrap}
+.q3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.q{padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.q .qn{font-size:11px;color:var(--c-rel);font-weight:800;letter-spacing:.12em}
+.q h4{font-size:15px;margin:6px 0 6px}
+.q p{font-size:12.5px;color:var(--muted)}
+/* myths */
+.myths{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.myth{padding:18px 20px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.myth .x{color:var(--c-gap);font-weight:800;font-size:14px}
+.myth .ok{color:var(--c-ok);font-weight:800;font-size:14px;margin-top:8px}
+.myth p{font-size:13px;color:var(--text-2);margin-top:4px}
+footer{padding:38px 0 60px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
+footer .final{font-size:16px;color:var(--text);font-weight:700;margin-bottom:10px}
+@media(max-width:980px){
+  .diag-grid,.sim-grid{grid-template-columns:1fr}
+  .cards3,.q3{grid-template-columns:1fr}
+  .case-grid{grid-template-columns:repeat(2,1fr)}
+  .chain{grid-template-columns:repeat(2,1fr)}
+  .step::after{display:none}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .myths{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .wrap{padding:0 16px}
+  .case-grid{grid-template-columns:1fr}
+  .hero{padding:48px 0 34px}
+  section{padding:40px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-page-node-id="kHUtVlYsKpu4DkSFwH3xs9">
+<canvas data-page-node-id="QDhou5OpXRk9wSUdab9opb" id="bgCanvas"></canvas>
+
+<nav data-page-node-id="zlVzSKnI6cBmhpze3hsdul" class="nav">
+  <div data-page-node-id="Ye2bFlG6XPPbAhv23PKh3G" class="wrap">
+    <div data-page-node-id="8d3GeypNoXERIeAFfHDGEW" class="brand"><i data-page-node-id="NAk5e7TNTdyg5aGyK8LJXg"></i><!--pnid:Gh9HVLyJOnhYXk14m9C3rn-->生产力 × 工具 × 关系</div>
+    <div data-page-node-id="5QvFZwjKEth4mz0EzN5XnX" class="navlinks">
+      <a data-page-node-id="FUBCZHmTaKB8R6JH6GjPFI" class="on" href="#map"><!--pnid:Gvm0ykPlqTrDiOi6C5Pegf-->关系总图</a>
+      <a data-page-node-id="ZWkp13eUTXwgdiWTTc0CXF" href="#concept"><!--pnid:9TRzfKqqPAsPlpvdz8Ffdp-->三个概念</a>
+      <a data-page-node-id="JRGpO2whxqI7IROhXZoY8A" href="#era"><!--pnid:y2h5UHBwI3VwXyd3UI4l5j-->时代跃迁</a>
+      <a data-page-node-id="T9ijtPGtZg4ZtSrb2QLdUR" href="#sim"><!--pnid:Qe6EhihwOa8N37mmDPINWt-->提效悖论</a>
+      <a data-page-node-id="BGx0iXeqQurccrF0oNfmZt" href="#cases"><!--pnid:Rg1l75NwEk24Agwf1aJYrO-->AI 实例</a>
+      <a data-page-node-id="3R04A8JXWzk6IClMYsFOdE" href="#chain"><!--pnid:2MFkMvFBJVmG1K1nc0Za99-->传导机制</a>
+      <a data-page-node-id="00jf1e2iBxSraHN1tMS4AP" href="#change"><!--pnid:4RHbhXMmAU7lYSjvVlh5mF-->关系之变</a>
+      <a data-page-node-id="baiSudPPke5KZdpNNxJSHo" href="#myth"><!--pnid:bHcZuELYq88T3O6rX2MF45-->常见误区</a>
+    </div>
+    <button data-page-node-id="U9pCh8SOMHWNaUfygVrSa5" class="themeBtn" id="themeBtn" title="切换深浅色"><!--pnid:iC52qiD9Jbpv9MOF0u3WNc-->☀ 浅色</button>
+  </div>
+</nav>
+
+<div data-page-node-id="QiIgMW0ENolFhuGhtR4yZU" class="wrap">
+  <header data-page-node-id="V3yqKl3KUXFXofssTqEnwU" class="hero">
+    <div data-page-node-id="fY9c9yrS1cYQHIljuIgtvR" class="eyebrow"><!--pnid:497JSqisQoDyOm3mKPYFJi-->一张图 · 一套框架 · 一个 AI 时代的核心悖论</div>
+    <h1 data-page-node-id="msh6D62DOsiEdvM6Ot6aYX">
+      <span data-page-node-id="keBUOKB24qBK0ys5wQTueX" class="g1"><!--pnid:6FfJ1C9XjEanq7OeuC2m0K-->生产力</span><!--pnid:cD6ipi1xgonsn8jBFDuoER--> 爆炸，<br data-page-node-id="Wk4UhXwIGocEuww5SQaf8R">
+      <span data-page-node-id="o1KTjnYcb39uSNSQGlNBRE" class="g2"><!--pnid:C8EtZQarNs8oFpndQDWIYl-->生产工具</span><!--pnid:BxEWLoA1g4cAmIOOrZGEym--> 跃迁，<br data-page-node-id="60sW03EOYSZ9alspm1KeC4">
+      <span data-page-node-id="1bCauwQAl9XL3VCMn4JE0w" class="g3"><!--pnid:y0kU08bayutn6Q8fqoPTLE-->生产关系</span><!--pnid:7DUD4SAmwz5iO9uezHIMRU--> 为什么没跟上？
+    </h1>
+    <p data-page-node-id="KRwvDc24kuipn1exZKi6VO" class="lead"><!--pnid:HTR4rPmyzFv6lZIXaeT2u5-->
+      用最朴素的方式讲清这三个词：它们不是三个并列的名词，而是<strong data-page-node-id="si28B16EBLIwvd9N6OALh6"><!--pnid:6Mj0jpQLZBkeMgUqT6vujs-->一个能力系统、系统里最活跃的一个部件、以及包裹这个系统的一套社会规则</strong><!--pnid:SLcIHLDrWM54TkBllEUKCf-->。
+      理解它们之间的「速度差」，就理解了为什么 AI 让人效率翻倍，却没让人轻松半分。
+    </p>
+    <div data-page-node-id="eCNRwxM86AJSfLzx9fVwSO" class="thesis">
+      <div data-page-node-id="DRvsFCY4BxmQUUryHxJs0G" class="mark"><!--pnid:ZebNuTBa6jtLjr0CSSJ1fx-->!</div>
+      <div data-page-node-id="CpCd36ZEIidSTkSu7AvJyH">
+        <strong data-page-node-id="3drEpWKaIkDzF7dnMSysVO"><!--pnid:fgRoB335PRwIZn1MXjqImq-->核心命题：</strong><!--pnid:iDYWGEoRGYhMgPUk96TmkE-->AI 是生产工具的代际跃迁，它直接放大了生产力；但生产力提高<strong data-page-node-id="uPD86A8AlWTEG6fe2Yrv76"><!--pnid:W8cExMAYVf705KDdUaG3an-->不自动等于</strong><!--pnid:sVvfSzC5p1UJTKfenFh4vY-->人的解放。
+        当所有制、考核方式、任务分配和收益分配（即生产关系）保持不变，效率红利会被更高的交付标准、更密的竞争和更长的任务清单吸收——
+        <strong data-page-node-id="RPFVKcFs4Dzn0reFrDaAT9"><!--pnid:aim0aKLrBTZmhzsdU7Flmm-->人确实更强了，也确实更忙了。</strong>
+      </div>
+    </div>
+    <div data-page-node-id="CNZyEdmIeNVwt6R15v9p3y" class="hero-chips">
+      <span data-page-node-id="l5MirBG32sUY021cvxIGNI" class="chip"><b data-page-node-id="HH3QOpINaMrRozylVRGcfS" style="background:var(--c-force)"></b><!--pnid:7B9CWbWvCsPZQEytGCSlUg-->生产力＝能造出多少</span>
+      <span data-page-node-id="RjIjhiV7ie2jhvoUYJWuvD" class="chip"><b data-page-node-id="Qdm0r5ZGjl8tjirhgQRpRh" style="background:var(--c-tool)"></b><!--pnid:2eyxEr9P5a3KchxMnfyfhk-->生产工具＝拿什么造</span>
+      <span data-page-node-id="dkZ1USz3Tiwgumw10RBRCn" class="chip"><b data-page-node-id="JBwueXV3y1A4RCRIqK5IB0" style="background:var(--c-rel)"></b><!--pnid:9xnixK6GBBAdYb8uP89uyq-->生产关系＝按什么规则造、归谁</span>
+      <span data-page-node-id="mpTkKv4BelmmbrwejQGkjK" class="chip"><b data-page-node-id="gR4fejZLjBjVjL1OKzErlH" style="background:var(--c-gap)"></b><!--pnid:1k7z33hsjrzl97R2Zz2OnO-->AI 悖论＝快变量撞上慢变量</span>
+    </div>
+  </header>
+
+  <!--pnid:slxqEGJhUGoqFKIvGC54k2--><!-- 1. RELATION MAP -->
+  <section data-page-node-id="O7ONhlVktu8XCM166ehprA" id="map">
+    <div data-page-node-id="QZW0o5GaF3Z1nWoE2oKSQm" class="sec-head">
+      <div data-page-node-id="uXaaTdHnY1XoKjDtj6Y0Vy">
+        <div data-page-node-id="NgkPakvwHM5QmVdD3pTSOw" class="sec-k"><!--pnid:CZmjfEntoSYPQyvprhyVW0-->01 / SYSTEM MAP</div>
+        <h2 data-page-node-id="QJDrocve0IUyNc8nqHhBf7"><!--pnid:ifw3yJomSoI5bo8ScH7n8G-->一图看懂：三层嵌套，不是三个并列词</h2>
+        <p data-page-node-id="JgyDt64nnJ2RL4z2yp1OOM" class="sec-sub"><!--pnid:c7ntV2QN6UssxfBqcvhexm-->点击下方任意节点，查看定义、传统例子与 AI 时代的对应物。注意最外层的紫色「生产关系」始终包着内部的能力系统。</p>
+      </div>
+    </div>
+    <div data-page-node-id="vy1CqeS94L6oGGKbes0JUP" class="diag-grid">
+      <div data-page-node-id="pGFZnRB9KCAl4ggWKuUsDX" class="card diag-box">
+        <svg data-page-node-id="7WjmBqsx7jQQrlePa2i8rc" aria-label="生产力、生产工具、生产关系关系图" role="img" viewBox="0 0 760 500">
+          <defs data-page-node-id="jDeZTvMD1fTER3nlF4i0cw">
+            <linearGradient data-page-node-id="3M896SmXTwg6uVw5u77zu9" id="gRel" x1="0" x2="1" y1="0" y2="1">
+              <stop data-page-node-id="y1VDBAxXe7qdskWgflouiB" offset="0%" stop-color="var(--c-rel)" stop-opacity=".22"/>
+              <stop data-page-node-id="JoEjtykD3eTUtSe5Xzb6lf" offset="100%" stop-color="var(--c-rel)" stop-opacity=".04"/>
+            </linearGradient>
+            <linearGradient data-page-node-id="eqqkbr0J9QWyPPLZar9MoI" id="gInner" x1="0" x2="1" y1="0" y2="1">
+              <stop data-page-node-id="g8dcav6qhaSg9yfAi334Pn" offset="0%" stop-color="var(--c-force)" stop-opacity=".10"/>
+              <stop data-page-node-id="Cr8fK9VUZusLjrfxrd3DGJ" offset="100%" stop-color="var(--c-tool)" stop-opacity=".04"/>
+            </linearGradient>
+            <filter data-page-node-id="kbrnFOGBEtHc9DahQrWBNK" id="glow"><feGaussianBlur data-page-node-id="mClV7L8xnUaYWRqDXGmkGJ" result="b" stdDeviation="4"/><feMerge data-page-node-id="sbKckxhBsV1jifN2w2mESM"><feMergeNode data-page-node-id="oGULPsHykKE9N2H3TC5qgF" in="b"/><feMergeNode data-page-node-id="lTmrAvSsalT8OAnjERwkES" in="SourceGraphic"/></feMerge></filter>
+          </defs>
+
+          <!--pnid:T3NASXqnSpwM3EOnUb7tyb--><!-- outer: production relations -->
+          <rect data-page-node-id="UeghDhWipjq9ZauXJ4WbRP" fill="url(#gRel)" height="456" rx="24" stroke="var(--c-rel)" stroke-dasharray="10 6" stroke-width="1.8" width="712" x="24" y="22"/>
+          <g data-page-node-id="EQZoMHwaEGsYbbLtvpfjFG" class="node" data-key="relations">
+            <rect data-page-node-id="ThB2YIvZW9EspybZiCMB6x" class="node-shape" fill="var(--panel-solid)" height="42" rx="12" stroke="var(--c-rel)" stroke-width="1.8" width="212" x="46" y="10"/>
+            <text data-page-node-id="w9MlQXNcccq4hykmAKMSai" fill="var(--c-rel)" font-size="15" font-weight="800" text-anchor="middle" x="152" y="36"><!--pnid:sTWYnYAS6d7NksatWuAEDY-->生产关系 · 社会规则层</text>
+          </g>
+          <!--pnid:4SRTIYAsEyncUarZPRj3DY--><!-- 3 relation elements -->
+          <g data-page-node-id="3IyM63pIgFVa08VDl0Tvfz" class="node" data-key="ownership">
+            <rect data-page-node-id="0ZbzZbQ51WJH7HMUdzjD0W" class="node-shape" fill="var(--panel-solid)" height="64" rx="12" stroke="var(--c-rel)" stroke-opacity=".55" width="200" x="52" y="392"/>
+            <text data-page-node-id="iGnSbDPf0EPBZKc0pp3JHV" fill="var(--c-rel)" font-size="13" font-weight="700" text-anchor="middle" x="152" y="417"><!--pnid:qZkXtZbKPoHPLbKiJB4ZeG-->① 生产资料归谁所有</text>
+            <text data-page-node-id="tjWn5mFE0I7b2Owmi3QQ6B" fill="var(--muted)" font-size="11" text-anchor="middle" x="152" y="438"><!--pnid:vSSg9D9UcKEtHBJhIDcSPV-->模型 · 算力 · 数据 · 工具</text>
+          </g>
+          <g data-page-node-id="aVMOUqPjT11LbEc410rvtT" class="node" data-key="status">
+            <rect data-page-node-id="zUpcbEp6FlxAxOBtbgXFL5" class="node-shape" fill="var(--panel-solid)" height="64" rx="12" stroke="var(--c-rel)" stroke-opacity=".55" width="200" x="280" y="392"/>
+            <text data-page-node-id="jgACe7JM1kyuP6OPzFhEoU" fill="var(--c-rel)" font-size="13" font-weight="700" text-anchor="middle" x="380" y="417"><!--pnid:E98PKocPVwMXAQDUJZegsU-->② 人在生产中的地位</text>
+            <text data-page-node-id="EI6mlmyCrWCEYsLXVYkEty" fill="var(--muted)" font-size="11" text-anchor="middle" x="380" y="438"><!--pnid:WSwt1EVXzs0qB2rzSm75Gl-->雇佣 · 考核 · 分工 · 指挥权</text>
+          </g>
+          <g data-page-node-id="dOR0I9zIsmP1Ra58CKk6dx" class="node" data-key="distribution">
+            <rect data-page-node-id="Gp1uf6VFfddXpUZbdvNQwh" class="node-shape" fill="var(--panel-solid)" height="64" rx="12" stroke="var(--c-rel)" stroke-opacity=".55" width="200" x="508" y="392"/>
+            <text data-page-node-id="dIqHLhHYMuuCKkxdlWPrKO" fill="var(--c-rel)" font-size="13" font-weight="700" text-anchor="middle" x="608" y="417"><!--pnid:MJ4flD8zxOo9WQHpLjCmZq-->③ 产品如何分配</text>
+            <text data-page-node-id="GjeTJcRu7FCLj56seEQ8hT" fill="var(--muted)" font-size="11" text-anchor="middle" x="608" y="438"><!--pnid:FXr1UrQXX9taHXtVKoYRpQ-->工资 · 利润 · 工时 · 分成</text>
+          </g>
+
+          <!--pnid:N36wjJK9xuQ08yyVo4xh6X--><!-- inner: productive forces -->
+          <rect data-page-node-id="Ap8yZUlHUW325HjOBlGe6x" fill="url(#gInner)" height="290" rx="20" stroke="var(--c-force)" stroke-opacity=".4" width="568" x="96" y="74"/>
+          <text data-page-node-id="Vtscsr3Lrjpr1y0IM2k8nO" fill="var(--c-force)" font-size="14" font-weight="800" text-anchor="middle" x="380" y="100"><!--pnid:MuvUfR0Rdc9c04fQt166z4-->生产力 · 能力系统层</text>
+
+          <!--pnid:0HUaDOwWGX5J3SRYzMS1uc--><!-- connecting triangle -->
+          <path data-page-node-id="OYMX6DWxmpI2fdtGfUcvHn" class="flowdash" d="M 288 165 L 210 268" fill="none" stroke="var(--c-tool)" stroke-width="2"/>
+          <path data-page-node-id="Fd4SppYhIZqTbAnRWmigLn" class="flowdash" d="M 472 165 L 550 268" fill="none" stroke="var(--c-force)" stroke-width="2"/>
+          <path data-page-node-id="P7fVL4ReDKK45GfiCkh5j4" class="flowdash" d="M 272 310 L 488 310" fill="none" stroke="var(--c-ok)" stroke-width="2"/>
+          <path data-page-node-id="pf9F5CavOmSiXiKVomHpi1" class="flowdash" d="M 380 142 L 380 158" fill="none" stroke="var(--c-force)" stroke-width="2"/>
+
+          <!--pnid:J35imf5gmAgMcPcCgfcGTR--><!-- nodes -->
+          <g data-page-node-id="BYm47mQlrcshGlxqAwl4ed" class="node" data-key="labor">
+            <rect data-page-node-id="qqYkQdojVGVrGKvoe2oxKr" class="node-shape" fill="var(--panel-solid)" height="70" rx="16" stroke="var(--c-force)" stroke-width="2" width="236" x="262" y="112"/>
+            <text data-page-node-id="TVXUZhuPYlXftwTNopPnNU" fill="var(--c-force)" font-size="16" font-weight="800" text-anchor="middle" x="380" y="140"><!--pnid:G0hv7xmLoZ2apq1ndHakRk-->劳动者</text>
+            <text data-page-node-id="p9tXHY9kCFgMePAMS0yS7f" fill="var(--muted)" font-size="11.5" text-anchor="middle" x="380" y="163"><!--pnid:wkO0N6J6wDZhZgo1Dx658C-->技能 · 知识 · 经验 · 判断力</text>
+          </g>
+          <g data-page-node-id="tdfUd01nAbSh8nSx9TkBvY" class="node" data-key="tools">
+            <rect data-page-node-id="8I0pdc7BqOmYUVq8rfTiM0" class="node-shape" fill="var(--panel-solid)" height="74" rx="16" stroke="var(--c-tool)" stroke-width="2.4" width="196" x="120" y="242"/>
+            <circle data-page-node-id="Ywe5DUVXvVtdhAEpTRttxF" class="pulse" cx="140" cy="260" fill="var(--c-tool)" r="5"/>
+            <text data-page-node-id="HQIYlylJeuEJ6Qh5aVINqG" fill="var(--c-tool)" font-size="16" font-weight="800" text-anchor="middle" x="218" y="272"><!--pnid:NkH4Ll6b1vGrUfbvXYKt0k-->生产工具 ★</text>
+            <text data-page-node-id="UO9F53yNtmWfCymSqxAi65" fill="var(--muted)" font-size="11.5" text-anchor="middle" x="218" y="296"><!--pnid:1PhXalzmiu6voszBA5Xq2M-->最活跃的变量 · AI 在这里</text>
+          </g>
+          <g data-page-node-id="DBYTl4ybEbwmL0l8ahpvR0" class="node" data-key="object">
+            <rect data-page-node-id="fHYlwqIqJ9kdKSPZxhheUm" class="node-shape" fill="var(--panel-solid)" height="74" rx="16" stroke="var(--c-ok)" stroke-width="2" width="196" x="444" y="242"/>
+            <text data-page-node-id="67jDOKmhLUKKASk1z8aj3N" fill="var(--c-ok)" font-size="16" font-weight="800" text-anchor="middle" x="542" y="272"><!--pnid:rW5WX5Bj4Po3B7cyxZUQFN-->劳动对象</text>
+            <text data-page-node-id="3TFbj4vnV1bE2g4uyyCR2g" fill="var(--muted)" font-size="11.5" text-anchor="middle" x="542" y="296"><!--pnid:gPlh2iXLztlh989anpeCSN-->原材料 · 数据 · 信息 · 需求</text>
+          </g>
+          <g data-page-node-id="vv6Shqfrqe18oMhFUbZNMv" class="node" data-key="forces">
+            <rect data-page-node-id="0UrLc4SwVn2hVlACJEdZ5L" class="node-shape" fill="color-mix(in srgb,var(--c-force) 14%,var(--panel-solid))" height="34" rx="10" stroke="var(--c-force)" stroke-opacity=".55" width="264" x="248" y="322"/>
+            <text data-page-node-id="JXx0qyuqL1bObDnUog2cBd" fill="var(--text)" font-size="12.5" font-weight="700" text-anchor="middle" x="380" y="344"><!--pnid:vcn8x2mkCcMOnp9Sk0YIDu-->现实生产力 ＝ 三者结合后的实际产出能力</text>
+          </g>
+
+          <!--pnid:KUqQemUMmiw51F2VUi7LS8--><!-- friction arrow -->
+          <path data-page-node-id="atSkJ7DPaSN1FQxcSyuwXp" d="M 380 78 L 380 62" fill="none" marker-end="url(#arr)" stroke="var(--c-gap)" stroke-width="2.4"/>
+          <text data-page-node-id="3LyyaizFbyFZlY6Vb7Ili1" fill="var(--c-gap)" font-size="11.5" font-weight="700" text-anchor="middle" x="540" y="75"><!--pnid:umHX8bZieitndy1wAPtvwd-->工具狂飙 ↔ 规则滞后 ＝ 张力</text>
+          <defs data-page-node-id="5G5ao4PEmqOhofNFe4dNRu"><marker data-page-node-id="v0PhQFn2rPgfkUJDys7mL8" id="arr" markerHeight="6" markerWidth="6" orient="auto" refX="5" refY="5" viewBox="0 0 10 10"><path data-page-node-id="vlBTqm9UfVMcNWSp2flY6I" d="M0 0 L10 5 L0 10 z" fill="var(--c-gap)"/></marker></defs>
+        </svg>
+      </div>
+      <div data-page-node-id="cXcd5afJZBDpdtfcFmnMzw" class="card detail" id="detail"></div>
+    </div>
+  </section>
+
+  <!--pnid:nWBny1lc033bQPTNkladiN--><!-- 2. CONCEPTS -->
+  <section data-page-node-id="AoVv1NBc6kRGfISECbyvL1" id="concept">
+    <div data-page-node-id="VcVEB6aW8UbQYYF2yf63ya" class="sec-head">
+      <div data-page-node-id="mc63dfAEzAJhjA0MrbQ7D5">
+        <div data-page-node-id="pnbYlY2Oc6rReJOo2uJjzy" class="sec-k"><!--pnid:quJgN5Qv9yjSbpVfCvxCfT-->02 / DEFINITIONS</div>
+        <h2 data-page-node-id="fSRR6oVXeWIo7nFZEpm8nk"><!--pnid:IppCc6hZiJoU80QZq3E0Pu-->三个概念，用一句话各自钉死</h2>
+        <p data-page-node-id="1Z8jqRTV3t0aJ0SThJzHlg" class="sec-sub"><!--pnid:oOCbDFAbwAorAmYLwTplGg-->最容易犯的错，是把「生产工具」当成「生产力」本身，或者把「 Productivity 变高」直接等同于「人变轻松」。</p>
+      </div>
+    </div>
+    <div data-page-node-id="Z6XdSNqAR1d6s2QbCIyj1o" class="cards3">
+      <div data-page-node-id="JXWMcXrP3Yq9CGyDfHd6YX" class="card concept" style="--accent:var(--c-force)">
+        <div data-page-node-id="oTeWQ999ABSAuZ9j5OVzm0" class="num"><!--pnid:gsdOLlfPQk5KJERywdgqZT-->01 / CAPACITY</div>
+        <h3 data-page-node-id="kjljltkh9diDAsXBqLPP03"><!--pnid:u2XUWpqucpDq8ZHF5lYLtc-->生产力</h3>
+        <p data-page-node-id="qcGRYeSGtOaZlWQmLd8Iqk"><!--pnid:ljeFkSyZn0aoSXtaA8gxFl-->人类改造客观世界、创造财富的<strong data-page-node-id="Cjeu40TAWoUn1due5ZlJ5x"><!--pnid:oS0w27pmM5CLxagF5s8wk6-->实际能力</strong><!--pnid:mrZVH5adqgH6tVyYRbh3xZ-->。它是一个系统，不是单一指标，更不是「效率」的同义词。</p>
+        <ul data-page-node-id="gXMP3aatvklO9GLbWQwQih">
+          <li data-page-node-id="UPI0S5Gtc1OOkUVuzopsGI"><!--pnid:mMhAjM5NxnS0NMgInl6w3v-->传统：石器时代靠人力与畜力，蒸汽时代靠机器动力</li>
+          <li data-page-node-id="YWhZZTXZrtuHwKDjoUkBCv"><!--pnid:XQeVwI1gpYFBNe4ouK0kDV-->AI 时代：一个人 + 一套 Agent 流水线，能完成过去一个小组的调研、建模与交付</li>
+          <li data-page-node-id="o22svo4hJblmBrSH56j5Ys"><!--pnid:9WnvGCXavulUwX9x5lZY2G-->衡量的是「同样投入能产出多少、能造出过去造不出的什么」</li>
+        </ul>
+        <div data-page-node-id="e0h6FtDJyxbnDDRiLMOIlg" class="formula"><!--pnid:S8ZHZ03aqO8hYR3qHzr6Y6-->生产力 ≈ 劳动者 × 生产工具 × 劳动对象 × 组织与知识</div>
+      </div>
+      <div data-page-node-id="LJ0rmx5zOVpMiqFxbWStBF" class="card concept" style="--accent:var(--c-tool)">
+        <div data-page-node-id="ZyLtkhF8ZxaeoVW64KbsOy" class="num"><!--pnid:TJHUShBeg9dGFodYE7jixt-->02 / INSTRUMENT</div>
+        <h3 data-page-node-id="wj3mlobJcVoTfQJ4jnUVPp"><!--pnid:mxwR3WOE1TVJhctyEImBUk-->生产工具</h3>
+        <p data-page-node-id="MWBlyc2oe1036IMGI1knMp"><!--pnid:trupvZL5VeDKAIE5AjlZNs-->劳动者用以改变劳动对象的手段，是劳动资料的核心。马克思称它是生产力发展水平的<strong data-page-node-id="Hb3oTs8Hs2jF1YPNvL8BC6"><!--pnid:GUETMRLSwoZGX1i6ikaPdY-->「测量器」</strong><!--pnid:bWkKTBIr4pDjjDcgQFh8CT-->——有什么工具，就有什么时代。</p>
+        <ul data-page-node-id="VzL23FM0sPWorDXTYva1st">
+          <li data-page-node-id="wIyKKNmI2mRHTBHJybCHTC"><!--pnid:a8NNquVJg2s7JbDzghxg0l-->传统：石斧 → 铁犁 → 蒸汽机 → 电力 → 计算机</li>
+          <li data-page-node-id="w6yvbi1FNOXv0wJzC23q9m"><!--pnid:XoyLqQgUwKWUWKqdBzgCcw-->AI 时代：大模型、 Coding Agent、自动化管线、本体抽取 Prompt</li>
+          <li data-page-node-id="7vvp8a1ChiPOasTx3aK7f1"><!--pnid:D3dbEytxTLXFwA0YLbAQYy-->特点：最活跃、迭代最快，且会倒逼人重新学习技能</li>
+        </ul>
+        <div data-page-node-id="BefTz8T9By8qitRLbTBRNP" class="formula"><!--pnid:kxDfRwcHL7Tk9VUgBqrbu1-->工具跃迁 ≠ 自动解放：它只提供「可能性」，不决定「分配结果」</div>
+      </div>
+      <div data-page-node-id="wQcES9kWbNuOU7kkNENVFn" class="card concept" style="--accent:var(--c-rel)">
+        <div data-page-node-id="nXzU2z87DckEdBhAqzzJ82" class="num"><!--pnid:AT9vAXrMiLvuVvPMVSq2VZ-->03 / SOCIAL RULES</div>
+        <h3 data-page-node-id="ox1xSyT5p3xyVHcTrSTq3F"><!--pnid:SLlCKp39aE8eL01hZv8gPC-->生产关系</h3>
+        <p data-page-node-id="Wq8MDbOcprFMoLxyQ0Tji5"><!--pnid:vd1Pur7j1G62JMTupZzVds-->生产过程中形成的<strong data-page-node-id="UjbF384qOsGsVtSHlsaZ09"><!--pnid:yUo596HMg08cGRQrKnjVlZ-->人与人之间的社会关系</strong><!--pnid:2WGCwAdd1NXccVMdpB6GPl-->。它规定谁拥有、谁指挥、谁拿多少，相对稳定，变化远慢于工具。</p>
+        <ul data-page-node-id="eXyfqQHVYJ5V0QKmhKxS7o">
+          <li data-page-node-id="o5IHDdmT5Yy7ccXB8izxL4"><!--pnid:Yrow7uwzeov4CWiq2aBOcQ-->传统：封建土地所有制 → 工厂雇佣制 → 公司与平台制</li>
+          <li data-page-node-id="jtB7TvPstLMKoOujURWuFv"><!--pnid:jWTBK3ggMwOMC9YK3Xi7n0-->AI 时代：模型/算力/数据仍归资本与平台；人仍是雇佣劳动者；绩效仍按工时、交付量与 KPI 核算</li>
+          <li data-page-node-id="FJNP3yquLsN5XBTgyCa4Jj"><!--pnid:ccWoXggEzWNbPt5aVYhly0-->特点：不是「想法」，而是制度、合同、考核表与分配规则</li>
+        </ul>
+        <div data-page-node-id="4I8laxaRTe6juQdVupQEQY" class="formula"><!--pnid:b59ZG1LDg3WPHSXneO9xvR-->三要素：所有制 · 地位与相互关系 · 分配方式</div>
+      </div>
+    </div>
+    <div data-page-node-id="e2ygXbTzHm4qtBnClXhEQI" class="confuse">
+      <b data-page-node-id="HDUK3PoZIj6ybHFMiQBdDh"><!--pnid:MTtAZwQk49xcadR3mhADTA-->一句话辨析：</b><!--pnid:WHREbx7vyphHAARIzUvdw5-->生产工具是「发动机」，生产力是「整台车实际能跑多快、拉多少货」，生产关系是「车归谁、谁定路线、谁定奖惩、运费怎么分」。
+      把发动机从 100 匹换成 500 匹，车速潜力暴涨；但如果赛制仍是「谁跑得多谁赢、奖金分配规则不变」，司机只会跑更多趟，而不是早点收工。
+    </div>
+  </section>
+
+  <!--pnid:xYmnC6Tu9BKRWz7PwdsbF0--><!-- 3. ERA CHART -->
+  <section data-page-node-id="t9pa6a3vzMXombL9eWq9Vb" id="era">
+    <div data-page-node-id="8M0doZ2bpMtFj7fE66RLC2" class="sec-head">
+      <div data-page-node-id="M05UkGAysizMiE2TrjwWPA">
+        <div data-page-node-id="WYNVbsDSXXIb9xxG0cZkyc" class="sec-k"><!--pnid:ERm1glygiUvahUskmNbGV0-->03 / HISTORICAL LAG</div>
+        <h2 data-page-node-id="qLIPWUoVj7gOI9AuSstybq"><!--pnid:dHKiagX7GvyyodZAKoAssf-->快变量与慢变量：工具每次跃迁，关系都要滞后一代</h2>
+        <p data-page-node-id="1hp1R3tcytMd1V8angb1FN" class="sec-sub"><!--pnid:tCojL53MR7zIHrL9AqUbLl-->生产力曲线由工具推动、阶梯式陡升；生产关系曲线受法律、组织与权力结构约束，只能一段一段地追。两条线之间的阴影，就是「张力区」。</p>
+      </div>
+    </div>
+    <div data-page-node-id="yW0vSKQxBI5hPhtp9Tfio5" class="card era-wrap">
+      <div data-page-node-id="D84u4mxTQRLnx2IZKgQZpP" class="legend">
+        <span data-page-node-id="Tni2HmVJhsPuC908WjUYfV"><i data-page-node-id="qMowwMKuoNjwJeDknicxYq" style="background:var(--c-force)"></i><!--pnid:cR0sgmMJ7GaLZ3xB7LYnRa-->生产力水平（工具驱动）</span>
+        <span data-page-node-id="sOIIsjtteBWK1VwNgovkfS"><i data-page-node-id="0tKMagQUQaB9B9fFMAdias" style="background:var(--c-rel)"></i><!--pnid:05a0U323LMhZ33y1FtR7hZ-->生产关系适配度（制度追赶）</span>
+        <span data-page-node-id="Kw5YTad2CsDprBOldFXp1u"><i data-page-node-id="ZljIdxxUuG2iNer5uD3e2J" style="background:var(--c-gap); height:10px; opacity:.35"></i><!--pnid:fuCWu22Q43hfKSIE9cKMXW-->错配 / 张力区</span>
+      </div>
+      <svg data-page-node-id="W8JHAp8Jp3RIYrebKcDFRg" aria-label="生产力与生产关系的历史错位示意图" role="img" viewBox="0 0 1000 330">
+        <defs data-page-node-id="RCfVsLSrfouJaIJvSeCbxz">
+          <linearGradient data-page-node-id="fdu0bswsdfOaOGif3kVg0r" id="gapFill" x1="0" x2="0" y1="0" y2="1">
+            <stop data-page-node-id="18LsxZwQatJ5WwZG69vMeP" offset="0%" stop-color="var(--c-gap)" stop-opacity=".30"/>
+            <stop data-page-node-id="wQxylLhYoMMHs782KOlUK1" offset="100%" stop-color="var(--c-gap)" stop-opacity=".02"/>
+          </linearGradient>
+          <filter data-page-node-id="BqipRn6GZykIme2OjtIELG" id="glowEra"><feGaussianBlur data-page-node-id="A1Fp8yjS7Usi1iZWhI28lb" result="b" stdDeviation="3"/><feMerge data-page-node-id="QY3km439HPF3OBblxmfHt2"><feMergeNode data-page-node-id="c3iJlw6YLgZFWKBJ22QXlS" in="b"/><feMergeNode data-page-node-id="YBrYTkLgmEcNNuEKl13QIU" in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <!--pnid:mV2g4ONmPAeJ2FH4VVCWCd--><!-- grid -->
+        <g data-page-node-id="vYUrumEPsfM9WFv0VGy3MR" stroke="var(--line)" stroke-width="1">
+          <line data-page-node-id="8kXqhdqvp1cgf219Lfgkg6" x1="70" x2="960" y1="40" y2="40"/><line data-page-node-id="iLPeOeZEKdWTc0utfm3xDL" x1="70" x2="960" y1="110" y2="110"/>
+          <line data-page-node-id="dXiUPfmNkUEXT6yaG8eDJh" x1="70" x2="960" y1="180" y2="180"/><line data-page-node-id="jndikYqjqpMpH2Fn37gZS3" x1="70" x2="960" y1="250" y2="250"/>
+        </g>
+        <text data-page-node-id="qXU3u2XrWLF66M632rlBSk" fill="var(--dim)" font-size="11" x="20" y="44"><!--pnid:kTiljOOT38trxllsEepFzN-->高</text>
+        <text data-page-node-id="HrkVd6qJSJ5O2ejhwVqmwV" fill="var(--dim)" font-size="11" x="20" y="254"><!--pnid:6pvmslEucqMBOsUkPCRmi5-->低</text>
+        <!--pnid:dYCtaj1YtOpN0yaw96yZKM--><!-- shaded gap between curves: force curve above relation curve -->
+        <path data-page-node-id="z22IFMu2BN8DDp5KWoGaea" d="M 100 248 L 272 218 L 444 165 L 616 120 L 788 88 L 940 32
+                 L 940 148 L 788 152 L 616 168 L 444 190 L 272 224 L 100 252 Z" fill="url(#gapFill)"/>
+        <!--pnid:xSrL4LJmwUqZNR7I4m52be--><!-- force curve -->
+        <polyline data-page-node-id="3FAbAkLrHBZ5zziVvv7ZN8" fill="none" filter="url(#glowEra)" points="100,248 272,218 444,165 616,120 788,88 940,32" stroke="var(--c-force)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/>
+        <!--pnid:EA2Uq5msvL8R83X4ft7zp4--><!-- relation curve (stepped / lagging) -->
+        <polyline data-page-node-id="ZEoxUKPfJmQcIHeWTeLod8" fill="none" points="100,252 272,224 444,190 616,168 788,152 940,148" stroke="var(--c-rel)" stroke-dasharray="9 5" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/>
+        <!--pnid:x3qODtdfd2qhGlaYMqfntY--><!-- points + labels -->
+        <g data-page-node-id="h8F3ILL7axuLbVdaT5wyUV" id="eraPoints"></g>
+        <text data-page-node-id="YnbdGncR0WkZ1gqHaR9itU" fill="var(--c-gap)" font-size="12" font-weight="800" text-anchor="end" x="950" y="118"><!--pnid:fRPbBd8OID5COneXU2h893-->张力最大：AI 时代</text>
+      </svg>
+      <div data-page-node-id="dG1w37JbsAEyBItqWwEn8O" class="era-btns" id="eraBtns"></div>
+      <div data-page-node-id="86J2u6LgAxb9CbDp2Nv8B2" class="era-note" id="eraNote"></div>
+    </div>
+  </section>
+
+  <!--pnid:kc0iyZfVZFYas9a07OS0cj--><!-- 4. SIMULATOR -->
+  <section data-page-node-id="IAzClBecrE7PA4eOSuhmhi" id="sim">
+    <div data-page-node-id="od56WtLSmCjzfm2Of5O4u8" class="sec-head">
+      <div data-page-node-id="a1Be4AlyPHvqrU7KwQhYzG">
+        <div data-page-node-id="VAKEkhl6izG1Gm6f0h4o4q" class="sec-k"><!--pnid:UEWS7Qv8qvKmRbMwylGOui-->04 / THE AI PARADOX</div>
+        <h2 data-page-node-id="tpllcGOWNDoOLDAggE6lZx"><!--pnid:UVKpAr9iv8L5yL3obykx93-->交互推演：为什么「提效了，却没变轻松」？</h2>
+        <p data-page-node-id="MWyFqMuzPmQOg5LVl7jb91" class="sec-sub"><!--pnid:y5d6kMDgQQc8T1KdPAYv8U-->拖动滑块，看效率红利如何被「标准上调」和「隐形任务」吃掉。这不是精确统计，而是把传导机制变成可以亲手拨动的算术。</p>
+      </div>
+    </div>
+    <div data-page-node-id="QMf5wR7hpcrPLvJrNVLbNf" class="sim-grid">
+      <div data-page-node-id="vG8ym3Sse8DJTXgo2Q0nsV" class="card controls">
+        <div data-page-node-id="nK7CW2YG3sFELbIMdMxcuU" class="ctrl">
+          <label data-page-node-id="xFGzNBueByHi5PQLWg2flr"><!--pnid:QCaHYcNPZa9am70kbiaaPv-->AI 带来的个人提效倍数 <b data-page-node-id="olSRVpzJcZ6rHPq9vOW3A0" id="vK"><!--pnid:R6a25e5s0mz9WOTrWboa45-->3.0×</b></label>
+          <input data-page-node-id="G0mgxRr0ZuW5yqeog6XGza" id="rK" max="6" min="1" step="0.1" type="range" value="3">
+          <small data-page-node-id="Ir3PXJLOjCIVbnuOqJFwKC"><!--pnid:ANNUN3Huk2JR9qElYBPJaW-->同样一件事，原来 0.8 小时，现在 0.8 / 倍数 小时。</small>
+        </div>
+        <div data-page-node-id="K72Ds1F3rIiTgLVJliuJmx" class="ctrl">
+          <label data-page-node-id="4D9wY2lYaLXc9TOL6LyadI"><!--pnid:3C3yrA9tch9IP9IuqAOyzo-->交付标准上调幅度 <b data-page-node-id="pldpOtsfA9D53Ktz4bLgUA" id="vS"><!--pnid:1EYcdWk0n1eVo3UjepV20x-->200%</b></label>
+          <input data-page-node-id="jCfKuidbuhsyVCb0vsfb6V" id="rS" max="300" min="0" step="5" type="range" value="200">
+          <small data-page-node-id="dswJoQJMKbp79TJpnQcAU4"><!--pnid:FcAUNrezWRXyAsiqXqL8MZ-->不只是「件数」：覆盖赛道更多、响应更快、图表与校验更全，综合折算成工作量标准。</small>
+        </div>
+        <div data-page-node-id="QeRb7KFwt0hw9ocKKELr2x" class="ctrl">
+          <label data-page-node-id="DrhZgbTXQUEWimDy2n73Qh"><!--pnid:tmCuF2QaBXYyYfQjR2ORzg-->红利真正留给个人的比例 <b data-page-node-id="5jznNiucKuE2RBKyeemXj2" id="vR"><!--pnid:nhuoPpLR2eXzfqyNlPXkRb-->10%</b></label>
+          <input data-page-node-id="rGQxlCTU27EZznGZBg9nj2" id="rR" max="100" min="0" step="5" type="range" value="10">
+          <small data-page-node-id="lUX6D3hbTWa1dSAyONaTuk"><!--pnid:fpF58TFPEI9wPb8JN0dVhD-->省下的时间中，有多少真正转化为缩短工时 / 加薪 / 分成，而不是被复核、追新工具、随时在线吸收。</small>
+        </div>
+        <div data-page-node-id="PO2GfFyInEoGdDL3nQ93ql" class="presets">
+          <div data-page-node-id="Q0Tp5iXnGubQGtU0wCCeMM" class="pt"><!--pnid:hbU87OZDzzGQVC6aymu6P3-->一键切换到典型场景</div>
+          <button data-page-node-id="RHAQmD9g4IN42oQpN4mYXb" class="preset" data-k="3" data-r="10" data-s="200"><!--pnid:lbltlXi3Cb2GtFTICtnfzQ-->① AI Coding 现实态：提效 3×，标准同步抬高</button>
+          <button data-page-node-id="8E0R3J5zRUsAfh9g4dv7uw" class="preset" data-k="2.5" data-r="5" data-s="260"><!--pnid:WbjvTbxphfsuEnMZnvX7yE-->② 内容通胀：越快越密，反而加班</button>
+          <button data-page-node-id="v7NzraEkI94k3NaWxJfpBl" class="preset" data-k="3" data-r="60" data-s="60"><!--pnid:W1zVV1J09qQbPwAVCI4UdE-->③ 关系跟进的理想态：省下的时间真还给人</button>
+          <button data-page-node-id="wmDl2NEqRxbDg5T3A66uz3" class="preset" data-k="3" data-r="70" data-s="0"><!--pnid:ucda92kBxBZfodQcIBjp1L-->④ 只提效不涨标准：技术潜力本身</button>
+        </div>
+      </div>
+      <div data-page-node-id="gYdALH33ppLugulanaLnU8" class="card sim-out">
+        <div data-page-node-id="SuMFKPu7jM4xIDcuRlIw3f" class="kpis">
+          <div data-page-node-id="uWVVjfzthBui9pJk6Z4wJV" class="kpi"><div data-page-node-id="fTI5vH20PjCAGBYkQ6ESug" class="k"><!--pnid:rhTWasjPYkc6Hxg8OkGJ12-->单人日产出（标准件）</div><div data-page-node-id="egOwUegSTFYR7RnqukKLVn" class="v" id="oQ" style="color:var(--c-force)"><!--pnid:ZpNwvheYpbTTZI8OSRjDbc-->30</div><div data-page-node-id="8sXVDP8FpQ1XKHjDbOx9B7" class="s"><!--pnid:a2ye5v2Fl9alxwZmRJR6I5-->基准 10 件 / 天</div></div>
+          <div data-page-node-id="zqJRJnu4NsRi4mn4sXuXwM" class="kpi"><div data-page-node-id="qZYmE3p6Khaa9vXmLaBRnN" class="k"><!--pnid:M5eFG3UQJ9CSvWMg1p1HQ3-->完成所需工时</div><div data-page-node-id="nVlGPzsaZ2L9XWB5KPgSZB" class="v" id="oH" style="color:var(--c-tool)"><!--pnid:g63sZ5GDMuM3GqSheLrlh8-->8.0h</div><div data-page-node-id="Wr6XhBqrDiEtBMP6dxbV3q" class="s" id="oHs"><!--pnid:a5bAMA9PLl5miknGok6oMP-->基准 8h 工作制</div></div>
+          <div data-page-node-id="doOVeSRoG2MCmYBgE8G5Om" class="kpi"><div data-page-node-id="gZAMzaMQPY4rYnIG9GcMw4" class="k"><!--pnid:AYnQSbzYHEktMG06So2VGo-->体感强度</div><div data-page-node-id="LMEjJfPtvilfWZMK7nX2sM" class="v" id="oI" style="color:var(--c-gap)"><!--pnid:jC8I40HupIEWWOhKLdqoSv-->100%</div><div data-page-node-id="fqrAlyvy4yApMwifKQFhnH" class="s" id="oIs"><!--pnid:77cQFHNzwNQKbbzv1PYKP5-->与基准持平</div></div>
+          <div data-page-node-id="gS12pOu5R9jspxJxoHLElY" class="kpi"><div data-page-node-id="ZP5GReEXw2beHK6w9YVMwM" class="k"><!--pnid:MKlMFDWEJtFgmHTaKnwhDR-->真正减负</div><div data-page-node-id="NhMNSxmQJl3GyY3eK6awOz" class="v" id="oB" style="color:var(--c-ok)"><!--pnid:IuFeUwlysbVlOw47ovJ3BQ-->0 分钟</div><div data-page-node-id="yBebMnLA55QkKROLaIxEnP" class="s"><!--pnid:fP0INO7NZhfcjkbKfLqEab-->名义省时中真正到手的部分</div></div>
+        </div>
+        <div data-page-node-id="dXBh2kwUgTXyJkKIDT7A6I">
+          <div data-page-node-id="3wBiCkq1fG3u7xvV1CObsC" class="bar-title"><span data-page-node-id="9ygfHoSnxj64YRv3QL32N3"><!--pnid:HHVvVHz7coJBzCmSrBNCJP-->效率红利去了哪里？</span><small data-page-node-id="CGQx87S311ndCbQLlAcpyJ" id="barTotal"><!--pnid:JXJeSz8kLkbxjciAyLrJLt-->按等效工时拆分</small></div>
+          <div data-page-node-id="86TPHMTQoV0TLcEjZkw4Rt" class="stack" id="stack">
+            <div data-page-node-id="4eh3F7XooPoAdG06oFESJL" id="bA" style="background:var(--c-gap); width:100%"></div>
+            <div data-page-node-id="mwJzY9qinLGzbZKJjm2qcb" id="bO" style="background:var(--c-tool); width:0%"></div>
+            <div data-page-node-id="Xn285BY0dLuegfJ1MN6IHe" id="bC" style="background:var(--c-rel); width:0%"></div>
+            <div data-page-node-id="DhDr1OBFvmxrZnb2xTokKE" id="bB" style="background:var(--c-ok); width:0%"></div>
+          </div>
+          <div data-page-node-id="1xNjNDXeLYEjXpfdT2XK9J" class="bar-legend" style="margin-top:9px">
+            <span data-page-node-id="0x0rQiX9ax9L4IpTmsjwrm"><i data-page-node-id="9fT00bSYVsNkkpyaDDVLsP" style="background:var(--c-gap)"></i><!--pnid:9qVUJ0myGXuYEDJ41qnNJ0-->被更高交付标准吸收</span>
+            <span data-page-node-id="xU3exMdV9gjagRcGAhVLoi"><i data-page-node-id="6jfJMxiKpF1Vw9y7qoF0Vv" style="background:var(--c-tool)"></i><!--pnid:GCXmeDwpcOPUQyr2uz5HOS-->转为加班</span>
+            <span data-page-node-id="FWc96kkcFMXVEWCKeUNgcV"><i data-page-node-id="eribtIUhpxdct4ZoQJKcf3" style="background:var(--c-rel)"></i><!--pnid:PQg2vzJNFzu2WA9zPpgmAk-->被复核 / 追工具 / 隐形任务吸收</span>
+            <span data-page-node-id="qVXXDsbX9L3WEPw9KWi25N"><i data-page-node-id="xwWzBekuWg4ifb1dSx5dAW" style="background:var(--c-ok)"></i><!--pnid:MDrse6aaymkAoW87w0HVfE-->真正留给劳动者</span>
+          </div>
+        </div>
+        <div data-page-node-id="LL9NJKxkZBs0nQXLM6tC6e" class="punch" id="punch"></div>
+        <div data-page-node-id="nR3GD6VvbBD3DkhBcAF3Gv" class="model-note"><!--pnid:fN7xjhc7T7MKQB7Ww9aA8N-->
+          模型说明：以「8 小时 / 10 件」为基准，单件耗时 0.8 小时。提效后单件耗时 = 0.8 / k；交付标准上调 s% 表示要求完成的综合工作量变为 (1+s%) 倍；
+          名义释放工时 P = 8 − 8/k，其中先被标准上调吸收，剩余部分按 r% 转化为真实减负。此处用于解释<strong data-page-node-id="pupfwh0EIfAW0BFtYdEEHT"><!--pnid:kRfzmWA46XOKiUSj6Fohwm-->机制方向</strong><!--pnid:2PGQmGfhY54Y6p1YjzNwcs-->，不代表任何行业实测数值。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:WiZhJKsLZHTPZeGY53hC8Y--><!-- 5. CASES -->
+  <section data-page-node-id="OKOOik1E4pi80BclL7gooD" id="cases">
+    <div data-page-node-id="heXSbpwVS9AkIfvRmaKbEt" class="sec-head">
+      <div data-page-node-id="3SmwthfpkD6wvadm8XVwqp">
+        <div data-page-node-id="VVpf4q82RSSJFBIeELpscK" class="sec-k"><!--pnid:vScvgGR58s70c6H8KD58bE-->05 / REAL-WORLD CASES</div>
+        <h2 data-page-node-id="kIx4xgBLmex7x2mxwbVAjM"><!--pnid:mULbnuhuA3Agdd132MwRdm-->不是只有蒸汽机：四个 AI 时代的真实例子</h2>
+        <p data-page-node-id="5vthlzxOKEN3E38bRZc04A" class="sec-sub"><!--pnid:bHS92XCc5zuaGQab8zJxKm-->每个案例都按同一把尺子拆：工具怎么变了 → 生产力怎么变了 → 生产关系动没动 → 人的体感是什么。</p>
+      </div>
+    </div>
+    <div data-page-node-id="VnWnojtaG5NKYBYDcd6Wma" class="tabs" id="caseTabs"></div>
+    <div data-page-node-id="fQdwwurOyigsBdflLeq44f" class="card case" id="caseBox"></div>
+  </section>
+
+  <!--pnid:MQyNhYriaGYV7BTmfLiaV7--><!-- 6. CHAIN -->
+  <section data-page-node-id="29ZCp349zeqqOwARKjkXjl" id="chain">
+    <div data-page-node-id="UYNw4EI6VUGGlCF3iw8Fz8" class="sec-head">
+      <div data-page-node-id="D9AMLatN3nlGJWob3ptroX">
+        <div data-page-node-id="ctHy0i38TySSJE1slsff3x" class="sec-k"><!--pnid:HYj7qCUODrqHEN1jmXPa6K-->06 / TRANSMISSION</div>
+        <h2 data-page-node-id="tG7L6S0N3fb1aa5GU8Am80"><!--pnid:hrS6nB9wkihcAq18k9uWCM-->「提效却不轻松」的六步传导链</h2>
+        <p data-page-node-id="9d5MEQEmKVDiB3EpJ6MwCo" class="sec-sub"><!--pnid:fhEQxBtKLPpWQJ7AFhVRfi-->注意第 3 步：效率红利并没有凭空消失，它是被重新定价了。</p>
+      </div>
+    </div>
+    <div data-page-node-id="oxV7uq81qStaUKtFIbiodX" class="chain">
+      <div data-page-node-id="vktewcZdsGU56EJ3VhJrlC" class="step"><div data-page-node-id="DfEdgxOPAYMPpMiv1auL1v" class="sn"><!--pnid:TU4o1Bt8OrisPwO2Ck9Kl9-->STEP 01</div><h4 data-page-node-id="6AWtzBn4bojTWlprluXKu8"><!--pnid:8zZdkTr067yKBaRVLYJ6Hj-->工具跃迁</h4><p data-page-node-id="DfTPhjfE63LFOPZXbrEUP1"><!--pnid:eqT2nC2VHvVS8EMlDXNoyV-->大模型 / Agent 进入日常生产，单任务耗时骤降。</p></div>
+      <div data-page-node-id="OBeFkzz2oC2yuCtrrhjKhz" class="step"><div data-page-node-id="y5XDCMF2EXJx3x6cvNkoye" class="sn"><!--pnid:KB49ndVDXN89jv8LDW3T3v-->STEP 02</div><h4 data-page-node-id="AXdcHB5xJ9P7I0yefZuh5b"><!--pnid:bhAbW1a456GF4kiGVarf1J-->个体生产力↑</h4><p data-page-node-id="2lTl6XwpucdlekQc21wzGx"><!--pnid:RlokSNdAb2IcBixRVgcFrd-->同一个人能产出 2–5 倍的代码、稿件、方案或数据管线。</p></div>
+      <div data-page-node-id="hCMhIdGOhEf7zijJELLtTB" class="step hot"><div data-page-node-id="CTOSD8Zp2rNdJ1KpUom5UU" class="sn"><!--pnid:CO5nZ4UmvgCZJMKA4vd456-->STEP 03 · 关键断点</div><h4 data-page-node-id="tw3AaHr2REC4a9bBjwXXCQ"><!--pnid:NlFySvhOiBclVbnkmuQjWK-->基准被重设</h4><p data-page-node-id="HwtLfCj3O8Q6aEeYRprR2b"><!--pnid:WnuSER0WOZH8284c2ls13p-->市场与组织把「新速度」当成及格线：周更变日更，一个迭代变两个。</p></div>
+      <div data-page-node-id="VMttB2yHQiEo5hahC5dfvB" class="step"><div data-page-node-id="EaOjNlPWbO3KoTE4j20nLS" class="sn"><!--pnid:TO9FA0kUqtrDlG1Jh14YvX-->STEP 04</div><h4 data-page-node-id="mtUwIIAOsg3xtqLfIyDoxC"><!--pnid:8LhleCVFVKlMDbRexgDRCi-->产出通胀</h4><p data-page-node-id="Ebt1yzijXAiZ6GDhl8YU3N"><!--pnid:a6JBoio9XUfvQw9GVGhnZ0-->交付量上升但单价/注意力不涨，省下的时间被新需求与复核填满。</p></div>
+      <div data-page-node-id="BtywoweeYgVI3zS8pBaSEu" class="step"><div data-page-node-id="fEwkijNTow1VexrTaz86Pc" class="sn"><!--pnid:4zbsucp7UKlMWxCqqBPbS4-->STEP 05</div><h4 data-page-node-id="EtfaBFI3RkjpWbkdFg6iTy"><!--pnid:c9oRnrtCoAYfCFAJQP6PBv-->分配未动</h4><p data-page-node-id="obMYvT2RAbsHfJSZPCSbNg"><!--pnid:SHgwRbtppvsbt1SnrgEg4X-->所有制、考核、计酬方式照旧；红利主要落到工具方与资本侧。</p></div>
+      <div data-page-node-id="A6pPvIBaEscd5ZWj3jFymM" class="step hot"><div data-page-node-id="neDkYawmeWFcSYyxelRDMh" class="sn"><!--pnid:8uOrDYIXfNYb9wSXO16JdJ-->STEP 06 · 结果</div><h4 data-page-node-id="60fsd3QGMHZhfk62VljVok"><!--pnid:OdB87IHcjIHC391HgwZpfv-->更强也更累</h4><p data-page-node-id="KLgTqDaxdVYhQDRWZ50kRs"><!--pnid:r9a0Gr4z6KPCdRAp9avAwK-->人没有变轻松，反而要「用更快的手，跑更多的圈」。</p></div>
+    </div>
+    <div data-page-node-id="Xm9sMi9RLHZOtoZpyzZthB" class="breakpoint">
+      <b data-page-node-id="ifhyvm76GwFM2eu9Zgf3Xd"><!--pnid:nvRJTaYBtlY1GRnmcm0fSP-->断点在哪：</b><!--pnid:50TjPPUTBZpDXElFizDPZt-->如果第 3 步之后生产关系跟着调整——例如按业务结果而非工时考核、把省下的工时真正还给员工、让劳动者分享效率红利——同样的生产力爆发，就会呈现为「更轻松或更高收入」，而不是「更内卷」。<b data-page-node-id="byVTrsqX4D5zzgPp0lJ0kB"><!--pnid:AFPjD0gxwMiCiTwQDRyQgU-->技术决定可能性，关系决定体感。</b>
+    </div>
+  </section>
+
+  <!--pnid:v0WoTOKMkY36LcVU2xN4ta--><!-- 7. CHANGE -->
+  <section data-page-node-id="iZjgbQb7h0Zjrj6H6s6xpt" id="change">
+    <div data-page-node-id="at94Fdz1oWbD2fiaAgEVBQ" class="sec-head">
+      <div data-page-node-id="5yqn642yLvgVAYlY2Ff0dq">
+        <div data-page-node-id="DKAETB7X5Ga2qQMvuYK226" class="sec-k"><!--pnid:QulIq1k13jmSU6Cp9fauF6-->07 / WHAT WOULD CHANGE</div>
+        <h2 data-page-node-id="VmBiWvhdAqypC8KB9q3Hzx"><!--pnid:0P7sTTga2Jog3yBFZS3FZu-->怎么判断「生产关系真的变了」？</h2>
+        <p data-page-node-id="rL1FbMi0DPTA7HkfEigh9P" class="sec-sub"><!--pnid:vyvjfzr9RzMkeT2BFtNrhB-->不是「公司买了 AI」就叫变革，那只是换了工具。要看三件事有没有实质松动。</p>
+      </div>
+    </div>
+    <div data-page-node-id="jmQUBWPQV5xDRtONd9VyxY" class="card tablewrap">
+      <table data-page-node-id="Z1I7HyEsxUpUTenTvfun1p">
+        <thead data-page-node-id="gTD1swMx0hnldFHgkrFDuj"><tr data-page-node-id="8FgOrKyvoLE2l8MtB5sq7p"><th data-page-node-id="nuAGxkuLqFScNyAwYOHYIa"><!--pnid:09C499pjaY7Nlqze1grXoL-->关系维度</th><th data-page-node-id="r8fOIJQckIhToJDCU4qWNl"><!--pnid:4LnhmYKcvzxSGMagox6yw7-->AI 时代「没变」的典型表现</th><th data-page-node-id="z6Qxqnk109CZrDKSabHoBN"><!--pnid:feI8tRUhAljLbjuP2xIQwc-->若真正变革，会长什么样</th></tr></thead>
+        <tbody data-page-node-id="b9U1Nkx7M8uf40VXiCDcra">
+          <tr data-page-node-id="Wp1r2IWX8K3hsZoZwpdyuU">
+            <td data-page-node-id="bk1BYWKXO8ELmUOFLbozvM"><!--pnid:omaZwlRj6sZ5Iwc64mCoDk-->① 所有制<br data-page-node-id="3w3OtmnMJnQwBwSr7slFk0"><span data-page-node-id="fIjfW3aPsH6yCrAKhSK29m" style="font-weight:400; color:var(--muted); font-size:12px"><!--pnid:jHOOod4UTEEW0rRAfo70U0-->谁掌握核心生产资料</span></td>
+            <td data-page-node-id="SCebnJli8wF6hCYCRXdnJ4"><!--pnid:Z3C0Su6EHlb8Fz48W2LhiO-->模型、算力、数据平台握在少数厂商与企业手中；个人以订阅 / API 计费方式「租」能力，数据与产出沉淀在平台侧。</td>
+            <td data-page-node-id="NAAkyiORNHcgH2CkTkB9p9"><!--pnid:BS0CYk0lxlmArNw3cCZdwr-->数据资产与模型微调成果可确权、可携带；团队对自建管线与知识资产有实质支配权；算力成本不再单向转嫁给个人。</td>
+          </tr>
+          <tr data-page-node-id="EVJeWLU7sUtoGXgppsltdh">
+            <td data-page-node-id="vI5laqe5xluDXSpPC1i7WQ"><!--pnid:12zQfswsN5NgdsadDPsU5y-->② 地位与分工<br data-page-node-id="S1H4Dzij7S5S4bkiYiZZX1"><span data-page-node-id="0UYKbl4Y3EsfYKp8q2D8qZ" style="font-weight:400; color:var(--muted); font-size:12px"><!--pnid:tSgWaJLYJkMEMCZQG2m1o8-->谁定任务、谁担责任</span></td>
+            <td data-page-node-id="zmJ9BnI4EkP4NgdOrMwWIs"><!--pnid:CNT4eMlo2SOC1OgdINBIZ8-->仍是雇佣与派单制：AI 提效后任务量由上级/市场加码；AI 出错的责任仍由人兜底；「会不会用 AI」变成新的岗位门槛。</td>
+            <td data-page-node-id="t3nk6hQv6uXwbZjoM6U2F0"><!--pnid:3OnAUNdluQxN9LNkH0ukgl-->任务按人机协同重新设计，留出复核、训练与休整的正式工时；责任边界清晰；人有对「是否接入 AI、如何接入」的协商权。</td>
+          </tr>
+          <tr data-page-node-id="jZymiGJSwA9nTX4f9mezP0">
+            <td data-page-node-id="PRu6dKucrd4ONZxg0L6ERl"><!--pnid:AcXPEtc091pYYD3qLL7uge-->③ 分配方式<br data-page-node-id="E3GnHHeh85OJqv2xscLNxi"><span data-page-node-id="3IqybIrXFp3nGba77VbLCe" style="font-weight:400; color:var(--muted); font-size:12px"><!--pnid:l9TcocBhm9xZftZWLs2rNh-->红利归谁</span></td>
+            <td data-page-node-id="Ogd3ncLC3RqAbgFxJsBhnM"><!--pnid:XbUkVyn19zO2ESqa9wqSBZ-->产出按旧口径计酬（固定工资 / 计件单价 / KPI），效率红利主要体现为企业利润率、估值与工具订阅收入；编制反而收缩。</td>
+            <td data-page-node-id="Zyr8hpY6jGZMiLUoaclBei"><!--pnid:p0VK6u1IdWUkiIgNTDwGuS-->效率提升转化为更短工时、按结果分成、技能升级带薪投入，或明确的红利分享机制；「提效」与「增收 / 减负」建立可兑现的联系。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div data-page-node-id="BLHs4q4jICSZIoUd47xvuU" class="q3">
+      <div data-page-node-id="7TG7C4APvyqdk8LNFGgui2" class="q"><div data-page-node-id="dL9wlCqctA2aEntGhCgWJ9" class="qn"><!--pnid:IxxGyXlQlRM2s3SM02s4Sx-->CHECK 01</div><h4 data-page-node-id="2wuPQ45tiGsKQfHKmeaOJg"><!--pnid:lgtN89FsXyOHWd2RXUazXQ-->省下的时间，最后归谁了？</h4><p data-page-node-id="7GPoLmK4A4ad4BavqcqTta"><!--pnid:jvQzoczyIsdrNHzU9nSvFi-->如果它自动变成更多任务，关系没变；如果它变成休息、学习或真实收入，关系才开始动。</p></div>
+      <div data-page-node-id="TKqRLBdyAmuBGmoce8XFly" class="q"><div data-page-node-id="AVChF02SVYRj1i05loB7YE" class="qn"><!--pnid:CTpW0i7jRjOsyOSn8cBAf8-->CHECK 02</div><h4 data-page-node-id="am0U988eF66q6qTRezDhca"><!--pnid:i5pX97qdQi73KERLoDJOR4-->考核口径换没换？</h4><p data-page-node-id="MF9gXWPsOzmOqdbfkwvmWI"><!--pnid:h1Pqe5jlLVtCAofwPw8n4A-->仍然按工时、篇数、代码量、处理件数考核，就仍是把人当可加压的产能单位。</p></div>
+      <div data-page-node-id="a8TgycnwVfqmuzfdGTcEuI" class="q"><div data-page-node-id="Y18Y4si8lFc1eCqeXYe9ua" class="qn"><!--pnid:oLmdXvNF0GDLQ0O8vbnIRG-->CHECK 03</div><h4 data-page-node-id="e8iEKphtWS1glPaHisNN2f"><!--pnid:vNxZbFM83hb1rfLHC5Ltkw-->谁能决定「用不用、怎么用」？</h4><p data-page-node-id="AZOwlJU4y0sEsE2PZPTb7L"><!--pnid:cSg6WjMnOxRWV0Eo7GNzf1-->工具引入的节奏、数据归属与责任边界，是否仍完全由资本侧单方面决定。</p></div>
+    </div>
+  </section>
+
+  <!--pnid:SMHJTpa9va6iV803l3nNip--><!-- 8. MYTHS -->
+  <section data-page-node-id="i9zVamSdyOlmJ1Rlp06DQg" id="myth">
+    <div data-page-node-id="CQhD4pflx63QP4wGr9f2mG" class="sec-head">
+      <div data-page-node-id="lCTAiRIlaXTxcpUoWjKqYQ">
+        <div data-page-node-id="irbhSLg3Ml3vpUFbMOEY6z" class="sec-k"><!--pnid:BGFf0RQJcXA5b1fw8PSWSe-->08 / MISCONCEPTIONS</div>
+        <h2 data-page-node-id="iwHaeWEntSOAJ2jLHXuOTp"><!--pnid:tBSZNjQtXDeN8j1Ze15e5X-->四个最容易讲歪的地方</h2>
+      </div>
+    </div>
+    <div data-page-node-id="NGPd1dyzMhrxeHnMA5twIJ" class="myths">
+      <div data-page-node-id="bLvel9R19fWIkEIP9fc1Rg" class="myth">
+        <div data-page-node-id="sARpj4kSuxTFQq7w6JiugH" class="x"><!--pnid:YThwJqqXJSL0jJY10V5OXJ-->✕ 误区一：生产工具 = 生产力</div>
+        <p data-page-node-id="4RGVV99T133ObKSuzXUEL9"><!--pnid:6am0C2kb8TvNh7kELycKEd-->把模型买回来不等于生产力就爆发。工具必须和劳动者技能、数据质量、业务流程结合，才能变成现实能力；同一套 AI，不同组织产出天差地别。</p>
+        <div data-page-node-id="QPAih5MdutaEwrCeUmLETc" class="ok"><!--pnid:5oJgzeSpASDxE0XfTvBsdQ-->✓ 工具是生产力的「核心要素」与「水平标尺」，不是全部。</div>
+      </div>
+      <div data-page-node-id="JGu47TqIkQNMcS9kYD030B" class="myth">
+        <div data-page-node-id="83DW20sjXKkk9ChRb9218f" class="x"><!--pnid:NvT5os2kwWqL4BqB3c94NX-->✕ 误区二：AI 提效，人自然就轻松了</div>
+        <p data-page-node-id="hiVrg2EOHoJ3DOGUQSQzx0"><!--pnid:bz6CitGWnpGOswAicaVwkP-->技术潜力 ≠ 社会结果。在竞争与旧考核体系下，效率提升会被转化为更高的交付标准、更短的响应时限和更低的单位报酬。</p>
+        <div data-page-node-id="1aidVSZNr2sako52gisUab" class="ok"><!--pnid:cuqZAtzrrAav7vslVKX86b-->✓ 是否轻松，取决于生产关系如何吸收这笔效率红利。</div>
+      </div>
+      <div data-page-node-id="NNa5lpCHIWY1iat3P7DwMy" class="myth">
+        <div data-page-node-id="gjpGESD2ZuiwA9wufl8RCg" class="x"><!--pnid:41uEKBGdycam0mu7Qu5A9z-->✕ 误区三：关系没变，就永远不变</div>
+        <p data-page-node-id="9DxQDiA4WIQdVJhnhzayga"><!--pnid:YpRskGSuSPJz7t6pcxsRmG-->滞后不等于静止。压力积累到一定程度，会通过劳动法规、计酬方式、工时制度、数据确权与组织形态逐步调整——只是总比工具慢半拍。</p>
+        <div data-page-node-id="urAP8ZBgTdeWEckdoSN4A6" class="ok"><!--pnid:3ZsB0nFMxf4JsYJFHZmzcs-->✓ 是「慢变量」，不是「不变变量」。</div>
+      </div>
+      <div data-page-node-id="0ddyjJLN4i3ntekEuy5lDB" class="myth">
+        <div data-page-node-id="NsrDasoM7JoC9JYWJ0zjpz" class="x"><!--pnid:lDYa9iPOfgrBVuzJMdIZ71-->✕ 误区四：生产力自然带来解放</div>
+        <p data-page-node-id="q3sVi6o62bixkhYRqHV9VC"><!--pnid:6V89Btx8VUzxxJfGEvB6NX-->洗衣机没有自动缩短家务时间，反而抬高了洁净标准；AI 也没有自动缩短工时，反而抬高了产出标准。生产力提供可能性，关系决定分配。</p>
+        <div data-page-node-id="7LUCbDt3Nq66vGy7u5QsWq" class="ok"><!--pnid:fBIXZgnmKuY6WqGL3WqD4v-->✓ 生产力起决定作用，生产关系对它有能动反作用。</div>
+      </div>
+    </div>
+  </section>
+
+  <footer data-page-node-id="kb7gSm4h3KlVatKTRXZSkX">
+    <div data-page-node-id="ChMFd6S5XbGhtltbQFj8g7" class="final"><!--pnid:nMaiqa09Nhy6GoLjG9pTfH-->一句话收束：AI 让「能做的事」暴涨，但「谁说了算、怎么算钱、时间归谁」没改——所以人更强了，却没更轻松。</div><!--pnid:tTRhiYWUIv5PGmJNoHlZPv-->
+    概念框架源自马克思主义政治经济学的基本范畴（生产力 / 劳动资料与生产工具 / 生产关系），此处作为分析工具使用。
+    图中曲线、数值与推演均为<strong data-page-node-id="EFoAM7qdCuImCPhwuWxIZP"><!--pnid:wgZeBN2T5rg9ScrW5tlvsJ-->机制示意</strong><!--pnid:GHtNEHzi2EedxKs2Lrekyd-->，用于呈现变量之间的传导方向，非行业实证统计。
+  </footer>
+</div>
+
+<script data-page-node-id="pdRgzDkJmxMYoswG5B6ITm" data-pnid-children="ldVXg7eaFP18e3AjNUcIjO">
+/* ---------- background particles ---------- */
+(function(){
+  const c=document.getElementById('bgCanvas'),x=c.getContext('2d');
+  let w,h,pts=[];
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function init(){
+    w=c.width=window.innerWidth;h=c.height=window.innerHeight;
+    const n=Math.min(58,Math.floor(w*h/26000));
+    pts=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.6+.6}));
+  }
+  function draw(){
+    x.clearRect(0,0,w,h);
+    const st=getComputedStyle(document.documentElement);
+    const col=st.getPropertyValue('--c-force').trim()||'#4fd1ff';
+    for(let i=0;i<pts.length;i++){
+      const p=pts[i];
+      if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;}
+      x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle=col;x.globalAlpha=.35;x.fill();
+      for(let j=i+1;j<pts.length;j++){
+        const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+        if(d<150){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle=col;x.globalAlpha=(1-d/150)*.12;x.lineWidth=.7;x.stroke();}
+      }
+    }
+    x.globalAlpha=1;
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  init();draw();window.addEventListener('resize',init);
+})();
+
+/* ---------- theme ---------- */
+const themeBtn=document.getElementById('themeBtn');
+themeBtn.addEventListener('click',()=>{
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme',dark?'light':'dark');
+  themeBtn.textContent=dark?'☾ 深色':'☀ 浅色';
+});
+
+/* ---------- nav highlight ---------- */
+const navLinks=[...document.querySelectorAll('.navlinks a')];
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}});
+},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+
+/* ---------- node detail ---------- */
+const NODES={
+  forces:{c:'var(--c-force)',tag:'PRODUCTIVE FORCES / 能力系统',title:'生产力',
+    def:'人类改造世界、创造物质与精神财富的实际能力。它是「劳动者 + 生产工具 + 劳动对象 + 组织知识」结合后的系统产出能力，而不是某一件设备。',
+    trad:'铁犁 + 耕作经验 + 土地 → 单位面积粮食产量提升；蒸汽机 + 工人 + 煤炭与棉花 → 工厂制产能爆发。',
+    ai:'分析师 + 大模型与 Agent + 行业数据与需求 → 一天完成过去一周的资料梳理、建模分析与可视化交付。',
+    diff:'生产力回答「能做多少、能做什么」，不回答「谁得好处」。'},
+  labor:{c:'var(--c-force)',tag:'SUBJECT / 劳动者',title:'劳动者',
+    def:'具备技能、知识、经验与判断力的人，是生产力中唯一具有能动性的主体。工具再强，也需要人设定目标、判断对错、承担责任。',
+    trad:'熟练铁匠、纺织工、工程师——技能与经验直接决定工具能发挥到几成。',
+    ai:'会写高质量 Prompt、能做事实核验、懂业务取舍的分析师 / 开发者；「会提问、会验收」成为新核心技能。',
+    diff:'AI 放大了人的产出，也放大了「判断力差距」：同样工具，不同人结果可以差好几倍。'},
+  tools:{c:'var(--c-tool)',tag:'INSTRUMENT / 最活跃变量',title:'生产工具 ★',
+    def:'人用来改变劳动对象的手段，是劳动资料的核心。它是生产力水平的「测量器」，也是整个系统里迭代最快、最容易引发连锁反应的变量。',
+    trad:'石斧 → 铁犁 → 蒸汽机 → 电动机 → 计算机与互联网，每一次工具跃迁都重划了时代。',
+    ai:'大模型、Coding Agent、自动化数据管线、LLM 实体/关系抽取框架、CI 自动校验——把「认知劳动」也纳入了机器放大范围。',
+    diff:'工具是「快变量」：它几个月就换代，而规则往往几年才动一次，错位由此产生。'},
+  object:{c:'var(--c-ok)',tag:'OBJECT / 劳动对象',title:'劳动对象',
+    def:'劳动所作用的东西：既包括自然资源与原材料，也包括信息、数据、需求与知识等对象和素材。',
+    trad:'土地、矿石、棉花、木材。',
+    ai:'语料、行业数据、代码库、用户工单、业务问题本身；数据质量与确权成为新的「原材料门槛」。',
+    diff:'AI 时代「数据」既是劳动对象，又常常是生产资料——这也是关系争议最集中的地方。'},
+  relations:{c:'var(--c-rel)',tag:'RELATIONS OF PRODUCTION / 社会规则层',title:'生产关系',
+    def:'生产过程中形成的人与人之间的社会关系，独立于个人意志而存在，具体表现为制度、合同、考核表与分配规则。相对稳定，是「慢变量」。',
+    trad:'封建土地所有制与人身依附 → 工厂雇佣制与计时工资 → 现代公司制、股权与平台分成。',
+    ai:'模型与算力归平台/企业，个人按订阅租用；工时制、KPI、计件单价基本沿用旧框架；效率红利主要沉淀为利润与估值。',
+    diff:'它不直接造出东西，却决定了「造出来的东西怎么分、干活的人累不累」。'},
+  ownership:{c:'var(--c-rel)',tag:'ELEMENT 01 / 所有制',title:'生产资料归谁所有',
+    def:'最基础的一环：生产工具、资源与资产归谁支配，决定了其余两项关系的走向。',
+    trad:'土地归地主 / 机器归资本家 / 厂房与设备归企业。',
+    ai:'大模型、算力集群、训练数据与分发渠道高度集中；个人用 API「租」生产力，产出与数据沉淀在平台侧。',
+    diff:'当核心工具变成「租用」而非「拥有」，议价权的结构就变了。'},
+  status:{c:'var(--c-rel)',tag:'ELEMENT 02 / 地位与相互关系',title:'人在生产中的地位',
+    def:'谁指挥谁、如何分工、如何考核、出错责任由谁承担。',
+    trad:'作坊师徒 → 工厂车间纪律与工头 → 现代组织的层级与绩效制度。',
+    ai:'仍是雇佣与派单：AI 提效后任务量加码，「会用 AI」变成岗位准入条件；AI 幻觉或代码事故的兜底责任仍压在人身上。',
+    diff:'名义上「人指挥 AI」，实际上常常是「AI 定了新速度，人来追赶」。'},
+  distribution:{c:'var(--c-rel)',tag:'ELEMENT 03 / 分配方式',title:'产品如何分配',
+    def:'创造出的价值如何在劳动者、资本与工具提供方之间切分，以及以工资、利润、分成还是工时的形式兑现。',
+    trad:'地租与佃粮 → 计时/计件工资与利润 → 工资、奖金、股权。',
+    ai:'单位产出单价被压低、编制缩减，订阅与 API 支出上升；产出增长主要转化为企业毛利与估值，而非人均工时下降。',
+    diff:'判断 AI 是否真正改变了关系，看这一栏就够了：红利有没有流回人身上。'}
+};
+const detail=document.getElementById('detail');
+function showDetail(k){
+  const d=NODES[k];if(!d)return;
+  document.querySelectorAll('.node').forEach(n=>n.classList.toggle('active',n.dataset.key===k));
+  detail.innerHTML=`
+    <div class="tag" style="color:${d.c}">${d.tag}</div>
+    <h3 style="color:${d.c}">${d.title}</h3>
+    <div class="def">${d.def}</div>
+    <div class="block"><div class="lb">传统例子</div><div class="tx">${d.trad}</div></div>
+    <div class="block"><div class="lb" style="color:var(--c-force)">AI 时代对应</div><div class="tx ai">${d.ai}</div></div>
+    <div class="block"><div class="lb">关键辨析</div><div class="tx">${d.diff}</div></div>
+    <div class="hintline">提示：点击图中其它方块继续探索 · 紫色虚线框代表包裹全局的生产关系</div>`;
+}
+document.querySelectorAll('.node').forEach(n=>n.addEventListener('click',()=>showDetail(n.dataset.key)));
+showDetail('tools');
+
+/* ---------- era chart ---------- */
+const ERAS=[
+  {x:100,y:248,ry:252,name:'石器时代',tool:'石斧 / 火 / 语言',
+   note:'<b>关系：</b>氏族共有、平均分配。工具极弱，个人无法独立生存，因此生产关系以血缘共同体为前提——生产力水平与关系形态高度适配，几乎没有张力。'},
+  {x:272,y:218,ry:224,name:'铁器与农业',tool:'铁犁 / 牛耕 / 灌溉',
+   note:'<b>关系：</b>土地私有、地主—佃农、地租。铁器让剩余产品出现，私有制与阶级关系随之确立；这一套关系稳定了两千多年，直到下一次工具跃迁。'},
+  {x:444,y:165,ry:190,name:'蒸汽与工厂',tool:'蒸汽机 / 机械纺织',
+   note:'<b>张力显现：</b>机器把生产力推离家庭作坊，但旧行会与封建束缚成了障碍。随后工厂制、雇佣劳动、计时工资与劳动法逐步建立，关系才追上工具——代价是几十年的工人运动与制度重构。'},
+  {x:616,y:120,ry:168,name:'电力与流水线',tool:'电动机 / 内燃机 / 流水线',
+   note:'<b>关系跟进：</b>大公司、科层管理、八小时工作制与工会集体谈判成型。注意：八小时工作制不是电力「自动」带来的，而是生产力提高后关系被重新博弈出来的结果。'},
+  {x:788,y:88,ry:152,name:'计算机与互联网',tool:'PC / 网络 / 软件',
+   note:'<b>新错位：</b>信息处理效率暴涨，但绩效仍沿用工时与在岗时长；知识劳动者出现「永远在线」，产出通胀与信息过载开始成为常态。平台所有制也在此阶段成形。'},
+  {x:940,y:32,ry:148,name:'AI 时代',tool:'大模型 / Agent / 自动化',
+   note:'<b>张力最大：</b>认知劳动的工具发生代际跃迁，个体产出可以放大数倍；但所有制、雇佣考核与收益分配基本延续上一代框架。于是出现最典型的体感：<b>效率暴涨，人却没变轻松</b>。曲线之间的缺口，正是这一代要回答的制度问题。'}
+];
+const ep=document.getElementById('eraPoints'),eb=document.getElementById('eraBtns'),en=document.getElementById('eraNote');
+ERAS.forEach((e,i)=>{
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('class','node');g.setAttribute('data-i',i);
+  g.innerHTML=`<circle cx="${e.x}" cy="${e.y}" r="6.5" fill="var(--c-force)" stroke="var(--bg)" stroke-width="2"/>
+    <circle cx="${e.x}" cy="${e.ry}" r="5" fill="var(--c-rel)" stroke="var(--bg)" stroke-width="2"/>
+    <text x="${i===5?968:e.x}" y="288" text-anchor="${i===5?'end':'middle'}" fill="var(--muted)" font-size="11.5">${e.name}</text>
+    <text x="${i===5?968:e.x}" y="306" text-anchor="${i===5?'end':'middle'}" fill="var(--dim)" font-size="10">${e.tool}</text>`;
+  ep.appendChild(g);
+  const b=document.createElement('button');b.className='era-btn'+(i===5?' on':'');b.textContent=e.name;
+  b.addEventListener('click',()=>selectEra(i));eb.appendChild(b);
+});
+function selectEra(i){
+  document.querySelectorAll('.era-btn').forEach((b,j)=>b.classList.toggle('on',j===i));
+  document.querySelectorAll('#eraPoints .node').forEach((n,j)=>n.classList.toggle('active',j===i));
+  const e=ERAS[i];
+  en.innerHTML=`<b>${e.name}｜工具：${e.tool}</b><br>${e.note}`;
+}
+document.querySelectorAll('#eraPoints .node').forEach(n=>n.addEventListener('click',()=>selectEra(+n.dataset.i)));
+selectEra(5);
+
+/* ---------- simulator ---------- */
+const rK=document.getElementById('rK'),rS=document.getElementById('rS'),rR=document.getElementById('rR');
+function setPreset(k,s,r){rK.value=k;rS.value=s;rR.value=r;calc();}
+function setBar(el,hours,total,label){
+  const pct=total>0?Math.max(0,hours/total*100):0;
+  el.style.width=pct+'%';
+  el.textContent=pct>11?label:'';
+  el.title=label+'：'+hours.toFixed(2)+' 小时';
+}
+function calc(){
+  const k=+rK.value,s=+rS.value,r=+rR.value;
+  document.getElementById('vK').textContent=k.toFixed(1)+'×';
+  document.getElementById('vS').textContent=s+'%';
+  document.getElementById('vR').textContent=r+'%';
+  const hNew=8/k;                 // hours to finish old 10 items
+  const H=hNew*(1+s/100);         // hours to finish raised standard
+  const Q=10*(1+s/100);           // output in standard items
+  const P=8-hNew;                 // nominal saved hours at old standard
+  const A=Math.max(0,H-hNew);     // absorbed by higher standard
+  const O=Math.max(0,H-8);        // overtime
+  const R=Math.max(0,8-H);        // remaining nominal free time
+  const B=R*(r/100);              // real relief
+  const C=R-B;                    // invisible absorption
+  const total=P+O;
+  document.getElementById('oQ').textContent=Q.toFixed(0);
+  document.getElementById('oH').textContent=H.toFixed(1)+'h';
+  document.getElementById('oHs').textContent=H>8.05?('需加班 '+(H-8).toFixed(1)+' 小时'):(H<7.95?('比基准少 '+(8-H).toFixed(1)+' 小时'):'与基准 8h 持平');
+  const I=H/8*100;
+  document.getElementById('oI').textContent=I.toFixed(0)+'%';
+  document.getElementById('oIs').textContent=I>105?'强度上升':(I<95?'强度下降':'与基准持平');
+  document.getElementById('oB').textContent=Math.round(B*60)+' 分钟';
+  document.getElementById('barTotal').textContent='总计 '+total.toFixed(1)+' 等效小时（含加班）';
+  setBar(document.getElementById('bA'),Math.min(A,P),total,'标准上调');
+  setBar(document.getElementById('bO'),O,total,'加班');
+  setBar(document.getElementById('bC'),C,total,'隐形吸收');
+  setBar(document.getElementById('bB'),B,total,'真实减负');
+  const p=document.getElementById('punch');
+  const realRelief=Math.round(B*60);
+  if(O>0.05){
+    p.className='punch';
+    p.innerHTML=`<b>加班型错配：</b>AI 让人快了 ${k.toFixed(1)} 倍，但交付标准抬高了 ${s}%，实际需要 ${H.toFixed(1)} 小时——已超过 8 小时工作制 <b>${O.toFixed(1)} 小时</b>，真实减负 <b>0 分钟</b>。这就是「越高效越晚下班」。`;
+  }else if(realRelief>=45){
+    p.className='punch good';
+    p.innerHTML=`<b>关系开始跟进：</b>提效 ${k.toFixed(1)} 倍后，标准只上调 ${s}%，且 ${r}% 的剩余时间真正还给人——每天拿回 <b>${realRelief} 分钟</b>。同样的技术，不同的分配规则，体感完全不同。`;
+  }else{
+    p.className='punch';
+    p.innerHTML=`<b>典型 AI 悖论：</b>效率提升 ${k.toFixed(1)} 倍（理论上每天可省 ${P.toFixed(1)} 小时），但交付标准同步抬高 ${s}%，把其中 ${A.toFixed(1)} 小时全部吸收；最终工时回到 <b>${H.toFixed(1)} 小时</b>，真正减负仅 <b>${realRelief} 分钟</b>。人更强了，却没有更轻松。`;
+  }
+}
+[rK,rS,rR].forEach(el=>el.addEventListener('input',calc));
+document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>setPreset(+b.dataset.k,+b.dataset.s,+b.dataset.r)));
+calc();
+
+/* ---------- cases ---------- */
+const CASES=[
+  {tab:'AI Coding · 研发',pill:'软件工程',title:'写得快了，Backlog 长得更快',
+   cols:[
+    {c:'var(--c-tool)',t:'工具变了',txt:'Copilot / Coding Agent 从补全走向端到端实现、测试与修 Bug，代码起草与样板工作大幅压缩。',m:'生产工具：认知劳动被机器放大'},
+    {c:'var(--c-force)',t:'生产力变了',txt:'同一名工程师单迭代可交付的功能数翻倍，过去需要两三人协作的模块现在一人可推进。',m:'生产力：个体产出 2–3×'},
+    {c:'var(--c-rel)',t:'关系没变',txt:'迭代节奏、排期方式、工时与绩效考核不变；代码产出变快后需求吞吐同步加码，评审与线上值班责任仍由人兜底。',m:'所有制 / 地位 / 分配均未实质调整'},
+    {c:'var(--c-gap)',t:'人的体感',txt:'「敲代码」轻松了，但需求评审、PR Review、验证与 on-call 更密；省下的时间被更多需求填满，甚至出现「产得太多、审不过来」。',m:'更强，也更忙'}
+   ],
+   fix:'若关系跟进：以业务效果而非代码量/工时考核；把技术债、复核与 Agent 维护列为正式工时；效率红利转化为迭代缓冲或减负，而非无限加需求。'},
+  {tab:'新闻与行业研究',pill:'内容与知识生产',title:'从周更到日更：信息通胀吃掉了查资料的时间',
+   cols:[
+    {c:'var(--c-tool)',t:'工具变了',txt:'大模型做检索、摘要、交叉验证与图表初稿，数小时的素材整理压缩到几十分钟。',m:'生产工具：资料处理成本骤降'},
+    {c:'var(--c-force)',t:'生产力变了',txt:'单人可覆盖更多赛道、更快出稿、同时产出图文与数据可视化，深度分析的门槛下降。',m:'生产力：单位时间内容产出数倍提升'},
+    {c:'var(--c-rel)',t:'关系没变',txt:'发稿频率、流量考核、截稿机制与署名责任沿用旧框架；读者与平台把「快且全」变成新基准。',m:'按篇数/时效计酬，标准持续上浮'},
+    {c:'var(--c-gap)',t:'人的体感',txt:'省下的检索时间立刻被更多选题、更高更新频率与更严的事实核验占满；「一天三篇」替代「一周两篇」，反而更赶。',m:'产能上升，截稿压力更强'}
+   ],
+   fix:'若关系跟进：按洞察深度与长期影响力而非篇数/频率评价；给核验与思考留出不计入产量的工时；建立 AI 辅助的责任与署名规范。'},
+  {tab:'客服 / 审核 / 标注',pill:'规模化服务',title:'处理量翻倍，单价与编制却在收缩',
+   cols:[
+    {c:'var(--c-tool)',t:'工具变了',txt:'AI 实时建议回复、自动初筛与预标注，把重复判断交给模型，人只处理疑难与复核。',m:'生产工具：初筛与标准答复自动化'},
+    {c:'var(--c-force)',t:'生产力变了',txt:'单人日处理量可达过去的 2–4 倍，响应时效显著缩短。',m:'生产力：单位工时吞吐大幅提升'},
+    {c:'var(--c-rel)',t:'关系没变',txt:'仍是计件 / 排班 / 在线时长考核；效率提升后计件单价下调、质检标准提高、岗位编制缩减。',m:'分配方式直接稀释了效率红利'},
+    {c:'var(--c-gap)',t:'人的体感',txt:'「更轻松」没有发生：要么用同样时间完成更多单维持收入，要么面临减编；工作强度与不稳定性同时上升。',m:'红利转为单价稀释与岗位压力'}
+   ],
+   fix:'若关系跟进：计件单价随工具效率重新协商；把节省的人力成本部分转化为转岗培训、薪资保底与收益分享，而非单向缩编。'},
+  {tab:'DaaS / 数据工程',pill:'数据与本体建模',title:'建模快了，项目排期和 on-call 边界更模糊了',
+   cols:[
+    {c:'var(--c-tool)',t:'工具变了',txt:'用 LLM Prompt 做实体/概念/关系抽取与本体匹配，配合自动化管线与 CI 校验，替代大量脚本与手工映射。',m:'生产工具：知识工程与管线自动化'},
+    {c:'var(--c-force)',t:'生产力变了',txt:'本体建模、指标口径对齐与数据服务交付周期明显缩短，一个人能同时支撑多个项目。',m:'生产力：交付周期与人均承载项目数提升'},
+    {c:'var(--c-rel)',t:'关系没变',txt:'需求方仍按项目数、上线速度与可用性 SLA 压排期；数据资产、模型与算力归属客户或平台，人机交付责任仍压在个人。',m:'资产归属与责任边界未重划'},
+    {c:'var(--c-gap)',t:'人的体感',txt:'工具越强，接进来的需求越多；抽取准确率与线上异常的兜底仍在人身上，「提效」变成「承载更多并发与更模糊的责任」。',m:'产能扩大，责任边界更宽'}
+   ],
+   fix:'若关系跟进：明确 AI 抽取结果的验收标准与责任划分；把数据/知识资产确权与复用收益纳入合同；为并行项目设定承载上限而非无限接单。'}
+];
+const ct=document.getElementById('caseTabs'),cb=document.getElementById('caseBox');
+function showCase(i){
+  const c=CASES[i];
+  [...ct.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+  cb.innerHTML=`
+    <div class="case-head"><h3>${c.title}</h3><span class="pill">${c.pill}</span></div>
+    <div class="case-grid">${c.cols.map(col=>`
+      <div class="case-col">
+        <div class="ct" style="color:${col.c}"><i style="background:${col.c}"></i>${col.t}</div>
+        <p>${col.txt}</p>
+        <div class="mini">${col.m}</div>
+      </div>`).join('')}</div>
+    <div class="case-fix"><b>要真正变轻松，关系该动的地方：</b>${c.fix}</div>`;
+}
+CASES.forEach((c,i)=>{
+  const b=document.createElement('button');b.className='tab'+(i===0?' on':'');b.textContent=c.tab;
+  b.addEventListener('click',()=>showCase(i));ct.appendChild(b);
+});
+showCase(0);
+</script>
+</body>
+</html>
