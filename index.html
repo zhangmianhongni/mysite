@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mysite · 站点总导航</title>
+<style>
+:root{
+  --bg:#070b14;
+  --bg-2:#0b1120;
+  --panel:rgba(17,26,46,.72);
+  --line:rgba(148,163,184,.16);
+  --text:#e8eefc;
+  --muted:#94a3b8;
+  --cyan:#22d3ee;
+  --violet:#a855f7;
+  --pink:#ec4899;
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
+  position:relative;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(60vw 50vh at 10% 6%,rgba(34,211,238,.18),transparent 60%),
+    radial-gradient(55vw 50vh at 90% 16%,rgba(168,85,247,.2),transparent 60%),
+    radial-gradient(50vw 45vh at 50% 98%,rgba(236,72,153,.14),transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg-2));
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(148,163,184,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,163,184,.055) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 80%);
+}
+.wrap{max-width:1120px;margin:0 auto;padding:72px 28px 96px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px;margin-bottom:60px;
+  border:1px solid var(--line);border-radius:999px;
+  background:rgba(15,23,42,.55);backdrop-filter:blur(14px);
+  font-size:13px;color:var(--muted);
+}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600;letter-spacing:.04em}
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 14px var(--cyan);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
+.badge{
+  padding:4px 12px;border-radius:999px;
+  border:1px solid rgba(34,211,238,.35);
+  background:rgba(34,211,238,.08);color:var(--cyan);
+  font-variant-numeric:tabular-nums;
+}
+.hero{margin-bottom:56px;position:relative}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:18px;
+}
+.kicker::before{content:"";width:26px;height:1px;background:var(--cyan)}
+h1{
+  font-size:clamp(38px,6.4vw,68px);line-height:1.1;font-weight:700;
+  letter-spacing:-.025em;margin-bottom:20px;
+  background:linear-gradient(100deg,#fff 10%,#a5f3fc 42%,#d8b4fe 74%,#f9a8d4 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{max-width:680px;color:var(--muted);font-size:15px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
+.stat{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--muted)}
+.stat b{font-size:24px;font-weight:650;color:var(--text);font-variant-numeric:tabular-nums}
+.section-title{
+  display:flex;align-items:center;gap:14px;
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:22px;
+}
+.section-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}
+.card{
+  --mx:50%;--my:50%;
+  position:relative;display:flex;flex-direction:column;min-height:290px;
+  padding:30px;border-radius:var(--radius);
+  text-decoration:none;color:inherit;overflow:hidden;
+  border:1px solid var(--line);
+  background:linear-gradient(155deg,rgba(30,41,59,.72),rgba(15,23,42,.88));
+  backdrop-filter:blur(16px);
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .32s,box-shadow .32s;
+  animation:rise .6s cubic-bezier(.2,.8,.2,1) both;
+  animation-delay:calc(var(--i) * 100ms);
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.card::before{
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .32s;
+  background:radial-gradient(440px circle at var(--mx) var(--my),rgba(34,211,238,.18),transparent 62%);
+}
+.card::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));
+  transform:scaleX(0);transform-origin:left;transition:transform .38s cubic-bezier(.2,.8,.2,1);
+}
+.card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(34,211,238,.45);
+  box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(34,211,238,.12);
+}
+.card:hover::before,.card:hover::after{opacity:1;transform:scaleX(1)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;position:relative}
+.idx{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;color:var(--cyan);letter-spacing:.12em;
+  padding:5px 10px;border-radius:8px;
+  border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.07);
+}
+.glyph{
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(34,211,238,.2),rgba(168,85,247,.2));
+  border:1px solid rgba(168,85,247,.35);
+}
+.glyph svg{width:22px;height:22px;fill:none;stroke:var(--cyan);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.path{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;color:var(--cyan);margin-bottom:8px;position:relative;
+}
+.card h2{font-size:23px;line-height:1.35;font-weight:650;margin-bottom:10px;position:relative}
+.card p{font-size:13.5px;color:var(--muted);position:relative;flex:1}
+.card-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:26px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--muted);position:relative;
+}
+.arrow{
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--text);
+  transition:transform .3s,background .3s,border-color .3s,color .3s;
+}
+.arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .arrow{transform:translateX(4px);background:var(--cyan);border-color:var(--cyan);color:#04101a}
+.empty{
+  padding:56px 28px;text-align:center;color:var(--muted);
+  border:1px dashed var(--line);border-radius:var(--radius);
+}
+footer{margin-top:76px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:640px){
+  .wrap{padding:40px 18px 64px}
+  .topbar{margin-bottom:36px}
+  .hero{margin-bottom:36px}
+  .card{min-height:250px;padding:24px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand"><span class="dot"></span>mysite / 总导航</span>
+    <span class="badge" id="count">0 个目录</span>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">Site Directory</div>
+    <h1>mysite · 站点总览</h1>
+    <p class="lead">按目录组织的静态页面集合。点击下方卡片进入对应栏目，每个栏目内又有自己的卡片导览，逐层直达内容。</p>
+    <div class="stats">
+      <div class="stat"><b id="statDirs">0</b> 个栏目目录</div>
+      <div class="stat"><b id="statPages">0</b> 个内容页面</div>
+      <div class="stat"><b>GitHub Pages</b> 静态托管</div>
+    </div>
+  </header>
+
+  <div class="section-title">栏目目录</div>
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    <span>新增目录：在根目录建文件夹并放入 index.html，再在页面底部 DIRS 列表追加一项</span>
+    <span>相对路径直连 · .nojekyll 已启用</span>
+  </footer>
+</div>
+
+<script>
+/* 新增栏目：在根目录建目录并放入 index.html，然后在下面追加一项 { dir, title, desc, tag, pages } */
+const DIRS = [
+  {
+    dir: "study",
+    title: "人教版动画讲义",
+    desc: "广州 2025—2027 学年各年级、各学科的动画讲义与章节制作记录，按学期与学科分层组织。",
+    tag: "学习 · 讲义",
+    pages: 31
+  },
+  {
+    dir: "other",
+    title: "其他专题",
+    desc: "独立专题与图解页面，包括「生产力 · 生产工具 · 生产关系｜AI 时代的一张图解」。",
+    tag: "专题 · 图解",
+    pages: 1
+  }
+];
+
+const grid = document.getElementById("grid");
+document.getElementById("count").textContent = DIRS.length + " 个目录";
+document.getElementById("statDirs").textContent = DIRS.length;
+document.getElementById("statPages").textContent = DIRS.reduce((n, d) => n + (d.pages || 0), 0);
+
+if (!DIRS.length) {
+  grid.innerHTML = '<div class="empty">暂无栏目目录。</div>';
+} else {
+  grid.innerHTML = DIRS.map((d, i) => `
+    <a class="card" style="--i:${i}" href="./${encodeURIComponent(d.dir)}/">
+      <div class="card-top">
+        <span class="idx">${String(i + 1).padStart(2, "0")}</span>
+        <span class="glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </span>
+      </div>
+      <div class="path">./${d.dir}/</div>
+      <h2>${d.title}</h2>
+      <p>${d.desc || ""}</p>
+      <div class="card-foot">
+        <span>${d.tag || "目录"} · ${d.pages || 0} 个页面</span>
+        <span class="arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </a>
+  `).join("");
+
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+}
+</script>
+</body>
+</html>
