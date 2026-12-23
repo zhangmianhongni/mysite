@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纵向专题串联 · 御剑飞星</title>
+<style>
+:root{--bg:#f7f9ff;--bg-2:#eef2ff;--line:rgba(15,23,42,.10);--line-strong:rgba(15,23,42,.16);--text:#0f172a;--muted:#64748b;
+  --faint:#94a3b8;--cyan:#0891b2;--violet:#7c3aed;--pink:#db2777;--amber:#d97706;
+  --neon:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));
+  --grad:linear-gradient(100deg,#0f172a 8%,#0891b2 42%,#7c3aed 74%,#db2777 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);line-height:1.65;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(60vw 50vh at 12% 8%,rgba(34,211,238,.30),transparent 60%),
+  radial-gradient(55vw 50vh at 88% 18%,rgba(168,85,247,.26),transparent 60%),
+  radial-gradient(45vw 45vh at 50% 98%,rgba(236,72,153,.20),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg-2))}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 80%)}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 28px 96px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:12px 18px;margin-bottom:44px;border:1px solid rgba(15,23,42,.08);border-radius:999px;
+  background:rgba(255,255,255,.78);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(15,23,42,.06);font-size:13px;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(8,145,178,.65)}
+.backBtn{display:inline-flex;align-items:center;gap:5px;text-decoration:none;padding:5px 13px;border-radius:999px;
+  font-size:12px;color:var(--cyan);border:1px solid rgba(8,145,178,.32);background:rgba(8,145,178,.08);transition:.2s}
+.backBtn:hover{background:rgba(8,145,178,.16);border-color:var(--cyan)}
+.hero{margin-bottom:28px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.2em;color:var(--cyan);margin-bottom:14px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--cyan)}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:700;letter-spacing:-.02em;margin-bottom:14px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:760px;color:var(--muted);font-size:14px}
+.hero::after{content:"";display:block;width:96px;height:3px;margin-top:22px;border-radius:3px;background:var(--neon)}
+.searchbar{position:relative;margin:24px 0 18px}
+.searchbar input{width:100%;padding:13px 18px 13px 46px;border-radius:16px;font-size:14px;
+  border:1px solid rgba(15,23,42,.10);background:rgba(255,255,255,.88);color:var(--text);
+  box-shadow:0 10px 30px rgba(15,23,42,.06);outline:none;transition:.25s}
+.searchbar input:focus{border-color:rgba(8,145,178,.55);box-shadow:0 14px 38px rgba(8,145,178,.14)}
+.searchbar svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;
+  fill:none;stroke:var(--cyan);stroke-width:2;pointer-events:none}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.rail{position:sticky;top:20px;padding:14px;border-radius:18px;border:1px solid rgba(15,23,42,.08);
+  background:rgba(255,255,255,.84);backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(15,23,42,.06)}
+.rail-title{font-size:11px;letter-spacing:.16em;color:var(--faint);margin:4px 8px 10px}
+.rail button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;
+  color:var(--muted);font-size:13px;padding:9px 11px;border-radius:10px;cursor:pointer;transition:.2s}
+.rail button:hover{background:rgba(8,145,178,.07);color:var(--text)}
+.rail button.on{background:linear-gradient(100deg,rgba(8,145,178,.14),rgba(124,58,237,.12));color:var(--text);font-weight:600}
+.rail button .n{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;
+  background:rgba(8,145,178,.12);color:var(--cyan);flex:none}
+.rail button.on .n{background:var(--cyan);color:#fff}
+.rail button .c{margin-left:auto;font-size:10px;color:var(--faint);font-family:ui-monospace,monospace}
+.panel{border:1px solid rgba(15,23,42,.08);border-radius:18px;background:rgba(255,255,255,.86);
+  backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(15,23,42,.06);padding:26px;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--neon);opacity:.65}
+.panel h2{font-size:22px;font-weight:700;margin-bottom:6px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel .insight{font-size:13px;color:var(--muted);margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.panel .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--faint);margin-bottom:20px;font-family:ui-monospace,monospace}
+.tline{position:relative;padding-left:24px;border-left:2px solid rgba(8,145,178,.28);margin-left:8px}
+.node{position:relative;margin-bottom:18px;padding:14px 16px;border-radius:12px;border:1px solid rgba(15,23,42,.08);
+  background:linear-gradient(150deg,#fff,rgba(248,250,255,.85));transition:.2s}
+.node::before{content:"";position:absolute;left:-31px;top:20px;width:10px;height:10px;border-radius:50%;
+  background:var(--cyan);border:2px solid #fff;box-shadow:0 0 0 3px rgba(8,145,178,.18)}
+.node:hover{transform:translateX(4px);border-color:rgba(8,145,178,.4);box-shadow:0 8px 20px rgba(15,23,42,.07)}
+.node .top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px}
+.node .y{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;color:var(--cyan)}
+.node .dyn{font-size:11px;color:var(--violet);text-decoration:none;background:rgba(124,58,237,.09);
+  border:1px solid rgba(124,58,237,.22);padding:1px 8px;border-radius:999px}
+.node .dyn:hover{background:rgba(124,58,237,.18)}
+.node .tag{font-size:10px;padding:1px 7px;border-radius:5px;margin-left:auto;
+  background:rgba(8,145,178,.09);color:var(--cyan);border:1px solid rgba(8,145,178,.22)}
+.node b{display:block;font-size:15px;margin-bottom:3px}
+.node p{font-size:12.5px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.stat{padding:12px 16px;border-radius:12px;border:1px solid rgba(15,23,42,.08);background:rgba(255,255,255,.84)}
+.stat span{display:block;font-size:11px;color:var(--faint)}
+.stat b{font-size:20px;font-weight:700}
+mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2px}
+.empty{padding:36px;text-align:center;color:var(--faint);font-size:13px}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--cyan);text-decoration:none}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.rail{position:static;display:flex;gap:6px;overflow-x:auto;padding:10px}
+  .rail-title{display:none}.rail button{width:auto;white-space:nowrap}.rail button .c{display:none}}
+@media(max-width:640px){.wrap{padding:24px 16px 64px}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand"><span class="dot"></span>历史 · 纵向专题串联</span>
+    <a class="backBtn" href="./index.html">← 返回历史栏目</a>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">Thematic Threads · Across Dynasties</div>
+    <h1>纵向专题串联</h1>
+    <p class="lead">按朝代横切看的是「某一年天下如何」，按专题纵看才能发现「一条制度如何演化三千年」。这里把选官、赋税、官制、兵制、货币、思想与对外关系拉成一条条长线，点击朝代标签可直达朝代总览详情。</p>
+  </header>
+
+  <div class="searchbar">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="搜索制度、事件或朝代，如 科举、两税法、军机处、郑和…" autocomplete="off">
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="layout">
+    <nav class="rail" id="rail"></nav>
+    <main class="panel" id="content"></main>
+  </div>
+
+  <footer>
+    <span>御剑飞星 · 专题线索为学习梳理，具体年代与争议以各朝代详情为准</span>
+    <a href="./dynasties.html">前往朝代总览</a>
+  </footer>
+</div>
+
+<script>
+/* 每个专题：{id, name, icon, insight, nodes:[[年份, 朝代, 朝代id, 标题, 说明, 标签], ...]} */
+const THEMES = [
+  {
+    id:"official", name:"选官制度", icon:"壹",
+    insight:"从血缘世袭到军功、德行、门第，再到考试取士：选官标准的每一次切换，都重塑了社会的上升通道与皇权的支配基础。",
+    nodes:[
+      [-1043,"西周","western_zhou","世卿世禄与宗法分封","官职与采邑按血缘嫡庶世袭，贵族垄断政治资源，士以下难有上升渠道。","起源"],
+      [-356,"秦","qin","商鞅变法行军功爵","废世卿、以斩首与耕战计功授爵，打破旧贵族壁垒，为秦统一提供动员机器。","转折"],
+      [-134,"西汉","western_han","兴太学、行察举","郡国举孝廉、贤良方正，儒学与选官绑定，形成「学而优则仕」的雏形。","确立"],
+      [220,"魏（曹魏）","wei","九品中正制","设中正官评人物高下，本为战时求才，后渐被门阀把持，形成「上品无寒门」。","异化"],
+      [605,"隋","sui","进士科创立，科举发端","以分科考试取代荐举与门第评品，选官权收归中央，寒门获得制度性入口。","转折"],
+      [627,"唐","tang","科举完善与殿试","唐太宗扩国学、武后创殿试与武举，进士科成为士人登第主途，但录取仍重门第与行卷。","发展"],
+      [992,"北宋","northern_song","糊名誊录、殿试定制","密封卷面、由皇帝亲策，杜绝主考徇私，科举规模大扩，文官政治成型。","定型"],
+      [1384,"明","ming","八股取士","乡会试专以四书五经命题、文体限破题承题等八段，思想规范化，考试公平与创造力受限并存。","僵化"],
+      [1905,"清","qing","废科举，兴学堂","科举行之一千三百年终告废止，新式学堂与留学取代旧取士体系，士阶层整体转型。","终结"]
+    ]
+  },
+  {
+    id:"tax", name:"赋税与土地", icon:"贰",
+    insight:"从「计口授田、力役充赋」到「按资产征税、人身依附松解」，赋税制度的演进本质是人口增长、土地兼并与国家财政之间的再平衡。",
+    nodes:[
+      [-1043,"西周","western_zhou","井田制与贡赋","公田私田并存的土地国有形态，庶民助耕公田以充赋役，等级分封决定贡赋层级。","起源"],
+      [-594,"东周","eastern_zhou","鲁国初税亩","按实际亩数征税，事实上承认土地私有，井田制开始瓦解。","转折"],
+      [-350,"秦","qin","废井田、开阡陌","商鞅变法确立土地私有与买卖，编户齐民、按亩纳赋，奠定两千年田赋框架。","确立"],
+      [624,"唐","tang","租庸调制","以均田制为基础，租粟、调绢、庸役并征，「输庸代役」使人身控制略有松动。","定型"],
+      [780,"唐","tang","两税法","杨炎推行，按资产与户等分夏秋两季征税，「唯以资产为宗，不以丁身为本」，财税由人税转向财产税。","转折"],
+      [1581,"明","ming","一条鞭法","张居正将田赋、徭役、杂税合并折银征收，役并入赋、官收官解，白银货币化与赋役货币化互相推动。","改革"],
+      [1723,"清","qing","摊丁入亩","雍正将丁银并入田赋，按地亩征税，延续数千年的人头税正式取消，人口统计与人身依附显著松解。","终结"]
+    ]
+  },
+  {
+    id:"central", name:"中央官制", icon:"叁",
+    insight:"皇权与相权的拉锯，构成中央官制演化的主线：从三公坐而论道，到三省分权、二府三司，再到内阁票拟与军机处跪受笔录，相权一步步被拆解。",
+    nodes:[
+      [-1043,"西周","western_zhou","分封制与宗法制","天子—诸侯—卿大夫—士层层分封，以血缘维系政治秩序，地方拥有高度自主权。","起源"],
+      [-221,"秦","qin","郡县制与三公九卿","废分封、设三十六郡，官吏由中央任免；丞相、太尉、御史大夫分掌行政军事监察。","确立"],
+      [-133,"西汉","western_han","中朝与尚书台","汉武帝以近臣组成「中朝」裁决机要，外朝丞相渐成执行机构，开启内廷夺权。","转折"],
+      [627,"唐","tang","三省六部制成熟","中书草拟、门下封驳、尚书执行，六部分理政务，相权一分为三且互相制衡。","定型"],
+      [960,"北宋","northern_song","二府三司","中书门下掌行政、枢密院掌军、三司掌财，互不统属，一切直达皇帝，分化相权至极。","强化"],
+      [1380,"明","ming","废丞相、设内阁","朱元璋废中书省与丞相，权分六部；成祖以后内阁票拟、皇帝批红，阁臣仅备顾问。","转折"],
+      [1729,"清","qing","设军机处","雍正为西北军务设军机处，军机大臣跪受笔录、承旨拟诏，皇权独揽达到传统帝制顶峰。","顶峰"]
+    ]
+  },
+  {
+    id:"military", name:"兵制与国防", icon:"肆",
+    insight:"兵农合一、职业募兵、世袭军户与八旗制度轮番登场；兵制背后是国家对人身、土地与财政的控制能力，也牵动边疆格局与王朝兴衰。",
+    nodes:[
+      [-356,"秦","qin","征兵制与军功爵","编户男子定期服徭役兵役，以军功授爵激励战力，形成全民动员的耕战体制。","确立"],
+      [550,"西魏","western_wei","府兵制创立","宇文泰收编豪强部曲、设八柱国，兵农合一、平时务农轮番宿卫，兵籍独立于地方。","起源"],
+      [624,"唐","tang","府兵制与折冲府","全国设折冲府，府兵自备兵甲、农隙训练；后期均田崩坏、番役加重，府兵制渐废。","鼎盛"],
+      [755,"唐","tang","募兵与节度使","边镇改行长征健儿募兵，节度使集军政财权于一身，外重内轻终酿安史之乱与藩镇割据。","转折"],
+      [960,"北宋","northern_song","重文轻武与更戍","收兵权、募兵养兵、将不专兵，杜绝武将跋扈，却造成冗兵冗费与边防积弱。","定型"],
+      [1368,"明","ming","卫所制与军户","军户世袭、屯田自给，「一军之田足以赡一军」，中后期屯田败坏、改行募兵。","确立"],
+      [1615,"清","qing","八旗与绿营","努尔哈赤创八旗兵民合一，入关后以绿营统辖汉兵；晚清太平天国冲击下湘淮军兴起，新军编练。","演变"]
+    ]
+  },
+  {
+    id:"money", name:"货币与经济", icon:"伍",
+    insight:"金属铸币、纸币与白银的接力，映照的是信用扩张、商品经济与市场整合；每一次货币形态切换，都伴随着国家财政与海外白银流动的重构。",
+    nodes:[
+      [-221,"秦","qin","统一半两钱","废刀布币，圆形方孔半两钱通行天下，币制一统与度量衡统一共同降低交易成本。","确立"],
+      [-118,"西汉","western_han","五铢钱与盐铁官营","铸五铢钱行用七百余年，盐铁官营与均输平准强化中央财政，也埋下与民争利之争。","定型"],
+      [621,"唐","tang","开元通宝","废五铢、铸开元通宝，以「文」计重而非以重量命名，开启后世通宝钱制。","转折"],
+      [1023,"北宋","northern_song","交子：世界最早纸币","四川铁钱沉重，民间「交子」由官办交子务接管，商品经济与信用工具同步跃升。","创新"],
+      [1405,"明","ming","郑和下西洋与朝贡贸易","官方远洋船队七下西洋，以赏赐—朝贡体系维系海路，后因财政压力转向收缩。","对外"],
+      [1581,"明","ming","白银货币化","一条鞭法折银征收，美洲与日本白银经海路大量流入，银钱双轨向银本位倾斜，市镇与商帮兴盛。","转折"],
+      [1757,"清","qing","一口通商与白银外流","限定广州一口通商，茶叶丝绸出口换回白银；19世纪鸦片输入逆转银流，牵动财政与币制危机。","变局"]
+    ]
+  },
+  {
+    id:"thought", name:"思想与文化", icon:"陆",
+    insight:"从诸子并起到儒学独尊、玄学清谈、佛道交融、理学心学，再到西学东渐，思想史的每次转向都回应着当时的政治秩序与人生安顿问题。",
+    nodes:[
+      [-500,"东周","eastern_zhou","百家争鸣","礼崩乐坏之际，儒、道、墨、法、名、阴阳诸子并起，士人阶层以思想介入政治。","爆发"],
+      [-134,"西汉","western_han","罢黜百家，独尊儒术","董仲舒改造儒学、杂糅阴阳天人感应，儒学成为官方意识形态，与察举选官互相支撑。","确立"],
+      [240,"魏（曹魏）","wei","玄学兴起","何晏、王弼以《老》《庄》解《易》，「贵无」清谈回应名教危机，士风由经学转向个体自觉。","转向"],
+      [627,"唐","tang","佛道兴盛与古文运动","玄奘西行、鉴真东渡，禅宗中国化；韩愈、柳宗元倡古文、排佛老，开启宋儒复古先声。","交融"],
+      [1050,"北宋","northern_song","理学成型","周敦颐、二程、张载建构「天理」本体，朱熹集大成，儒学获得精密哲学形态并逐步官学化。","高峰"],
+      [1508,"明","ming","王阳明龙场悟道","心学主张「心即理」「致良知」「知行合一」，将道德根据由外物收归内心，晚明思想解放之先导。","转向"],
+      [1582,"明","ming","利玛窦来华与西学东渐","耶稣会士带入天文、历算、舆地与几何知识，徐光启等士人「会通中西」，传统学术视野首次被打开。","变局"]
+    ]
+  },
+  {
+    id:"foreign", name:"对外关系", icon:"柒",
+    insight:"从陆上丝路到海上丝路，从朝贡册封到条约体系，对外关系的形态演变同时记录了国力消长、交通技术与世界秩序的更替。",
+    nodes:[
+      [-138,"西汉","western_han","张骞出使西域","凿空西域，丝路贯通欧亚，设西域都护府后中原王朝首次长期经营西域。","开创"],
+      [753,"唐","tang","遣唐使与鉴真东渡","日本遣唐使络绎来华，鉴真六次东渡传律，东亚文化圈以唐制与汉字为共同底色。","鼎盛"],
+      [971,"北宋","northern_song","市舶司与海上贸易","广州、泉州设市舶司管理海舶征税，陆路受阻后海上丝路成为财政与对外交往主通道。","转折"],
+      [1405,"明","ming","郑和七下西洋","庞大官营船队远抵东非，朝贡贸易达于极盛；宣德后停罢，海禁渐严。","顶峰"],
+      [1567,"明","ming","隆庆开关","开放月港、准许民间出海贸易，白银涌入与海商崛起，民间海外网络突破朝贡框架。","松动"],
+      [1757,"清","qing","一口通商与马戛尔尼使团","仅留广州一口，实施行商制度；1793年英国使团请求通商被拒，两种世界秩序正面错身。","封闭"],
+      [1842,"清","qing","《南京条约》与条约体系","鸦片战争后开五口、协定关税、割让中国香港，朝贡体系瓦解，被动卷入近代条约体系。","变局"]
+    ]
+  }
+];
+const fy = y => y < 0 ? "前" + (-y) : String(y);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hl = (s,q) => { const t=esc(s); if(!q) return t; return t.replace(new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi"),"<mark>$1</mark>"); };
+const $ = id => document.getElementById(id);
+let state = { theme:"official", q:"" };
+
+function renderStats(){
+  const total = THEMES.reduce((n,t) => n + t.nodes.length, 0);
+  const years = THEMES.flatMap(t => t.nodes.map(n => n[0]));
+  $("stats").innerHTML = `
+    <div class="stat"><span>专题线索</span><b>${THEMES.length}</b><small>条 · 制度 / 文化 / 对外</small></div>
+    <div class="stat"><span>关键节点</span><b>${total}</b><small>个 · 跨朝代串联</small></div>
+    <div class="stat"><span>时间跨度</span><b>${fy(Math.min(...years))}—${Math.max(...years)}</b><small>年 · 约三千年</small></div>`;
+}
+function renderRail(){
+  $("rail").innerHTML = `<div class="rail-title">专题目录</div>` + THEMES.map((t,i) =>
+    `<button class="${state.theme === t.id ? "on" : ""}" data-id="${t.id}">
+      <span class="n">${t.icon}</span><span>${t.name}</span><span class="c">${t.nodes.length}</span>
+    </button>`).join("");
+  $("rail").querySelectorAll("button").forEach(b => b.onclick = () => { state.theme = b.dataset.id; renderRail(); renderContent(); });
+}
+function renderContent(){
+  const q = state.q.trim();
+  const t = THEMES.find(x => x.id === state.theme);
+  let nodes = t.nodes;
+  if (q) {
+    const all = THEMES.flatMap(x => x.nodes.map(n => ({ ...{ theme:x.name }, n })));
+    const hits = all.filter(({n,theme}) => [n[1],n[3],n[4],n[5],theme].join(" ").toLowerCase().includes(q.toLowerCase()));
+    if (!hits.length) { $("content").innerHTML = `<h2>搜索结果</h2><div class="empty">未找到与「${esc(q)}」相关的专题节点</div>`; return; }
+    $("content").innerHTML = `<h2>搜索结果 · ${hits.length} 条</h2>
+      <div class="insight">关键词「${esc(q)}」在全部 ${THEMES.length} 条专题线索中的命中：</div>
+      <div class="tline">${hits.map(({n,theme}) => nodeHtml(n,q,theme)).join("")}</div>`;
+    return;
+  }
+  $("content").innerHTML = `<h2>${t.icon} · ${t.name}</h2>
+    <div class="insight">${t.insight}</div>
+    <div class="meta"><span>${t.nodes.length} 个节点</span><span>${fy(t.nodes[0][0])} — ${fy(t.nodes[t.nodes.length-1][0])} 年</span><span>按年代升序</span></div>
+    <div class="tline">${t.nodes.map(n => nodeHtml(n,"","")).join("")}</div>`;
+}
+function nodeHtml(n,q,theme){
+  const [y,dyn,id,title,desc,tag] = n;
+  return `<div class="node">
+    <div class="top"><span class="y">${fy(y)} 年</span>
+      <a class="dyn" href="./dynasties.html#${esc(id)}">${esc(dyn)}</a>
+      ${theme ? `<span class="dyn" style="color:var(--cyan);background:rgba(8,145,178,.09);border-color:rgba(8,145,178,.22)">${esc(theme)}</span>` : ""}
+      <span class="tag">${esc(tag)}</span></div>
+    <b>${hl(title,q)}</b><p>${hl(desc,q)}</p>
+  </div>`;
+}
+$("q").addEventListener("input", e => { state.q = e.target.value; renderContent(); });
+renderStats(); renderRail(); renderContent();
+</script>
+</body>
+</html>

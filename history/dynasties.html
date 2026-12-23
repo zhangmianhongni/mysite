@@ -126,6 +126,43 @@ h1{font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:700;letter-spacin
   padding:7px 16px;border-radius:999px;cursor:pointer;transition:.2s}
 .jump-ctrl button:hover{filter:brightness(1.06)}
 .jump-hint{font-size:11px;color:var(--muted)}
+.slice-ctrl{margin:-2px 0 14px;padding:12px 14px;border-radius:12px;border:1px solid rgba(8,145,178,.18);
+  background:linear-gradient(100deg,rgba(8,145,178,.05),rgba(124,58,237,.04));display:flex;flex-direction:column;gap:9px}
+.slice-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.slice-label{font-size:12px;font-weight:650;color:var(--cyan);white-space:nowrap}
+.slice-row input[type=range]{flex:1;min-width:180px;accent-color:var(--cyan);cursor:pointer}
+.slice-year{width:118px;padding:6px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);
+  background:#fff;color:var(--text);outline:none;font-family:ui-monospace,monospace}
+.slice-year:focus{border-color:rgba(8,145,178,.55)}
+.slice-btn{border:1px solid var(--cyan);background:var(--cyan);color:#fff;font-size:11.5px;
+  padding:6px 13px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap}
+.slice-btn:hover{filter:brightness(1.06)}
+.slice-btn.ghost{background:#fff;color:var(--muted);border-color:var(--line)}
+.slice-btn.ghost:hover{color:var(--text);border-color:rgba(8,145,178,.45)}
+.slice-quick{display:flex;gap:6px;flex-wrap:wrap}
+.slice-quick button{border:1px solid var(--line);background:rgba(255,255,255,.85);color:var(--muted);
+  font-size:10.5px;padding:3px 9px;border-radius:999px;cursor:pointer;transition:.2s}
+.slice-quick button:hover{border-color:var(--cyan);color:var(--cyan)}
+.slice-quick button.on{background:rgba(8,145,178,.14);border-color:var(--cyan);color:var(--cyan);font-weight:600}
+.slice-info{font-size:12px;color:var(--muted);line-height:1.7;display:none}
+.slice-info.show{display:block}
+.slice-info b{color:var(--text);font-weight:650}
+.slice-info .s-era{color:var(--violet);font-weight:600}
+.slice-info a{color:var(--cyan);text-decoration:none}
+.slice-info a:hover{text-decoration:underline}
+.slice-line{position:absolute;left:82px;right:0;height:2px;background:linear-gradient(90deg,#e11d48,#f97316);
+  z-index:3;pointer-events:none;box-shadow:0 0 8px rgba(225,29,72,.35)}
+.slice-line span{position:absolute;left:-78px;top:-9px;width:72px;text-align:right;font-size:10px;font-weight:700;
+  color:#e11d48;font-family:ui-monospace,monospace;background:#fff;border-radius:4px;padding:0 3px}
+.vt-bar.slice-dim{opacity:.22;filter:grayscale(.6)}
+.vt-bar.slice-on{outline:2px solid #e11d48;outline-offset:1px;z-index:4;box-shadow:0 6px 18px rgba(225,29,72,.25)}
+.cat-ctrl{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px}
+.cat-ctrl button{border:1px solid var(--line);background:#fff;color:var(--muted);font-size:11px;
+  padding:4px 10px;border-radius:999px;cursor:pointer;transition:.2s}
+.cat-ctrl button:hover{border-color:rgba(8,145,178,.45);color:var(--text)}
+.cat-ctrl button.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.ev-cat{display:inline-block;font-size:10px;padding:1px 7px;border-radius:5px;margin-right:6px;
+  background:rgba(124,58,237,.10);color:var(--violet);border:1px solid rgba(124,58,237,.22);vertical-align:1px}
 .sec-title{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
   color:var(--muted);margin:6px 0 20px}
 .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -228,7 +265,7 @@ mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2
   <header class="hero">
     <div class="kicker">中国历史 · 朝代与帝王检索</div>
     <h1>中国历史 · 朝代总览</h1>
-    <p class="lead">从夏商周到明清，收录 71 个政权、461 位君主、246 条关键节点。按时间轴纵览起止跨度、都城与在位时长，支持搜索定位到朝代、帝王与事件。</p>
+    <p class="lead">从夏商周到明清，收录 71 个政权、461 位君主、290 条关键节点。按时间轴纵览起止跨度、都城与在位时长，支持年份切片、搜索定位、关键节点分类与朝代详情。</p>
   </header>
 
   <div class="searchbar">
@@ -251,6 +288,17 @@ mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2
       <datalist id="dynastyList"></datalist>
       <button id="jumpBtn">跳转</button>
       <span class="jump-hint" id="jumpHint"></span>
+    </div>
+    <div class="slice-ctrl">
+      <div class="slice-row">
+        <span class="slice-label">年份切片</span>
+        <input type="range" id="sliceRange" min="-2100" max="1912" value="1644" step="1" aria-label="年份切片滑块">
+        <input type="text" id="sliceYear" class="slice-year" placeholder="年份如 1644/前221" autocomplete="off">
+        <button class="slice-btn" id="sliceApply">切片定位</button>
+        <button class="slice-btn ghost" id="sliceClear">清除</button>
+      </div>
+      <div class="slice-quick" id="sliceQuick"></div>
+      <div class="slice-info" id="sliceInfo"></div>
     </div>
     <div class="vt-scroll" id="vtScroll">
       <div id="timeline"></div>
@@ -283,7 +331,7 @@ mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2
 const R = (temple,name,era,from,to,note) => Array.isArray(from)
   ? {temple,name,era,periods:from,note}
   : {temple,name,era,from,to,note};
-const E = (year,title,desc) => ({year,title,desc});
+const E = (year,title,desc,cat) => ({year,title,desc,cat});
 const DYNASTIES = [{
   id:"xia", name:"夏", fullName:"夏朝", alias:["有夏"], start:-2077, end:-1600, era:"先秦", unified:true,
   capital:"阳城、斟鄩（今河南一带）", founder:"禹",
@@ -1179,6 +1227,389 @@ DYNASTIES.forEach(d => {
   if (EXTRA_EVENTS[d.id]) d.events = (d.events || []).concat(EXTRA_EVENTS[d.id]);
 });
 
+/* 年份切片器所用年号数据：同步自 era-lookup.html（年号, 朝代id, 君主, 皇帝姓名, 元年） */
+const ERA_SLICE_DATA = [
+  ["建元","western_han","西汉","汉武帝",-140,"刘彻"],
+  ["元光","western_han","西汉","汉武帝",-134,"刘彻"],
+  ["元朔","western_han","西汉","汉武帝",-128,"刘彻"],
+  ["元狩","western_han","西汉","汉武帝",-122,"刘彻"],
+  ["元鼎","western_han","西汉","汉武帝",-116,"刘彻"],
+  ["元封","western_han","西汉","汉武帝",-110,"刘彻"],
+  ["太初","western_han","西汉","汉武帝",-104,"刘彻"],
+  ["天汉","western_han","西汉","汉武帝",-100,"刘彻"],
+  ["太始","western_han","西汉","汉武帝",-96,"刘彻"],
+  ["征和","western_han","西汉","汉武帝",-92,"刘彻"],
+  ["后元","western_han","西汉","汉武帝",-88,"刘彻"],
+  ["始元","western_han","西汉","汉昭帝",-86,"刘弗陵"],
+  ["元凤","western_han","西汉","汉昭帝",-80,"刘弗陵"],
+  ["元平","western_han","西汉","汉昭帝",-74,"刘弗陵"],
+  ["本始","western_han","西汉","汉宣帝",-73,"刘询"],
+  ["地节","western_han","西汉","汉宣帝",-70,"刘询"],
+  ["元康","western_han","西汉","汉宣帝",-65,"刘询"],
+  ["神爵","western_han","西汉","汉宣帝",-61,"刘询"],
+  ["五凤","western_han","西汉","汉宣帝",-57,"刘询"],
+  ["甘露","western_han","西汉","汉宣帝",-53,"刘询"],
+  ["黄龙","western_han","西汉","汉宣帝",-49,"刘询"],
+  ["初元","western_han","西汉","汉元帝",-48,"刘奭"],
+  ["永光","western_han","西汉","汉元帝",-43,"刘奭"],
+  ["建昭","western_han","西汉","汉元帝",-38,"刘奭"],
+  ["竟宁","western_han","西汉","汉元帝",-33,"刘奭"],
+  ["建始","western_han","西汉","汉成帝",-32,"刘骜"],
+  ["河平","western_han","西汉","汉成帝",-28,"刘骜"],
+  ["阳朔","western_han","西汉","汉成帝",-24,"刘骜"],
+  ["鸿嘉","western_han","西汉","汉成帝",-20,"刘骜"],
+  ["永始","western_han","西汉","汉成帝",-16,"刘骜"],
+  ["元延","western_han","西汉","汉成帝",-11,"刘骜"],
+  ["绥和","western_han","西汉","汉成帝",-8,"刘骜"],
+  ["建平","western_han","西汉","汉哀帝",-6,"刘欣"],
+  ["元寿","western_han","西汉","汉哀帝",-2,"刘欣"],
+  ["元始","western_han","西汉","汉平帝",1,"刘衎"],
+  ["居摄","western_han","西汉","孺子婴",6,"刘婴"],
+  ["始建国","xin","新","王莽",9,"王莽"],
+  ["天凤","xin","新","王莽",14,"王莽"],
+  ["地皇","xin","新","王莽",20,"王莽"],
+  ["建武","eastern_han","东汉","汉光武帝",25,"刘秀"],
+  ["中元","eastern_han","东汉","汉光武帝",56,"刘秀"],
+  ["永平","eastern_han","东汉","汉明帝",58,"刘庄"],
+  ["建初","eastern_han","东汉","汉章帝",76,"刘炟"],
+  ["元和","eastern_han","东汉","汉章帝",84,"刘炟"],
+  ["章和","eastern_han","东汉","汉章帝",87,"刘炟"],
+  ["永元","eastern_han","东汉","汉和帝",89,"刘肇"],
+  ["元兴","eastern_han","东汉","汉和帝",105,"刘肇"],
+  ["延平","eastern_han","东汉","汉殇帝",106,"刘隆"],
+  ["永初","eastern_han","东汉","汉安帝",107,"刘祜"],
+  ["元初","eastern_han","东汉","汉安帝",114,"刘祜"],
+  ["永宁","eastern_han","东汉","汉安帝",120,"刘祜"],
+  ["建光","eastern_han","东汉","汉安帝",121,"刘祜"],
+  ["延光","eastern_han","东汉","汉安帝",122,"刘祜"],
+  ["永建","eastern_han","东汉","汉顺帝",126,"刘保"],
+  ["阳嘉","eastern_han","东汉","汉顺帝",132,"刘保"],
+  ["永和","eastern_han","东汉","汉顺帝",136,"刘保"],
+  ["汉安","eastern_han","东汉","汉顺帝",142,"刘保"],
+  ["建康","eastern_han","东汉","汉顺帝",144,"刘保"],
+  ["永憙","eastern_han","东汉","汉冲帝",145,"刘炳"],
+  ["本初","eastern_han","东汉","汉质帝",146,"刘缵"],
+  ["建和","eastern_han","东汉","汉桓帝",147,"刘志"],
+  ["和平","eastern_han","东汉","汉桓帝",150,"刘志"],
+  ["元嘉","eastern_han","东汉","汉桓帝",151,"刘志"],
+  ["永兴","eastern_han","东汉","汉桓帝",153,"刘志"],
+  ["延熹","eastern_han","东汉","汉桓帝",158,"刘志"],
+  ["永康","eastern_han","东汉","汉桓帝",167,"刘志"],
+  ["建宁","eastern_han","东汉","汉灵帝",168,"刘宏"],
+  ["熹平","eastern_han","东汉","汉灵帝",172,"刘宏"],
+  ["光和","eastern_han","东汉","汉灵帝",178,"刘宏"],
+  ["中平","eastern_han","东汉","汉灵帝",184,"刘宏"],
+  ["光熹","eastern_han","东汉","汉少帝",189,"刘辩"],
+  ["昭宁","eastern_han","东汉","汉少帝",189,"刘辩"],
+  ["永汉","eastern_han","东汉","汉献帝",189,"刘协"],
+  ["初平","eastern_han","东汉","汉献帝",190,"刘协"],
+  ["兴平","eastern_han","东汉","汉献帝",194,"刘协"],
+  ["建安","eastern_han","东汉","汉献帝",196,"刘协"],
+  ["延康","eastern_han","东汉","汉献帝",220,"刘协"],
+  ["黄初","wei","魏（曹魏）","魏文帝",220,"曹丕"],
+  ["太和","wei","魏（曹魏）","魏明帝",227,"曹叡"],
+  ["青龙","wei","魏（曹魏）","魏明帝",233,"曹叡"],
+  ["景初","wei","魏（曹魏）","魏明帝",237,"曹叡"],
+  ["正始","wei","魏（曹魏）","齐王曹芳",240,"曹芳"],
+  ["嘉平","wei","魏（曹魏）","齐王曹芳",249,"曹芳"],
+  ["正元","wei","魏（曹魏）","高贵乡公曹髦",254,"曹髦"],
+  ["甘露","wei","魏（曹魏）","高贵乡公曹髦",256,"曹髦"],
+  ["景元","wei","魏（曹魏）","魏元帝",260,"曹叡"],
+  ["章武","shu_han","蜀汉","汉昭烈帝",221,"刘备"],
+  ["建兴","shu_han","蜀汉","蜀汉后主",223,"刘禅"],
+  ["延熙","shu_han","蜀汉","蜀汉后主",238,"刘禅"],
+  ["景耀","shu_han","蜀汉","蜀汉后主",258,"刘禅"],
+  ["炎兴","shu_han","蜀汉","蜀汉后主",263,"刘禅"],
+  ["黄武","wu","吴（孙吴）","吴大帝",222,"孙权"],
+  ["黄龙","wu","吴（孙吴）","吴大帝",229,"孙权"],
+  ["嘉禾","wu","吴（孙吴）","吴大帝",232,"孙权"],
+  ["赤乌","wu","吴（孙吴）","吴大帝",238,"孙权"],
+  ["太元","wu","吴（孙吴）","吴大帝",251,"孙权"],
+  ["建兴","wu","吴（孙吴）","会稽王孙亮",252,"孙亮"],
+  ["永安","wu","吴（孙吴）","吴景帝",258,"孙休"],
+  ["元兴","wu","吴（孙吴）","吴末帝",264,"孙皓"],
+  ["天纪","wu","吴（孙吴）","吴末帝",277,"孙皓"],
+  ["泰始","western_jin","西晋","晋武帝",265,"司马炎"],
+  ["咸宁","western_jin","西晋","晋武帝",275,"司马炎"],
+  ["太康","western_jin","西晋","晋武帝",280,"司马炎"],
+  ["太熙","western_jin","西晋","晋武帝",290,"司马炎"],
+  ["永熙","western_jin","西晋","晋惠帝",290,"司马衷"],
+  ["元康","western_jin","西晋","晋惠帝",291,"司马衷"],
+  ["永康","western_jin","西晋","晋惠帝",300,"司马衷"],
+  ["永宁","western_jin","西晋","晋惠帝",301,"司马衷"],
+  ["太安","western_jin","西晋","晋惠帝",302,"司马衷"],
+  ["永兴","western_jin","西晋","晋惠帝",304,"司马衷"],
+  ["光熙","western_jin","西晋","晋惠帝",306,"司马衷"],
+  ["永嘉","western_jin","西晋","晋怀帝",307,"司马炽"],
+  ["建兴","western_jin","西晋","晋愍帝",313,"司马邺"],
+  ["建武","eastern_jin","东晋","晋元帝",317,"司马睿"],
+  ["太兴","eastern_jin","东晋","晋元帝",318,"司马睿"],
+  ["永昌","eastern_jin","东晋","晋元帝",322,"司马睿"],
+  ["太宁","eastern_jin","东晋","晋明帝",323,"司马睿"],
+  ["咸和","eastern_jin","东晋","晋成帝",326,"司马衍"],
+  ["咸康","eastern_jin","东晋","晋成帝",335,"司马衍"],
+  ["建元","eastern_jin","东晋","晋康帝",343,"司马岳"],
+  ["永和","eastern_jin","东晋","晋穆帝",345,"司马聃"],
+  ["升平","eastern_jin","东晋","晋穆帝",357,"司马聃"],
+  ["隆和","eastern_jin","东晋","晋哀帝",362,"司马丕"],
+  ["兴宁","eastern_jin","东晋","晋哀帝",363,"司马丕"],
+  ["太和","eastern_jin","东晋","晋废帝",366,"司马奕"],
+  ["咸安","eastern_jin","东晋","晋简文帝",371,"司马昱"],
+  ["宁康","eastern_jin","东晋","晋孝武帝",373,"司马曜"],
+  ["太元","eastern_jin","东晋","晋孝武帝",376,"司马曜"],
+  ["隆安","eastern_jin","东晋","晋安帝",397,"司马德宗"],
+  ["元兴","eastern_jin","东晋","晋安帝",402,"司马德宗"],
+  ["义熙","eastern_jin","东晋","晋安帝",405,"司马德宗"],
+  ["元熙","eastern_jin","东晋","晋恭帝",419,"司马德文"],
+  ["开皇","sui","隋","隋文帝",581,"杨坚"],
+  ["仁寿","sui","隋","隋文帝",601,"杨坚"],
+  ["大业","sui","隋","隋炀帝",605,"杨广"],
+  ["义宁","sui","隋","隋恭帝",617,"杨侑"],
+  ["武德","tang","唐","唐高祖",618,"李渊"],
+  ["贞观","tang","唐","唐太宗",627,"李世民"],
+  ["永徽","tang","唐","唐高宗",650,"李治"],
+  ["显庆","tang","唐","唐高宗",656,"李治"],
+  ["龙朔","tang","唐","唐高宗",661,"李治"],
+  ["麟德","tang","唐","唐高宗",664,"李治"],
+  ["乾封","tang","唐","唐高宗",666,"李治"],
+  ["咸亨","tang","唐","唐高宗",670,"李治"],
+  ["上元","tang","唐","唐高宗",674,"李治"],
+  ["仪凤","tang","唐","唐高宗",676,"李治"],
+  ["永隆","tang","唐","唐高宗",680,"李治"],
+  ["开耀","tang","唐","唐高宗",681,"李治"],
+  ["永淳","tang","唐","唐高宗",682,"李治"],
+  ["弘道","tang","唐","唐高宗",683,"李治"],
+  ["文明","tang","唐","唐睿宗",684,"李旦"],
+  ["光宅","tang","唐","唐睿宗",684,"李旦"],
+  ["垂拱","tang","唐","唐睿宗",685,"李旦"],
+  ["永昌","tang","唐","唐睿宗",689,"李旦"],
+  ["天授","wu_zhou","武周","武则天",690,"武曌"],
+  ["如意","wu_zhou","武周","武则天",692,"武曌"],
+  ["长寿","wu_zhou","武周","武则天",692,"武曌"],
+  ["延载","wu_zhou","武周","武则天",694,"武曌"],
+  ["证圣","wu_zhou","武周","武则天",695,"武曌"],
+  ["神功","wu_zhou","武周","武则天",697,"武曌"],
+  ["圣历","wu_zhou","武周","武则天",698,"武曌"],
+  ["久视","wu_zhou","武周","武则天",700,"武曌"],
+  ["大足","wu_zhou","武周","武则天",701,"武曌"],
+  ["长安","wu_zhou","武周","武则天",701,"武曌"],
+  ["神龙","tang","唐","唐中宗",705,"李显"],
+  ["景龙","tang","唐","唐中宗",707,"李显"],
+  ["景云","tang","唐","唐睿宗",710,"李旦"],
+  ["太极","tang","唐","唐睿宗",712,"李旦"],
+  ["延和","tang","唐","唐睿宗",712,"李旦"],
+  ["先天","tang","唐","唐玄宗",712,"李隆基"],
+  ["开元","tang","唐","唐玄宗",713,"李隆基"],
+  ["天宝","tang","唐","唐玄宗",742,"李隆基"],
+  ["至德","tang","唐","唐肃宗",756,"李亨"],
+  ["乾元","tang","唐","唐肃宗",758,"李亨"],
+  ["上元","tang","唐","唐肃宗",760,"李亨"],
+  ["宝应","tang","唐","唐代宗",762,"李豫"],
+  ["广德","tang","唐","唐代宗",763,"李豫"],
+  ["永泰","tang","唐","唐代宗",765,"李豫"],
+  ["大历","tang","唐","唐代宗",766,"李豫"],
+  ["建中","tang","唐","唐德宗",780,"李适"],
+  ["兴元","tang","唐","唐德宗",784,"李适"],
+  ["贞元","tang","唐","唐德宗",785,"李适"],
+  ["永贞","tang","唐","唐顺宗",805,"李诵"],
+  ["元和","tang","唐","唐宪宗",806,"李纯"],
+  ["长庆","tang","唐","唐穆宗",821,"李恒"],
+  ["宝历","tang","唐","唐敬宗",825,"李湛"],
+  ["大和","tang","唐","唐文宗",827,"李昂"],
+  ["开成","tang","唐","唐文宗",836,"李昂"],
+  ["会昌","tang","唐","唐武宗",841,"李炎"],
+  ["大中","tang","唐","唐宣宗",847,"李忱"],
+  ["咸通","tang","唐","唐懿宗",860,"李漼"],
+  ["乾符","tang","唐","唐僖宗",874,"李儇"],
+  ["广明","tang","唐","唐僖宗",880,"李儇"],
+  ["中和","tang","唐","唐僖宗",881,"李儇"],
+  ["光启","tang","唐","唐僖宗",885,"李儇"],
+  ["文德","tang","唐","唐僖宗",888,"李儇"],
+  ["龙纪","tang","唐","唐昭宗",889,"李晔"],
+  ["大顺","tang","唐","唐昭宗",890,"李晔"],
+  ["景福","tang","唐","唐昭宗",892,"李晔"],
+  ["乾宁","tang","唐","唐昭宗",894,"李晔"],
+  ["光化","tang","唐","唐昭宗",898,"李晔"],
+  ["天复","tang","唐","唐昭宗",901,"李晔"],
+  ["天祐","tang","唐","唐哀帝",904,"李柷"],
+  ["开平","later_liang","后梁","梁太祖",907,"朱温（朱全忠）"],
+  ["乾化","later_liang","后梁","梁太祖/末帝",911,"朱温（朱全忠）/朱友贞"],
+  ["凤历","later_liang","后梁","郢王朱友珪",913,"朱友珪"],
+  ["贞明","later_liang","后梁","梁末帝",915,"朱友贞"],
+  ["龙德","later_liang","后梁","梁末帝",921,"朱友贞"],
+  ["同光","later_tang","后唐","唐庄宗",923,"李存勖"],
+  ["天成","later_tang","后唐","唐明宗",926,"李嗣源"],
+  ["长兴","later_tang","后唐","唐明宗",930,"李嗣源"],
+  ["应顺","later_tang","后唐","唐闵帝",934,"李从厚"],
+  ["清泰","later_tang","后唐","唐末帝",934,"李从珂"],
+  ["天福","later_jin","后晋","晋高祖/出帝",936,"石敬瑭/石重贵"],
+  ["开运","later_jin","后晋","晋出帝",944,"石重贵"],
+  ["乾祐","later_han","后汉","汉高祖/隐帝",948,"刘知远/刘承祐"],
+  ["广顺","later_zhou","后周","周太祖",951,"郭威"],
+  ["显德","later_zhou","后周","周太祖/世宗/恭帝",954,"郭威/柴荣/柴宗训"],
+  ["建隆","northern_song","北宋","宋太祖",960,"赵匡胤"],
+  ["乾德","northern_song","北宋","宋太祖",963,"赵匡胤"],
+  ["开宝","northern_song","北宋","宋太祖",968,"赵匡胤"],
+  ["太平兴国","northern_song","北宋","宋太宗",976,"赵光义"],
+  ["雍熙","northern_song","北宋","宋太宗",984,"赵光义"],
+  ["端拱","northern_song","北宋","宋太宗",988,"赵光义"],
+  ["淳化","northern_song","北宋","宋太宗",990,"赵光义"],
+  ["至道","northern_song","北宋","宋太宗",995,"赵光义"],
+  ["咸平","northern_song","北宋","宋真宗",998,"赵恒"],
+  ["景德","northern_song","北宋","宋真宗",1004,"赵恒"],
+  ["大中祥符","northern_song","北宋","宋真宗",1008,"赵恒"],
+  ["天禧","northern_song","北宋","宋真宗",1017,"赵恒"],
+  ["乾兴","northern_song","北宋","宋真宗",1022,"赵恒"],
+  ["天圣","northern_song","北宋","宋仁宗",1023,"赵祯"],
+  ["明道","northern_song","北宋","宋仁宗",1032,"赵祯"],
+  ["景祐","northern_song","北宋","宋仁宗",1034,"赵祯"],
+  ["宝元","northern_song","北宋","宋仁宗",1038,"赵祯"],
+  ["康定","northern_song","北宋","宋仁宗",1040,"赵祯"],
+  ["庆历","northern_song","北宋","宋仁宗",1041,"赵祯"],
+  ["皇祐","northern_song","北宋","宋仁宗",1049,"赵祯"],
+  ["至和","northern_song","北宋","宋仁宗",1054,"赵祯"],
+  ["嘉祐","northern_song","北宋","宋仁宗",1056,"赵祯"],
+  ["治平","northern_song","北宋","宋英宗",1064,"赵曙"],
+  ["熙宁","northern_song","北宋","宋神宗",1068,"赵顼"],
+  ["元丰","northern_song","北宋","宋神宗",1078,"赵顼"],
+  ["元祐","northern_song","北宋","宋哲宗",1086,"赵煦"],
+  ["绍圣","northern_song","北宋","宋哲宗",1094,"赵煦"],
+  ["元符","northern_song","北宋","宋哲宗",1098,"赵煦"],
+  ["建中靖国","northern_song","北宋","宋徽宗",1101,"赵佶"],
+  ["崇宁","northern_song","北宋","宋徽宗",1102,"赵佶"],
+  ["大观","northern_song","北宋","宋徽宗",1107,"赵佶"],
+  ["政和","northern_song","北宋","宋徽宗",1111,"赵佶"],
+  ["重和","northern_song","北宋","宋徽宗",1118,"赵佶"],
+  ["宣和","northern_song","北宋","宋徽宗",1119,"赵佶"],
+  ["靖康","northern_song","北宋","宋钦宗",1126,"赵桓"],
+  ["建炎","southern_song","南宋","宋高宗",1127,"赵构"],
+  ["绍兴","southern_song","南宋","宋高宗",1131,"赵构"],
+  ["隆兴","southern_song","南宋","宋孝宗",1163,"赵昚"],
+  ["乾道","southern_song","南宋","宋孝宗",1165,"赵昚"],
+  ["淳熙","southern_song","南宋","宋孝宗",1174,"赵昚"],
+  ["绍熙","southern_song","南宋","宋光宗",1190,"赵惇"],
+  ["庆元","southern_song","南宋","宋宁宗",1195,"赵扩"],
+  ["嘉泰","southern_song","南宋","宋宁宗",1201,"赵扩"],
+  ["开禧","southern_song","南宋","宋宁宗",1205,"赵扩"],
+  ["嘉定","southern_song","南宋","宋宁宗",1208,"赵扩"],
+  ["宝庆","southern_song","南宋","宋理宗",1225,"赵昀"],
+  ["绍定","southern_song","南宋","宋理宗",1228,"赵昀"],
+  ["端平","southern_song","南宋","宋理宗",1234,"赵昀"],
+  ["嘉熙","southern_song","南宋","宋理宗",1237,"赵昀"],
+  ["淳祐","southern_song","南宋","宋理宗",1241,"赵昀"],
+  ["宝祐","southern_song","南宋","宋理宗",1253,"赵昀"],
+  ["开庆","southern_song","南宋","宋理宗",1259,"赵昀"],
+  ["景定","southern_song","南宋","宋理宗",1260,"赵昀"],
+  ["咸淳","southern_song","南宋","宋度宗",1265,"赵禥"],
+  ["德祐","southern_song","南宋","宋恭帝",1275,"赵㬎"],
+  ["景炎","southern_song","南宋","宋端宗",1276,"赵昰"],
+  ["祥兴","southern_song","南宋","宋卫王",1278,"赵昺"],
+  ["神册","liao","辽","辽太祖",916,"耶律阿保机"],
+  ["天赞","liao","辽","辽太祖",922,"耶律阿保机"],
+  ["天显","liao","辽","辽太祖/太宗",926,"耶律阿保机/耶律德光"],
+  ["会同","liao","辽","辽太宗",938,"耶律德光"],
+  ["大同","liao","辽","辽太宗",947,"耶律德光"],
+  ["天禄","liao","辽","辽世宗",947,"耶律阮"],
+  ["应历","liao","辽","辽穆宗",951,"耶律璟"],
+  ["保宁","liao","辽","辽景宗",969,"耶律贤"],
+  ["乾亨","liao","辽","辽景宗",979,"耶律贤"],
+  ["统和","liao","辽","辽圣宗",983,"耶律隆绪"],
+  ["开泰","liao","辽","辽圣宗",1012,"耶律隆绪"],
+  ["太平","liao","辽","辽圣宗",1021,"耶律隆绪"],
+  ["景福","liao","辽","辽兴宗",1031,"耶律宗真"],
+  ["重熙","liao","辽","辽兴宗",1032,"耶律宗真"],
+  ["清宁","liao","辽","辽道宗",1055,"耶律洪基"],
+  ["咸雍","liao","辽","辽道宗",1065,"耶律洪基"],
+  ["大康","liao","辽","辽道宗",1075,"耶律洪基"],
+  ["大安","liao","辽","辽道宗",1085,"耶律洪基"],
+  ["寿昌","liao","辽","辽道宗",1095,"耶律洪基"],
+  ["乾统","liao","辽","辽天祚帝",1101,"耶律延禧"],
+  ["天庆","liao","辽","辽天祚帝",1111,"耶律延禧"],
+  ["延庆","western_liao","西辽","辽德宗",1124,"耶律大石"],
+  ["康国","western_liao","西辽","辽德宗",1134,"耶律大石"],
+  ["绍兴","western_liao","西辽","辽仁宗",1151,"耶律夷列"],
+  ["崇福","western_liao","西辽","承天后",1164,"耶律普速完"],
+  ["显道","western_xia","西夏","夏景宗",1032,"李元昊"],
+  ["天授礼法延祚","western_xia","西夏","夏景宗",1038,"李元昊"],
+  ["延嗣宁国","western_xia","西夏","夏毅宗",1049,"李谅祚"],
+  ["乾祐","western_xia","西夏","夏仁宗",1170,"李仁孝"],
+  ["天庆","western_xia","西夏","夏桓宗",1194,"李纯祐"],
+  ["应天","western_xia","西夏","夏襄宗",1206,"李安全"],
+  ["光定","western_xia","西夏","夏神宗",1211,"李遵顼"],
+  ["收国","jin","金","金太祖",1115,"完颜阿骨打"],
+  ["天辅","jin","金","金太祖",1117,"完颜阿骨打"],
+  ["天会","jin","金","金太宗/熙宗",1123,"完颜晟/完颜亶"],
+  ["天眷","jin","金","金熙宗",1138,"完颜亶"],
+  ["皇统","jin","金","金熙宗",1141,"完颜亶"],
+  ["天德","jin","金","海陵王",1149,"完颜亮"],
+  ["贞元","jin","金","海陵王",1153,"完颜亮"],
+  ["正隆","jin","金","海陵王",1156,"完颜亮"],
+  ["大定","jin","金","金世宗",1161,"完颜雍"],
+  ["明昌","jin","金","金章宗",1190,"完颜璟"],
+  ["承安","jin","金","金章宗",1196,"完颜璟"],
+  ["泰和","jin","金","金章宗",1201,"完颜璟"],
+  ["大安","jin","金","卫绍王",1209,"完颜永济"],
+  ["崇庆","jin","金","卫绍王",1212,"完颜永济"],
+  ["贞祐","jin","金","金宣宗",1213,"完颜珣"],
+  ["兴定","jin","金","金宣宗",1217,"完颜珣"],
+  ["元光","jin","金","金宣宗",1222,"完颜珣"],
+  ["正大","jin","金","金哀宗",1224,"完颜守绪"],
+  ["中统","yuan","元","元世祖",1260,"忽必烈"],
+  ["至元","yuan","元","元世祖",1264,"忽必烈"],
+  ["元贞","yuan","元","元成宗",1295,"铁穆耳"],
+  ["大德","yuan","元","元成宗",1297,"铁穆耳"],
+  ["至大","yuan","元","元武宗",1308,"海山"],
+  ["皇庆","yuan","元","元仁宗",1312,"爱育黎拔力八达"],
+  ["延祐","yuan","元","元仁宗",1314,"爱育黎拔力八达"],
+  ["至治","yuan","元","元英宗",1321,"硕德八剌"],
+  ["泰定","yuan","元","泰定帝",1324,"也孙铁木儿"],
+  ["天历","yuan","元","元文宗",1328,"图帖睦尔"],
+  ["至顺","yuan","元","元文宗/宁宗",1330,"图帖睦尔/懿璘质班"],
+  ["元统","yuan","元","元顺帝",1333,"妥懽帖睦尔"],
+  ["至元","yuan","元","元顺帝",1335,"妥懽帖睦尔"],
+  ["至正","yuan","元","元顺帝",1341,"妥懽帖睦尔"],
+  ["洪武","ming","明","明太祖",1368,"朱元璋"],
+  ["建文","ming","明","明惠帝",1398,"朱允炆"],
+  ["永乐","ming","明","明成祖",1403,"朱棣"],
+  ["洪熙","ming","明","明仁宗",1425,"朱高炽"],
+  ["宣德","ming","明","明宣宗",1426,"朱瞻基"],
+  ["正统","ming","明","明英宗",1436,"朱祁镇"],
+  ["景泰","ming","明","明代宗",1450,"朱祁钰"],
+  ["天顺","ming","明","明英宗",1457,"朱祁镇"],
+  ["成化","ming","明","明宪宗",1465,"朱见深"],
+  ["弘治","ming","明","明孝宗",1488,"朱祐樘"],
+  ["正德","ming","明","明武宗",1506,"朱厚照"],
+  ["嘉靖","ming","明","明世宗",1522,"朱厚熜"],
+  ["隆庆","ming","明","明穆宗",1567,"朱载坖"],
+  ["万历","ming","明","明神宗",1573,"朱翊钧"],
+  ["泰昌","ming","明","明光宗",1620,"朱常洛"],
+  ["天启","ming","明","明熹宗",1621,"朱由校"],
+  ["崇祯","ming","明","明思宗",1628,"朱由检"],
+  ["弘光","southern_ming","南明","弘光帝",1644,"朱由崧"],
+  ["隆武","southern_ming","南明","隆武帝",1645,"朱聿键"],
+  ["绍武","southern_ming","南明","绍武帝",1646,"朱聿鐭"],
+  ["永历","southern_ming","南明","永历帝",1647,"朱由榔"],
+  ["天命","qing","清","努尔哈赤（后金）",1616,"努尔哈赤"],
+  ["天聪","qing","清","皇太极（后金）",1627,"皇太极"],
+  ["崇德","qing","清","皇太极",1636,"皇太极"],
+  ["顺治","qing","清","顺治帝",1644,"福临"],
+  ["康熙","qing","清","康熙帝",1662,"玄烨"],
+  ["雍正","qing","清","雍正帝",1723,"胤禛"],
+  ["乾隆","qing","清","乾隆帝",1736,"弘历"],
+  ["嘉庆","qing","清","嘉庆帝",1796,"颙琰"],
+  ["道光","qing","清","道光帝",1821,"旻宁"],
+  ["咸丰","qing","清","咸丰帝",1851,"奕詝"],
+  ["同治","qing","清","同治帝",1862,"载淳"],
+  ["光绪","qing","清","光绪帝",1875,"载湉"],
+  ["宣统","qing","清","宣统帝",1909,"溥仪"],
+];
+const DYN_END = {
+  western_han:8,xin:23,eastern_han:220,wei:266,shu_han:263,wu:280,western_jin:316,eastern_jin:420,
+  sui:618,tang:907,wu_zhou:705,later_liang:923,later_tang:936,later_jin:947,later_han:951,later_zhou:960,
+  northern_song:1127,southern_song:1279,liao:1125,western_liao:1218,western_xia:1227,jin:1234,yuan:1368,
+  ming:1644,southern_ming:1662,qing:1912
+};
+
 const ERAS = ["全部","先秦","秦汉","魏晋南北朝","隋唐五代","宋辽金夏元","明清"];
 const ERA_COLORS = {
   "先秦":"linear-gradient(90deg,#0d9488,#14b8a6)",
@@ -1194,6 +1625,19 @@ const RANGES = {
   middle:{ label:"魏晋·隋唐五代", min:200, max:960 },
   late:  { label:"宋元·明清", min:900, max:1920 }
 };
+const EVENT_CATS = ["全部","制度","文化","对外","战争","经济","其他"];
+function eventCat(e){
+  if (e.cat) return e.cat;
+  const t = (e.title || "") + " " + (e.desc || "");
+  if (/洋务运动/.test(t)) return "制度";
+  if (/交子|五铢|半两|开元通宝|白银货币化|盐铁官营|两税法|一条鞭法|摊丁入亩|租庸调制|均田制|井田制|纸币|货币|漕运|市舶司|商税/.test(t)) return "经济";
+  if (/之战|之乱|之变|起义|起兵|兵变|政变|暴动|叛乱|攻破|攻陷|攻克|破(?:镐京|北京|临安|长安|洛阳|大都)|陷落|灭(?:夏|商|周|秦|汉|晋|隋|唐|宋|元|明|梁|齐|陈|后|北|南|前|蜀|吴|辽|金|西夏|东周|闽|楚|冉魏|西燕|代)|统一(?:六国|北方|全国)|收复|海战|自缢|遇害|覆灭|入关|偷渡|出降|逐鹿|运动|革命|自立|所擒|杀[石段]|降后秦/.test(t)) return "战争";
+  if (/制度|制礼|郡县|分封|宗法|礼乐|官制|三公|九卿|三省|六部|内阁|军机|察举|九品|科举|八股|变法|新政|改革|法令|律|刑书|税法|两税|租庸调|一条鞭|摊丁入亩|均田|行省|废丞相|都护府|巡检司|节度使|颁布|推行|之治|盛世|中兴|之祸|迁都|定都|建都|国号|称帝|称始皇帝|称.{0,4}[王公]|称天王|受禅|受封|家天下|共和行政|代(?:汉|魏|晋|齐|梁|周|唐)|三家分晋|立国|建元|年号|设.{0,4}府|出镇|继位|退位|政权立于|复国|东迁|乱政|失国|建(?:南唐|吴国|汉赵|魏)/.test(t)) return "制度";
+  if (/西域|丝路|丝绸之路|遣唐|遣使|出使|会盟|和亲|和议|之盟|互市|通市|海禁|开关|通商|条约|郑和|玄奘|鉴真|利玛窦|马可|西学东渐|对外|入贡|册封|羁縻|外患|来华|抵夷洲|燕云十六州|割让|朝贡/.test(t)) return "对外";
+  if (/钱|币|交子|白银|银两|税|赋|田制|土地|农|商|市|贸易|盐铁|漕运|仓廪|户口|经济|井田|庄园|手工业|铁器|牛耕|纸币/.test(t)) return "经济";
+  if (/太学|私学|百家|儒|佛|道|玄学|理学|心学|诗|文|书|画|印刷|造纸|地动仪|指南针|历法|《|史学|典籍|经学|乐|艺术|思想|学派|孔子|孟子|老子|庄子|司马迁|司马光|曹雪芹|博物|悟道/.test(t)) return "文化";
+  return "其他";
+}
 const fy = y => y < 0 ? "前" + (-y) : String(y);
 const yrText = d => `${fy(d.start)}—${d.end < 0 ? "前" + (-d.end) : d.end}年`;
 const spanOf = d => Math.abs(d.end - d.start);
@@ -1216,7 +1660,7 @@ function highlight(text, q){
   return s.replace(re,"<mark>$1</mark>");
 }
 
-let state = { era:"全部", unifiedOnly:false, activeId:null, query:"", range:"all", rulerSort:"time" };
+let state = { era:"全部", unifiedOnly:false, activeId:null, query:"", range:"all", rulerSort:"time", sliceYear:null, eventCat:"全部" };
 const $ = id => document.getElementById(id);
 
 function filtered(){
@@ -1273,6 +1717,7 @@ function renderTimeline(){
   });
   const laneCount = Math.max(laneEnds.length, 1);
   const width = 108 + laneCount * COL + 24;
+  const sy = state.sliceYear;
 
   let html = `<div class="vt-canvas" style="height:${H}px;min-width:${width}px">
     <div class="vt-axis" style="height:${H}px"></div>`;
@@ -1281,10 +1726,14 @@ function renderTimeline(){
   });
   bars.forEach(b => {
     const short = b.height < 46 ? " short" : "";
-    html += `<div class="vt-bar${short} ${state.activeId === b.d.id ? "active" : ""}" data-id="${b.d.id}"
+    const sliceCls = sy === null ? "" : (b.d.start <= sy && b.d.end >= sy ? " slice-on" : " slice-dim");
+    html += `<div class="vt-bar${short} ${state.activeId === b.d.id ? "active" : ""}${sliceCls}" data-id="${b.d.id}"
       style="top:${b.top}px;height:${b.height}px;left:${108 + b.lane*COL}px;background:${ERA_COLORS[b.d.era] || "var(--cyan)"}"
       title="${esc(b.d.name)} ${yrText(b.d)}（约 ${spanOf(b.d)} 年）"><b>${esc(b.d.name)}</b><small>${spanOf(b.d)}年</small></div>`;
   });
+  if (sy !== null && sy >= r.min && sy <= r.max) {
+    html += `<div class="slice-line" style="top:${pos(sy)}px"><span>${fy(sy)}年</span></div>`;
+  }
   html += `</div>`;
   $("timeline").innerHTML = html;
   $("timeline").querySelectorAll(".vt-bar").forEach(el => el.onclick = () => openDrawer(el.dataset.id));
@@ -1359,9 +1808,16 @@ function renderDrawer(d){
     }).join("")}</tbody></table>` : `<div class="stub">君主列表待补充，详见进度文档。</div>`;
 
   const events = (d.events || []).slice().sort((a,b) => a.year - b.year);
-  const eventHtml = events.length ? `<div class="tline">${events.map(e => `
-    <div class="titem"><span class="ty">${fy(e.year)} 年</span><b>${esc(e.title)}</b><p>${esc(e.desc || "")}</p></div>
-  `).join("")}</div>` : `<div class="stub">关键节点待补充（预留扩展位，可直接追加到 events 数组）。</div>`;
+  events.forEach(e => { e.cat = eventCat(e); });
+  const catCounts = {};
+  events.forEach(e => { catCounts[e.cat] = (catCounts[e.cat] || 0) + 1; });
+  const shownEvents = state.eventCat === "全部" ? events : events.filter(e => e.cat === state.eventCat);
+  const catCtrl = events.length ? `<div class="cat-ctrl">${EVENT_CATS.map(c =>
+    `<button data-cat="${c}" class="${state.eventCat === c ? "on" : ""}">${c}${catCounts[c] ? " " + catCounts[c] : ""}</button>`
+  ).join("")}</div>` : "";
+  const eventHtml = shownEvents.length ? `<div class="tline">${shownEvents.map(e => `
+    <div class="titem"><span class="ev-cat">${esc(e.cat)}</span><span class="ty">${fy(e.year)} 年</span><b>${esc(e.title)}</b><p>${esc(e.desc || "")}</p></div>
+  `).join("")}</div>` : `<div class="stub">${events.length ? "该分类下暂无关键节点" : "关键节点待补充（预留扩展位，可直接追加到 events 数组）。"}</div>`;
 
   const parallel = d.parallel || [];
   const parallelHtml = parallel.length ? `<div class="chips">${parallel.map(p => {
@@ -1394,7 +1850,7 @@ function renderDrawer(d){
       <button data-sort="time" class="${state.rulerSort === "time" ? "on" : ""}">时间顺序</button>
       <button data-sort="duration" class="${state.rulerSort === "duration" ? "on" : ""}">在位时长</button>
     </span></h3>${rulerRows}</div>
-    <div class="d-sec"><h3>关键节点</h3>${eventHtml}</div>
+    <div class="d-sec"><h3>关键节点 <span style="font-size:11px;color:var(--faint);font-weight:400">${events.length} 条</span></h3>${catCtrl}${eventHtml}</div>
     <div class="d-sec"><h3>同时期并立政权</h3>${parallelHtml}</div>
     <div class="d-sec"><h3>标签与备注</h3><div class="chips">${(d.tags || []).map(t =>
       `<span class="pill ${/争议|待补充|传说/.test(t) ? "warn" : ""}">${esc(t)}</span>`).join("") || '<span class="stub">暂无</span>'}</div></div>
@@ -1406,12 +1862,16 @@ function renderDrawer(d){
   $("drawer").querySelectorAll("[data-sort]").forEach(b => b.onclick = () => {
     state.rulerSort = b.dataset.sort; renderDrawer(d);
   });
+  $("drawer").querySelectorAll("[data-cat]").forEach(b => b.onclick = () => {
+    state.eventCat = b.dataset.cat; renderDrawer(d);
+  });
   $("drawer").querySelectorAll("[data-jump]").forEach(b => b.onclick = () => openDrawer(b.dataset.jump));
 }
 
 function openDrawer(id){
   const d = DYNASTIES.find(x => x.id === id);
   if (!d) return;
+  if (state.activeId !== id) state.eventCat = "全部";
   state.activeId = id;
   renderDrawer(d);
   $("drawer").scrollTop = 0;
@@ -1491,14 +1951,8 @@ function jumpTo(raw){
   if (yearMatch) {
     let y = parseInt(yearMatch[1], 10);
     if (q.startsWith("前")) y = -Math.abs(y);
-    const r = RANGES[state.range];
-    if (y < r.min || y > r.max) state.range = "all";
-    renderAll();
-    const rr = RANGES[state.range];
-    const H = state.range === "all" ? 2400 : 1400;
-    const top = ((y - rr.min) / (rr.max - rr.min)) * H;
-    $("vtScroll").scrollTo({ left: 0, top: Math.max(0, top - 160), behavior: "smooth" });
-    hint.textContent = `已定位到 ${fy(y)} 年`;
+    applySlice(y, true);
+    hint.textContent = `已定位到 ${fy(y)} 年并开启年份切片`;
     return;
   }
   const d = DYNASTIES.find(x => x.name === q || x.fullName === q || (x.alias || []).includes(q))
@@ -1516,6 +1970,77 @@ function jumpTo(raw){
 }
 $("jumpBtn").onclick = () => jumpTo($("jumpInput").value);
 $("jumpInput").addEventListener("keydown", e => { if (e.key === "Enter") jumpTo(e.target.value); });
+
+/* ---------- 年份切片器 ---------- */
+const SLICE_QUICK = [
+  [-221,"秦统一"],[-202,"西汉建立"],[220,"三国开端"],[589,"隋统一"],
+  [627,"贞观元年"],[755,"安史之乱"],[960,"北宋建立"],[1127,"靖康之变"],
+  [1279,"南宋亡"],[1368,"明建立"],[1644,"明清易代"],[1912,"帝制终结"]
+];
+function sliceEraRows(y){
+  const rows = ERA_SLICE_DATA.map(([era,id,ruler,name,start],i) => ({era,id,ruler,name,start,i}));
+  const grouped = {};
+  rows.forEach(r => (grouped[r.id] = grouped[r.id] || []).push(r));
+  Object.values(grouped).forEach(arr => arr.sort((a,b) => a.start - b.start));
+  rows.forEach(r => {
+    const arr = grouped[r.id], idx = arr.findIndex(x => x.i === r.i);
+    r.end = idx < arr.length - 1 ? arr[idx+1].start - 1 : (ERA_DYN_END[r.id] || r.start);
+  });
+  return rows.filter(r => y >= r.start && y <= r.end).sort((a,b) => a.start - b.start);
+}
+function renderSliceInfo(){
+  const box = $("sliceInfo"), y = state.sliceYear;
+  if (y === null) { box.classList.remove("show"); box.innerHTML = ""; return; }
+  const alive = DYNASTIES.filter(d => d.start <= y && d.end >= y).sort((a,b) => a.start - b.start);
+  const eras = sliceEraRows(y);
+  const eraText = eras.length
+    ? eras.map(r => `<span class="s-era">${esc(r.era)}</span>（${esc(r.ruler)}${r.name ? " "+esc(r.name) : ""}）`).join("、")
+    : (y < -140 ? "前 140 年（汉武帝建元）以前尚无年号制度" : "暂无收录年号");
+  const hidden = alive.filter(d => !(state.era === "全部" || d.era === state.era) || (state.unifiedOnly && !d.unified)).length;
+  box.innerHTML = `公元 <b>${fy(y)}</b> 年：共 <b>${alive.length}</b> 个政权存续 — ${alive.map(d => `<b>${esc(d.name)}</b>`).join("、")}${hidden ? `（当前筛选隐藏 ${hidden} 个）` : ""}。<br>
+    通行年号：${eraText} · <a href="./era-lookup.html">年号互查表 →</a>`;
+  box.classList.add("show");
+  $("sliceQuick").querySelectorAll("button").forEach(b => b.classList.toggle("on", Number(b.dataset.y) === y));
+}
+function applySlice(y, explicit){
+  if (!Number.isFinite(y)) return;
+  y = Math.max(-2100, Math.min(1912, Math.round(y)));
+  state.sliceYear = y;
+  $("sliceRange").value = y;
+  $("sliceYear").value = String(y < 0 ? "前"+(-y) : y);
+  const r = RANGES[state.range];
+  if (y < r.min || y > r.max) state.range = "all";
+  if (explicit) {
+    state.era = "全部"; state.unifiedOnly = false;
+    renderFilters(); renderRangeCtrl();
+  }
+  renderTimeline(); renderSliceInfo();
+  if (explicit) {
+    const rr = RANGES[state.range];
+    const H = state.range === "all" ? 2400 : 1400;
+    const top = ((y - rr.min) / (rr.max - rr.min)) * H;
+    $("vtScroll").scrollTo({ left: 0, top: Math.max(0, top - 160), behavior: "smooth" });
+  }
+}
+function clearSlice(){
+  state.sliceYear = null;
+  $("sliceYear").value = "";
+  renderTimeline(); renderSliceInfo();
+}
+$("sliceQuick").innerHTML = SLICE_QUICK.map(([y,l]) => `<button data-y="${y}">${fy(y)} · ${l}</button>`).join("");
+$("sliceQuick").querySelectorAll("button").forEach(b => b.onclick = () => applySlice(Number(b.dataset.y), true));
+$("sliceRange").addEventListener("input", e => applySlice(Number(e.target.value), false));
+$("sliceRange").addEventListener("change", e => applySlice(Number(e.target.value), true));
+$("sliceApply").onclick = () => {
+  const q = $("sliceYear").value.trim();
+  const m = q.match(/^前?\s*(-?\d{1,4})$/);
+  if (!m) { $("sliceYear").value = state.sliceYear === null ? "" : (state.sliceYear < 0 ? "前"+(-state.sliceYear) : String(state.sliceYear)); return; }
+  let y = parseInt(m[1], 10);
+  if (q.startsWith("前")) y = -Math.abs(y);
+  applySlice(y, true);
+};
+$("sliceYear").addEventListener("keydown", e => { if (e.key === "Enter") $("sliceApply").click(); });
+$("sliceClear").onclick = clearSlice;
 
 renderAll();
 if (location.hash.slice(1)) openDrawer(location.hash.slice(1));

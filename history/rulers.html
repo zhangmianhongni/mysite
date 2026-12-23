@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>帝王排行榜与对比 · 御剑飞星</title>
+<style>
+:root{--bg:#f7f9ff;--bg-2:#eef2ff;--line:rgba(15,23,42,.10);--line-strong:rgba(15,23,42,.16);--text:#0f172a;--muted:#64748b;
+  --faint:#94a3b8;--cyan:#0891b2;--violet:#7c3aed;--pink:#db2777;--amber:#d97706;
+  --neon:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));
+  --grad:linear-gradient(100deg,#0f172a 8%,#0891b2 42%,#7c3aed 74%,#db2777 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);line-height:1.6;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(60vw 50vh at 12% 8%,rgba(34,211,238,.30),transparent 60%),
+  radial-gradient(55vw 50vh at 88% 18%,rgba(168,85,247,.26),transparent 60%),
+  radial-gradient(45vw 45vh at 50% 98%,rgba(236,72,153,.20),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg-2))}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 80%)}
+.wrap{max-width:1160px;margin:0 auto;padding:40px 28px 96px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:12px 18px;margin-bottom:44px;border:1px solid rgba(15,23,42,.08);border-radius:999px;
+  background:rgba(255,255,255,.78);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(15,23,42,.06);font-size:13px;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(8,145,178,.65)}
+.backBtn{display:inline-flex;align-items:center;gap:5px;text-decoration:none;padding:5px 13px;border-radius:999px;
+  font-size:12px;color:var(--cyan);border:1px solid rgba(8,145,178,.32);background:rgba(8,145,178,.08);transition:.2s}
+.backBtn:hover{background:rgba(8,145,178,.16);border-color:var(--cyan)}
+.hero{margin-bottom:28px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.2em;color:var(--cyan);margin-bottom:14px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--cyan)}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:700;letter-spacing:-.02em;margin-bottom:14px;
+  background:linear-gradient(100deg,#0f172a 8%,#0891b2 42%,#7c3aed 74%,#db2777 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:760px;color:var(--muted);font-size:14px}
+.hero::after{content:"";display:block;width:96px;height:3px;margin-top:22px;border-radius:3px;background:var(--neon)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px}
+.stat{padding:14px 18px;border-radius:14px;border:1px solid rgba(15,23,42,.08);background:rgba(255,255,255,.84);
+  box-shadow:0 8px 24px rgba(15,23,42,.05);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--neon);opacity:.65}
+.stat span{display:block;font-size:11px;color:var(--faint);letter-spacing:.06em}
+.stat b{font-size:22px;font-weight:700;color:var(--text)}
+.stat small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.panel{border:1px solid rgba(15,23,42,.08);border-radius:18px;background:rgba(255,255,255,.86);
+  backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(15,23,42,.06);padding:24px;position:relative;overflow:hidden;margin-bottom:18px}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--neon);opacity:.65}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.panel h2{font-size:17px;font-weight:650;display:flex;align-items:center;gap:9px}
+.panel h2::before{content:"";width:3px;height:16px;border-radius:2px;background:var(--neon)}
+.hint{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.82);color:var(--muted);
+  padding:6px 14px;border-radius:999px;font-size:12px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:rgba(8,145,178,.4);color:var(--text)}
+.chip.on{background:var(--cyan);border-color:var(--cyan);color:#fff;box-shadow:0 6px 16px rgba(8,145,178,.25)}
+.tbl-wrap{overflow-x:auto;max-height:560px;overflow-y:auto;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;color:var(--faint);font-weight:500;padding:9px 10px;border-bottom:1px solid var(--line-strong);white-space:nowrap;position:sticky;top:0;background:rgba(255,255,255,.96);z-index:1}
+td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:rgba(8,145,178,.04)}
+.rank{font-family:ui-monospace,monospace;color:var(--faint);font-size:12px;width:42px}
+.name{font-weight:650;color:var(--text);font-size:14px}
+.temple{color:var(--muted);font-size:12px}
+.dyn-link{color:var(--violet);text-decoration:none}
+.dyn-link:hover{text-decoration:underline}
+.era{font-family:ui-monospace,monospace;color:var(--cyan);font-size:12px}
+.era-name{color:var(--muted);font-size:12px}
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:5px;margin-left:6px;
+  background:rgba(124,58,237,.10);color:var(--violet);border:1px solid rgba(124,58,237,.22)}
+.badge.warn{background:rgba(217,119,6,.10);color:var(--amber);border-color:rgba(217,119,6,.25)}
+.dur{display:flex;align-items:center;gap:8px;min-width:120px}
+.dur i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--cyan),var(--violet));min-width:3px}
+.dur span{font-size:11.5px;color:var(--muted);font-family:ui-monospace,monospace}
+.pick{border:1px solid rgba(8,145,178,.32);background:rgba(8,145,178,.08);color:var(--cyan);
+  font-size:11px;padding:3px 9px;border-radius:999px;cursor:pointer;transition:.2s}
+.pick:hover{background:var(--cyan);color:#fff}
+.pick.on{background:var(--cyan);color:#fff}
+.cmp-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}
+.cmp-card{padding:22px;border-radius:14px;border:1px solid rgba(8,145,178,.18);
+  background:linear-gradient(150deg,#fff,rgba(238,242,255,.75));position:relative;overflow:hidden}
+.cmp-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--neon)}
+.cmp-card .slot{font-size:11px;color:var(--faint);letter-spacing:.12em}
+.cmp-card h3{font-size:28px;font-weight:700;margin:4px 0 2px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cmp-card .sub{font-size:12px;color:var(--muted);margin-bottom:14px}
+.cmp-card .row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+.cmp-card .row:last-child{border-bottom:0}
+.cmp-card .row span{color:var(--muted)}
+.cmp-card .row b{font-weight:600;text-align:right}
+.cmp-card .big-dur{font-size:22px;font-weight:700;color:var(--cyan);font-family:ui-monospace,monospace}
+.cmp-vs{display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--violet);letter-spacing:.1em}
+.select-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.select-row select{flex:1;min-width:220px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;color:var(--text);font-size:12.5px;outline:none}
+.select-row select:focus{border-color:var(--cyan)}
+.cmp-summary{margin-top:12px;padding:12px 16px;border-radius:10px;background:rgba(8,145,178,.06);
+  border:1px solid rgba(8,145,178,.18);font-size:12.5px;color:var(--muted)}
+.cmp-summary b{color:var(--text)}
+.empty{padding:34px;text-align:center;color:var(--faint);font-size:13px}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--cyan);text-decoration:none}
+@media(max-width:760px){.cmp-grid{grid-template-columns:1fr}.cmp-vs{padding:6px 0}}
+@media(max-width:640px){.wrap{padding:24px 16px 64px}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand"><span class="dot"></span>历史 · 帝王排行榜与对比</span>
+    <a class="backBtn" href="./index.html">← 返回历史栏目</a>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">Rulers · Ranking &amp; Comparison</div>
+    <h1>帝王排行榜与对比</h1>
+    <p class="lead">基于朝代总览的 461 位君主数据，按在位时长、在位次数与开国/末代身份排行；可任选两位帝王并排对比。点击朝代名直达朝代详情。</p>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>帝王排行榜</h2>
+      <span class="hint">在位时长按年份差计算，两度在位按各段累加；「不足一年」记为 0</span>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="tbl-wrap"><table><thead><tr>
+      <th>#</th><th>庙号 / 称号</th><th>姓名</th><th>朝代</th><th>年号</th><th>在位时间</th><th>在位时长</th><th>对比</th>
+    </tr></thead><tbody id="rankBody"></tbody></table></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>帝王并排对比</h2>
+      <span class="hint">可在排行榜点「对比」快速填入，或直接下拉选择</span>
+    </div>
+    <div class="select-row">
+      <select id="selA"></select>
+      <select id="selB"></select>
+      <button class="chip" id="swapBtn">⇄ 互换</button>
+      <button class="chip" id="resetBtn">清除</button>
+    </div>
+    <div id="cmpBox"></div>
+  </section>
+
+  <footer>
+    <span>御剑飞星 · 数据时同步自 history/dynasties.html，纪年口径与争议标注以该页为准</span>
+    <a href="./dynasties.html">前往朝代总览</a>
+  </footer>
+</div>
+
+<script>
+/* [朝代id, 朝代名, 庙号/称号, 姓名, 年号, from, to, periods, 开国, 末代] */
+const RULER_DATA = [["xia","夏","禹","姒文命","",-2077,-2069,null,1,0],["xia","夏","启","姒启","",-2069,-2030,null,0,0],["xia","夏","太康","姒太康","",-2030,-2001,null,0,0],["xia","夏","仲康","姒仲康","",-2001,-1988,null,0,0],["xia","夏","相","姒相","",-1988,-1960,null,0,0],["xia","夏","少康","姒少康","",-1960,-1939,null,0,0],["xia","夏","予","姒予","",-1939,-1913,null,0,0],["xia","夏","槐","姒槐","",-1913,-1869,null,0,0],["xia","夏","芒","姒芒","",-1869,-1811,null,0,0],["xia","夏","泄","姒泄","",-1811,-1785,null,0,0],["xia","夏","不降","姒不降","",-1785,-1726,null,0,0],["xia","夏","扃","姒扃","",-1726,-1705,null,0,0],["xia","夏","廑","姒廑","",-1705,-1684,null,0,0],["xia","夏","孔甲","姒孔甲","",-1684,-1653,null,0,0],["xia","夏","皋","姒皋","",-1653,-1642,null,0,0],["xia","夏","发","姒发","",-1642,-1631,null,0,0],["xia","夏","履癸（桀）","姒履癸","",-1631,-1600,null,0,1],["shang","商","太宗·汤","子履","",-1600,-1588,null,1,0],["shang","商","外丙","子胜","",-1588,-1586,null,0,0],["shang","商","仲壬","子庸","",-1586,-1584,null,0,0],["shang","商","太宗·太甲","子至","",-1584,-1572,null,0,0],["shang","商","沃丁","子绚","",-1572,-1543,null,0,0],["shang","商","太庚","子辩","",-1543,-1525,null,0,0],["shang","商","小甲","子高","",-1525,-1507,null,0,0],["shang","商","雍己","子密","",-1507,-1495,null,0,0],["shang","商","太戊","子伷","",-1495,-1435,null,0,0],["shang","商","仲丁","子庄","",-1435,-1425,null,0,0],["shang","商","外壬","子发","",-1425,-1410,null,0,0],["shang","商","河亶甲","子整","",-1410,-1401,null,0,0],["shang","商","祖乙","子滕","",-1401,-1385,null,0,0],["shang","商","祖辛","子旦","",-1385,-1371,null,0,0],["shang","商","沃甲","子逾","",-1371,-1356,null,0,0],["shang","商","祖丁","子新","",-1356,-1344,null,0,0],["shang","商","南庚","子更","",-1344,-1338,null,0,0],["shang","商","阳甲","子和","",-1338,-1332,null,0,0],["shang","商","盘庚","子旬","",-1332,-1285,null,0,0],["shang","商","小辛","子颂","",-1285,-1282,null,0,0],["shang","商","小乙","子敛","",-1282,-1274,null,0,0],["shang","商","高宗·武丁","子昭","",-1274,-1216,null,0,0],["shang","商","祖庚","子跃","",-1216,-1208,null,0,0],["shang","商","祖甲","子载","",-1208,-1175,null,0,0],["shang","商","廪辛","子先","",-1175,-1168,null,0,0],["shang","商","康丁","子嚣","",-1168,-1154,null,0,0],["shang","商","武乙","子瞿","",-1154,-1113,null,0,0],["shang","商","文丁","子托","",-1113,-1102,null,0,0],["shang","商","帝乙","子羡","",-1102,-1076,null,0,0],["shang","商","帝辛（纣）","子受","",-1076,-1046,null,0,1],["western_zhou","西周","武王","姬发","",-1046,-1043,null,1,0],["western_zhou","西周","成王","姬诵","",-1042,-1021,null,0,0],["western_zhou","西周","康王","姬钊","",-1020,-996,null,0,0],["western_zhou","西周","昭王","姬瑕","",-995,-977,null,0,0],["western_zhou","西周","穆王","姬满","",-976,-922,null,0,0],["western_zhou","西周","共王","姬繄扈","",-922,-900,null,0,0],["western_zhou","西周","懿王","姬囏","",-899,-892,null,0,0],["western_zhou","西周","孝王","姬辟方","",-891,-886,null,0,0],["western_zhou","西周","夷王","姬燮","",-885,-878,null,0,0],["western_zhou","西周","厉王","姬胡","",-877,-841,null,0,0],["western_zhou","西周","共和行政","周定公、召穆公","共和",-841,-828,null,0,0],["western_zhou","西周","宣王","姬静","",-827,-782,null,0,0],["western_zhou","西周","幽王","姬宫湦","",-781,-771,null,0,1],["eastern_zhou","东周","平王","姬宜臼","",-770,-720,null,1,0],["eastern_zhou","东周","桓王","姬林","",-719,-697,null,0,0],["eastern_zhou","东周","庄王","姬佗","",-696,-682,null,0,0],["eastern_zhou","东周","僖王","姬胡齐","",-681,-677,null,0,0],["eastern_zhou","东周","惠王","姬阆","",-676,-652,null,0,0],["eastern_zhou","东周","襄王","姬郑","",-651,-619,null,0,0],["eastern_zhou","东周","顷王","姬壬臣","",-618,-613,null,0,0],["eastern_zhou","东周","匡王","姬班","",-612,-607,null,0,0],["eastern_zhou","东周","定王","姬瑜","",-606,-586,null,0,0],["eastern_zhou","东周","简王","姬夷","",-585,-572,null,0,0],["eastern_zhou","东周","灵王","姬泄心","",-571,-545,null,0,0],["eastern_zhou","东周","景王","姬贵","",-544,-520,null,0,0],["eastern_zhou","东周","悼王","姬猛","",-520,-520,null,0,0],["eastern_zhou","东周","敬王","姬匄","",-519,-476,null,0,0],["eastern_zhou","东周","元王","姬仁","",-475,-469,null,0,0],["eastern_zhou","东周","贞定王","姬介","",-468,-441,null,0,0],["eastern_zhou","东周","哀王","姬去疾","",-441,-441,null,0,0],["eastern_zhou","东周","思王","姬叔","",-441,-441,null,0,0],["eastern_zhou","东周","考王","姬嵬","",-440,-426,null,0,0],["eastern_zhou","东周","威烈王","姬午","",-425,-402,null,0,0],["eastern_zhou","东周","安王","姬骄","",-401,-376,null,0,0],["eastern_zhou","东周","烈王","姬喜","",-375,-369,null,0,0],["eastern_zhou","东周","显王","姬扁","",-368,-321,null,0,0],["eastern_zhou","东周","慎靓王","姬定","",-320,-315,null,0,0],["eastern_zhou","东周","赧王","姬延","",-314,-256,null,0,1],["qin","秦","始皇帝","嬴政","",-221,-210,null,1,0],["qin","秦","二世皇帝","胡亥","",-209,-207,null,0,0],["qin","秦","秦王子婴","嬴子婴","",-207,-207,null,0,1],["western_han","西汉","高祖","刘邦","",-202,-195,null,1,0],["western_han","西汉","惠帝","刘盈","",-195,-188,null,0,0],["western_han","西汉","前少帝","刘恭","",-188,-184,null,0,0],["western_han","西汉","后少帝","刘弘","",-184,-180,null,0,0],["western_han","西汉","文帝","刘恒","",-180,-157,null,0,0],["western_han","西汉","景帝","刘启","",-156,-141,null,0,0],["western_han","西汉","武帝","刘彻","建元/元光等",-140,-87,null,0,0],["western_han","西汉","昭帝","刘弗陵","始元/元凤等",-86,-74,null,0,0],["western_han","西汉","昌邑王","刘贺","元平",-74,-74,null,0,0],["western_han","西汉","宣帝","刘询","本始/神爵等",-73,-49,null,0,0],["western_han","西汉","元帝","刘奭","初元/永光等",-48,-33,null,0,0],["western_han","西汉","成帝","刘骜","建始/河平等",-32,-7,null,0,0],["western_han","西汉","哀帝","刘欣","建平/元寿",-6,-3,null,0,0],["western_han","西汉","平帝","刘衎","元始",1,5,null,0,0],["western_han","西汉","孺子婴","刘婴","居摄/初始",6,8,null,0,1],["xin","新","","王莽","始建国/天凤/地皇",9,23,null,1,1],["eastern_han","东汉","光武帝","刘秀","建武/中元",25,57,null,1,0],["eastern_han","东汉","明帝","刘庄","永平",58,75,null,0,0],["eastern_han","东汉","章帝","刘炟","建初/元和/章和",76,88,null,0,0],["eastern_han","东汉","和帝","刘肇","永元/元兴",89,105,null,0,0],["eastern_han","东汉","殇帝","刘隆","延平",106,106,null,0,0],["eastern_han","东汉","安帝","刘祜","永初/元初等",107,125,null,0,0],["eastern_han","东汉","顺帝","刘保","永建/阳嘉等",126,144,null,0,0],["eastern_han","东汉","冲帝","刘炳","永憙",145,145,null,0,0],["eastern_han","东汉","质帝","刘缵","本初",146,146,null,0,0],["eastern_han","东汉","桓帝","刘志","建和/延熹等",147,167,null,0,0],["eastern_han","东汉","灵帝","刘宏","建宁/光和等",168,189,null,0,0],["eastern_han","东汉","少帝","刘辩","光熹/昭宁",189,189,null,0,0],["eastern_han","东汉","献帝","刘协","永汉/建安等",190,220,null,0,1],["wei","魏（曹魏）","文帝","曹丕","黄初",220,226,null,1,0],["wei","魏（曹魏）","明帝","曹叡","太和/青龙/景初",227,239,null,0,0],["wei","魏（曹魏）","齐王","曹芳","正始/嘉平",240,254,null,0,0],["wei","魏（曹魏）","高贵乡公","曹髦","正元/甘露",254,260,null,0,0],["wei","魏（曹魏）","元帝","曹奂","景元/咸熙",260,266,null,0,1],["shu_han","蜀汉","昭烈帝","刘备","章武",221,223,null,1,0],["shu_han","蜀汉","后主","刘禅","建兴/延熙/景耀/炎兴",223,263,null,0,1],["wu","吴（孙吴）","大帝","孙权","黄武/黄龙/嘉禾等",229,252,null,1,0],["wu","吴（孙吴）","会稽王","孙亮","建兴/五凤/太平",252,258,null,0,0],["wu","吴（孙吴）","景帝","孙休","永安",258,264,null,0,0],["wu","吴（孙吴）","末帝","孙皓","元兴/甘露/宝鼎等",264,280,null,0,1],["western_jin","西晋","武帝","司马炎","泰始/咸宁/太康",266,290,null,1,0],["western_jin","西晋","惠帝","司马衷","永熙/元康/永康等",290,307,null,0,0],["western_jin","西晋","怀帝","司马炽","永嘉",307,313,null,0,0],["western_jin","西晋","愍帝","司马邺","建兴",313,316,null,0,1],["eastern_jin","东晋","元帝","司马睿","建武/太兴/永昌",317,322,null,1,0],["eastern_jin","东晋","明帝","司马绍","太宁",322,325,null,0,0],["eastern_jin","东晋","成帝","司马衍","咸和/咸康",325,342,null,0,0],["eastern_jin","东晋","康帝","司马岳","建元",342,344,null,0,0],["eastern_jin","东晋","穆帝","司马聃","永和/升平",344,361,null,0,0],["eastern_jin","东晋","哀帝","司马丕","隆和/兴宁",361,365,null,0,0],["eastern_jin","东晋","废帝","司马奕","太和",365,371,null,0,0],["eastern_jin","东晋","简文帝","司马昱","咸安",371,372,null,0,0],["eastern_jin","东晋","孝武帝","司马曜","宁康/太元",372,396,null,0,0],["eastern_jin","东晋","安帝","司马德宗","隆安/元兴/义熙",396,418,null,0,0],["eastern_jin","东晋","恭帝","司马德文","元熙",418,420,null,0,1],["sixteen_kingdoms","十六国","汉赵·高祖","刘渊","元熙/永凤/河瑞",304,310,null,1,0],["sixteen_kingdoms","十六国","汉赵·烈宗","刘聪","光兴/建元等",310,318,null,0,0],["sixteen_kingdoms","十六国","后赵·高祖","石勒","建兴/太和/建平",319,333,null,0,0],["sixteen_kingdoms","十六国","前燕·太祖","慕容皝","燕元",337,348,null,0,0],["sixteen_kingdoms","十六国","前秦·世祖","苻健","皇始",351,355,null,0,0],["sixteen_kingdoms","十六国","前秦·世祖","苻坚","永兴/建元",357,385,null,0,0],["sixteen_kingdoms","十六国","后秦·太祖","姚苌","建初",384,393,null,0,0],["sixteen_kingdoms","十六国","后燕·成武帝","慕容垂","建兴",386,396,null,0,0],["sixteen_kingdoms","十六国","夏·世祖","赫连勃勃","龙升/凤翔",407,425,null,0,0],["sixteen_kingdoms","十六国","北凉·武宣王","沮渠蒙逊","永安/玄始",401,433,null,0,1],["song_s","宋（南朝宋）","武帝","刘裕","永初",420,422,null,1,0],["song_s","宋（南朝宋）","少帝","刘义符","景平",422,424,null,0,0],["song_s","宋（南朝宋）","文帝","刘义隆","元嘉",424,453,null,0,0],["song_s","宋（南朝宋）","孝武帝","刘骏","孝建/大明",453,464,null,0,0],["song_s","宋（南朝宋）","前废帝","刘子业","永光/景和",464,465,null,0,0],["song_s","宋（南朝宋）","明帝","刘彧","泰始/泰豫",465,472,null,0,0],["song_s","宋（南朝宋）","后废帝","刘昱","元徽",472,477,null,0,0],["song_s","宋（南朝宋）","顺帝","刘准","昇明",477,479,null,0,1],["qi_s","齐（南齐）","高帝","萧道成","建元",479,482,null,1,0],["qi_s","齐（南齐）","武帝","萧赜","永明",482,493,null,0,0],["qi_s","齐（南齐）","郁林王","萧昭业","隆昌",493,494,null,0,0],["qi_s","齐（南齐）","海陵王","萧昭文","延兴",494,494,null,0,0],["qi_s","齐（南齐）","明帝","萧鸾","建武/永泰",494,498,null,0,0],["qi_s","齐（南齐）","东昏侯","萧宝卷","永元",498,501,null,0,0],["qi_s","齐（南齐）","和帝","萧宝融","中兴",501,502,null,0,1],["liang","梁","武帝","萧衍","天监/普通/大同等",502,549,null,1,0],["liang","梁","简文帝","萧纲","大宝",549,551,null,0,0],["liang","梁","元帝","萧绎","承圣",552,554,null,0,0],["liang","梁","敬帝","萧方智","绍泰/太平",555,557,null,0,1],["chen","陈","武帝","陈霸先","永定",557,559,null,1,0],["chen","陈","文帝","陈蒨","天嘉/天康",559,566,null,0,0],["chen","陈","废帝","陈伯宗","光大",566,568,null,0,0],["chen","陈","宣帝","陈顼","太建",569,582,null,0,0],["chen","陈","后主","陈叔宝","至德/祯明",582,589,null,0,1],["northern_wei","北魏","道武帝","拓跋珪","登国/皇始/天兴",386,409,null,1,0],["northern_wei","北魏","明元帝","拓跋嗣","永兴/神瑞/泰常",409,423,null,0,0],["northern_wei","北魏","太武帝","拓跋焘","始光/神䴥/正平等",423,452,null,0,0],["northern_wei","北魏","文成帝","拓跋濬","兴安/兴光/太安等",452,465,null,0,0],["northern_wei","北魏","献文帝","拓跋弘","天安/皇兴",465,471,null,0,0],["northern_wei","北魏","孝文帝","拓跋宏（元宏）","延兴/太和",471,499,null,0,0],["northern_wei","北魏","宣武帝","元恪","景明/正始/永平等",499,515,null,0,0],["northern_wei","北魏","孝明帝","元诩","熙平/神龟/正光等",515,528,null,0,0],["northern_wei","北魏","孝庄帝","元子攸","建义/永安",528,530,null,0,0],["northern_wei","北魏","节闵帝","元恭","普泰",531,532,null,0,0],["northern_wei","北魏","孝武帝","元修","永熙",532,534,null,0,1],["eastern_wei","东魏","孝静帝","元善见","天平/元象/兴和/武定",534,550,null,1,1],["western_wei","西魏","文帝","元宝炬","大统",535,551,null,1,0],["western_wei","西魏","废帝","元钦","",551,554,null,0,0],["western_wei","西魏","恭帝","拓跋廓","",554,557,null,0,1],["northern_qi","北齐","文宣帝","高洋","天保",550,559,null,1,0],["northern_qi","北齐","废帝","高殷","乾明",559,560,null,0,0],["northern_qi","北齐","孝昭帝","高演","皇建",560,561,null,0,0],["northern_qi","北齐","武成帝","高湛","太宁/河清",561,565,null,0,0],["northern_qi","北齐","后主","高纬","天统/武平/隆化",565,576,null,0,0],["northern_qi","北齐","幼主","高恒","承光",576,577,null,0,1],["northern_zhou","北周","孝闵帝","宇文觉","",557,557,null,1,0],["northern_zhou","北周","明帝","宇文毓","武成",557,560,null,0,0],["northern_zhou","北周","武帝","宇文邕","保定/天和/建德/宣政",560,578,null,0,0],["northern_zhou","北周","宣帝","宇文赟","大成",578,579,null,0,0],["northern_zhou","北周","静帝","宇文阐","大象/大定",579,581,null,0,1],["sui","隋","文帝","杨坚","开皇/仁寿",581,604,null,1,0],["sui","隋","炀帝","杨广","大业",604,618,null,0,0],["sui","隋","恭帝","杨侑","义宁",617,618,null,0,1],["tang","唐","高祖","李渊","武德",618,626,null,1,0],["tang","唐","太宗","李世民","贞观",626,649,null,0,0],["tang","唐","高宗","李治","永徽/显庆/麟德等",649,683,null,0,0],["tang","唐","中宗","李显","嗣圣/神龙/景龙",null,null,[[684,684],[705,710]],0,0],["tang","唐","睿宗","李旦","文明/景云/太极",null,null,[[684,690],[710,712]],0,0],["tang","唐","玄宗","李隆基","先天/开元/天宝",712,756,null,0,0],["tang","唐","肃宗","李亨","至德/乾元/上元",756,762,null,0,0],["tang","唐","代宗","李豫","宝应/广德/大历",762,779,null,0,0],["tang","唐","德宗","李适","建中/兴元/贞元",779,805,null,0,0],["tang","唐","顺宗","李诵","永贞",805,805,null,0,0],["tang","唐","宪宗","李纯","元和",805,820,null,0,0],["tang","唐","穆宗","李恒","长庆",820,824,null,0,0],["tang","唐","敬宗","李湛","宝历",824,827,null,0,0],["tang","唐","文宗","李昂","大和/开成",827,840,null,0,0],["tang","唐","武宗","李炎","会昌",840,846,null,0,0],["tang","唐","宣宗","李忱","大中",846,859,null,0,0],["tang","唐","懿宗","李漼","咸通",859,873,null,0,0],["tang","唐","僖宗","李儇","乾符/广明/中和/光启/文德",873,888,null,0,0],["tang","唐","昭宗","李晔","龙纪/大顺/景福/乾宁/光化/天复/天祐",888,904,null,0,0],["tang","唐","哀帝","李柷","天祐",904,907,null,0,1],["wu_zhou","武周","则天大圣皇帝","武曌","天授/如意/长寿/延载/证圣/神功/圣历/久视/大足/长安",690,705,null,1,1],["later_liang","后梁","太祖","朱温（朱全忠）","开平/乾化",907,912,null,1,0],["later_liang","后梁","郢王","朱友珪","凤历",912,913,null,0,0],["later_liang","后梁","末帝","朱友贞","乾化/贞明/龙德",913,923,null,0,1],["later_tang","后唐","庄宗","李存勖","同光",923,926,null,1,0],["later_tang","后唐","明宗","李嗣源","天成/长兴",926,933,null,0,0],["later_tang","后唐","闵帝","李从厚","应顺",933,934,null,0,0],["later_tang","后唐","末帝","李从珂","清泰",934,936,null,0,1],["later_jin","后晋","高祖","石敬瑭","天福",936,942,null,1,0],["later_jin","后晋","出帝","石重贵","开运",942,947,null,0,1],["later_han","后汉","高祖","刘知远","天福/乾祐",947,948,null,1,0],["later_han","后汉","隐帝","刘承祐","乾祐",948,951,null,0,1],["later_zhou","后周","太祖","郭威","广顺/显德",951,954,null,1,0],["later_zhou","后周","世宗","柴荣","显德",954,959,null,0,0],["later_zhou","后周","恭帝","柴宗训","显德",959,960,null,0,1],["ten_kingdoms","十国","吴·太祖","杨行密","",902,905,null,1,0],["ten_kingdoms","十国","南唐·烈祖","李昪","昇元",937,943,null,0,0],["ten_kingdoms","十国","吴越·武肃王","钱镠","",907,932,null,0,0],["ten_kingdoms","十国","前蜀·高祖","王建","",907,918,null,0,0],["ten_kingdoms","十国","后蜀·高祖","孟知祥","",934,938,null,0,0],["ten_kingdoms","十国","南汉·高祖","刘䶮","",917,942,null,0,1],["liao","辽","太祖","耶律阿保机","神册/天赞/天显",916,926,null,1,0],["liao","辽","太宗","耶律德光","天显/会同/大同",927,947,null,0,0],["liao","辽","世宗","耶律阮","天禄",947,951,null,0,0],["liao","辽","穆宗","耶律璟","应历",951,969,null,0,0],["liao","辽","景宗","耶律贤","保宁/乾亨",969,982,null,0,0],["liao","辽","圣宗","耶律隆绪","统和/开泰/太平",982,1031,null,0,0],["liao","辽","兴宗","耶律宗真","景福/重熙",1031,1055,null,0,0],["liao","辽","道宗","耶律洪基","清宁/咸雍/大康/大安/寿昌",1055,1101,null,0,0],["liao","辽","天祚帝","耶律延禧","乾统/天庆/保大",1101,1125,null,0,1],["western_liao","西辽","德宗","耶律大石","延庆/康国",1124,1143,null,1,0],["western_liao","西辽","仁宗","耶律夷列","绍兴",1151,1163,null,0,0],["western_liao","西辽","承天后","耶律普速完","崇福",1164,1178,null,0,0],["western_liao","西辽","末主","耶律直鲁古","",1178,1211,null,0,0],["western_liao","西辽","","屈出律","",1211,1218,null,0,1],["northern_song","北宋","太祖","赵匡胤","建隆/乾德/开宝",960,976,null,1,0],["northern_song","北宋","太宗","赵光义","太平兴国/雍熙/端拱/淳化/至道",976,997,null,0,0],["northern_song","北宋","真宗","赵恒","咸平/景德/大中祥符/天禧/乾兴",997,1022,null,0,0],["northern_song","北宋","仁宗","赵祯","天圣/明道/景祐/庆历/皇祐/至和/嘉祐",1022,1063,null,0,0],["northern_song","北宋","英宗","赵曙","治平",1063,1067,null,0,0],["northern_song","北宋","神宗","赵顼","熙宁/元丰",1067,1085,null,0,0],["northern_song","北宋","哲宗","赵煦","元祐/绍圣/元符",1085,1100,null,0,0],["northern_song","北宋","徽宗","赵佶","建中靖国/崇宁/大观/政和/重和/宣和",1100,1125,null,0,0],["northern_song","北宋","钦宗","赵桓","靖康",1125,1127,null,0,1],["southern_song","南宋","高宗","赵构","建炎/绍兴",1127,1162,null,1,0],["southern_song","南宋","孝宗","赵昚","隆兴/乾道/淳熙",1162,1189,null,0,0],["southern_song","南宋","光宗","赵惇","绍熙",1189,1194,null,0,0],["southern_song","南宋","宁宗","赵扩","庆元/嘉泰/开禧/嘉定",1194,1224,null,0,0],["southern_song","南宋","理宗","赵昀","宝庆/绍定/端平/嘉熙/淳祐/宝祐/开庆/景定",1224,1264,null,0,0],["southern_song","南宋","度宗","赵禥","咸淳",1264,1274,null,0,0],["southern_song","南宋","恭帝","赵㬎","德祐",1274,1276,null,0,0],["southern_song","南宋","端宗","赵昰","景炎",1276,1278,null,0,0],["southern_song","南宋","卫王","赵昺","祥兴",1278,1279,null,0,1],["western_xia","西夏","景宗","李元昊","显道/开运/广运/大庆/延祚/天授礼法延祚",1038,1048,null,1,0],["western_xia","西夏","毅宗","李谅祚","延嗣宁国/天祐垂圣/福圣承道/奲都/拱化",1048,1067,null,0,0],["western_xia","西夏","惠宗","李秉常","乾道/天赐礼盛国庆/大安/永安/贞仪",1067,1086,null,0,0],["western_xia","西夏","崇宗","李乾顺","永安/贞仪/河清/天仪治平/天祐民安/永安/贞观/雍宁/元德/正德/大德",1086,1139,null,0,0],["western_xia","西夏","仁宗","李仁孝","大庆/人庆/天盛/乾祐",1139,1193,null,0,0],["western_xia","西夏","桓宗","李纯祐","天庆",1193,1206,null,0,0],["western_xia","西夏","襄宗","李安全","应天/皇建",1206,1211,null,0,0],["western_xia","西夏","神宗","李遵顼","光定",1211,1223,null,0,0],["western_xia","西夏","献宗","李德旺","乾定",1223,1226,null,0,0],["western_xia","西夏","末主","李睍","宝义",1226,1227,null,0,1],["jin","金","太祖","完颜阿骨打","收国/天辅",1115,1123,null,1,0],["jin","金","太宗","完颜晟","天会",1123,1135,null,0,0],["jin","金","熙宗","完颜亶","天会/天眷/皇统",1135,1149,null,0,0],["jin","金","海陵王","完颜亮","天德/贞元/正隆",1149,1161,null,0,0],["jin","金","世宗","完颜雍","大定",1161,1189,null,0,0],["jin","金","章宗","完颜璟","明昌/承安/泰和",1189,1208,null,0,0],["jin","金","卫绍王","完颜永济","大安/崇庆/至宁",1208,1213,null,0,0],["jin","金","宣宗","完颜珣","贞祐/兴定/元光",1213,1224,null,0,0],["jin","金","哀宗","完颜守绪","正大/开兴/天兴",1224,1234,null,0,0],["jin","金","末帝","完颜承麟","",1234,1234,null,0,1],["yuan","元","世祖","忽必烈","中统/至元",1271,1294,null,1,0],["yuan","元","成宗","铁穆耳","元贞/大德",1294,1307,null,0,0],["yuan","元","武宗","海山","至大",1307,1311,null,0,0],["yuan","元","仁宗","爱育黎拔力八达","皇庆/延祐",1311,1320,null,0,0],["yuan","元","英宗","硕德八剌","至治",1320,1323,null,0,0],["yuan","元","泰定帝","也孙铁木儿","泰定/致和",1323,1328,null,0,0],["yuan","元","天顺帝","阿速吉八","天顺",1328,1328,null,0,0],["yuan","元","文宗","图帖睦尔","天历/至顺",null,null,[[1328,1329],[1329,1332]],0,0],["yuan","元","明宗","和世㻋","",1329,1329,null,0,0],["yuan","元","宁宗","懿璘质班","至顺",1332,1332,null,0,0],["yuan","元","顺帝（惠宗）","妥懽帖睦尔","元统/至元/至正",1333,1368,null,0,1],["ming","明","太祖","朱元璋","洪武",1368,1398,null,1,0],["ming","明","惠帝","朱允炆","建文",1398,1402,null,0,0],["ming","明","成祖","朱棣","永乐",1402,1424,null,0,0],["ming","明","仁宗","朱高炽","洪熙",1424,1425,null,0,0],["ming","明","宣宗","朱瞻基","宣德",1425,1435,null,0,0],["ming","明","英宗","朱祁镇","正统/天顺",null,null,[[1435,1449],[1457,1464]],0,0],["ming","明","代宗","朱祁钰","景泰",1449,1457,null,0,0],["ming","明","宪宗","朱见深","成化",1464,1487,null,0,0],["ming","明","孝宗","朱祐樘","弘治",1487,1505,null,0,0],["ming","明","武宗","朱厚照","正德",1505,1521,null,0,0],["ming","明","世宗","朱厚熜","嘉靖",1521,1567,null,0,0],["ming","明","穆宗","朱载坖","隆庆",1567,1572,null,0,0],["ming","明","神宗","朱翊钧","万历",1572,1620,null,0,0],["ming","明","光宗","朱常洛","泰昌",1620,1620,null,0,0],["ming","明","熹宗","朱由校","天启",1620,1627,null,0,0],["ming","明","思宗（崇祯帝）","朱由检","崇祯",1627,1644,null,0,1],["southern_ming","南明","弘光帝","朱由崧","弘光",1644,1645,null,1,0],["southern_ming","南明","鲁王（监国）","朱以海","",1645,1653,null,0,0],["southern_ming","南明","隆武帝","朱聿键","隆武",1645,1646,null,0,0],["southern_ming","南明","绍武帝","朱聿鐭","绍武",1646,1646,null,0,0],["southern_ming","南明","永历帝","朱由榔","永历",1646,1662,null,0,1],["qing","清","太祖（后金）","努尔哈赤","天命",1616,1626,null,1,0],["qing","清","太宗","皇太极","天聪/崇德",1626,1643,null,0,0],["qing","清","世祖","福临","顺治",1643,1661,null,0,0],["qing","清","圣祖","玄烨","康熙",1661,1722,null,0,0],["qing","清","世宗","胤禛","雍正",1722,1735,null,0,0],["qing","清","高宗","弘历","乾隆",1735,1796,null,0,0],["qing","清","仁宗","颙琰","嘉庆",1796,1820,null,0,0],["qing","清","宣宗","旻宁","道光",1820,1850,null,0,0],["qing","清","文宗","奕詝","咸丰",1850,1861,null,0,0],["qing","清","穆宗","载淳","同治",1861,1875,null,0,0],["qing","清","德宗","载湉","光绪",1875,1908,null,0,0],["qing","清","末帝","溥仪","宣统",1908,1912,null,0,1],["chenghan","成汉","太宗·武帝","李雄","建兴/晏平/玉衡",304,334,null,1,0],["chenghan","成汉","哀帝","李班","",334,334,null,0,0],["chenghan","成汉","幽帝","李期","玉恒",334,338,null,0,0],["chenghan","成汉","中宗·昭文帝","李寿","汉兴",338,343,null,0,0],["chenghan","成汉","末帝","李势","太和/嘉宁",343,347,null,0,1],["qianzhao","前赵","高祖·光文帝","刘渊","元熙/永凤/河瑞",304,310,null,1,0],["qianzhao","前赵","","刘和","",310,310,null,0,0],["qianzhao","前赵","烈宗·昭武帝","刘聪","光兴/嘉平/建元/麟嘉",310,318,null,0,0],["qianzhao","前赵","","刘粲","汉昌",318,318,null,0,0],["qianzhao","前赵","景昭帝","刘曜","光初",318,329,null,0,1],["houzhao","后赵","高祖·明帝","石勒","太和/建平",319,333,null,1,0],["houzhao","后赵","","石弘","延熙",333,334,null,0,0],["houzhao","后赵","太祖·武帝","石虎","建武/太宁",334,349,null,0,0],["houzhao","后赵","","石世","",349,349,null,0,0],["houzhao","后赵","","石遵","",349,349,null,0,0],["houzhao","后赵","","石鉴","青龙",349,350,null,0,0],["houzhao","后赵","","石祗","永宁",350,351,null,0,1],["qianliang","前凉","武公","张轨","",301,314,null,1,0],["qianliang","前凉","昭公","张寔","",314,320,null,0,0],["qianliang","前凉","成公","张茂","",320,324,null,0,0],["qianliang","前凉","文王","张骏","",324,346,null,0,0],["qianliang","前凉","桓公","张重华","",346,353,null,0,0],["qianliang","前凉","威王","张祚","和平",353,355,null,0,0],["qianliang","前凉","冲公","张玄靓","太始",355,363,null,0,0],["qianliang","前凉","","张天锡","太清",363,376,null,0,1],["qianyan","前燕","太祖·文明王","慕容皝","",337,348,null,1,0],["qianyan","前燕","烈祖·景昭帝","慕容儁","元玺/光寿",348,360,null,0,0],["qianyan","前燕","幽帝","慕容暐","建熙",360,370,null,0,1],["qianqin","前秦","高祖·景明帝","苻健","皇始",351,355,null,1,0],["qianqin","前秦","厉王","苻生","寿光",355,357,null,0,0],["qianqin","前秦","世祖·宣昭帝","苻坚","永兴/甘露/建元",357,385,null,0,0],["qianqin","前秦","哀平帝","苻丕","太安",385,386,null,0,0],["qianqin","前秦","太宗·高帝","苻登","太初",386,394,null,0,0],["qianqin","前秦","","苻崇","延初",394,394,null,0,1],["houqin","后秦","太祖·武昭帝","姚苌","白雀/建初",384,393,null,1,0],["houqin","后秦","高祖·文桓帝","姚兴","皇初/弘始",393,416,null,0,0],["houqin","后秦","","姚泓","永和",416,417,null,0,1],["houyan","后燕","世祖·武成帝","慕容垂","燕元/建兴",384,396,null,1,0],["houyan","后燕","烈宗·惠愍帝","慕容宝","永康",396,398,null,0,0],["houyan","后燕","中宗·昭武帝","慕容盛","建平/长乐",398,401,null,0,0],["houyan","后燕","","慕容熙","光始/建始",401,407,null,0,1],["xiqin","西秦","烈祖·宣烈王","乞伏国仁","建义",385,388,null,1,0],["xiqin","西秦","高祖·武元王","乞伏乾归","太初/更始",null,null,[[388,400],[409,412]],0,0],["xiqin","西秦","太祖·文昭王","乞伏炽磐","永康/建弘",412,428,null,0,0],["xiqin","西秦","","乞伏暮末","永弘",428,431,null,0,1],["houliang","后凉","太祖·懿武帝","吕光","太安/麟嘉/龙飞",386,399,null,1,0],["houliang","后凉","","吕绍","",399,399,null,0,0],["houliang","后凉","灵帝","吕纂","咸宁",399,401,null,0,0],["houliang","后凉","","吕隆","神鼎",401,403,null,0,1],["nanliang","南凉","烈祖·武王","秃发乌孤","太初",397,399,null,1,0],["nanliang","南凉","康王","秃发利鹿孤","建和",399,402,null,0,0],["nanliang","南凉","景王","秃发傉檀","弘昌/嘉平",402,414,null,0,1],["nanyan","南燕","世宗·献武帝","慕容德","建平",398,405,null,1,0],["nanyan","南燕","","慕容超","太上",405,410,null,0,1],["xiliang","西凉","太祖·武昭王","李暠","庚子/建初",400,417,null,1,0],["xiliang","西凉","","李歆","嘉兴",417,420,null,0,0],["xiliang","西凉","","李恂","永建",420,421,null,0,1],["beiliang","北凉","","段业","神玺/天玺",397,401,null,1,0],["beiliang","北凉","太祖·武宣王","沮渠蒙逊","永安/玄始/承玄/义和",401,433,null,0,0],["beiliang","北凉","","沮渠牧犍","承和/太和",433,439,null,0,1],["xia_helian","夏（赫连夏）","世祖·武烈帝","赫连勃勃","龙升/凤翔/昌武/真兴",407,425,null,1,0],["xia_helian","夏（赫连夏）","","赫连昌","承光",425,428,null,0,0],["xia_helian","夏（赫连夏）","","赫连定","胜光",428,431,null,0,1],["beiyan","北燕","惠懿帝","高云（慕容云）","正始",407,409,null,1,0],["beiyan","北燕","太祖·文成帝","冯跋","太平",409,430,null,0,0],["beiyan","北燕","昭成帝","冯弘","大兴",430,436,null,0,1],["ranwei","冉魏","武悼天王","冉闵","永兴",350,352,null,1,1],["xiyan","西燕","","慕容泓","燕兴",384,384,null,1,0],["xiyan","西燕","威帝","慕容冲","更始",385,386,null,0,0],["xiyan","西燕","","段随","",386,386,null,0,0],["xiyan","西燕","","慕容顗","",386,386,null,0,0],["xiyan","西燕","","慕容瑶","",386,386,null,0,0],["xiyan","西燕","","慕容忠","建平",386,386,null,0,0],["xiyan","西燕","","慕容永","中兴",386,394,null,0,1],["daiguo","代国","穆帝","拓跋猗卢","",315,316,null,1,0],["daiguo","代国","昭成帝","拓跋什翼犍","建国",338,376,null,0,1],["wu_yang","吴（杨吴）","太祖","杨行密","",902,905,null,1,0],["wu_yang","吴（杨吴）","烈祖","杨渥","",905,908,null,0,0],["wu_yang","吴（杨吴）","高祖","杨隆演","天祐（唐）/武义",908,920,null,0,0],["wu_yang","吴（杨吴）","睿帝","杨溥","武义/顺义/乾贞/大和/天祚",920,937,null,0,1],["nan_tang","南唐","烈祖","李昪（徐知诰）","昇元",937,943,null,1,0],["nan_tang","南唐","元宗","李璟","保大/中兴/交泰",943,961,null,0,0],["nan_tang","南唐","后主","李煜","",961,975,null,0,1],["wu_yue","吴越","武肃王","钱镠","天宝/宝大/宝正",907,932,null,1,0],["wu_yue","吴越","文穆王","钱元瓘","",932,941,null,0,0],["wu_yue","吴越","忠献王","钱弘佐","",941,947,null,0,0],["wu_yue","吴越","忠逊王","钱弘倧","",947,947,null,0,0],["wu_yue","吴越","忠懿王","钱弘俶","",947,978,null,0,1],["min","闽","太祖","王审知","",909,925,null,1,0],["min","闽","嗣王","王延翰","",925,926,null,0,0],["min","闽","惠宗","王延钧","龙启/永和",926,935,null,0,0],["min","闽","康宗","王继鹏","通文",935,939,null,0,0],["min","闽","景宗","王延羲","永隆",939,944,null,0,0],["min","闽","","朱文进","",944,945,null,0,0],["min","闽","天德帝","王延政","天德",943,945,null,0,1],["chu_ma","楚（马楚）","武穆王","马殷","",907,930,null,1,0],["chu_ma","楚（马楚）","衡阳王","马希声","",930,932,null,0,0],["chu_ma","楚（马楚）","文昭王","马希范","",932,947,null,0,0],["chu_ma","楚（马楚）","废王","马希广","",947,950,null,0,0],["chu_ma","楚（马楚）","恭孝王","马希萼","",950,951,null,0,0],["chu_ma","楚（马楚）","","马希崇","",951,951,null,0,1],["nan_han","南汉","高祖","刘䶮","乾亨/白龙/大有",917,942,null,1,0],["nan_han","南汉","殇帝","刘玢","光天",942,943,null,0,0],["nan_han","南汉","中宗","刘晟","应乾/乾和",943,958,null,0,0],["nan_han","南汉","后主","刘鋹","大宝",958,971,null,0,1],["qian_shu","前蜀","高祖","王建","武成/永平/通正/天汉/光天",907,918,null,1,0],["qian_shu","前蜀","后主","王衍","乾德/咸康",918,925,null,0,1],["hou_shu","后蜀","高祖","孟知祥","明德",934,934,null,1,0],["hou_shu","后蜀","后主","孟昶","明德/广政",934,965,null,0,1],["jing_nan","荆南（南平）","武信王","高季兴","",924,929,null,1,0],["jing_nan","荆南（南平）","文献王","高从诲","",929,948,null,0,0],["jing_nan","荆南（南平）","贞懿王","高保融","",948,960,null,0,0],["jing_nan","荆南（南平）","贞安王","高保勖","",960,962,null,0,0],["jing_nan","荆南（南平）","德仁王","高继冲","",962,963,null,0,1],["bei_han","北汉","世祖","刘旻（刘崇）","乾祐",951,954,null,1,0],["bei_han","北汉","睿宗","刘钧","天会",954,968,null,0,0],["bei_han","北汉","少主","刘继恩","",968,968,null,0,0],["bei_han","北汉","英武帝","刘继元","广运",968,979,null,0,1]];
+const fy = y => y < 0 ? "前" + (-y) : String(y);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const periods = r => r[7] || [[r[5], r[6]]];
+const years = r => periods(r).reduce((s,[a,b]) => s + Math.abs(b - a), 0);
+const timeText = r => periods(r).map(([a,b]) => `${fy(a)}—${fy(b)}`).join("、");
+const label = r => `${r[1]} · ${r[2] || "—"} ${r[3] || "—"}${r[4] ? "（" + r[4] + "）" : ""} · ${timeText(r)}`;
+
+const TABS = [
+  { k:"long", label:"最长在位", test:r => years(r) > 0, sort:(a,b) => years(b) - years(a) },
+  { k:"short", label:"最短在位", test:r => years(r) === 0, sort:(a,b) => years(a) - years(b) || periods(a)[0][0] - periods(b)[0][0] },
+  { k:"multi", label:"两度及以上在位", test:r => periods(r).length >= 2, sort:(a,b) => years(b) - years(a) },
+  { k:"founder", label:"开国君主", test:r => r[8] === 1, sort:(a,b) => periods(a)[0][0] - periods(b)[0][0] },
+  { k:"last", label:"末代君主", test:r => r[9] === 1, sort:(a,b) => periods(a)[0][0] - periods(b)[0][0] }
+];
+let state = { tab:"long", cmpA:0, cmpB:null };
+
+function renderStats(){
+  const long = RULER_DATA.slice().sort((a,b) => years(b) - years(a))[0];
+  const multi = RULER_DATA.filter(r => periods(r).length >= 2).length;
+  $("stats").innerHTML = `
+    <div class="stat"><span>收录君主</span><b>${RULER_DATA.length}</b><small>位 · 覆盖 ${new Set(RULER_DATA.map(r=>r[0])).size} 个政权</small></div>
+    <div class="stat"><span>最长在位</span><b>${years(long)} 年</b><small>${esc(long[2])} ${esc(long[3])}（${esc(long[1])}）</small></div>
+    <div class="stat"><span>两度及以上在位</span><b>${multi}</b><small>位 · 分段累加年数</small></div>
+    <div class="stat"><span>不足一年</span><b>${RULER_DATA.filter(r=>years(r)===0).length}</b><small>位 · 含废立与短命政权</small></div>`;
+}
+function renderTabs(){
+  $("tabs").innerHTML = TABS.map(t =>
+    `<button class="chip ${state.tab === t.k ? "on" : ""}" data-tab="${t.k}">${t.label}</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { state.tab = b.dataset.tab; renderTabs(); renderRank(); });
+}
+function renderRank(){
+  const t = TABS.find(x => x.k === state.tab);
+  const list = RULER_DATA.filter(t.test).sort(t.sort);
+  const max = Math.max(1, ...list.map(years));
+  $("rankBody").innerHTML = list.length ? list.map((r,i) => {
+    const y = years(r);
+    const tags = (periods(r).length >= 2 ? '<span class="badge warn">两度在位</span>' : '')
+      + (r[8] ? '<span class="badge">开国</span>' : '') + (r[9] ? '<span class="badge">末代</span>' : '');
+    const picked = state.cmpA === RULER_DATA.indexOf(r) || state.cmpB === RULER_DATA.indexOf(r);
+    return `<tr>
+      <td class="rank">${i+1}</td>
+      <td>${esc(r[2] || "—")}${tags}</td>
+      <td class="name">${esc(r[3] || "—")}</td>
+      <td><a class="dyn-link" href="./dynasties.html#${esc(r[0])}">${esc(r[1])}</a></td>
+      <td class="era-name">${esc(r[4] || "—")}</td>
+      <td class="era">${timeText(r)}</td>
+      <td><div class="dur"><i style="width:${Math.max(3,(y/max)*72)}px"></i><span>${y ? y+" 年" : "不足一年"}</span></div></td>
+      <td><button class="pick ${picked?"on":""}" data-idx="${RULER_DATA.indexOf(r)}">对比</button></td>
+    </tr>`;
+  }).join("") : `<tr><td colspan="8" class="empty">该榜单暂无数据</td></tr>`;
+  $("rankBody").querySelectorAll(".pick").forEach(b => b.onclick = () => {
+    const idx = Number(b.dataset.idx);
+    if (state.cmpA === idx) return;
+    if (state.cmpB === idx) { [state.cmpA, state.cmpB] = [state.cmpB, state.cmpA]; }
+    else if (state.cmpA === null || state.cmpB === null) {
+      if (state.cmpA === null) state.cmpA = idx; else state.cmpB = idx;
+    } else { state.cmpB = idx; }
+    $("selA").value = state.cmpA ?? "";
+    $("selB").value = state.cmpB ?? "";
+    renderRank(); renderCompare();
+  });
+}
+function renderOptions(){
+  const opts = RULER_DATA.map((r,i) => `<option value="${i}">${esc(label(r))}</option>`).join("");
+  $("selA").innerHTML = `<option value="">选择帝王 A</option>` + opts;
+  $("selB").innerHTML = `<option value="">选择帝王 B</option>` + opts;
+  $("selA").value = state.cmpA ?? "";
+  $("selB").value = state.cmpB ?? "";
+  $("selA").onchange = e => { state.cmpA = e.target.value === "" ? null : Number(e.target.value); renderRank(); renderCompare(); };
+  $("selB").onchange = e => { state.cmpB = e.target.value === "" ? null : Number(e.target.value); renderRank(); renderCompare(); };
+  $("swapBtn").onclick = () => { [state.cmpA, state.cmpB] = [state.cmpB, state.cmpA]; $("selA").value = state.cmpA ?? ""; $("selB").value = state.cmpB ?? ""; renderRank(); renderCompare(); };
+  $("resetBtn").onclick = () => { state.cmpA = null; state.cmpB = null; $("selA").value = ""; $("selB").value = ""; renderRank(); renderCompare(); };
+}
+function card(r, slot){
+  if (!r) return `<div class="cmp-card"><div class="slot">${slot}</div><div class="empty">尚未选择帝王</div></div>`;
+  const y = years(r), ps = periods(r);
+  return `<div class="cmp-card">
+    <div class="slot">${slot}</div>
+    <h3>${esc(r[3] || "—")}</h3>
+    <div class="sub">${esc(r[2] || "无庙号")} · <a class="dyn-link" href="./dynasties.html#${esc(r[0])}">${esc(r[1])}</a></div>
+    <div class="row"><span>在位区间</span><b class="era">${timeText(r)}</b></div>
+    <div class="row"><span>在位时长</span><b class="big-dur">${y ? y+" 年" : "不足一年"}</b></div>
+    <div class="row"><span>主要年号</span><b>${esc(r[4] || "—")}</b></div>
+    <div class="row"><span>在位段数</span><b>${ps.length} 段${ps.length >= 2 ? "（两度在位）" : ""}</b></div>
+    <div class="row"><span>身份</span><b>${r[8] ? "开国君主" : (r[9] ? "末代君主" : "继位君主")}</b></div>
+  </div>`;
+}
+function renderCompare(){
+  const a = state.cmpA === null ? null : RULER_DATA[state.cmpA];
+  const b = state.cmpB === null ? null : RULER_DATA[state.cmpB];
+  let sum = "";
+  if (a && b) {
+    const ya = years(a), yb = years(b);
+    const diff = Math.abs(ya - yb);
+    const sa = periods(a)[0][0], sb = periods(b)[0][0];
+    const gap = Math.abs(sa - sb);
+    sum = `<div class="cmp-summary"><b>${esc(a[3])}</b> 与 <b>${esc(b[3])}</b> 在位时长相差 <b>${diff} 年</b>（${ya > yb ? esc(a[3]) : (ya < yb ? esc(b[3]) : "相同")}更长）；
+      即位时间相隔约 <b>${gap} 年</b>；分别属于 <b>${esc(a[1])}</b> 与 <b>${esc(b[1])}</b>。${a[0] === b[0] ? " 两位同属一个朝代。" : ""}</div>`;
+  }
+  $("cmpBox").innerHTML = `<div class="cmp-grid">${card(a,"帝王 A")}<div class="cmp-vs">VS</div>${card(b,"帝王 B")}</div>${sum}`;
+}
+renderStats(); renderTabs(); renderOptions(); renderRank(); renderCompare();
+</script>
+</body>
+</html>
