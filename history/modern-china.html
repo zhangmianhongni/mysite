@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国近代史 · 御剑飞星</title>
+<style>
+:root{
+  --bg:#f7f9ff;--bg-2:#eef2ff;--line:rgba(15,23,42,.10);--text:#0f172a;--muted:#64748b;
+  --faint:#94a3b8;--cyan:#0891b2;--violet:#7c3aed;--pink:#db2777;--amber:#d97706;--red:#e11d48;
+  --radius:20px;--grad:linear-gradient(100deg,#0f172a 8%,#0891b2 42%,#7c3aed 74%,#db2777 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;overflow-x:clip;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;position:relative;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:radial-gradient(60vw 50vh at 12% 8%,rgba(34,211,238,.30),transparent 60%),
+    radial-gradient(55vw 50vh at 88% 18%,rgba(168,85,247,.26),transparent 60%),
+    radial-gradient(45vw 45vh at 50% 96%,rgba(236,72,153,.20),transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg-2));
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 80%);
+}
+.wrap{max-width:1240px;margin:0 auto;padding:32px 28px 96px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;margin-bottom:38px;
+  border:1px solid rgba(15,23,42,.08);border-radius:999px;background:rgba(255,255,255,.78);
+  backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(15,23,42,.06);font-size:13px;color:var(--muted);
+}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600;letter-spacing:.04em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(8,145,178,.65);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
+.top-links{display:flex;gap:8px;flex-wrap:wrap}
+.backBtn{display:inline-flex;align-items:center;gap:5px;text-decoration:none;padding:5px 13px;border-radius:999px;font-size:12px;color:var(--cyan);border:1px solid rgba(8,145,178,.32);background:rgba(8,145,178,.08);transition:.2s}
+.backBtn:hover{background:rgba(8,145,178,.16);border-color:var(--cyan)}
+.hero{margin-bottom:28px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--cyan)}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.12;font-weight:700;letter-spacing:-.02em;margin-bottom:14px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:760px;color:var(--muted);font-size:14.5px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stat{padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.78);font-size:12px;color:var(--muted)}
+.stat b{font-size:16px;color:var(--text);font-weight:700;margin-right:5px;font-family:ui-monospace,monospace}
+.section-title{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:34px 0 18px}
+.section-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.panel{border:1px solid rgba(15,23,42,.09);border-radius:var(--radius);background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(255,255,255,.8));backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(15,23,42,.06)}
+.ctrl-panel{padding:18px 20px;margin-bottom:18px}
+.ctrl-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ctrl-row:last-child{margin-bottom:0}
+.ctrl-label{font-size:12px;color:var(--muted);font-weight:600;min-width:64px}
+.chip{
+  border:1px solid var(--line);background:rgba(255,255,255,.85);color:var(--text);
+  padding:6px 13px;border-radius:999px;font-size:12.5px;cursor:pointer;font-family:inherit;transition:.2s;
+}
+.chip:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.chip.on{background:var(--text);color:#fff;border-color:var(--text)}
+.chip .cnt{font-size:10.5px;opacity:.65;margin-left:4px}
+.search-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search-box{flex:1;min-width:220px;position:relative}
+.search-box input{
+  width:100%;padding:9px 14px 9px 36px;border-radius:10px;border:1px solid rgba(15,23,42,.14);
+  background:#fff;color:var(--text);font-size:13px;font-family:inherit;outline:none;transition:.2s;
+}
+.search-box input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(8,145,178,.12)}
+.search-box svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;fill:none;stroke:var(--faint);stroke-width:2}
+.slice-panel{padding:15px 20px;margin-bottom:18px}
+.slice-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.slice-title{font-size:13px;font-weight:650}
+.slice-info{font-size:12px;color:var(--muted)}
+.slice-info b{color:var(--violet)}
+.slice-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.slice-bar input[type=range]{flex:1;min-width:180px;accent-color:var(--violet);cursor:pointer}
+.slice-num{padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;font-family:ui-monospace,monospace;font-size:12px;width:82px;text-align:center}
+.quick-years{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.qy{border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.8);color:var(--muted);padding:3px 9px;border-radius:7px;font-size:11px;cursor:pointer;font-family:ui-monospace,monospace;transition:.2s}
+.qy:hover,.qy.on{border-color:var(--violet);color:var(--violet);background:rgba(124,58,237,.08)}
+.scale-strip{position:relative;height:26px;margin:14px 0 4px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.scale-seg{position:absolute;top:0;bottom:0;opacity:.42}
+.scale-line{position:absolute;top:0;bottom:0;width:2px;background:var(--violet);z-index:3;display:none}
+.scale-lbl{position:absolute;top:12px;left:6px;font-size:10.5px;color:var(--muted);white-space:nowrap;letter-spacing:.04em}
+.stage-band{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.stage-card{flex:1;min-width:190px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.8)}
+.stage-card .sc-name{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px}
+.stage-card .sc-dot{width:8px;height:8px;border-radius:50%}
+.stage-card .sc-range{font-size:11px;color:var(--muted);font-family:ui-monospace,monospace;margin-top:2px}
+
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--cyan),var(--violet),var(--pink))}
+.ev{
+  position:relative;padding:16px 20px;margin-bottom:12px;border-radius:15px;cursor:pointer;
+  border:1px solid rgba(15,23,42,.09);background:rgba(255,255,255,.86);
+  box-shadow:0 6px 20px rgba(15,23,42,.04);transition:.22s;
+}
+.ev:hover{transform:translateX(4px);border-color:var(--cyan);box-shadow:0 12px 28px rgba(15,23,42,.09)}
+.ev::before{content:"";position:absolute;left:-24px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--sc,var(--cyan));border:2px solid #fff;box-shadow:0 0 0 2px rgba(15,23,42,.12)}
+.ev.slice-hit{border-color:var(--violet);background:#fff;box-shadow:0 8px 26px rgba(124,58,237,.15)}
+.ev.slice-dim{opacity:.42}
+.ev-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.ev-year{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;color:var(--cyan);letter-spacing:.02em}
+.ev-stage{font-size:10.5px;padding:2px 8px;border-radius:6px;background:var(--sc-soft,rgba(8,145,178,.1));color:var(--sc,var(--cyan));border:1px solid var(--sc,var(--cyan));opacity:.85}
+.ev-cat{font-size:10.5px;padding:2px 8px;border-radius:6px;background:rgba(15,23,42,.05);color:var(--muted)}
+.ev h3{font-size:16px;font-weight:700;line-height:1.4;margin-bottom:5px}
+.ev p{font-size:12.8px;color:var(--muted);line-height:1.7}
+.ev-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.ev-tag{font-size:10.5px;padding:2px 8px;border-radius:6px;background:rgba(124,58,237,.08);color:var(--violet);border:1px solid rgba(124,58,237,.18)}
+.ev-mark{font-size:12px;font-weight:700;color:var(--pink);margin-left:auto;white-space:nowrap}
+.stub{padding:40px 20px;text-align:center;color:var(--muted);font-size:13.5px}
+
+.mask{position:fixed;inset:0;background:rgba(15,23,42,.34);backdrop-filter:blur(4px);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+.mask.show{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(740px,100vw);z-index:70;background:#fbfcff;
+  transform:translate3d(102%,0,0);transition:transform .38s cubic-bezier(.2,.8,.2,1);
+  padding:28px 32px 60px;overflow-y:auto;box-shadow:-18px 0 50px rgba(15,23,42,.14);
+}
+.drawer.show{transform:translate3d(0,0,0)}
+.drawer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.drawer .close{position:sticky;top:0;float:right;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:20px;cursor:pointer;z-index:2;display:grid;place-items:center}
+.drawer .close:hover{background:var(--cyan);color:#fff;border-color:var(--cyan)}
+.drawer h2{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:8px 0 6px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.drawer .d-sub{font-size:12.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.drawer .d-summary{font-size:14px;color:var(--text);line-height:1.8;padding:14px 16px;border-radius:12px;background:rgba(8,145,178,.06);border:1px solid rgba(8,145,178,.18);margin-bottom:20px}
+.d-sec{margin-bottom:22px}
+.d-sec h3{font-size:13px;letter-spacing:.1em;color:var(--cyan);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.d-sec h3::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--cyan)}
+.d-para{font-size:13.5px;line-height:1.85;color:var(--text);margin-bottom:10px;padding-left:12px;border-left:2px solid rgba(8,145,178,.25)}
+.d-para b{color:var(--cyan);font-weight:700}
+.exam-card{padding:13px 15px;border-radius:12px;border:1px solid rgba(219,39,119,.22);background:rgba(219,39,119,.055);font-size:13px;line-height:1.75}
+.quote-card{padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:rgba(15,23,42,.035)}
+.quote-card .q{font-size:13px;font-family:"Songti SC","SimSun",serif;color:var(--text);line-height:1.8}
+.quote-card .qs{font-size:11.5px;color:var(--muted);margin-top:5px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.pill{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(8,145,178,.09);color:var(--cyan);border:1px solid rgba(8,145,178,.25)}
+.pill.warn{background:rgba(217,119,6,.10);color:var(--amber);border-color:rgba(217,119,6,.25)}
+
+.tables{display:grid;gap:18px}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}
+th{font-size:11.5px;letter-spacing:.06em;color:var(--muted);background:rgba(15,23,42,.03);white-space:nowrap;font-weight:700}
+tbody tr:hover{background:rgba(8,145,178,.04)}
+td b{color:var(--text)}
+.hl{color:var(--pink);font-weight:650}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.info-card{padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.75)}
+.info-card h3{font-size:13.5px;color:var(--cyan);font-weight:700;margin-bottom:8px}
+.info-card p,.info-card li{font-size:12.5px;line-height:1.75;color:var(--text)}
+.info-card ul{padding-left:18px}
+.info-card .step-no{font-family:ui-monospace,monospace;font-size:11px;color:var(--violet);font-weight:700;margin-right:6px}
+.note{padding:9px 18px;font-size:11.5px;color:var(--faint);line-height:1.6;border-top:1px solid var(--line)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--cyan);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media (max-width:720px){
+  .wrap{padding:20px 14px 72px}
+  .drawer{padding:20px 18px 48px;width:100vw}
+  .drawer h2{font-size:26px}
+  .ev{padding:13px 14px}
+  .ctrl-label{min-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand"><span class="dot"></span>历史 · 中国近代史</span>
+    <div class="top-links">
+      <a class="backBtn" href="index.html">← 历史栏目</a>
+      <a class="backBtn" href="dynasties.html">古代史总览</a>
+      <a class="backBtn" href="../">← 返回总导航</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">Modern China · 1840—1949</div>
+    <h1>中国近代史</h1>
+    <p class="lead">从鸦片战争的炮火到开国大典的礼炮，一百零九年里，侵略与抗争、沉沦与觉醒交织。按时间线系统梳理重大事件与战争，逐条对应背景、经过、结果、影响与中考考点，铭记历史，理解来路。</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="stage-band" id="stageBand"></div>
+
+  <div class="section-title">检索与切片</div>
+  <div class="panel ctrl-panel">
+    <div class="ctrl-row">
+      <span class="ctrl-label">历史阶段</span>
+      <div id="stageCtrls" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+    <div class="ctrl-row">
+      <span class="ctrl-label">知识分类</span>
+      <div id="catCtrls" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+    <div class="ctrl-row search-row">
+      <span class="ctrl-label">实时搜索</span>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="search" type="search" placeholder="搜索事件、条约、人物、口号、地点…（按 / 聚焦，Esc 清空）" autocomplete="off">
+      </div>
+      <button class="chip" id="resetBtn">清除全部筛选</button>
+    </div>
+  </div>
+
+  <div class="panel slice-panel">
+    <div class="slice-head">
+      <span class="slice-title">年份切片器</span>
+      <span class="slice-info" id="sliceInfo">拖动滑块或点快捷年份，定位当年事件</span>
+    </div>
+    <div class="scale-strip" id="scaleStrip"></div>
+    <div class="slice-bar" style="margin-top:12px">
+      <input type="range" id="sliceRange" min="1839" max="1949" value="1839" aria-label="年份切片">
+      <input type="number" id="sliceNum" class="slice-num" min="1839" max="1949" placeholder="年份">
+      <button class="chip" id="clearSlice">清除切片</button>
+    </div>
+    <div class="quick-years" id="quickYears"></div>
+  </div>
+
+  <div class="section-title">事件时间轴 <span style="font-size:11px;font-weight:400;letter-spacing:0;text-transform:none">点击任意事件展开详情</span></div>
+  <div class="timeline" id="timeline"></div>
+
+  <div class="section-title">专题速查</div>
+  <div class="tables">
+    <div class="panel">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div><div style="font-size:15px;font-weight:700">一、近代不平等条约速查表</div><div style="font-size:11.5px;color:var(--muted)">中考高频：条约名称、年份、主要内容与社会性质影响</div></div>
+      </div>
+      <div class="tbl-wrap"><table id="treatyTable"></table></div>
+      <div class="note">注：中国香港岛（1842《南京条约》）与中国台湾全岛及所有附属各岛屿、澎湖列岛（1895《马关条约》）先后被割占，1945 年抗日战争胜利后中国台湾光复，1997 年中国香港回归。</div>
+    </div>
+
+    <div class="panel">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700">二、半殖民地半封建社会形成四步</div>
+      <div class="tbl-wrap"><table id="semiTable"></table></div>
+    </div>
+
+    <div class="panel">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700">三、近代化探索：从学技术到学制度再到学思想</div>
+      <div style="padding:18px 20px"><div class="card-grid" id="modernizeCards"></div></div>
+    </div>
+
+    <div class="panel">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700">四、抗日战争：两个战场与重要战役</div>
+      <div class="tbl-wrap"><table id="warTable"></table></div>
+      <div class="note">十四年抗战（1931—1945）与八年全民族抗战（1937—1945）口径并存：1931 九一八事变起为局部抗战，1937 七七事变起为全民族抗战。中国战场是世界反法西斯战争的东方主战场。</div>
+    </div>
+
+    <div class="panel">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700">五、口号、文献与历史名词速记</div>
+      <div style="padding:18px 20px"><div class="card-grid" id="sloganCards"></div></div>
+    </div>
+
+    <div class="panel">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700">六、易错辨析（中考高频坑点）</div>
+      <div style="padding:18px 20px"><div class="card-grid" id="pitfallCards"></div></div>
+    </div>
+  </div>
+
+  <footer>
+    <span>御剑飞星 · 历史学习与兴趣的自留地 · 内容以通行中学历史教材与史料为准</span>
+    <a href="index.html">返回历史栏目</a>
+  </footer>
+</div>
+
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+
+<script>
+const STAGES = [
+  {id:"late_qing", name:"晚清危局", range:"1840—1911", color:"#e11d48", soft:"rgba(225,29,72,.10)"},
+  {id:"roc_early", name:"民国初年与觉醒", range:"1912—1927", color:"#7c3aed", soft:"rgba(124,58,237,.10)"},
+  {id:"rev_war", name:"土地革命与抗战", range:"1927—1945", color:"#0891b2", soft:"rgba(8,145,178,.10)"},
+  {id:"liberation", name:"解放战争与建国", range:"1945—1949", color:"#059669", soft:"rgba(5,150,105,.10)"}
+];
+const CATS = ["侵略与条约","抗争与革命","近代化探索","思想文化","政局与建制"];
+
+/* 事件数据结构：id, year, end, title, stage, cat, summary, detail[段落], exam, people[], tags[], quote, quoteFrom */
+const EVENTS = [
+{
+  id:"humen", year:1839, title:"虎门销烟", stage:"late_qing", cat:"抗争与革命",
+  summary:"林则徐在广东虎门海滩当众销毁收缴的鸦片二百三十七万余斤，是中国人民禁烟斗争的伟大胜利，成为英国发动鸦片战争的借口。",
+  detail:[
+    "背景：19 世纪前期，英国为扭转对华贸易逆差，向中国大量走私鸦片，白银外流、军民体质与国家财政深受其害。黄爵滋等力主严禁，1838 年道光帝任命林则徐为钦差大臣赴粤查禁。",
+    "经过：1839 年 6 月 3 日至 25 日，林则徐将收缴鸦片在虎门海滩以海水浸化法当众销毁，共约 237 万余斤，并严令外商具结「永不夹带鸦片」。",
+    "结果与影响：显示中华民族反抗外来侵略的坚强意志；英国资产阶级借机发动鸦片战争。林则徐组织翻译《四洲志》，被称为近代「开眼看世界的第一人」。"
+  ],
+  exam:"★★★ 必背：1839 年林则徐虎门销烟；它是鸦片战争的<strong>直接借口（导火线）</strong>，不是根本原因（英国要打开中国市场、倾销商品掠夺原料）。",
+  people:["林则徐","道光帝"], tags:["禁烟","开眼看世界"],
+  quote:"「若鸦片一日未绝，本大臣一日不回，誓与此事相始终，断无中止之理。」", quoteFrom:"林则徐赴粤禁烟誓语"
+},
+{
+  id:"opium_war", year:1840, end:1842, title:"鸦片战争", stage:"late_qing", cat:"侵略与条约",
+  summary:"英国以虎门销烟为借口发动侵华战争，清政府战败求和，签订中国近代第一个不平等条约《南京条约》，中国开始沦为半殖民地半封建社会。",
+  detail:[
+    "根本原因：英国完成工业革命后急需扩大海外市场和原料产地，把侵略矛头指向闭关锁国的中国；直接原因（借口）：虎门销烟。",
+    "经过：1840 年英军封锁珠江口、攻陷浙江定海、北上直逼天津；1841 年强占中国香港岛，虎门炮台关天培壮烈殉国，广州三元里民众自发抗英；1842 年吴淞炮台陈化成殉国，英军舰抵南京下关江面。",
+    "结果：1842 年 8 月清政府被迫签订中英《南京条约》；1843 年《虎门条约》攫取领事裁判权、片面最惠国待遇与租地建屋特权；1844 年中美《望厦条约》、中法《黄埔条约》接踵而至。",
+    "影响：中国领土、关税、司法等主权遭破坏，自然经济逐步解体，开始沦为半殖民地半封建社会，是中国近代史的开端。"
+  ],
+  exam:"★★★ 必背：1840—1842 鸦片战争、<strong>中国近代史开端</strong>、关天培/陈化成/三元里抗英；《南京条约》内容逐条记忆。注意「半殖民地半封建」≠「完全沦为」。",
+  people:["林则徐","关天培","陈化成","道光帝"], tags:["《南京条约》","近代史开端","五口通商"]
+},
+{
+  id:"nanjing_treaty", year:1842, title:"《南京条约》签订", stage:"late_qing", cat:"侵略与条约",
+  summary:"中英《南京条约》是中国近代史上第一个丧权辱国的不平等条约，割中国香港岛、赔款、五口通商、协定关税，开启列强侵华的条约体系。",
+  detail:[
+    "主要内容：割<strong>中国香港岛</strong>给英国；赔款 2100 万银元；开放广州、厦门、福州、宁波、上海五处为通商口岸；英商进出口货物应纳税款必须经过双方协议（协定关税）。",
+    "后续附件：1843 年《虎门条约》使英国获得领事裁判权、片面最惠国待遇和在通商口岸租地建房的权利；美、法援例攫取同等特权。",
+    "危害：割地破坏领土主权，协定关税破坏关税自主权，领事裁判权破坏司法主权，五口通商便利商品倾销，中国开始卷入资本主义世界市场。"
+  ],
+  exam:"★★★ 高频易错：割的是<strong>中国香港岛</strong>（不是整个中国香港地区）；赔款单位是<strong>银元</strong>（不是两）；「协定关税」最能体现英国发动战争的经济目的。",
+  people:["耆英","伊里布"], tags:["第一个不平等条约","割中国香港岛","协定关税"],
+  quote:"「……(一) 割让香港岛；(二) 赔款二千一百万银元；(三) 开放广州、厦门、福州、宁波、上海五口通商……」", quoteFrom:"中英《南京条约》1842"
+},
+{
+  id:"taiping", year:1851, end:1864, title:"太平天国运动", stage:"late_qing", cat:"抗争与革命",
+  summary:"洪秀全领导的中国历史上规模最宏大的一次农民战争，定都天京、转战十余省，沉重打击清朝统治和外国侵略势力，最终在中外反动势力联合绞杀下失败。",
+  detail:[
+    "兴起：1851 年洪秀全在广西桂平金田村起义，建号太平天国；永安建制分封诸王，初步建立政权组织；1853 年攻占南京，改名天京，正式定都。",
+    "全盛与转折：颁《天朝田亩制度》主张「有田同耕，有饭同食」，反映农民土地要求但具空想性；北伐西征后军事上进入全盛；1856 年天京事变（杨秀清、韦昌辉内讧，石达开出走）由盛转衰。",
+    "后期与失败：洪仁玕《资政新篇》提出向西方学习、发展资本主义，但未实行；曾国藩湘军、李鸿章淮军与外国侵略者联合镇压，1864 年天京陷落。",
+    "性质与意义：农民阶级领导的反封建反侵略斗争，沉重打击清朝统治；由于农民阶级局限性与中外反动势力联合绞杀而失败，证明农民阶级不能领导中国革命取得胜利。"
+  ],
+  exam:"★★★ 必背：1851 金田起义、1853 定都天京、1856 天京事变（由盛转衰）、《天朝田亩制度》与《资政新篇》区别；失败原因是<strong>农民阶级局限性 + 中外反动势力联合绞杀</strong>。",
+  people:["洪秀全","杨秀清","石达开","洪仁玕","曾国藩","李鸿章"], tags:["金田起义","天京事变","《天朝田亩制度》","《资政新篇》"],
+  quote:"「凡天下田，天下人同耕……有田同耕，有饭同食，有衣同穿，有钱同使。」", quoteFrom:"《天朝田亩制度》"
+},
+{
+  id:"second_opium", year:1856, end:1860, title:"第二次鸦片战争", stage:"late_qing", cat:"侵略与条约",
+  summary:"英法联军借口「亚罗号事件」「马神甫事件」发动侵华战争，攻入北京火烧圆明园，签订《天津条约》《北京条约》，沙俄趁机割占中国大片领土，半殖民地化程度进一步加深。",
+  detail:[
+    "根本原因：列强不满足既得利益，企图进一步打开中国市场、扩大侵略权益；英法以「亚罗号事件」「马神甫事件」为借口，美俄充当帮凶。",
+    "经过：1856 年英军攻广州，1857 年英法联军陷广州，1858 年攻陷大沽炮台逼近天津，逼签《天津条约》；1860 年英法联军再攻大沽、天津，攻入北京，劫掠并焚毁皇家园林圆明园，咸丰帝逃往热河。",
+    "条约与领土：1858《天津条约》外国公使进驻北京、增开汉口南京等十处通商口岸、外国商船和军舰可在长江各口岸自由航行；1860《北京条约》承认《天津条约》有效、增开天津为商埠、割九龙司地方一区给英国、赔款大增；沙俄通过《瑷珲条约》《北京条约》《勘分西北界约记》等割占中国东北和西北领土 150 多万平方公里。",
+    "影响：侵略势力由东南沿海深入长江和北方内陆，中国半殖民地化程度进一步加深；清廷开始设立总理各国事务衙门，并兴起洋务运动。"
+  ],
+  exam:"★★★ 必背：火烧圆明园（1860，英法联军）、<strong>沙俄是割占中国领土最多的国家（150 多万平方公里）</strong>；《天津条约》「公使进京、长江航行」与《北京条约》「割九龙司、增开天津」要分清。",
+  people:["咸丰帝","奕䜣","僧格林沁"], tags:["火烧圆明园","《天津条约》","《北京条约》","沙俄割地"]
+},
+{
+  id:"yangwu", year:1861, end:1895, title:"洋务运动", stage:"late_qing", cat:"近代化探索",
+  summary:"奕䜣、曾国藩、李鸿章、左宗棠、张之洞等洋务派以「自强」「求富」为口号，引进西方机器与技术创办近代军工、民用企业与新式军队，是中国近代化的开端，1895 年甲午战败宣告破产。",
+  detail:[
+    "背景：第二次鸦片战争与太平天国运动后，清朝内忧外患，统治集团中一部分人主张学习西方先进技术以「自强」「求富」，维护封建统治。",
+    "前期「自强」办军事工业：安庆内军械所（曾国藩，最早的近代兵工厂）、江南制造总局（李鸿章，规模最大）、福州船政局（左宗棠）；同时创办新式学堂（京师同文馆）、派遣留美幼童、筹建南洋/北洋/福建三支水师，1888 年北洋舰队正式成军。",
+    "后期「求富」办民用企业：轮船招商局（李鸿章）、开平煤矿、汉阳铁厂与湖北织布局（张之洞），以官督商办为主，客观上刺激民族资本主义产生。",
+    "评价：只学习西方技术、不变革封建政治制度，甲午中日战争中北洋舰队全军覆没，洋务运动破产；但引进机器生产、培养技术人才，是中国近代化的第一步。"
+  ],
+  exam:"★★★ 必背：口号「自强」「求富」、代表企业、<strong>「中学为体，西学为用」</strong>、性质是「地主阶级的自救运动」、破产标志是 1895 甲午战败；只学技术不改制度是根本局限。",
+  people:["奕䜣","曾国藩","李鸿章","左宗棠","张之洞"], tags:["自强求富","近代化开端","北洋舰队"],
+  quote:"「师夷长技以自强」「中学为体，西学为用」", quoteFrom:"洋务派主张"
+},
+{
+  id:"xinjiang", year:1878, title:"左宗棠收复新疆", stage:"late_qing", cat:"抗争与革命",
+  summary:"1875 年左宗棠奉命抬棺出征收复新疆，1878 年收复除伊犁外的新疆大部，1881 年曾纪泽谈判收回伊犁，1884 年清政府在新疆建省，巩固西北边防。",
+  detail:[
+    "背景：19 世纪 60 年代，中亚浩罕国阿古柏入侵新疆，沙俄趁机侵占伊犁，新疆面临被肢解危机；清廷内部爆发「海防与塞防之争」，左宗棠力主收复新疆。",
+    "经过：1875 年左宗棠任钦差大臣督办新疆军务，采取「缓进急战」「先北后南」方略，1878 年收复除伊犁外的新疆全境；1880 年曾纪泽赴俄谈判，1881 年签订《伊犁条约》收回伊犁（仍割让部分领土、赔款）。",
+    "影响：1884 年清政府在新疆建立行省，刘锦棠任首任巡抚，设省置县、兴修水利、发展屯垦，加强了对西北边疆的管辖。"
+  ],
+  exam:"★★ 高频：左宗棠<strong>收复新疆（除伊犁外）</strong>、曾纪泽收回伊犁、<strong>1884 年新疆建省</strong>；区分「收复新疆」与「1885 年台湾建省」。",
+  people:["左宗棠","曾纪泽","刘锦棠"], tags:["塞防","新疆建省","抬棺出征"]
+},
+{
+  id:"zhongfa", year:1883, end:1885, title:"中法战争", stage:"late_qing", cat:"侵略与条约",
+  summary:"法国侵略越南并进犯中国西南与台湾，冯子材取得镇南关大捷，但清政府仍与法国签订《中法新约》，出现「中国不败而败，法国不胜而胜」的结局；1885 年台湾正式建省。",
+  detail:[
+    "背景：法国企图侵占越南进而打开中国西南门户，刘永福率黑旗军援越抗法；1883 年法军进攻驻越清军，战争爆发。",
+    "经过：1884 年法军偷袭福建马尾军港、福建水师几乎全军覆没，随后进犯台湾基隆、澎湖；1885 年法军攻入广西门户镇南关，老将冯子材率军誓死扼守，取得<strong>镇南关大捷</strong>，法军败退，法国内阁倒台。",
+    "结果与影响：清政府却急于求和，1885 年签订《中法新约》，承认法国对越南的「保护权」，开放西南通商、允许法国在广西云南修路开矿，中国西南门户被打开，史称「中国不败而败」；战后清廷意识到台湾战略地位，1885 年决定台湾建省，刘铭传任首任巡抚。"
+  ],
+  exam:"★★ 易错：镇南关大捷主将是<strong>冯子材</strong>（不是左宗棠、邓世昌）；台湾建省在<strong>1885 年</strong>（新疆建省 1884 年），刘铭传为首任巡抚。",
+  people:["冯子材","刘永福","刘铭传","李鸿章"], tags:["镇南关大捷","《中法新约》","台湾建省"]
+},
+{
+  id:"jiawu_war", year:1894, end:1895, title:"甲午中日战争", stage:"late_qing", cat:"侵略与条约",
+  summary:"日本蓄谋发动侵华战争，清军在平壤、黄海、辽东、威海卫相继失利，北洋舰队全军覆没，致远舰管带邓世昌壮烈殉国，1895 年被迫签订《马关条约》。",
+  detail:[
+    "背景：日本明治维新后国力增强，制定以侵略中国为核心的「大陆政策」，借朝鲜东学党起义蓄意挑起战争。",
+    "主要战役：1894 年 7 月丰岛海战不宣而战；9 月平壤战役左宝贵殉国、叶志超弃城逃跑；9 月<strong>黄海海战</strong>致远舰管带邓世昌率舰冲向敌舰「吉野」壮烈殉国，双方损失相当但北洋舰队丧失制海权；11 月日军攻陷旅顺制造惨绝人寰的<strong>旅顺大屠杀</strong>；1895 年初<strong>威海卫战役</strong>丁汝昌拒降自尽，北洋舰队全军覆没。",
+    "影响：洋务运动破产，清朝国际地位一落千丈，列强掀起瓜分中国狂潮。"
+  ],
+  exam:"★★★ 必背：邓世昌（黄海海战）、左宝贵（平壤）、丁汝昌（威海卫）、<strong>北洋舰队全军覆没标志洋务运动破产</strong>；旅顺大屠杀与南京大屠杀分属甲午战争与抗日战争，勿混。",
+  people:["邓世昌","左宝贵","丁汝昌","李鸿章","伊藤博文"], tags:["黄海海战","邓世昌","北洋舰队覆没","旅顺大屠杀"],
+  quote:"「吾辈从军卫国，早置生死于度外，今日之事，有死而已！」", quoteFrom:"致远舰管带邓世昌"
+},
+{
+  id:"maguan_treaty", year:1895, title:"《马关条约》签订", stage:"late_qing", cat:"侵略与条约",
+  summary:"甲午战败后李鸿章与日本签订《马关条约》，割中国台湾等大片领土、赔款二亿两白银、允许日本在华设厂，大大加深了中国半殖民地化程度。",
+  detail:[
+    "主要内容：清政府承认朝鲜「独立自主」（实则结束宗藩关系）；割<strong>辽东半岛、中国台湾全岛及所有附属各岛屿、澎湖列岛</strong>给日本（后因俄德法「三国干涉还辽」，清以 3000 万两白银赎回辽东半岛）；赔款白银 2 亿两；开放沙市、重庆、苏州、杭州为商埠；允许日本在通商口岸开设工厂。",
+    "危害：割地面积远超此前，刺激列强瓜分中国（强租租借地、划分势力范围）；赔款相当于清政府数年财政收入，被迫大举借外债；<strong>允许设厂</strong>标志着列强侵华由商品输出为主转为资本输出为主，严重阻碍中国民族工业发展；长江上游重庆开埠使侵略深入内地。",
+    "后续：1899 年美国提出「门户开放」照会，要求各国在华机会均等、利益均沾，形成列强共同支配中国的局面。"
+  ],
+  exam:"★★★ 最高频：「割中国台湾、赔二亿、开沙重苏杭、允许设厂」；<strong>允许开设工厂</strong>最能体现资本输出，是《马关条约》与《南京条约》的本质区别；中国台湾 1945 年光复。",
+  people:["李鸿章","伊藤博文"], tags:["割中国台湾","赔款二亿两","资本输出","瓜分狂潮"],
+  quote:"「……割让辽东半岛、台湾全岛及所有附属各岛屿、澎湖列岛……允许日本臣民在中国通商口岸城邑任便从事各项工艺制造……」", quoteFrom:"中日《马关条约》1895"
+},
+{
+  id:"gongche", year:1895, title:"公车上书", stage:"late_qing", cat:"近代化探索",
+  summary:"《马关条约》签订消息传到北京，康有为、梁启超联合在京会试举人联名上书光绪帝，反对议和、请求变法，揭开维新变法运动的序幕。",
+  detail:[
+    "背景：1895 年甲午战败、签订《马关条约》，举国震动；在京参加会试的各省举人群情激愤。",
+    "经过：康有为、梁启超起草上皇帝书，提出「拒和、迁都、变法」等主张，联合 1300 余名举人签名上书都察院（汉代以公家车马接送应举之人，故称「公车上书」），上书虽未直达光绪帝，却在北京广为传抄。",
+    "影响：标志维新思潮发展为爱国救亡的政治运动，拉开戊戌变法序幕；康、梁随后创办《万国公报》（后改《中外纪闻》）、组织强学会，推动变法舆论。"
+  ],
+  exam:"★★ 必背：1895 公车上书<strong>揭开维新变法序幕</strong>（不是变法开始）；核心人物康有为、梁启超；与「戊戌变法（1898）」因果相连。",
+  people:["康有为","梁启超","光绪帝"], tags:["维新变法序幕","拒和迁都变法"]
+},
+{
+  id:"wuxu", year:1898, title:"戊戌变法（百日维新）", stage:"late_qing", cat:"近代化探索",
+  summary:"光绪帝颁布《定国是诏》推行资产阶级改良，历时 103 天即被慈禧发动政变镇压，谭嗣同等戊戌六君子遇害，但在思想文化界起了启蒙作用。",
+  detail:[
+    "背景：民族危机空前加深，康有为、梁启超、严复等宣传变法图强，严复译《天演论》以「物竞天择，适者生存」警醒国人；光绪帝决定变法。",
+    "内容（1898.6.11—9.21）：政治上裁撤冗官冗员、允许官民上书言事；经济上鼓励私人兴办工矿企业、发展农工商业、改革财政；文化教育上废八股、改试策论、开办<strong>京师大学堂</strong>（北京大学前身）、创办报刊；军事上裁汰绿营、训练新式军队。",
+    "失败：以慈禧太后为首的顽固派发动政变，囚禁光绪帝于瀛台，捕杀谭嗣同、康广仁、林旭、杨深秀、杨锐、刘光第「戊戌六君子」，康有为、梁启超逃亡海外，变法仅存 103 天，故称「百日维新」。",
+    "意义与启示：是一次资产阶级性质的改良运动，也是一次思想解放潮流，起了思想启蒙作用；在半殖民地半封建的中国，改良道路行不通。"
+  ],
+  exam:"★★★ 必背：103 天、光绪帝与慈禧、戊戌六君子（谭嗣同「我自横刀向天笑」）、京师大学堂；性质是<strong>资产阶级改良运动</strong>，与辛亥革命（革命手段、推翻帝制）对照。",
+  people:["光绪帝","慈禧太后","康有为","梁启超","谭嗣同","严复"], tags:["百日维新","戊戌六君子","京师大学堂","思想启蒙"],
+  quote:"「各国变法，无不从流血而成，今中国未闻有因变法而流血者，此国之所以不昌也。有之，请自嗣同始。」", quoteFrom:"谭嗣同"
+},
+{
+  id:"boxer", year:1900, end:1901, title:"义和团运动与八国联军侵华", stage:"late_qing", cat:"侵略与条约",
+  summary:"义和团以「扶清灭洋」口号兴起，八国联军攻陷北京，1901 年签订《辛丑条约》，中国完全沦为半殖民地半封建社会。",
+  detail:[
+    "义和团：19 世纪末由山东、直隶民间秘密结社发展而来，口号<strong>「扶清灭洋」</strong>，反对外国侵略但带有盲目排外与对清政府认识不清的局限；慈禧一度利用义和团围攻东交民巷使馆区。",
+    "八国联军：1900 年英、美、俄、日、法、德、意、奥八国组成联军侵华，廊坊阻击战、天津保卫战中清军将领聂士成殉国；8 月攻陷北京，慈禧携光绪帝西逃西安，沿途下令「剿匪」。",
+    "《辛丑条约》（1901）：赔款白银 4.5 亿两，分 39 年还清，本息合计约 9.8 亿两；划定北京东交民巷为使馆界，允许各国驻兵保护、不准中国人居住；拆毁大沽炮台及北京至山海关沿线炮台，允许列强各国派兵驻扎北京到山海关铁路沿线要地；<strong>严禁中国人民成立或加入任何反帝组织</strong>；改总理各国事务衙门为外务部，班列六部之前。",
+    "影响：清政府完全沦为帝国主义统治中国的工具，「洋人的朝廷」，中国<strong>完全沦为</strong>半殖民地半封建社会。"
+  ],
+  exam:"★★★ 必背：口号「扶清灭洋」的进步性与局限性；《辛丑条约》<strong>「严禁反帝」</strong>最能说明清政府成为「洋人的朝廷」；赔款 4.5 亿两（本息 9.8 亿两），是赔款数额最大的不平等条约。",
+  people:["慈禧太后","光绪帝","聂士成","李鸿章"], tags:["扶清灭洋","八国联军","《辛丑条约》","洋人的朝廷"],
+  quote:"「永远禁止中国人民成立或加入任何‘与诸国仇敌’之组织，违者处死。」", quoteFrom:"《辛丑条约》1901"
+},
+{
+  id:"tongmenghui", year:1905, title:"中国同盟会成立", stage:"late_qing", cat:"政局与建制",
+  summary:"孙中山联合兴中会、华兴会、光复会在日本东京成立中国同盟会，提出「驱除鞑虏，恢复中华，创立民国，平均地权」纲领，阐发为三民主义，是第一个全国规模的资产阶级革命政党。",
+  detail:[
+    "背景：甲午战败后资产阶级革命思想传播，章炳麟《驳康有为论革命书》、邹容《革命军》、陈天华《猛回头》《警世钟》鼓吹反清革命；兴中会（1894，檀香山，第一个资产阶级革命团体）等相继建立。",
+    "成立：1905 年 8 月，孙中山在日本东京联合各革命团体成立中国同盟会，选举孙中山为总理，创办机关刊物《民报》。",
+    "纲领：十六字纲领「驱除鞑虏，恢复中华，创立民国，平均地权」，孙中山在《民报》发刊词中阐发为<strong>民族、民权、民生</strong>三大主义，合称「三民主义」，成为辛亥革命的指导思想。",
+    "意义：第一个全国规模的、统一的资产阶级革命政党，使全国资产阶级革命派有了统一领导与明确目标，大大推动革命运动发展。"
+  ],
+  exam:"★★★ 必背：1905 东京、孙中山、<strong>第一个全国规模的资产阶级革命政党</strong>（注意区分 1894 兴中会是第一个革命团体）；三民主义对应十六字纲领，民权主义（创立民国）是核心。",
+  people:["孙中山","黄兴","宋教仁"], tags:["三民主义","《民报》","第一个革命政党"]
+},
+{
+  id:"xinhai", year:1911, end:1912, title:"辛亥革命与中华民国成立", stage:"late_qing", cat:"抗争与革命",
+  summary:"1911 年武昌起义引爆各省独立，1912 年中华民国成立、清帝退位，推翻了中国两千多年的君主专制制度，使民主共和观念深入人心，但革命果实被袁世凯窃取。",
+  detail:[
+    "爆发：1911 年 10 月 10 日，湖北新军中的革命党人发动<strong>武昌起义</strong>，一夜占领武昌城，成立湖北军政府；此后一个多月内全国十几个省宣布脱离清政府独立，清王朝统治迅速瓦解。",
+    "建国：1912 年 1 月 1 日，孙中山在南京宣誓就任临时大总统，宣告<strong>中华民国临时政府</strong>成立，改用公历、以民国纪年，随后颁布剪辫、易服、废缠足等移风易俗法令。",
+    "法制与结束：1912 年 2 月 12 日，宣统帝溥仪下诏退位，<strong>两千多年君主专制制度终结</strong>；3 月孙中山颁布《中华民国临时约法》，规定主权属于国民全体、国民一律平等、确立行政立法司法三权分立与责任内阁制，是中国历史上第一部具有资产阶级共和国宪法性质的重要文件。",
+    "果实被窃：袁世凯以武力与政治要挟迫使孙中山让位，1912 年 3 月就任临时大总统，随后迁都北京，革命果实被窃取。",
+    "历史意义：推翻清王朝、结束君主专制、开创完全意义上的近代民族民主革命、传播民主共和理念、推动思想解放与社会风俗变革；但未改变中国半殖民地半封建社会性质，未完成反帝反封建任务。"
+  ],
+  exam:"★★★ 最高频：1911.10.10 武昌起义、1912.1.1 中华民国成立、1912.2.12 清帝退位、《临时约法》性质、辛亥革命<strong>「推翻的是君主专制制度，不是封建制度」</strong>、革命果实被袁世凯窃取；民国元年 = 1912 年，民国纪年 = 公元 - 1911。",
+  people:["孙中山","袁世凯","黄兴","黎元洪","溥仪"], tags:["武昌起义","《临时约法》","清帝退位","民主共和"],
+  quote:"「中华民国之主权，属于国民全体……中华民国国民一律平等。」", quoteFrom:"《中华民国临时约法》1912"
+},
+{
+  id:"yuan_shikai", year:1913, end:1917, title:"二次革命、护国运动与护法运动", stage:"roc_early", cat:"政局与建制",
+  summary:"袁世凯独裁复辟帝制、军阀割据混战，孙中山先后发动二次革命、护国运动与护法运动，维护共和制度但屡遭挫折，反映旧民主主义革命陷入困境。",
+  detail:[
+    "二次革命（1913）：袁世凯派人刺杀宋教仁、善后大借款镇压异己，孙中山发动讨袁「二次革命」，因力量分散、很快失败，孙中山流亡日本。",
+    "护国战争（1915—1916）：袁世凯复辟帝制、改 1916 年为「洪宪元年」，蔡锷在云南发动护国战争，各省响应，袁世凯被迫于 1916 年 3 月取消帝制，称帝仅 83 天，6 月病逝；此后北洋军阀分裂为直系、皖系、奉系，陷入割据混战。",
+    "护法运动（1917—1918）：张勋复辟帝制 12 天失败后，段祺瑞拒绝恢复《临时约法》和国会，孙中山在广州成立护法军政府、任大元帅，因西南军阀掣肘而失败。",
+    "启示：资产阶级革命派旧式斗争已无力挽救共和，中国革命呼唤新的领导阶级与道路。"
+  ],
+  exam:"★★ 时序与易错：宋教仁遇刺→二次革命（1913）；袁世凯复辟→护国战争（1915，蔡锷）；张勋复辟（1917，12 天）；护法运动（1917）；袁世凯称帝仅 83 天。",
+  people:["孙中山","袁世凯","蔡锷","宋教仁","段祺瑞","张勋"], tags:["二次革命","护国战争","军阀割据","护法运动"]
+},
+{
+  id:"new_culture", year:1915, title:"新文化运动", stage:"roc_early", cat:"思想文化",
+  summary:"陈独秀创办《青年杂志》（后改《新青年》），与李大钊、胡适、鲁迅等高举「民主」「科学」旗帜，猛烈抨击封建旧礼教与旧文学，是空前的思想解放运动，后期传播马克思主义。",
+  detail:[
+    "兴起：1915 年陈独秀在上海创办《青年杂志》，第二年改名《新青年》，标志新文化运动开始；1917 年蔡元培任北京大学校长，实行「兼容并包」，北大与《新青年》成为运动主要阵地。",
+    "主要内容：提倡<strong>民主（德先生）</strong>与<strong>科学（赛先生）</strong>，反对专制与迷信；提倡新道德、反对旧道德（「打倒孔家店」，鲁迅《狂人日记》揭露封建礼教「吃人」）；提倡新文学、反对旧文学（胡适《文学改良刍议》、陈独秀《文学革命论》，倡导白话文）。",
+    "转折与影响：1917 年俄国十月革命后，李大钊发表《庶民的胜利》《布尔什维主义的胜利》《我的马克思主义观》，率先举起马克思主义旗帜；运动动摇了封建道德礼教的统治地位，为随后五四运动与马克思主义传播创造了条件；但对东西文化存在绝对肯定或绝对否定的偏向。"
+  ],
+  exam:"★★★ 必背：1915 《青年杂志》/《新青年》、陈独秀/李大钊/胡适/鲁迅、口号「民主与科学」、性质「空前的思想解放运动」；新文化运动是<strong>思想文化领域</strong>的革新，为五四运动作了思想准备。",
+  people:["陈独秀","李大钊","胡适","鲁迅","蔡元培"], tags:["德先生赛先生","《新青年》","白话文","思想解放"],
+  quote:"「拥护那德莫克拉西（Democracy）先生和那赛因斯（Science）先生。」", quoteFrom:"陈独秀《〈新青年〉罪案之答辩书》"
+},
+{
+  id:"may_fourth", year:1919, title:"五四运动", stage:"roc_early", cat:"抗争与革命",
+  summary:"巴黎和会中国外交失败引发五四运动，学生游行发展为工人罢工、商人罢市，工人阶级登上政治舞台，是中国新民主主义革命的开端。",
+  detail:[
+    "导火线：一战结束后的巴黎和会上，列强无视中国战胜国地位，决定把德国在山东的全部权益转让给日本，北洋政府甚至准备在《凡尔赛和约》上签字。",
+    "经过：1919 年 5 月 4 日北京 3000 余名高校学生集会游行，高呼<strong>「外争主权，内除国贼」</strong>「废除二十一条」「还我青岛」「拒签和约」，要求惩办曹汝霖、章宗祥、陆宗舆；6 月 5 日起运动中心转移到上海，工人罢工、商人罢市、学生罢课，工人阶级以独立姿态登上政治舞台。",
+    "结果：北洋政府被迫释放被捕学生、罢免三贼职务，中国代表最终拒绝在《凡尔赛和约》上签字，运动取得初步胜利。",
+    "意义：一场彻底反帝反封建的伟大爱国革命运动、思想启蒙运动与新文化运动，<strong>是中国新民主主义革命的开端</strong>（工人阶级开始领导、马克思主义广泛传播）。"
+  ],
+  exam:"★★★ 最高频：1919.5.4、口号「外争主权，内除国贼」（最能体现反帝反封建性质）、6 月 5 日后<strong>工人阶级登上政治舞台</strong>、拒签和约、<strong>新民主主义革命开端</strong>；区分旧民主主义（资产阶级领导）与新民主主义（无产阶级领导）。",
+  people:["陈独秀","李大钊","蔡元培","顾维钧"], tags:["外争主权内除国贼","拒签和约","新民主主义革命开端"],
+  quote:"「外争主权，内除国贼！」「中国的土地可以征服而不可以断送！中国的人民可以杀戮而不可以低头！」", quoteFrom:"五四运动口号与《北京学界全体宣言》"
+},
+{
+  id:"ccp_found", year:1921, title:"中国共产党成立", stage:"roc_early", cat:"政局与建制",
+  summary:"中共一大在上海召开、后转移至嘉兴南湖游船闭幕，中国共产党诞生，是开天辟地的大事变，中国革命的面貌从此焕然一新。",
+  detail:[
+    "条件：五四后马克思主义广泛传播并与工人运动相结合；各地先后建立共产党早期组织（1920 年陈独秀在上海建立第一个早期组织，李大钊在北京等）。",
+    "中共一大（1921.7.23）：在上海法租界望志路 106 号开幕，最后一天因遭法租界巡捕搜查转移到浙江嘉兴南湖游船继续；13 名代表代表全国 50 多名党员，确定党的名称为「中国共产党」，奋斗目标是推翻资产阶级政权、建立无产阶级专政、实现共产主义，中心任务是组织工人阶级、领导工人运动，选举陈独秀为中央局书记。",
+    "中共二大（1922）：第一次提出彻底的反帝反封建的民主革命纲领（最低纲领：打倒军阀、推翻国际帝国主义压迫、统一中国为真正的民主共和国）；中共三大（1923）：决定共产党员以个人身份加入国民党，实现国共合作。",
+    "意义：是开天辟地的大事变，有了新的领导阶级、新的指导思想、新的奋斗目标，中国革命的面貌焕然一新。红船精神：开天辟地、敢为人先，坚定理想、百折不挠，立党为公、忠诚为民。"
+  ],
+  exam:"★★★ 必背：1921.7.23 中共一大、上海→嘉兴南湖、13 位代表、二大<strong>第一次提出反帝反封建民主革命纲领</strong>；「开天辟地的大事变」「焕然一新」是标准表述。",
+  people:["陈独秀","李大钊","毛泽东","董必武","何叔衡","王尽美"], tags:["中共一大","红船精神","开天辟地"]
+},
+{
+  id:"first_kmt", year:1924, end:1927, title:"第一次国共合作与北伐战争", stage:"roc_early", cat:"政局与建制",
+  summary:"1924 年国民党一大确立联俄、联共、扶助农工三大政策，第一次国共合作形成并创办黄埔军校；1926 年北伐基本推翻北洋军阀统治，1927 年合作破裂。",
+  detail:[
+    "合作形成：1924 年 1 月中国国民党第一次全国代表大会在广州召开，孙中山重新解释三民主义为<strong>新三民主义</strong>，确定「联俄、联共、扶助农工」三大政策，标志第一次国共合作正式形成。",
+    "黄埔军校：1924 年 5 月创办于广州黄埔，孙中山任总理、蒋介石任校长、周恩来任政治部主任，培养大批军事政治人才。",
+    "北伐：1926 年 7 月国民革命军誓师北伐，主要讨伐吴佩孚、孙传芳、张作霖三派军阀；<strong>叶挺独立团</strong>在汀泗桥、贺胜桥血战获胜，为第四军赢得「铁军」称号；不到一年从珠江流域打到长江流域，1927 年初国民政府由广州迁至武汉。",
+    "破裂：1927 年 4 月 12 日蒋介石在上海发动「四一二」反革命政变，7 月 15 日汪精卫在武汉「分共」，第一次国共合作全面破裂，大革命失败。"
+  ],
+  exam:"★★★ 必背：1924 国民党一大 = 第一次国共合作形成标志；三大政策；黄埔军校；叶挺「铁军」；北伐基本推翻<strong>北洋军阀</strong>统治（不是推翻帝国主义）；四一二政变后大革命失败。",
+  people:["孙中山","蒋介石","周恩来","叶挺","汪精卫","毛泽东"], tags:["新三民主义","黄埔军校","叶挺铁军","四一二政变"]
+},
+{
+  id:"nanchang", year:1927, title:"南昌起义", stage:"roc_early", cat:"抗争与革命",
+  summary:"1927 年 8 月 1 日周恩来、贺龙、叶挺、朱德、刘伯承等领导南昌起义，打响武装反抗国民党反动派的第一枪，是创建人民军队的开始。",
+  detail:[
+    "背景：大革命失败后，国民党反动派大肆屠杀共产党人和革命群众，中国共产党决定以武装斗争反抗。",
+    "经过：1927 年 8 月 1 日凌晨，周恩来、贺龙、叶挺、朱德、刘伯承等率两万余人发动起义，经数小时激战占领南昌城；随后按计划撤出南昌，南下广东，途中遭敌围攻，余部由朱德、陈毅率领转战湘南，后上井冈山与毛泽东会师。",
+    "意义：<strong>打响武装反抗国民党反动派的第一枪</strong>，标志中国共产党独立领导武装斗争、创建人民军队的开始；8 月 1 日后来被定为中国人民解放军建军节。"
+  ],
+  exam:"★★★ 必背：1927.8.1、周恩来等、<strong>「第一枪」「建军节」</strong>；注意与「秋收起义」（毛泽东，打出「工农革命军」旗帜）、「武昌起义」（1911，辛亥革命）区分。",
+  people:["周恩来","贺龙","叶挺","朱德","刘伯承"], tags:["建军节","武装反抗第一枪"]
+},
+{
+  id:"jinggangshan", year:1927, end:1928, title:"秋收起义与井冈山根据地", stage:"roc_early", cat:"抗争与革命",
+  summary:"毛泽东领导秋收起义，经文家市决策、三湾改编后率部上井冈山，建立第一个农村革命根据地；1928 年朱毛会师，开辟「农村包围城市、武装夺取政权」道路。",
+  detail:[
+    "秋收起义：1927 年 9 月毛泽东在湘赣边界领导起义，首次打出「工农革命军」旗帜，攻打长沙受挫。",
+    "转折：文家市决策放弃攻打中心城市、改向敌人力量薄弱的山区进军；<strong>三湾改编</strong>确立「支部建在连上」，从组织上确立了党对军队的绝对领导。",
+    "根据地与会师：1927 年 10 月建立<strong>井冈山革命根据地</strong>——中国第一个农村革命根据地；1928 年 4 月朱德、陈毅率南昌起义余部与湘南起义农军到井冈山与毛泽东会师，合编为中国工农红军第四军（朱德任军长、毛泽东任党代表）。",
+    "意义：把马克思主义基本原理与中国实际结合，开辟了「农村包围城市、武装夺取政权」的正确革命道路。"
+  ],
+  exam:"★★★ 必背：三湾改编「支部建在连上」、第一个农村革命根据地井冈山、1928 井冈山会师、<strong>农村包围城市道路</strong>；这是「马克思主义中国化」的早期典范。",
+  people:["毛泽东","朱德","陈毅"], tags:["三湾改编","井冈山会师","农村包围城市"]
+},
+{
+  id:"sept18", year:1931, title:"九一八事变", stage:"rev_war", cat:"侵略与条约",
+  summary:"日本关东军制造柳条湖事件并侵占中国东北，国民政府实行不抵抗政策致东北三省沦陷，1932 年扶植伪满洲国；中国人民局部抗战开始，十四年抗战由此起点。",
+  detail:[
+    "经过：1931 年 9 月 18 日夜，日本关东军炸毁沈阳北郊柳条湖附近南满铁路一段路轨，反诬中国军队所为，随即炮轰东北军北大营、攻占沈阳；因蒋介石「攘外必先安内」的不抵抗政策，四个多月内辽宁、吉林、黑龙江三省全部沦陷。",
+    "伪满洲国：1932 年日本扶植清朝末代皇帝溥仪在长春建立傀儡政权「满洲国」，东北沦为日本殖民地，实行经济掠夺与奴化教育。",
+    "中国反抗：东北抗日联军（杨靖宇、赵一曼等）在白山黑水间坚持艰苦抗战；1932 年十九路军淞沪抗战、1933 年长城抗战（二十九军喜峰口）等局部抵抗不断。",
+    "意义：<strong>中国人民局部抗战的开始，中国十四年抗战（1931—1945）的起点</strong>，也揭开世界反法西斯战争的序幕。"
+  ],
+  exam:"★★★ 必背：1931.9.18 柳条湖、不抵抗政策、东北三省沦陷、1932 伪满洲国（溥仪，长春）；<strong>「局部抗战开始」≠「全民族抗战开始」（1937 七七事变）</strong>；杨靖宇、赵一曼为东北抗联代表。",
+  people:["溥仪","杨靖宇","赵一曼","张学良","蒋介石"], tags:["柳条湖","伪满洲国","局部抗战","十四年抗战"]
+},
+{
+  id:"soviet_rep", year:1931, title:"中华苏维埃共和国与土地革命", stage:"rev_war", cat:"政局与建制",
+  summary:"1931 年 11 月中华苏维埃共和国临时中央政府在江西瑞金成立，各农村革命根据地开展「打土豪、分田地」土地革命，工农政权建设初步探索。",
+  detail:[
+    "政权建立：1931 年 11 月，中华苏维埃第一次全国代表大会在瑞金召开，宣布成立中华苏维埃共和国临时中央政府，毛泽东当选临时中央政府主席，瑞金成为「共和国摇篮」。",
+    "土地革命：在根据地废除封建地主土地所有制，实行「打土豪、分田地」，按人口平均分配土地，农民政治经济地位提高，踊跃参军支前。",
+    "三大法宝雏形：土地革命、武装斗争、根据地建设相结合，是「工农武装割据」思想的具体实践；但因王明「左」倾教条主义错误，第五次反「围剿」失利，红军被迫长征。"
+  ],
+  exam:"★★ 关联：1931 瑞金中华苏维埃共和国、土地革命路线与「工农武装割据」；与 1947《中国土地法大纲》、1950《土地改革法》构成不同时期土地政策演进线。",
+  people:["毛泽东","朱德","王明"], tags:["瑞金","打土豪分田地","工农武装割据"]
+},
+{
+  id:"long_march", year:1934, end:1936, title:"长征与遵义会议", stage:"rev_war", cat:"抗争与革命",
+  summary:"第五次反「围剿」失败后红军被迫战略转移，1935 年遵义会议确立毛泽东在党和红军中的领导地位，是生死攸关的转折点；1936 年三大主力会宁会师，长征胜利结束。",
+  detail:[
+    "原因：博古、李德推行「左」倾教条主义军事路线，第五次反「围剿」失败，1934 年 10 月中央红军被迫撤离中央革命根据地，开始战略转移。",
+    "遵义会议（1935.1，贵州遵义）：集中全力纠正博古等人在军事上和组织上「左」的错误，肯定毛泽东的正确军事主张，选举毛泽东为中央政治局常委，取消博古、李德的最高军事指挥权；<strong>是党的历史上一个生死攸关的转折点，标志中国共产党从幼年走向成熟</strong>。",
+    "艰苦历程：四渡赤水（打乱敌人追剿计划）、巧渡金沙江（跳出敌人包围圈）、强渡大渡河、飞夺泸定桥、爬雪山、过草地、吴起镇会师（1935.10 中央红军与陕北红军）。",
+    "胜利：1936 年 10 月红一、红二、红四方面军在甘肃会宁会师，长征胜利结束；粉碎了国民党反动派消灭红军的企图，保存了党和红军的基干力量，使中国革命转危为安，铸就伟大长征精神。"
+  ],
+  exam:"★★★ 最高频：1934.10 开始、<strong>1935.1 遵义会议（生死攸关转折点、党从幼年走向成熟）</strong>、四渡赤水/巧渡金沙江/飞夺泸定桥、<strong>1936.10 会宁会师</strong>；注意「转折点是遵义会议，不是长征开始」。",
+  people:["毛泽东","周恩来","朱德","张闻天","王稼祥","博古","李德"], tags:["遵义会议","四渡赤水","会宁会师","长征精神"],
+  quote:"「长征是宣言书，长征是宣传队，长征是播种机。」", quoteFrom:"毛泽东《论反对日本帝国主义的策略》1935"
+},
+{
+  id:"dec9", year:1935, title:"一二·九运动", stage:"rev_war", cat:"抗争与革命",
+  summary:"日本策动「华北自治运动」、民族危机加深，北平学生举行抗日救国游行，高呼「停止内战，一致抗日」，促进全国抗日救亡运动新高潮到来。",
+  detail:[
+    "背景：1935 年日本制造「华北事变」，策动华北五省「自治」，企图把华北变为第二个伪满洲国，中华民族面临亡国灭种危机；国民政府仍坚持「攘外必先安内」。",
+    "经过：1935 年 12 月 9 日，北平大中学生数千人在新华门前请愿并举行示威游行，高呼「打倒日本帝国主义」「反对华北自治」「停止内战，一致抗日」，遭到军警镇压；次日北平学生总罢课，全国各地学生与各界人士纷纷响应，成立救国会。",
+    "意义：揭露了日本侵略者企图吞并华北的阴谋，打击了国民政府对日妥协政策，<strong>促进了全国抗日救亡运动新高潮的到来</strong>，为西安事变与抗日民族统一战线作了群众准备。"
+  ],
+  exam:"★★ 易混：一二·九运动（1935，抗日救亡学生运动，促进新高潮）与五四运动（1919，新民主主义革命开端）；共同点是青年学生先锋、反帝爱国。",
+  people:["郭明秋","姚依林","黄敬"], tags:["华北事变","停止内战一致抗日","救亡新高潮"]
+},
+{
+  id:"xian_incident", year:1936, title:"西安事变", stage:"rev_war", cat:"政局与建制",
+  summary:"张学良、杨虎城在西安兵谏扣押蒋介石，要求停止内战、联共抗日；中共派周恩来促成和平解决，十年内战基本结束，抗日民族统一战线初步形成。",
+  detail:[
+    "背景：1936 年蒋介石亲赴西安督剿红军，张学良（东北军）、杨虎城（西北军）痛感国破家亡、不愿打内战，受中共抗日民族统一战线主张影响，多次劝谏无效。",
+    "经过：1936 年 12 月 12 日，张、杨在西安华清池扣押蒋介石及随行军政要员，通电全国提出「改组南京政府、停止内战、立即释放上海被捕的爱国领袖、释放全国一切政治犯、开放民众爱国运动、保障人民集会结社一切政治自由、确实遵行孙总理遗嘱、立即召开救国会议」八项主张，史称「双十二事变」。",
+    "和平解决：中国共产党从全民族利益出发，主张和平解决，派周恩来、秦邦宪、叶剑英赴西安斡旋；蒋介石被迫接受「停止内战，联共抗日」等条件，12 月 25 日获释，张学良亲自护送回南京后被长期软禁。",
+    "意义：<strong>十年内战基本结束，抗日民族统一战线初步形成</strong>，成为扭转时局的关键。"
+  ],
+  exam:"★★★ 必背：1936.12.12、张学良/杨虎城、中共主张<strong>和平解决</strong>的出发点（全民族利益）、意义「十年内战基本结束，抗日民族统一战线<strong>初步</strong>形成」；「正式形成」是 1937 年 9 月。",
+  people:["张学良","杨虎城","蒋介石","周恩来"], tags:["双十二事变","兵谏","统一战线初步形成"]
+},
+{
+  id:"lugouqiao", year:1937, title:"七七事变与全民族抗战开始", stage:"rev_war", cat:"侵略与条约",
+  summary:"1937 年 7 月 7 日日军炮轰卢沟桥与宛平城，中国守军第二十九军奋起抵抗，日本全面侵华开始、中国全民族抗战开始；9 月第二次国共合作正式形成。",
+  detail:[
+    "经过：1937 年 7 月 7 日夜，驻丰台日军在卢沟桥附近演习，借口一名士兵「失踪」要求进宛平城搜查遭拒，随即炮轰宛平城与卢沟桥；国民革命军第二十九军（宋哲元部，吉星文团）奋起抵抗，副军长佟麟阁、师长赵登禹先后壮烈殉国。",
+    "全面抗战：7 月底北平、天津沦陷；8 月淞沪会战爆发；9 月国民党中央通讯社发表《中共中央为公布国共合作宣言》，蒋介石发表承认中共合法地位的谈话，<strong>第二次国共合作正式形成，抗日民族统一战线正式建立</strong>；红军主力改编为国民革命军第八路军（朱德任总指挥、彭德怀任副总指挥），南方游击队改编为新编第四军（叶挺任军长、项英任副军长）。",
+    "意义：日本<strong>全面侵华</strong>的开始，也是中国<strong>全民族抗战</strong>的起点，国共两党摒弃前嫌、共赴国难。"
+  ],
+  exam:"★★★ 必背：1937.7.7 卢沟桥事变 = 全民族抗战开始；佟麟阁、赵登禹殉国；第二次国共合作<strong>正式形成</strong>标志（1937.9 宣言发表与蒋介石谈话）；八路军、新四军改编。",
+  people:["佟麟阁","赵登禹","宋哲元","朱德","彭德怀","叶挺"], tags:["卢沟桥事变","全民族抗战","第二次国共合作"]
+},
+{
+  id:"shanghai_nanjing", year:1937, title:"淞沪会战、平型关大捷与南京大屠杀", stage:"rev_war", cat:"侵略与条约",
+  summary:"淞沪会战粉碎日本「三个月灭亡中国」妄想，平型关大捷取得全民族抗战以来中国军队主动歼敌首次重大胜利；南京沦陷后日军制造屠杀 30 万以上同胞的南京大屠杀。",
+  detail:[
+    "淞沪会战（1937.8—11）：日军大举进攻上海，中国军队投入重兵浴血奋战三个月，虽然上海沦陷，但<strong>粉碎了日本「三个月灭亡中国」的狂妄计划</strong>，为沿海工业内迁与持久抗战赢得时间；谢晋元率「八百壮士」死守四行仓库。",
+    "太原会战与平型关大捷（1937.9）：八路军第 115 师在山西平型关伏击日军坂垣师团辎重队，歼敌 1000 余人，取得<strong>全民族抗战以来中国军队主动对日作战取得的第一个重大胜利</strong>，打破日军「不可战胜」神话；这是国共合作抗日配合的典范。",
+    "南京大屠杀（1937.12.13 起）：日军攻陷南京后长达六周有组织地屠杀平民和放下武器的士兵，<strong>遇难人数超过 30 万</strong>，并伴随强奸、抢劫、纵火；2014 年我国将 12 月 13 日设立为南京大屠杀死难者国家公祭日，2015 年《南京大屠杀档案》列入《世界记忆名录》。"
+  ],
+  exam:"★★★ 必背：淞沪会战「粉碎三个月灭亡中国」、<strong>平型关大捷（八路军 115 师，主动歼敌首次重大胜利）</strong>、南京大屠杀 30 万以上、国家公祭日 12 月 13 日；勿把平型关大捷与台儿庄战役（1938，正面战场最大胜利）混淆。",
+  people:["谢晋元","林彪","聂荣臻","松井石根"], tags:["淞沪会战","平型关大捷","南京大屠杀","国家公祭日"],
+  quote:"「遇难者 300000」", quoteFrom:"侵华日军南京大屠杀遇难同胞纪念馆"
+},
+{
+  id:"taierzhuang", year:1938, title:"台儿庄战役、武汉会战与《论持久战》", stage:"rev_war", cat:"抗争与革命",
+  summary:"李宗仁指挥台儿庄战役取得抗战以来正面战场最大胜利；武汉会战后抗战进入战略相持阶段；毛泽东发表《论持久战》指明抗战必胜道路。",
+  detail:[
+    "台儿庄战役（1938.3—4）：日军企图打通津浦线，第五战区司令长官<strong>李宗仁</strong>指挥中国军队在山东台儿庄围歼日军矶谷、板垣两师团一部，歼敌 1 万余人，是<strong>抗战以来中国正面战场取得的最大一场胜仗</strong>，极大鼓舞全国军民抗战信心。",
+    "武汉会战（1938.6—10）：中国军队在长江两岸与日军展开大规模会战，万家岭大捷歼灭日军第 106 师团大部；10 月广州、武汉相继沦陷，日军兵力与补给受限，<strong>抗日战争进入战略相持阶段</strong>。",
+    "《论持久战》（1938.5）：毛泽东在延安发表，科学预见抗战将经过战略防御、战略相持、战略反攻三个阶段，批驳「亡国论」与「速胜论」，指出兵民是胜利之本、持久战最后胜利属于中国，为抗战指明方向。"
+  ],
+  exam:"★★★ 必背：李宗仁—台儿庄战役—<strong>正面战场最大胜仗</strong>；武汉会战后进入<strong>战略相持阶段</strong>；毛泽东《论持久战》三阶段；与平型关大捷（敌后/八路军主动歼敌首胜）对照。",
+  people:["李宗仁","毛泽东","汤恩伯","孙连仲"], tags:["台儿庄大捷","武汉会战","《论持久战》","战略相持"]
+},
+{
+  id:"baiguan", year:1940, title:"百团大战", stage:"rev_war", cat:"抗争与革命",
+  summary:"彭德怀指挥八路军 105 个团在华北敌后发动大规模进攻战役，破袭正太铁路、拔除据点，沉重打击日军「囚笼政策」，坚定全国抗战必胜信心。",
+  detail:[
+    "背景：1940 年抗战进入相持阶段，日军对华北抗日根据地推行「囚笼政策」（以铁路公路碉堡分割封锁），并诱降国民政府，投降妥协空气抬头。",
+    "经过：1940 年 8 月至 12 月，<strong>彭德怀</strong>指挥八路军 105 个团约 20 余万人，在华北 2000 多公里战线上发动大规模进攻，以破袭<strong>正太铁路</strong>为中心，破坏交通线、拔除日伪据点、反击「扫荡」，作战 1800 余次，毙伤日伪军 2 万余人。",
+    "意义：是抗日战争中八路军在华北地区发动的规模最大、持续时间最长的一次带战略性进攻的战役，沉重打击日军，<strong>有力驳斥了投降妥协论调，坚定了全国军民坚持抗战的信心</strong>，提高了中国共产党和八路军的威望。"
+  ],
+  exam:"★★★ 必背：1940 年、彭德怀、八路军 105 个团、正太铁路、<strong>敌后战场</strong>大规模进攻；与台儿庄战役（正面战场、李宗仁）对比记忆「两个战场」。",
+  people:["彭德怀","左权","刘伯承","邓小平"], tags:["百团大战","敌后战场","正太铁路","囚笼政策"]
+},
+{
+  id:"wannan", year:1941, title:"皖南事变", stage:"rev_war", cat:"政局与建制",
+  summary:"国民党顽固派在皖南伏击奉命北移的新四军军部及直属部队，叶挺被扣、项英遇害；中共坚决斗争并重建新四军军部，维护了抗日民族统一战线。",
+  detail:[
+    "背景：抗战进入相持阶段后，国民党顽固派推行「消极抗日、积极反共」，1939 年至 1940 年已制造多次反共摩擦；1941 年 1 月，新四军军部及直属部队 9000 余人奉命由皖南泾县云岭北移。",
+    "经过：1 月 6 日部队行至皖南茂林地区时，遭国民党军 7 万余人包围袭击，激战七昼夜，除约 2000 人突围外大部壮烈牺牲或被俘，军长<strong>叶挺</strong>被扣押（狱中写《囚歌》）、副军长<strong>项英</strong>遇害；蒋介石反诬新四军「叛变」，取消其番号。",
+    "应对与意义：中共中央坚决揭露真相，提出「十二条办法」，周恩来在重庆《新华日报》题词「千古奇冤，江南一叶；同室操戈，相煎何急？！」；1941 年 1 月重建新四军军部，陈毅任代军长、刘少奇任政治委员。中共以斗争求团结，维护了抗日民族统一战线，赢得全国同情。"
+  ],
+  exam:"★★ 易错：皖南事变是<strong>国民党顽固派反共摩擦</strong>（1941），不是对日作战；叶挺《囚歌》、周恩来题词常作材料题；新四军重建后陈毅任代军长。",
+  people:["叶挺","项英","陈毅","刘少奇","周恩来","蒋介石"], tags:["皖南事变","新四军","《囚歌》","同室操戈"],
+  quote:"「千古奇冤，江南一叶；同室操戈，相煎何急？！」", quoteFrom:"周恩来《新华日报》题词 1941"
+},
+{
+  id:"united_nations", year:1942, end:1943, title:"世界反法西斯同盟与《开罗宣言》", stage:"rev_war", cat:"政局与建制",
+  summary:"1942 年 26 国签署《联合国家宣言》，世界反法西斯同盟正式形成，中国战场是东方主战场；1943 年《开罗宣言》明确规定日本窃取的中国领土归还中国。",
+  detail:[
+    "同盟形成：1942 年 1 月 1 日，美、英、苏、中等 26 国在华盛顿签署《联合国家宣言》，保证使用全部军事与经济资源对轴心国作战、绝不单独与敌国媾和，<strong>世界反法西斯同盟正式形成</strong>；中国与美、英、苏并列为反法西斯四大国，1943 年废除列强在华治外法权等不平等条约。",
+    "中国贡献：中国战场长期牵制和打击日本陆军主力（最高峰时日军在华兵力占其陆军总兵力绝大部分），是<strong>世界反法西斯战争的东方主战场</strong>，有力支援了太平洋战场与欧洲战场。",
+    "《开罗宣言》（1943.12）：中、美、英三国首脑蒋介石、罗斯福、丘吉尔发表，明确规定「日本所窃取于中国之领土，例如满洲、台湾、澎湖列岛等，归还中国」；1945 年 7 月《波茨坦公告》第八条重申《开罗宣言》之条件必将实施，构成中国台湾光复的国际法依据。"
+  ],
+  exam:"★★★ 必背：1942.1《联合国家宣言》、中国东方主战场、<strong>1943《开罗宣言》规定东北、中国台湾、澎湖列岛归还中国</strong>；常与世界史二战部分联动命题。",
+  people:["蒋介石","罗斯福","丘吉尔","毛泽东"], tags:["《联合国家宣言》","东方主战场","《开罗宣言》","中国台湾归还"]
+},
+{
+  id:"ccp7", year:1945, title:"中共七大", stage:"rev_war", cat:"政局与建制",
+  summary:"1945 年 4—6 月在延安召开，毛泽东作《论联合政府》报告，确立毛泽东思想为党的指导思想并写入党章，为抗战胜利和新民主主义革命胜利指明方向。",
+  detail:[
+    "背景：世界反法西斯战争胜利在望，抗战即将取得最后胜利，中国面临「和平建国还是内战」的两种前途抉择。",
+    "内容：毛泽东作《论联合政府》政治报告，朱德作《论解放区战场》军事报告，刘少奇作《关于修改党章的报告》；大会总结中国革命经验，制定党的政治路线「放手发动群众，壮大人民力量，在我党的领导下，打败日本侵略者，解放全国人民，建立一个新民主主义的中国」；<strong>确立毛泽东思想为党的指导思想并写入党章</strong>，选举产生以毛泽东为首的中央领导集体。",
+    "意义：使全党在思想上、政治上、组织上达到空前的统一和团结，为争取抗日战争的最后胜利和新民主主义革命在全国的胜利奠定了基础；延安精神（自力更生、艰苦奋斗、实事求是、全心全意为人民服务）集中体现。"
+  ],
+  exam:"★★★ 必背：1945 延安、中共七大、<strong>确立毛泽东思想为党的指导思想</strong>、毛泽东《论联合政府》；与 1921 中共一大、1935 遵义会议、1949 七届二中全会串成党史节点线。",
+  people:["毛泽东","朱德","刘少奇","周恩来","任弼时"], tags:["延安","毛泽东思想","《论联合政府》","团结胜利"]
+},
+{
+  id:"victory", year:1945, title:"抗日战争胜利", stage:"rev_war", cat:"抗争与革命",
+  summary:"1945 年 8 月 15 日日本宣布无条件投降，9 月 2 日正式签署投降书，10 月 25 日中国台湾光复；这是中国近代以来反抗外敌入侵第一次取得完全胜利的民族解放战争。",
+  detail:[
+    "胜利进程：1945 年 5 月德国投降，7 月《波茨坦公告》敦促日本投降；8 月 6 日、9 日美国向广岛、长崎投掷原子弹，8 月 8 日苏联对日宣战出兵中国东北，中国军队展开全面反攻；<strong>8 月 15 日</strong>日本天皇广播《终战诏书》宣布无条件投降，<strong>9 月 2 日</strong>在东京湾「密苏里」号战列舰签署投降书，<strong>9 月 3 日</strong>为中国人民抗日战争胜利纪念日；<strong>10 月 25 日</strong>中国在台北举行受降仪式，中国台湾光复。",
+    "胜利原因：以国共合作为基础的<strong>抗日民族统一战线</strong>实现全民族抗战（根本原因）；中国共产党在全民族抗战中发挥中流砥柱作用，正面战场与敌后战场相互配合；世界反法西斯同盟的支持；战争的正义性。",
+    "历史意义：近代以来中国反抗外敌入侵<strong>第一次取得完全胜利</strong>的民族解放战争，洗刷了近代以来抗击外来侵略屡战屡败的民族耻辱，促进了中华民族觉醒与团结；中国战场是世界反法西斯战争东方主战场，中国国际地位显著提高，成为联合国创始会员国和安理会常任理事国，中国台湾回归祖国。"
+  ],
+  exam:"★★★ 最高频：8.15 宣布投降 / 9.2 签投降书 / 9.3 胜利纪念日 / 10.25 中国台湾光复；<strong>「第一次取得完全胜利」</strong>；胜利根本原因 = 全民族抗战（抗日民族统一战线）；中共中流砥柱作用；不要与 1949 新民主主义革命胜利混淆。",
+  people:["毛泽东","蒋介石","朱德","冈村宁次"], tags:["9月3日胜利纪念日","中国台湾光复","完全胜利","中流砥柱"],
+  quote:"「中华民族解放万岁！」", quoteFrom:"1945 年抗战胜利标语"
+},
+{
+  id:"chongqing_talk", year:1945, title:"重庆谈判与《双十协定》", stage:"liberation", cat:"政局与建制",
+  summary:"抗战胜利后毛泽东、周恩来赴重庆与国民党谈判，签署《双十协定》，确认和平建国方针，但人民军队与解放区政权合法地位未达成协议，国民党不久撕毁协定发动内战。",
+  detail:[
+    "背景：抗战胜利后全国人民渴望和平民主，蒋介石一面三次电邀毛泽东赴重庆「共商国是」，一面加紧运兵准备内战；中共为争取和平、揭露蒋介石假和平真内战阴谋，决定派毛泽东、周恩来、王若飞赴渝。",
+    "经过：1945 年 8 月 28 日毛泽东等抵重庆，谈判 43 天；10 月 10 日签署《政府与中共代表会谈纪要》，即<strong>《双十协定》</strong>，双方同意「和平建国」、坚决避免内战、召开政治协商会议、保障人民自由权利，但对<strong>人民军队和解放区政权的合法地位</strong>未能达成协议；毛泽东在重庆期间发表《沁园春·雪》，柳亚子等称赞「弥天大勇」。",
+    "后续：1946 年 1 月政治协商会议在重庆召开，通过有利于和平民主的决议；但国民党很快撕毁协议，1946 年 6 月悍然进攻中原解放区，全面内战爆发。"
+  ],
+  exam:"★★★ 必背：1945 重庆谈判、毛泽东「弥天大勇」、《双十协定》、<strong>未达成协议的核心问题是人民军队与解放区政权合法地位</strong>；蒋介石「假和平、真内战」。",
+  people:["毛泽东","周恩来","王若飞","蒋介石","张治中"], tags:["《双十协定》","和平建国","弥天大勇"]
+},
+{
+  id:"civil_war", year:1946, end:1947, title:"全面内战爆发与孟良崮战役", stage:"liberation", cat:"抗争与革命",
+  summary:"1946 年 6 月国民党进攻中原解放区、全面内战爆发；1947 年华东野战军在孟良崮歼灭国民党整编第 74 师，粉碎对山东解放区的重点进攻。",
+  detail:[
+    "爆发：1946 年 6 月 26 日，国民党军队 20 余万人大举进攻<strong>中原解放区</strong>，全面内战爆发；国民党依仗兵力与装备优势扬言「三个月消灭共军」，毛泽东提出「一切反动派都是纸老虎」的战略论断，人民解放军以运动战大量歼敌有生力量。",
+    "重点进攻：1947 年国民党改为对<strong>陕北</strong>和<strong>山东</strong>两个解放区重点进攻；中共中央主动撤离延安，彭德怀率西北野战军以少胜多取得青化砭、羊马河、蟠龙镇「三战三捷」，后收复延安。",
+    "孟良崮战役（1947.5）：陈毅、粟裕指挥华东野战军在山东蒙阴孟良崮地区，全歼国民党军精锐<strong>整编第 74 师</strong> 3 万余人，击毙师长张灵甫，粉碎了国民党对山东解放区的重点进攻。"
+  ],
+  exam:"★★ 必背：1946.6 进攻<strong>中原解放区</strong> = 全面内战爆发标志；「一切反动派都是纸老虎」；孟良崮战役歼灭整编 74 师（张灵甫）、粟裕/陈毅；陕北与山东是重点进攻方向。",
+  people:["毛泽东","陈毅","粟裕","彭德怀","张灵甫"], tags:["中原解放区","纸老虎","孟良崮","整编74师"]
+},
+{
+  id:"dabieshan", year:1947, title:"千里跃进大别山与《中国土地法大纲》", stage:"liberation", cat:"抗争与革命",
+  summary:"1947 年刘伯承、邓小平率晋冀鲁豫野战军千里跃进大别山，揭开战略进攻序幕；同年颁布《中国土地法大纲》，解放区土地改革为胜利提供保障。",
+  detail:[
+    "战略转折：1947 年 6 月 30 日，<strong>刘伯承、邓小平</strong>率晋冀鲁豫野战军主力强渡黄河，千里跃进<strong>大别山</strong>，直插国民党统治区腹心，像一把尖刀插入敌人心脏，<strong>揭开了人民解放军战略进攻的序幕</strong>；随后陈毅、粟裕挺进苏鲁豫皖，陈赓、谢富治挺进豫西，三路大军形成「品」字阵势。",
+    "土地改革：1947 年 10 月中共中央颁布<strong>《中国土地法大纲》</strong>，规定「废除封建性及半封建性剥削的土地制度，实行耕者有其田的土地制度」，按人口平均分配土地；各解放区掀起土改热潮，亿万农民获得土地，政治上翻身，踊跃参军支前，成为解放战争迅速胜利的人力物力保障。",
+    "土地政策线：1931 土地革命「打土豪分田地」→ 1942 抗日根据地「地主减租减息、农民交租交息」（团结抗日）→ 1947《中国土地法大纲》「耕者有其田」→ 1950《中华人民共和国土地改革法》。"
+  ],
+  exam:"★★★ 必背：1947 刘邓大军<strong>千里跃进大别山 = 战略进攻序幕</strong>（不是战略决战）；《中国土地法大纲》「耕者有其田」；能按时期说出中共土地政策的调整及原因。",
+  people:["刘伯承","邓小平","陈毅","粟裕","陈赓"], tags:["大别山","战略进攻","《中国土地法大纲》","耕者有其田"],
+  quote:"「废除封建性及半封建性剥削的土地制度，实行耕者有其田的土地制度。」", quoteFrom:"《中国土地法大纲》1947"
+},
+{
+  id:"liaoshen", year:1948, title:"辽沈战役", stage:"liberation", cat:"抗争与革命",
+  summary:"1948 年 9—11 月林彪、罗荣桓指挥东北野战军解放东北全境，人民解放军总兵力首次超过国民党军队，是三大战役的首战。",
+  detail:[
+    "背景：东北国民党军 55 万人被分割在长春、沈阳、锦州三个孤立地区，战略上已处被动；中共中央决定首先封闭东北大门、就地歼敌。",
+    "经过：1948 年 9 月东北野战军南下，先攻<strong>锦州</strong>切断东北敌军退路，长春守军曾泽生起义、郑洞国率部投诚，长春和平解放；随后在辽西会战歼灭廖耀湘兵团，11 月解放沈阳、营口，东北全境解放。",
+    "战果与意义：歼灭国民党军 47 万余人，<strong>人民解放军总兵力上升到 300 万，首次超过国民党军（290 万）</strong>，东北成为稳固的战略后方与工业基地，为平津战役与全国胜利奠定基础。"
+  ],
+  exam:"★★★ 必背：1948.9—11、林彪/罗荣桓、先打<strong>锦州</strong>（「关门打狗」）、长春和平解放、解放东北全境、总兵力首次超过国民党军；三大战役之首。",
+  people:["林彪","罗荣桓","刘亚楼","廖耀湘","曾泽生"], tags:["三大战役","锦州","关门打狗","东北全境解放"]
+},
+{
+  id:"huaihai", year:1948, end:1949, title:"淮海战役", stage:"liberation", cat:"抗争与革命",
+  summary:"1948 年 11 月至 1949 年 1 月以徐州为中心，刘伯承、陈毅、邓小平、粟裕、谭震林组成总前委，歼敌 55 万余人，基本解放长江以北华东与中原地区，被称为「小车推出来的胜利」。",
+  detail:[
+    "背景：辽沈战役后，华东野战军与中原野战军联手，在以徐州为中心、东起海州西至商丘、北起临城（今薛城）南达淮河的广大地区，同国民党军 80 万人展开战略决战。",
+    "经过：总前委由<strong>邓小平任书记</strong>，刘伯承、陈毅、粟裕、谭震林组成；先后碾庄歼灭黄百韬兵团、双堆集歼灭黄维兵团、陈官庄歼灭杜聿明集团，1949 年 1 月战役结束。",
+    "战果与意义：歼灭和改编国民党军 55 万余人，<strong>基本解放了长江以北的华东和中原地区</strong>，国民党统治中心南京、上海直接暴露在解放军面前；战役中 543 万支前民工、88 万辆独轮车运送粮弹，陈毅说「淮海战役的胜利，是人民群众用小车推出来的」，体现民心向背决定战争胜负。"
+  ],
+  exam:"★★★ 必背：以<strong>徐州</strong>为中心、邓小平任总前委书记、歼敌 55 万、「小车推出来的胜利」、基本解放长江以北；三大战役中<strong>歼敌最多</strong>的一场。",
+  people:["邓小平","刘伯承","陈毅","粟裕","谭震林","杜聿明"], tags:["三大战役","徐州","群众支前","小车推出来的胜利"]
+},
+{
+  id:"pingjin", year:1948, end:1949, title:"平津战役与北平和平解放", stage:"liberation", cat:"抗争与革命",
+  summary:"1948 年 11 月至 1949 年 1 月东北野战军与华北军区联合发起平津战役，傅作义接受和平改编，北平和平解放，华北全境基本解放，三大战役胜利结束。",
+  detail:[
+    "背景：辽沈战役后东北野战军迅速入关，与聂荣臻领导的华北军区部队合力，将傅作义集团 60 余万人分割包围在北平、天津、张家口、塘沽等地，采取「先打两头、后取中间」方针。",
+    "经过：1948 年 12 月攻克张家口、新保安，1949 年 1 月 14 日攻克天津（天津警备司令陈长捷被俘）；在军事压力与中共争取下，华北「剿总」司令<strong>傅作义</strong>接受和平改编，1949 年 1 月 31 日人民解放军进驻北平，<strong>北平和平解放</strong>，这座千年古都得以完好回到人民手中。",
+    "意义：歼灭和改编国民党军 52 万余人，华北全境基本解放；三大战役合计歼灭和改编国民党军 <strong>150 多万人</strong>，国民党军队的主力基本被消灭，大大加速了人民解放战争在全国的胜利。"
+  ],
+  exam:"★★★ 必背：傅作义、<strong>北平和平解放（1949.1.31）</strong>、「先打两头后取中间」；三大战役合计歼灭改编 150 多万、<strong>国民党主力基本被消灭</strong>；北平和平解放保护了文物古迹。",
+  people:["林彪","罗荣桓","聂荣臻","傅作义"], tags:["三大战役","北平和平解放","傅作义","华北基本解放"]
+},
+{
+  id:"cross_yangtze", year:1949, title:"渡江战役与解放南京", stage:"liberation", cat:"抗争与革命",
+  summary:"1949 年 4 月百万雄师分三路强渡长江，4 月 23 日解放南京，宣告国民党在大陆 22 年统治覆灭，随后人民解放军向全国进军。",
+  detail:[
+    "背景：三大战役后国民党仍妄图以长江天险「划江而治」，1949 年 4 月 1 日北平和谈破裂，毛泽东、朱德发布《向全国进军的命令》。",
+    "经过：1949 年 4 月 21 日凌晨，人民解放军第二、三野战军及第四野战军一部百万大军，在西起湖口、东至江阴的千里战线上分三路强渡长江，迅速突破国民党军长江防线；<strong>4 月 23 日解放南京</strong>，解放军占领总统府，宣告国民党在大陆 22 年（1927—1949）反动统治的覆灭。",
+    "后续：随后解放军挥师南下、西进，解放大西南、大西北及华南，至 1951 年西藏和平解放前基本完成大陆解放；毛泽东挥毫写下《七律·人民解放军占领南京》「宜将剩勇追穷寇，不可沽名学霸王」。"
+  ],
+  exam:"★★★ 必背：1949.4.21 渡江、<strong>4.23 解放南京 = 国民党在大陆统治覆灭</strong>（不是新中国成立）；「宜将剩勇追穷寇」；区分 1927 南京国民政府建立与 1949 覆灭，恰为 22 年。",
+  people:["毛泽东","朱德","刘伯承","邓小平"], tags:["渡江战役","解放南京","国民党大陆统治覆灭"],
+  quote:"「钟山风雨起苍黄，百万雄师过大江……宜将剩勇追穷寇，不可沽名学霸王。」", quoteFrom:"毛泽东《七律·人民解放军占领南京》1949"
+},
+{
+  id:"founding", year:1949, title:"七届二中全会、政协会议与开国大典", stage:"liberation", cat:"政局与建制",
+  summary:"1949 年 3 月七届二中全会提出「两个务必」、决定工作重心转向城市；9 月第一届政协会议通过《共同纲领》；10 月 1 日开国大典，中华人民共和国成立，中国半殖民地半封建社会结束。",
+  detail:[
+    "七届二中全会（1949.3，河北平山西柏坡）：毛泽东作报告，决定党的工作重心由<strong>乡村转移到城市</strong>、由战争转向建设，提出<strong>「两个务必」</strong>（务必使同志们继续地保持谦虚、谨慎、不骄、不躁的作风，务必使同志们继续地保持艰苦奋斗的作风），告诫警惕「糖衣炮弹」，规定革命胜利后基本政策。",
+    "中国人民政治协商会议第一届全体会议（1949.9 北平）：通过<strong>《中国人民政治协商会议共同纲领》</strong>，起<strong>临时宪法</strong>作用；确定国名「中华人民共和国」、国旗五星红旗、代国歌《义勇军进行曲》、首都北京、采用公元纪年，决定建立人民英雄纪念碑，选举毛泽东为中央人民政府主席。",
+    "开国大典（1949.10.1）：毛泽东在天安门城楼庄严宣告「中华人民共和国中央人民政府今天成立了」，升起第一面五星红旗，54 门礼炮齐鸣 28 响（象征中国共产党领导人民奋斗 28 年）。",
+    "历史意义：国内——结束半殖民地半封建社会，推翻帝国主义、封建主义、官僚资本主义「三座大山」，<strong>新民主主义革命取得基本胜利</strong>，中国人民从此站起来、成为国家主人，为实现由新民主主义向社会主义过渡创造了前提；世界——壮大了世界和平民主与社会主义力量，鼓舞亚非拉民族解放运动。"
+  ],
+  exam:"★★★ 最高频：西柏坡「两个务必」与工作重心转移、《共同纲领》起临时宪法作用、1949.10.1 开国大典；<strong>「新中国成立」≠「社会主义制度建立」（1956 三大改造完成）</strong>；1949 是「新民主主义革命基本胜利」。",
+  people:["毛泽东","朱德","刘少奇","周恩来","张澜","宋庆龄"], tags:["两个务必","西柏坡","《共同纲领》","开国大典"],
+  quote:"「中华人民共和国中央人民政府今天成立了！」", quoteFrom:"毛泽东在开国大典上的宣告 1949.10.1"
+}
+];
+
+const TREATIES = [
+  ["《南京条约》","1842","中—英","割中国香港岛；赔款 2100 万银元；开放广厦福宁沪五口；协定关税","中国近代第一个不平等条约，开始沦为半殖民地半封建社会"],
+  ["《虎门条约》","1843","中—英","领事裁判权、片面最惠国待遇、在通商口岸租地建屋","主权进一步受损"],
+  ["《望厦条约》/《黄埔条约》","1844","中—美 / 中—法","美国、法国援例攫取协定关税、领事裁判权、传教等特权","列强侵华权益扩大"],
+  ["《天津条约》","1858","中—英法美俄","外国公使进驻北京；增开汉口、南京等十口；外国船舰可在长江自由航行；赔款","侵略势力深入长江内地"],
+  ["《北京条约》","1860","中—英法俄","承认《天津条约》；增开天津为商埠；割九龙司地方一区给英国；赔款大增；沙俄割乌苏里江以东约 40 万平方公里","半殖民地化程度进一步加深"],
+  ["《瑷珲条约》等","1858—1864","中—俄","沙俄通过《瑷珲条约》《北京条约》《勘分西北界约记》等割占中国东北、西北 150 多万平方公里","近代割占中国领土最多的国家"],
+  ["《中法新约》","1885","中—法","承认法国对越南的「保护权」；开放西南通商、允许法国在滇桂修路开矿","中国不败而败，西南门户被打开"],
+  ["《马关条约》","1895","中—日","割辽东半岛（后赎回）、中国台湾全岛及附属各岛屿、澎湖列岛；赔款 2 亿两；开放沙重苏杭；<span class=\"hl\">允许日本在通商口岸开设工厂</span>","大大加深半殖民地化程度，列强掀起瓜分狂潮，资本输出为主"],
+  ["《辛丑条约》","1901","中—英法美俄日德意奥等 11 国","赔款 4.5 亿两（本息约 9.8 亿两）；划东交民巷为使馆界；拆大沽及沿线炮台、列强驻兵；<span class=\"hl\">严禁中国人民反帝</span>；改总理衙门为外务部","清政府成「洋人的朝廷」，中国完全沦为半殖民地半封建社会"]
+];
+const SEMI_STEPS = [
+  ["开始沦为","1840—1842","鸦片战争 ·《南京条约》","领土、关税、司法主权遭破坏，自然经济开始解体"],
+  ["进一步加深","1856—1860","第二次鸦片战争 ·《天津条约》《北京条约》","侵略势力深入长江与北方，沙俄割地 150 多万平方公里"],
+  ["大大加深","1894—1895","甲午中日战争 ·《马关条约》","割中国台湾、巨额赔款、允许设厂，列强掀起瓜分狂潮"],
+  ["完全沦为","1900—1901","八国联军侵华 ·《辛丑条约》","清政府成为帝国主义统治中国的工具，严禁人民反帝"]
+];
+const MODERNIZE = [
+  ["1","洋务运动（1861—1895）","学技术","奕䜣、曾国藩、李鸿章、左宗棠、张之洞","「自强」「求富」，办军事与民用工业、新式学堂与海军；<strong>只学技术不改制度</strong>，甲午战败破产，但开启近代化"],
+  ["2","戊戌变法（1898）","学制度（君主立宪）","康有为、梁启超、谭嗣同、光绪帝","资产阶级改良道路，103 天而败；起<strong>思想启蒙</strong>作用，证明改良在半殖民地半封建中国行不通"],
+  ["3","辛亥革命（1911—1912）","学制度（民主共和）","孙中山、黄兴等","推翻两千多年君主专制，建立中华民国、颁《临时约法》，<strong>民主共和深入人心</strong>；果实被袁世凯窃取，未改变社会性质"],
+  ["4","新文化运动（1915起）","学思想","陈独秀、李大钊、胡适、鲁迅","高举「民主」「科学」，批判封建礼教、提倡白话文，空前思想解放；后期传播马克思主义，为五四运动与中共成立奠基"]
+];
+const WAR_TABLE = [
+  ["淞沪会战","1937.8—11","正面战场","粉碎日本「三个月灭亡中国」的狂妄计划，为工业内迁赢得时间"],
+  ["平型关大捷","1937.9","敌后战场（八路军115师）","全民族抗战以来中国军队<strong>主动对日作战首次重大胜利</strong>"],
+  ["南京保卫战","1937.12","正面战场","南京沦陷，日军制造屠杀 30 万以上同胞的南京大屠杀"],
+  ["台儿庄战役","1938.3—4","正面战场（李宗仁）","抗战以来中国<strong>正面战场最大一场胜仗</strong>，歼敌 1 万余人"],
+  ["武汉会战","1938.6—10","正面战场","万家岭大捷；此后抗战进入<strong>战略相持阶段</strong>"],
+  ["百团大战","1940.8—12","敌后战场（彭德怀）","八路军 105 个团破袭正太铁路，沉重打击「囚笼政策」，坚定抗战信心"],
+  ["第三次长沙会战","1941.12—1942.1","正面战场","太平洋战争初期同盟国首次重大胜利，国际影响扩大"],
+  ["中国远征军入缅","1942—1945","正面战场（境外协同）","配合盟军打通中印公路，支援东南亚反法西斯作战"]
+];
+const SLOGANS = [
+  ["「师夷长技以制夷」","魏源《海国图志》","鸦片战争后地主阶级抵抗派学习西方的早期主张"],
+  ["「自强」「求富」","洋务派","洋务运动前后期口号，中学为体、西学为用"],
+  ["「扶清灭洋」","义和团","反帝爱国但带盲目排外与对清廷幻想的局限"],
+  ["「驱除鞑虏，恢复中华，创立民国，平均地权」","中国同盟会 1905","三民主义（民族、民权、民生）的纲领来源"],
+  ["「民主」「科学」（德先生、赛先生）","新文化运动","资产阶级激进派高举的两面旗帜"],
+  ["「外争主权，内除国贼」","五四运动 1919","最能体现彻底反帝反封建性质的口号"],
+  ["「打土豪，分田地」","土地革命时期","废除封建土地所有制、动员农民的核心口号"],
+  ["「停止内战，一致抗日」","一二·九运动 / 西安事变","民族危机下的救亡呼声"],
+  ["「一切反动派都是纸老虎」","毛泽东 1946","战略上藐视敌人的著名论断"],
+  ["「两个务必」","七届二中全会 1949","务必保持谦虚谨慎不骄不躁、务必保持艰苦奋斗"]
+];
+const PITFALLS = [
+  ["中国近代史的开端 vs 半殖民地半封建社会完全沦为","开端是 <strong>1840 鸦片战争 /《南京条约》</strong>（开始沦为）；完全沦为是 <strong>1901《辛丑条约》</strong>；大大加深是 1895《马关条约》。"],
+  ["割地范围别写错","《南京条约》割<strong>中国香港岛</strong>（非整个中国香港地区）；《北京条约》割<strong>九龙司地方一区</strong>；《马关条约》割<strong>辽东半岛、中国台湾全岛及附属各岛屿、澎湖列岛</strong>；中国台湾 1945 年光复。"],
+  ["赔款单位与数额","《南京条约》2100 万<strong>银元</strong>；《马关条约》2 亿<strong>两白银</strong>；《辛丑条约》4.5 亿两（本息约 9.8 亿两）。"],
+  ["商品输出 vs 资本输出","《南京条约》「协定关税、五口通商」便利<strong>商品输出</strong>；《马关条约》「允许开设工厂」标志转向<strong>资本输出</strong>为主。"],
+  ["农民阶级 vs 资产阶级 vs 无产阶级","太平天国、义和团是农民阶级；洋务派是地主阶级；戊戌变法、辛亥革命是资产阶级；五四运动后无产阶级登上政治舞台、新民主主义革命开始。"],
+  ["「推翻君主专制」≠「推翻封建制度」","辛亥革命结束的是<strong>两千多年君主专制制度</strong>，没有改变半殖民地半封建社会性质，反帝反封建任务未完成。"],
+  ["局部抗战 vs 全民族抗战","1931 九一八事变 → <strong>局部抗战开始</strong>（十四年抗战起点）；1937 七七事变 → <strong>全民族抗战开始</strong>（八年全民族抗战起点）。"],
+  ["抗日民族统一战线「初步」与「正式」","1936 西安事变和平解决 → <strong>初步形成</strong>；1937 年 9 月《中共中央为公布国共合作宣言》发表与蒋介石谈话 → <strong>正式形成</strong>。"],
+  ["平型关大捷 vs 台儿庄战役","平型关大捷（1937，八路军 115 师）是主动对日作战首次重大胜利；台儿庄战役（1938，李宗仁）是正面战场最大胜仗；百团大战（1940，彭德怀）是敌后大规模进攻。"],
+  ["三大战役与渡江战役","辽沈（解放东北）、淮海（基本解放长江以北）、平津（北平和平解放、华北基本解放）<strong>消灭国民党主力</strong>；1949.4.23 渡江解放南京 = <strong>国民党在大陆统治覆灭</strong>；1949.10.1 开国大典 = <strong>新中国成立、新民主主义革命基本胜利</strong>。"],
+  ["新中国成立 vs 社会主义制度建立","1949 新中国成立，进入新民主主义社会；<strong>1956 年底三大改造完成</strong>才标志社会主义基本制度在我国建立。"],
+  ["民国纪年换算","民国元年 = 1912 年；<strong>民国年份 = 公元年份 − 1911</strong>，如 1919 年 = 民国八年。"]
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fy = y => y < 0 ? "前" + (-y) : String(y);
+const stageOf = id => STAGES.find(s => s.id === id) || STAGES[0];
+let state = { stage:"全部", cat:"全部", q:"", slice:null, active:null };
+
+function renderStatic(){
+  $("stats").innerHTML = [
+    ["43","重大历史事件"],["9","重要不平等条约"],["4","历史阶段"],["1840—1949","时间跨度"]
+  ].map(([n,t]) => `<span class="stat"><b>${n}</b>${t}</span>`).join("");
+  $("stageBand").innerHTML = STAGES.map(s =>
+    `<div class="stage-card"><div class="sc-name"><span class="sc-dot" style="background:${s.color}"></span>${s.name}</div><div class="sc-range">${s.range}</div></div>`
+  ).join("");
+  $("stageCtrls").innerHTML = ["全部",...STAGES.map(s=>s.name)].map(n =>
+    `<button class="chip ${state.stage===n?"on":""}" data-stage="${n}">${n}</button>`).join("");
+  $("catCtrls").innerHTML = ["全部",...CATS].map(n =>
+    `<button class="chip ${state.cat===n?"on":""}" data-cat="${n}">${n}<span class="cnt">${n==="全部"?EVENTS.length:EVENTS.filter(e=>e.cat===n).length}</span></button>`).join("");
+  $("quickYears").innerHTML = [1839,1840,1842,1851,1860,1861,1894,1895,1898,1900,1901,1911,1915,1919,1921,1927,1931,1935,1936,1937,1938,1940,1945,1947,1948,1949]
+    .map(y => `<button class="qy" data-year="${y}">${y}</button>`).join("");
+
+  const y0=1839, y1=1949, span=y1-y0;
+  $("scaleStrip").innerHTML = STAGES.map((s,i) => {
+    const a=i===0?1839:[1840,1912,1927,1945][i], b=[1912,1927,1945,1949][i];
+    const left=((a-y0)/span*100).toFixed(2), w=((b-a)/span*100).toFixed(2);
+    return `<div class="scale-seg" style="left:${left}%;width:${w}%;background:${s.color}"></div>
+      <div class="scale-lbl" style="left:calc(${left}% + 4px)">${s.name} ${s.range}</div>`;
+  }).join("") + `<div class="scale-line" id="scaleLine"></div>`;
+
+  $("treatyTable").innerHTML = `<thead><tr><th>条约</th><th>年份</th><th>交战方</th><th>主要内容</th><th>影响</th></tr></thead><tbody>${TREATIES.map(r =>
+    `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("")}</tbody>`;
+  $("semiTable").innerHTML = `<thead><tr><th>程度</th><th>时间</th><th>对应战争与条约</th><th>主要依据</th></tr></thead><tbody>${SEMI_STEPS.map(r =>
+    `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody>`;
+  $("modernizeCards").innerHTML = MODERNIZE.map(r =>
+    `<div class="info-card"><h3><span class="step-no">${r[0]}</span>${r[1]}</h3><p style="color:var(--violet);font-weight:650;font-size:12px;margin-bottom:6px">${r[2]}</p><p><b>代表：</b>${r[3]}</p><p style="margin-top:6px">${r[4]}</p></div>`).join("");
+  $("warTable").innerHTML = `<thead><tr><th>战役</th><th>时间</th><th>战场 / 部队</th><th>地位与意义</th></tr></thead><tbody>${WAR_TABLE.map(r =>
+    `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody>`;
+  $("sloganCards").innerHTML = SLOGANS.map(r =>
+    `<div class="info-card"><h3>${esc(r[0])}</h3><p style="color:var(--cyan);font-size:11.5px;margin-bottom:4px">${esc(r[1])}</p><p>${esc(r[2])}</p></div>`).join("");
+  $("pitfallCards").innerHTML = PITFALLS.map(r =>
+    `<div class="info-card"><h3>${esc(r[0])}</h3><p>${r[1]}</p></div>`).join("");
+}
+
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  return EVENTS.filter(e => {
+    if (state.stage !== "全部" && stageOf(e.stage).name !== state.stage) return false;
+    if (state.cat !== "全部" && e.cat !== state.cat) return false;
+    if (q){
+      const hay = [e.title,e.year,e.summary,e.exam,(e.detail||[]).join(" "),(e.people||[]).join(" "),(e.tags||[]).join(" "),e.quote||""].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function renderTimeline(){
+  const list = filtered();
+  $("timeline").innerHTML = list.length ? list.map(e => {
+    const st = stageOf(e.stage);
+    const hit = state.slice !== null && e.year <= state.slice && (e.end || e.year) >= state.slice;
+    const dim = state.slice !== null && !hit;
+    const yr = e.end ? `${fy(e.year)}—${fy(e.end)}` : `${fy(e.year)}`;
+    return `<div class="ev ${hit?"slice-hit":""} ${dim?"slice-dim":""}" data-id="${e.id}" style="--sc:${st.color};--sc-soft:${st.soft}">
+      <div class="ev-head"><span class="ev-year">${yr} 年</span><span class="ev-stage">${st.name}</span><span class="ev-cat">${e.cat}</span><span class="ev-mark">${e.exam.match(/★+/)?.[0] || ""}</span></div>
+      <h3>${esc(e.title)}</h3><p>${esc(e.summary)}</p>
+      <div class="ev-tags">${(e.tags||[]).slice(0,4).map(t=>`<span class="ev-tag">${esc(t)}</span>`).join("")}</div>
+    </div>`;
+  }).join("") : `<div class="stub">没有匹配的事件，试试调整筛选条件或搜索词。</div>`;
+  $("timeline").querySelectorAll("[data-id]").forEach(el => el.onclick = () => openDrawer(el.dataset.id));
+  const count = state.slice !== null ? list.filter(e => e.year <= state.slice && (e.end||e.year) >= state.slice).length : list.length;
+  if (state.slice !== null) $("sliceInfo").innerHTML = `<b>${state.slice} 年</b> 切片：命中 <b>${count}</b> 条事件（持续跨年事件按区间计入）`;
+  else $("sliceInfo").textContent = `当前显示 ${list.length} / ${EVENTS.length} 条事件`;
+}
+function renderSlice(){
+  if (state.slice === null){
+    $("scaleLine").style.display = "none";
+    $("sliceRange").value = 1839;
+    $("sliceNum").value = "";
+    document.querySelectorAll(".qy.on").forEach(b=>b.classList.remove("on"));
+  } else {
+    const pct = (state.slice - 1839) / (1949 - 1839) * 100;
+    $("scaleLine").style.display = "block";
+    $("scaleLine").style.left = pct.toFixed(2) + "%";
+    $("sliceRange").value = state.slice;
+    $("sliceNum").value = state.slice;
+    document.querySelectorAll(".qy").forEach(b=>b.classList.toggle("on", +b.dataset.year === state.slice));
+  }
+}
+function openDrawer(id){
+  const e = EVENTS.find(x => x.id === id); if (!e) return;
+  const st = stageOf(e.stage);
+  const yr = e.end ? `${fy(e.year)}—${fy(e.end)} 年` : `${fy(e.year)} 年`;
+  $("drawer").innerHTML = `
+    <button class="close" id="closeDrawer" title="关闭">×</button>
+    <h2>${esc(e.title)}</h2>
+    <div class="d-sub"><span class="ev-stage" style="--sc:${st.color};--sc-soft:${st.soft}">${st.name}</span><span class="ev-cat">${e.cat}</span><span>${yr}</span><span>${e.exam.match(/★+/)?.[0] || ""}</span></div>
+    <p class="d-summary">${esc(e.summary)}</p>
+    <div class="d-sec"><h3>事件详情</h3>${(e.detail||[]).map((p,i)=>`<p class="d-para">${p}</p>`).join("")}</div>
+    <div class="d-sec"><h3>中考考点</h3><div class="exam-card">${e.exam}</div></div>
+    ${e.quote ? `<div class="d-sec"><h3>史料 / 文献</h3><div class="quote-card"><div class="q">${esc(e.quote)}</div><div class="qs">—— ${esc(e.quoteFrom || "")}</div></div></div>` : ""}
+    <div class="d-sec"><h3>相关人物</h3><div class="chips">${(e.people||[]).map(p=>`<span class="pill">${esc(p)}</span>`).join("") || '<span class="pill">—</span>'}</div></div>
+    <div class="d-sec"><h3>关键词</h3><div class="chips">${(e.tags||[]).map(t=>`<span class="pill warn">${esc(t)}</span>`).join("")}</div></div>
+  `;
+  $("mask").classList.add("show");
+  $("drawer").setAttribute("aria-hidden","false");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$("drawer").classList.add("show")));
+  $("closeDrawer").onclick = closeDrawer;
+  $("drawer").scrollTop = 0;
+  history.replaceState(null,"","#"+e.id);
+}
+function closeDrawer(){
+  $("mask").classList.remove("show");
+  $("drawer").classList.remove("show");
+  $("drawer").setAttribute("aria-hidden","true");
+  history.replaceState(null,"",location.pathname + location.search);
+}
+function renderAll(){ renderTimeline(); renderSlice(); }
+
+$("stageCtrls").onclick = ev => { const b=ev.target.closest("[data-stage]"); if(!b)return; state.stage=b.dataset.stage; renderStatic(); renderAll(); };
+$("catCtrls").onclick = ev => { const b=ev.target.closest("[data-cat]"); if(!b)return; state.cat=b.dataset.cat; renderStatic(); renderAll(); };
+$("search").oninput = ev => { state.q=ev.target.value; renderAll(); };
+$("sliceRange").oninput = ev => { state.slice = +ev.target.value; renderAll(); };
+$("sliceNum").onchange = ev => { const y=+ev.target.value; state.slice = (y>=1839&&y<=1949) ? y : null; renderAll(); };
+$("quickYears").onclick = ev => { const b=ev.target.closest("[data-year]"); if(!b)return; state.slice = state.slice===+b.dataset.year ? null : +b.dataset.year; renderAll(); };
+$("clearSlice").onclick = () => { state.slice=null; renderAll(); };
+$("resetBtn").onclick = () => { state={stage:"全部",cat:"全部",q:"",slice:null,active:null}; $("search").value=""; renderStatic(); renderAll(); };
+$("mask").onclick = closeDrawer;
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== $("search")) { e.preventDefault(); $("search").focus(); }
+  else if (e.key === "Escape") { if($("drawer").classList.contains("show")) closeDrawer(); else { state.q=""; $("search").value=""; renderAll(); } }
+});
+function loadHash(){
+  const id = location.hash.replace(/^#/,"");
+  if (id && EVENTS.some(e=>e.id===id)) setTimeout(()=>openDrawer(id),80);
+}
+
+renderStatic();
+renderAll();
+loadHash();
+</script>
+</body>
+</html>
