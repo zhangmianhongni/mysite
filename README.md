@@ -6,17 +6,17 @@
 
 本仓库使用 GitHub Pages **项目站点**，Source 为 `main` 分支根目录 `(root)`。
 
-- 固定前缀：`https://<username>.github.io/mysite/`
+- 固定前缀：`https://zhangmianhongni.github.io/mysite/`
 - 访问规则：**固定前缀 + 目录路径 + html 文件（可选）**
 
 | 仓库内文件 | 互联网访问地址 |
 | --- | --- |
-| `index.html` | `https://<username>.github.io/mysite/` |
-| `about/index.html` | `https://<username>.github.io/mysite/about/` |
-| `docs/guide.html` | `https://<username>.github.io/mysite/docs/guide.html` |
-| `assets/style.css` | `https://<username>.github.io/mysite/assets/style.css` |
+| `index.html` | `https://zhangmianhongni.github.io/mysite/` |
+| `about/index.html` | `https://zhangmianhongni.github.io/mysite/about/` |
+| `docs/guide.html` | `https://zhangmianhongni.github.io/mysite/docs/guide.html` |
+| `assets/style.css` | `https://zhangmianhongni.github.io/mysite/assets/style.css` |
 
-> `<username>` 替换为你的 GitHub 用户名（本仓库为 `zhangmianhongni`，即 `https://zhangmianhongni.github.io/mysite/`）。
+> 站点首页：`https://zhangmianhongni.github.io/mysite/`
 
 ## 目录结构
 
@@ -61,7 +61,7 @@ mysite/
    仓库路径区分大小写，HTML 中的链接、资源引用必须与文件名完全一致，否则本地正常、线上 404。
 
 5. **自定义域名（可选）**
-   如需使用自有域名，在仓库根目录添加 `CNAME` 文件（内容为域名，如 `example.com`），并在 DNS 添加 CNAME 记录指向 `<username>.github.io`，随后在仓库 `Settings → Pages` 中勾选 `Enforce HTTPS`。
+   如需使用自有域名，在仓库根目录添加 `CNAME` 文件（内容为域名，如 `example.com`），并在 DNS 添加 CNAME 记录指向 `zhangmianhongni.github.io`，随后在仓库 `Settings → Pages` 中勾选 `Enforce HTTPS`。
 
 ## 发布流程
 
@@ -75,7 +75,7 @@ git push origin main
 ```
 
 3. 推送后 GitHub Pages 自动重新构建并发布，通常几十秒到几分钟生效。
-4. 访问 `https://<username>.github.io/mysite/` 验证；若未更新，检查 `Settings → Pages` 的 Source 是否为 `main / (root)`，以及 Actions 中的 Pages 构建状态。
+4. 访问 `https://zhangmianhongni.github.io/mysite/` 验证；若未更新，检查 `Settings → Pages` 的 Source 是否为 `main / (root)`，以及 Actions 中的 Pages 构建状态。
 
 ## 启用 Pages（首次配置）
 
