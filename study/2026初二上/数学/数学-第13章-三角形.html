@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第十三章 三角形 · 动画讲义</title>
+<style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--blue:#3577ad;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}button,a,input{ -webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:7px 14px;transition:background .2s,transform .2s}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}button:disabled{opacity:.4;cursor:default}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#0d554a}a{color:var(--green)}.wrap{max-width:1180px;margin:auto;padding:0 28px}header{background:#133e37;color:#fff;position:relative;overflow:hidden}header:after{content:"△";position:absolute;font:360px/1 sans-serif;right:6%;top:-20px;color:#ffffff09;transform:rotate(14deg);pointer-events:none}.hero{padding:48px 0 36px;position:relative;z-index:1}.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#a8d6bf}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.2;letter-spacing:2px;margin:18px 0}.hero h1 small{font-size:17px;display:block;letter-spacing:3px;color:#bbd8ca;margin-bottom:12px;font-weight:400}.hero p{max-width:680px;color:#c9ded4;margin:12px 0}.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.badges span{font-size:13px;padding:4px 12px;background:#ffffff0d;border:1px solid #ffffff25;border-radius:25px}.nav{position:sticky;top:0;background:#fffffff5;backdrop-filter:blur(12px);z-index:20;border-bottom:1px solid var(--line)}.nav .wrap{display:flex;gap:6px;align-items:center;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:14px;padding:7px 12px;border-radius:7px}.nav a:hover{background:var(--mint)}.nav .end{margin-left:auto;background:var(--green);color:white}main{padding-bottom:48px}.intro{display:grid;grid-template-columns:1.3fr 1fr;gap:25px;padding:30px 0}.intro p{margin:4px 0;color:var(--muted)}.route{display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:13px}.route span{padding:8px 12px;border:1px solid var(--line);background:#fff;border-radius:10px}.section-head{display:flex;gap:15px;align-items:baseline;margin:28px 0 16px}.section-head .no{color:var(--green);font-family:Georgia,serif;font-size:30px}.section-head h2{font-size:24px;margin:0}.section-head p{margin-left:auto;font-size:13px;color:var(--muted)}.lesson{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:20px;box-shadow:var(--shadow)}.lesson-top{display:flex;align-items:baseline;gap:15px;flex-wrap:wrap;margin-bottom:14px}.lesson h3{font-size:20px;margin:0}.pill{font-size:12px;color:var(--green);background:var(--mint);border-radius:6px;padding:2px 8px}.core{margin:4px 0 18px;color:var(--muted)}.lesson-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:25px}.stage{border:1px solid var(--line);border-radius:13px;background:#f8faf7;overflow:hidden}.visual{position:relative;min-height:255px}.visual svg{display:block;width:100%;height:260px}.diagram-note{font-size:11px;color:#768780;text-align:right;padding:0 12px 5px}.controls{border-top:1px solid var(--line);padding:12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fff}.controls button{font-size:13px;padding:5px 10px}.count{font-size:12px;color:var(--muted);margin-left:auto}.caption{padding:13px 17px;min-height:92px;border-top:1px solid var(--line);font-size:14px;background:#edf5ee}.caption strong{display:block;color:var(--green);margin-bottom:3px}.memory{border-radius:12px;background:var(--gold);padding:17px 19px;border:1px solid #eddcae;margin-bottom:13px}.memory .tag{color:#895418;font-size:12px;font-weight:bold;letter-spacing:1px}.memory p{margin:7px 0;font-size:16px}.memory small{font-size:13px;color:#785e3d}.pitfall{font-size:13px;border-left:3px solid var(--orange);padding:7px 13px;background:#fbf4ec;margin:12px 0}.tab-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tab-row button{font-size:13px;padding:5px 11px}.tab-row button.active{background:var(--green);border-color:var(--green);color:white}.points{padding-left:20px;font-size:14px;color:var(--muted)}.points li{margin:5px 0}.cheats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.cheat{padding:19px;background:#e8f0e9;border:1px solid #d4e1d6;border-radius:12px}.cheat b{display:block;font-size:14px;color:var(--green);margin-bottom:7px}.cheat p{margin:0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.filters button{font-size:13px}.filters .active{background:var(--green);color:#fff;border-color:var(--green)}.filters label{font-size:13px;color:var(--muted);margin-left:auto}.progress{height:5px;background:#e0e9e2;margin:15px 0 8px;border-radius:10px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .3s}.progress-text{font-size:12px;color:var(--muted)}details.exercise{border:1px solid var(--line);background:white;border-radius:12px;margin-bottom:12px;overflow:hidden}summary{cursor:pointer;list-style:none;padding:18px 21px;display:flex;gap:13px;align-items:center}summary::-webkit-details-marker{display:none}.qno{width:32px;height:32px;flex-shrink:0;border-radius:50%;background:var(--mint);color:var(--green);text-align:center;font-weight:bold;line-height:32px;font-size:13px}.qtitle{flex:1;font-size:15px;font-weight:600}.difficulty{color:var(--orange);font-size:13px;white-space:nowrap}.qsec{color:var(--muted);font-size:12px;white-space:nowrap}.chevron{font-size:18px;color:var(--green);transition:transform .2s}details[open] .chevron{transform:rotate(90deg)}.qbody{padding:0 21px 23px}.question{font-size:15px;margin:0 0 16px;padding:12px 16px;background:#f6f8f5;border-radius:9px}.solution-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}.steps{display:grid;gap:8px}.step{padding:10px 14px;border:1px solid #e1e6e2;border-radius:9px;color:#829088;font-size:14px;opacity:.4}.step.revealed{opacity:1;color:var(--ink)}.step.current{background:var(--mint);border-color:#71ad8e;box-shadow:inset 3px 0 var(--green)}.step.theorem.revealed{background:var(--gold);border-color:#e1c98f}.step-label{font-size:11px;display:block;margin-bottom:2px;color:var(--green);font-weight:bold}.step.theorem .step-label{color:#895418}.hint{font-size:12px;color:var(--muted);margin:8px 0}.done-row{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:13px}.done-row input{accent-color:var(--green);width:16px;height:16px}.footer{background:#e5ece5;padding:25px 0;color:var(--muted);font-size:13px}.footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.empty{padding:25px;text-align:center;color:var(--muted)}.geom{fill:none;stroke:#698379;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}.geom.active{stroke:var(--orange);stroke-width:4}.geom.blue{stroke:var(--blue)}.geom.green{stroke:var(--green)}.geom.dash{stroke-dasharray:6 5}.point{fill:var(--ink)}svg text{font-family:"Microsoft YaHei",sans-serif;fill:var(--ink);font-size:15px}svg .tiny{font-size:12px;fill:#6d7e76}svg .label{font-size:15px;font-weight:bold}svg .accent{fill:var(--orange);font-weight:bold}svg .fade-in{animation:appear .65s both}.trace{stroke-dasharray:600;animation:draw 1.1s ease both}@keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(max-width:800px){.wrap{padding:0 16px}.hero{padding:30px 0}.intro,.lesson-grid,.solution-grid{grid-template-columns:1fr}.route{justify-content:flex-start;flex-wrap:wrap}.section-head p{display:none}.lesson{padding:18px}.cheats{grid-template-columns:1fr 1fr}.qsec{display:none}summary{padding:15px 12px;gap:8px}.qbody{padding:0 12px 16px}.lesson-grid{gap:16px}.filters label{margin-left:0}.nav .end{margin-left:0}}@media(max-width:450px){.cheats{grid-template-columns:1fr}.qtitle{font-size:14px}.difficulty{font-size:11px}.controls{gap:5px}.controls button{padding:5px 8px}.route span{padding:5px 9px}.section-head h2{font-size:21px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}@media print{.nav,.controls,.filters,.done-row,.route,button{display:none!important}header{background:#fff;color:#172d38}.hero p,.eyebrow{color:#52665d}.hero{padding:10px 0}body{background:white;font-size:12px}.wrap{max-width:none;padding:0}.lesson,.exercise,.cheat{box-shadow:none;break-inside:avoid}.step{opacity:1!important;color:#172d38!important}.visual svg{height:210px}.footer{background:white}.intro{padding:10px 0}}
+
+.collection-return{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:0;padding:10px max(18px,calc((100% - 1124px)/2));background:#e6f3eb;color:#126a5c;border-bottom:1px solid #cbded3;font:14px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}.collection-return a{color:#126a5c;text-decoration:none}.collection-return a:hover{text-decoration:underline}.collection-return a:focus-visible{outline:3px solid #d69736;outline-offset:3px}
+</style>
+</head>
+<body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html#/2026初二上/数学">← 返回2026初二上 · 数学章节</a><a href="../../index.html">全部学期</a></nav>
+<header><div class="wrap"><div class="hero"><div class="eyebrow">MATH LAB / 动画讲义 01</div><h1><small>人教版 · 八年级上册 · 数学</small>第十三章　三角形</h1><p>先看图形怎样变化，再说清每一步为什么。把「认识三角形」走到「用三角形解决问题」。</p><div class="badges"><span>5 个知识模块</span><span>20 道分层例题</span><span>逐步动画 · 自主控制</span><span>离线可用</span></div></div></div></header>
+<nav class="nav" aria-label="本章导航"><div class="wrap"><a href="#concept">13.1 概念</a><a href="#sides">13.2 三边关系</a><a href="#segments">13.2 重要线段</a><a href="#angles">13.3 内角与外角</a><a href="#centroid">实践 · 重心</a><a href="#recite">速记卡</a><a href="#examples" class="end">20 道例题 ↓</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>这一章，抓住「边、线、角」三条主线。</strong><p>建议：每个模块先看一遍动画，再合上提示复述结论，最后独立做题。图形一般不按比例绘制，计算以题目条件为准。</p></div><div class="route"><span>① 看演示</span>→<span>② 背结论</span>→<span>③ 分步解题</span></div></div>
+<div class="section-head"><span class="no">01</span><h2>把知识看明白</h2><p>每段演示均可播放、暂停、重播及逐步查看</p></div>
+<div id="lessons"></div>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟 · 复述这一章</h2><p>必须背★ · 先说条件，再说结论</p></div><div class="cheats">
+<div class="cheat"><b>必须背★ / 认识三角形</b><p>三条线段首尾顺次相接，三个端点不在同一直线上。记作 △ABC。</p></div>
+<div class="cheat"><b>必须背★ / 三边能否围成？</b><p>任意两边之和大于第三边。两边为 a、b 时，|a−b| &lt; c &lt; a+b。</p></div>
+<div class="cheat"><b>必须背★ / 三种线段</b><p>高：垂直；中线：对边中点；角平分线：顶角平分。条件不能互换。</p></div>
+<div class="cheat"><b>必须背★ / 三个内角</b><p>∠A+∠B+∠C=180°。直角三角形的两个锐角互余。</p></div>
+<div class="cheat"><b>必须背★ / 一个外角</b><p>一个外角等于与它不相邻的两个内角之和，且大于其中任意一个。</p></div>
+<div class="cheat"><b>必须背★ / 薄板的重心</b><p>均匀三角形薄板的重心在中线交点。悬挂法：两次悬挂所画铅垂线相交确定重心。</p></div>
+</div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20 道例题 · 一步一步推</h2><p>基础 8 道 / 中档 8 道 / 综合 4 道</p></div><div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部 20</button><button data-filter="1">★ 基础 8</button><button data-filter="2">★★ 中档 8</button><button data-filter="3">★★★ 综合 4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">展开当前题目</button><button id="collapse-all">全部收起</button></div><div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text">已掌握 0 / 20 · 勾选后自动保存在当前浏览器（若浏览器允许）</div></div><div id="questions"></div><p class="hint">使用方法：先自己尝试，再点「播放解题动画」。第一步只呈现定理；后续步骤逐一高亮图形与计算。自动播放每步停留约 3 秒；切换题目或离开页面时会暂停。</p></section>
+</main><footer class="footer"><div class="wrap"><div>第十三章《三角形》· 样板已沿用于后续数学章节<br>依据配套制作要求编写的原创讲解与例题；章节编号以要求文档为准。</div><div><a href="#top">返回顶部 ↑</a><br><a href="数学-第14章-全等三角形.html">下一章：全等三角形 →</a></div></div></footer>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const lessons=[
+{id:'concept',sec:'13.1',title:'三角形的概念',core:'看清三个顶点、三条边、三个内角，再按边或角分类。',kind:'concept',steps:[['先认定义','三条线段首尾顺次相接；三个端点不在同一直线上。'],['沿边走一圈','依次连接 A→B→C→A，围成 △ABC。AB、BC、CA 是它的三条边。'],['找到三个内角','∠A、∠B、∠C 分别是三个顶点处的内角。顶点字母在角的三字母表示中写在中间。'],['两条分类路线','按角：锐角、直角、钝角三角形。按边：三边都不相等、等腰（含等边）。']],memory:'三角形：由不在同一直线上的三条线段首尾顺次相接组成的图形。<br>记法：△ABC；∠A 的对边是 BC。',note:'按角分类看「最大的角」；等边三角形是特殊的等腰三角形。',pitfall:'三点共线不能构成三角形；三角形最多只有一个直角或一个钝角。'},
+{id:'sides',sec:'13.2',title:'三边关系：能不能围起来？',core:'两条短边即使伸直也够不到第三边，就不能围成三角形。',kind:'sides',steps:[['先看三边关系','三角形任意两边之和大于第三边。判断一组正数时，只需检验两条较短边的和是否大于最长边。'],['3、4、8：够不到','3+4=7＜8。两条短边伸直后仍有缺口，不能围成。'],['3、4、7：恰好拉直','3+4=7。三点在同一直线上，仍不能围成。'],['3、4、5：可以合拢','3+4＞5，能围成三角形。若两边为 3、4，则第三边 x 满足 1＜x＜7。']],memory:'任意两边之和 &gt; 第三边。<br>任意两边之差 &lt; 第三边。<br>已知两边 a、b：|a−b| &lt; c &lt; a+b。',note:'判断是否能围成：先按长短排序，验「短+短＞长」。求未知边时要同时写出上、下界。',pitfall:'不等号必须是严格的「＜」或「＞」，等号对应拉直的退化情形。'},
+{id:'segments',sec:'13.2',title:'高、中线、角平分线',core:'同样从顶点出发，落点满足的条件不同，线段的名称就不同。',kind:'segments',tabs:['高','中线','角平分线'],steps:[['先看定义','选择上方线段类型。高看垂直，中线看中点，角平分线看角被分成相等的两部分。'],['画出线段','从顶点 A 出发，按相应条件找到对边（高可在对边所在直线上）的落点。'],['读懂图上标记','直角符号说明垂直；相同线段刻痕说明两段相等；相同角弧说明两个角相等。'],['比较与迁移','高不一定在三角形内部；中线与角平分线在内部。一般三角形中，这三条线不重合。']],memory:'高：从顶点向对边所在直线作垂线，顶点与垂足间的线段。<br>中线：连接顶点与对边中点的线段。<br>角平分线：顶角平分线与对边相交，顶点与交点间的线段。',note:'每个三角形各有三条高、三条中线、三条角平分线。中线把原三角形分成面积相等的两部分。',pitfall:'钝角三角形有两条高在外部；直角三角形的两条直角边本身就是高。图中可切换演示。'},
+{id:'angles',sec:'13.3',title:'内角和与外角：把三个角拼起来',core:'三个内角能拼成平角；延长一边，外角就把两个远端内角的和接了过来。',kind:'angles',tabs:['内角和','外角'],steps:[['先识别三个内角','用三种颜色标记 ∠A、∠B、∠C。角度不随平移、旋转而改变。'],['移动第一个角','把顶点 A 的角移到下方的公共顶点，保持角的大小。'],['首尾相接地拼角','再依次旋转、平移 ∠B、∠C，三个内角恰好拼成一个平角。'],['写出结论并说明理由','内角和为 180°。严谨说明：过 A 作 BC 的平行线，利用内错角相等与平角定义。外角结论可由平角减去相邻内角得到。']],memory:'∠A+∠B+∠C=180°。<br>外角 ∠ACD=∠A+∠B。<br>所以 ∠ACD&gt;∠A，且 ∠ACD&gt;∠B。',note:'直角三角形两锐角互余。三角形每个顶点各取一个同向外角，这三个外角之和为 360°。',pitfall:'外角性质中的两个内角，必须与这个外角「不相邻」。图中 ∠C 与外角相邻，不能放在求和右边。'},
+{id:'centroid',sec:'综合与实践',title:'确定均匀薄板的重心位置',core:'悬挂时，重心在悬点正下方；换一个悬点再画一条铅垂线，交点就是重心。',kind:'centroid',tabs:['三角形中线法','两次悬挂法'],steps:[['先明确适用条件','三角形薄板材质、厚度均匀时，重心是三条中线的交点。一般薄板可用两次悬挂法定位。'],['第一次定位','中线法：取 BC 中点 D，连接 AD。悬挂法：从悬点 P 画出铅垂线，重心在这条线上。'],['第二次定位','中线法：取 AC 中点 E，连接 BE。悬挂法：换悬点 Q，再画一条不同的铅垂线。两线交点记作 G。'],['验证结果','补画第三条中线，检查是否过 G；或将薄板在 G 附近小心支撑，观察是否平衡。悬挂实验至少取两个不同悬点，作出的线不重合。']],memory:'均匀三角形薄板的重心＝中线的交点。<br>两次悬挂法：悬挂 → 画铅垂线 → 换点再挂 → 取交点。',note:'拓展：重心把每条中线分为 2∶1（顶点到重心∶重心到对边中点）。本页仅作拓展提示，不要求背诵证明。',pitfall:'形状不规则的薄板不能直接把「外形中心」当作重心；材料或厚度不均匀时也不能直接套用三角形中线法。'}
+];
+// 每题：定理先行，其余步骤才展开图形高亮和数值代入。
+const qs=[
+{n:1,d:1,s:'13.1',title:'辨认三角形与对边',q:'A、B、C 三点不共线，线段 AB、BC、CA 首尾顺次相接。写出这个三角形的记法，并指出 ∠A 的对边和边 AB 的对角。',kind:'concept',steps:['三角形由三条线段首尾顺次相接组成；一个角的对边是不经过该角顶点的边。','三条边围成的图形记作 △ABC。','∠A 位于顶点 A；不经过 A 的边是 BC，所以 ∠A 的对边为 BC。','边 AB 的两端点为 A、B，另一顶点是 C，所以 AB 的对角为 ∠C。']},
+{n:2,d:1,s:'13.1',title:'按边、按角分别分类',q:'一个三角形三个角分别是 50°、50°、80°，且其中两条边相等。分别按角和按边给它分类。',kind:'angles',labels:['50°','50°','80°'],steps:['按角看最大角是否小于、等于或大于 90°；按边看是否有两边或三边相等。','最大角为 80°＜90°，三个角都是锐角，所以它是锐角三角形。','题目已知其中两边相等，所以它是等腰三角形。','答案：按角是锐角三角形，按边是等腰三角形。两种分类可以同时描述同一个图形。']},
+{n:3,d:1,s:'13.2 · 三边关系',title:'哪组线段能围成三角形？',q:'判断三组长度：①2、3、5；②3、4、6；③2、2、5。哪一组能围成三角形？',kind:'sides',steps:['对三个正数，较短两边之和大于最长边时，能围成三角形。','①2+3=5，恰好拉直，不能围成。','②3+4=7＞6，能围成；③2+2=4＜5，不能围成。','答案：只有第②组能围成三角形。']},
+{n:4,d:1,s:'13.2 · 三边关系',title:'求第三边的取值范围',q:'三角形两边长分别为 5 cm、8 cm，第三边长为 x cm，求 x 的取值范围。',kind:'sides',steps:['已知两边 a、b，第三边 c 必须满足 |a−b|＜c＜a+b。','由两边之差得 x＞8−5=3。','由两边之和得 x＜8+5=13。','所以 3＜x＜13（单位：cm），端点 3、13 都不能取。']},
+{n:5,d:1,s:'13.2 · 高',title:'认出高，并计算面积',q:'△ABC 中，BC=10 cm，AD⊥BC，垂足为 D，AD=6 cm。指出 BC 边上的高，并求 △ABC 的面积。',kind:'height',steps:['从顶点到对边所在直线的垂线段是高；三角形面积＝底×对应高÷2。','AD 从 A 出发且 AD⊥BC，所以 AD 是 BC 边上的高。','选 BC 为底，代入 S=½×10×6。','S=30 cm²。底与高必须相互对应。']},
+{n:6,d:1,s:'13.2 · 中线',title:'中点条件与中线',q:'AD 是 △ABC 的中线，BC=14 cm。求 BD、DC 的长度。',kind:'median',steps:['三角形的中线连接一个顶点与其对边中点。','AD 是中线，因此 D 是 BC 的中点，BD=DC。','BD=DC=BC÷2=14÷2。','BD=DC=7 cm。中线条件没有告诉我们 AD⊥BC。']},
+{n:7,d:1,s:'13.2 · 角平分线',title:'把顶角分成相等的两角',q:'AD 是 △ABC 的角平分线，∠BAC=76°。求 ∠BAD、∠DAC。',kind:'bisector',steps:['三角形的角平分线把一个内角分成两个相等的角。','因为 AD 平分 ∠BAC，所以 ∠BAD=∠DAC。','∠BAD=∠DAC=76°÷2。','∠BAD=∠DAC=38°。角平分线条件不直接说明 BD=DC。']},
+{n:8,d:1,s:'13.3 · 内角和',title:'已知两角求第三角',q:'△ABC 中，∠A=48°、∠B=67°，求 ∠C。',kind:'angles',labels:['48°','67°','?'],steps:['三角形的三个内角之和等于 180°。','∠C=180°−∠A−∠B。','代入：∠C=180°−48°−67°。','∠C=65°；检查 48°+67°+65°=180°。']},
+{n:9,d:2,s:'13.2 · 三边关系',title:'整数第三边有几种？',q:'三角形两边长为 4 cm、7 cm，第三边长为整数厘米。第三边有多少种可能？',kind:'sides',steps:['第三边满足两边之差＜第三边＜两边之和；再在开区间内找整数。','设第三边为 x cm，则 7−4＜x＜7+4，即 3＜x＜11。','整数 x 可以为 4、5、6、7、8、9、10。','共 7 种。3 与 11 不符合严格不等式。']},
+{n:10,d:2,s:'13.2 · 中线与面积',title:'中线怎样平分面积？',q:'AD 是 △ABC 的中线，△ABC 面积为 48 cm²。求 △ABD 与 △ACD 的面积，并说明理由。',kind:'median',steps:['同高三角形的面积之比等于底之比；中线把对边平分。','D 是 BC 中点，所以 BD=DC。△ABD、△ACD 以 BD、DC 为底时，高都是 A 到直线 BC 的距离。','由 S=½×底×高，两小三角形的面积相等；它们的面积和为 48 cm²。','S△ABD=S△ACD=48÷2=24 cm²。']},
+{n:11,d:2,s:'13.2 · 外部的高',title:'钝角三角形的高在哪里？',q:'△ABC 中 ∠B 为钝角。作 AC 边上的高 BH，再作 BC 边上的高 AK。指出垂足所在的位置，并比较高与中线的落点。',kind:'obtuse',steps:['高落在对边所在直线上，可能在边上或延长线上；中线一定连接对边中点。','从钝角顶点 B 向 AC 作垂线，垂足 H 在线段 AC 上，BH 在三角形内部。','从锐角顶点 A 向 BC 所在直线作垂线，垂足 K 在 BC 经过 B 向外的延长线上，AK 在外部。','本题 BH 是内部的高，AK 是外部的高；任一中线的落点都在对边中点，不在延长线上。']},
+{n:12,d:2,s:'13.3 · 直角三角形',title:'用互余关系解方程',q:'在 Rt△ABC 中，∠C=90°，∠A 比 ∠B 大 18°。求 ∠A、∠B。',kind:'right',steps:['直角三角形的两个锐角互余，即 ∠A+∠B=90°。','设 ∠B=x°，则 ∠A=(x+18)°。','x+(x+18)=90，得到 2x=72，x=36。','∠B=36°，∠A=54°；两角之和为 90°，差为 18°。']},
+{n:13,d:2,s:'13.3 · 外角性质',title:'用两个远端内角求外角',q:'在 △ABC 中，将 BC 延长至 D。若 ∠A=52°、∠B=63°，求外角 ∠ACD 与内角 ∠ACB。',kind:'exterior',labels:['52°','63°','?'],steps:['三角形一个外角等于与它不相邻的两个内角之和；相邻内外角互补。','∠ACD=∠A+∠B=52°+63°。','∠ACD=115°；因为 B、C、D 共线，∠ACB=180°−115°。','∠ACB=65°。115° 分别大于 52° 和 63°。']},
+{n:14,d:2,s:'13.3 · 内角比',title:'已知三个内角的比',q:'△ABC 的内角之比为 ∠A∶∠B∶∠C=2∶3∶4。求三个角，并按角分类。',kind:'angles',steps:['三角形内角和是 180°；比为 2∶3∶4 时，可设三角分别为 2x、3x、4x。','列式 2x+3x+4x=180°，得到 9x=180°。','x=20°，所以 ∠A=40°、∠B=60°、∠C=80°。','最大角 80°＜90°，因此是锐角三角形。']},
+{n:15,d:2,s:'13.3 · 外角与方程',title:'从外角倒推内角',q:'将 △ABC 的 BC 延长至 D。∠ACD=126°，∠A 是 ∠B 的 2 倍。求 △ABC 三个内角。',kind:'exterior',steps:['外角等于两个不相邻内角之和：∠ACD=∠A+∠B。','设 ∠B=x°，则 ∠A=2x°，由外角得到 3x=126。','x=42，所以 ∠B=42°，∠A=84°。','∠C=180°−126°=54°；84°+42°+54°=180°。']},
+{n:16,d:2,s:'实践 · 重心',title:'用两条中线找重心',q:'一块材质、厚度均匀的三角形薄板 ABC，已找出 BC 的中点 D、AC 的中点 E。怎样确定重心 G？怎样验证？',kind:'centroid',steps:['均匀三角形薄板的重心在三条中线的交点上。','连接 A 与 D，画出中线 AD；重心 G 在 AD 上。','连接 B 与 E，画出中线 BE；交点 AD∩BE 就是 G。','再取 AB 中点 F，检验中线 CF 是否经过 G；也可以在 G 附近支撑薄板检验平衡。']},
+{n:17,d:3,s:'13.2 · 三边关系综合',title:'等腰三角形：谁是底，谁是腰？',q:'一个等腰三角形有两条边的长度分别为 4 cm、9 cm。求它的周长，说明为什么需要分类讨论。',kind:'sides',steps:['等腰三角形至少有两边相等；每个候选边长组合还必须满足三角形三边关系。','若 4 cm 是腰，则三边为 4、4、9。因为 4+4=8＜9，不能构成三角形。','若 9 cm 是腰，则三边为 9、9、4。因为 9+4＞9，可以构成三角形。','唯一可行的组合是 9、9、4，周长为 22 cm。不能未判断就把两个候选周长都作为答案。']},
+{n:18,d:3,s:'13.2 + 13.3 · 高与角平分线',title:'一条高与一条角平分线之间的角',q:'△ABC 中，∠B=50°、∠C=70°。AD 平分 ∠BAC，AH⊥BC，D、H 在 BC 上。求 ∠HAD。',kind:'heightbisector',steps:['先用内角和求顶角；角平分线平分顶角；高与底边组成直角三角形。','∠BAC=180°−50°−70°=60°，因此 ∠BAD=30°。','在 Rt△ABH 中，∠BAH=90°−50°=40°。AD、AH 均在 ∠BAC 内，且 AD 比 AH 更靠近 AB。','∠HAD=∠BAH−∠BAD=40°−30°=10°。先确认两条线的相对位置，再相减。']},
+{n:19,d:3,s:'13.3 · 双角平分线',title:'两条角平分线交出的角',q:'△ABC 中，∠A=64°。∠B、∠C 的平分线交于内部点 I，求 ∠BIC。',kind:'incenter',steps:['三角形内角和为 180°；角平分线把原角减半。先看 △ABC，再看 △BIC。','在 △ABC 中，∠B+∠C=180°−64°=116°。','在 △BIC 中，∠IBC+∠BCI=½(∠B+∠C)=58°。','∠BIC=180°−58°=122°。也可归纳为 ∠BIC=90°+½∠A，但要会说明推导。']},
+{n:20,d:3,s:'综合与实践 · 悬挂法',title:'不规则薄板：用实验线定位',q:'一块有小孔可悬挂的不规则薄板，第一次从 P 点悬挂，静止后描出铅垂线 ℓ₁；第二次从 Q 点悬挂，描出另一条铅垂线 ℓ₂，两线不重合。如何确定重心？为什么一次不够？如何检查结果？',kind:'suspend',steps:['自由悬挂物体静止时，重心在悬点所在的铅垂线上；重心相对薄板的位置不因悬点改变。','第一次悬挂后，重心只能确定在 ℓ₁ 上，一条线包含多个候选点，不能唯一定位。','第二次得到 ℓ₂。将两条标记线保留在同一块薄板上，它们的交点 G 为重心。图中把两次结果画回同一姿态以便观察。','换第三个悬点再画线检查是否经过 G；或在 G 附近支撑检验。若三线交成小三角形，说明存在实验误差，应复测。']}
+];
+function svg(body){return `<svg viewBox="0 0 500 260" role="img" aria-label="三角形知识演示图">${body}</svg>`}
+function line(a,b,cls=''){return `<path class="geom ${cls}" d="M${a[0]},${a[1]} L${b[0]},${b[1]}"/>`}
+function text(x,y,t,cls=''){return `<text x="${x}" y="${y}" text-anchor="middle" class="${cls}">${t}</text>`}
+function dot(p,name,dx=0,dy=-10){return `<circle class="point" cx="${p[0]}" cy="${p[1]}" r="3"/>${text(p[0]+dx,p[1]+dy,name,'label')}`}
+function polygon(pts,fill='#e9f2eb'){return `<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${fill}" stroke="none"/>`}
+function triangle(A=[235,40],B=[85,205],C=[405,205],hi=0){return polygon([A,B,C])+line(A,B,hi===1?'active':'')+line(B,C,hi===2?'active':'')+line(C,A,hi===3?'active':'')+dot(A,'A')+dot(B,'B',-13,18)+dot(C,'C',12,18)}
+function mid(a,b){return[(a[0]+b[0])/2,(a[1]+b[1])/2]}
+function sector(p,r,start,end,color){let a=start*Math.PI/180,b=end*Math.PI/180;return `<path d="M${p[0]},${p[1]} L${p[0]+r*Math.cos(a)},${p[1]+r*Math.sin(a)} A${r},${r} 0 ${end-start>180?1:0} 1 ${p[0]+r*Math.cos(b)},${p[1]+r*Math.sin(b)} Z" fill="${color}" fill-opacity=".4" stroke="${color}" stroke-width="1.5"/>`}
+const colors=['#d69041','#338b79','#4d85b9'];
+function angle(a,b){return Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI}
+function wedgeMove(p,start,size,dest,destAngle,move,color){return `<g transform="translate(${p})">${move?`<animateTransform attributeName="transform" type="translate" from="${p}" to="${dest}" dur="1s" fill="freeze"/>`:''}<g transform="rotate(${start})">${move?`<animateTransform attributeName="transform" type="rotate" from="${start}" to="${destAngle}" dur="1s" fill="freeze"/>`:''}${sector([0,0],30,0,size,color)}</g></g>`}
+function diagram(kind,k=0,tab=0,labels,questionNumber){
+ if(questionNumber===8&&k>=3)labels=['48°','67°','65°'];
+ if(questionNumber===13&&k>=3)labels=['52°','63°','65°'];
+ if(questionNumber===15)labels=k>=3?['84°','42°','54°']:['2x','x','?'];
+ if(questionNumber===14)labels=k>=2?['40°','60°','80°']:['2x','3x','4x'];
+ if(kind==='sides'&&questionNumber){
+  const data={3:[['2','3','5'],['2','3','5'],['3','4','6'],['3','4','6']],4:[['5','8','x'],['5','8','x > 3'],['5','8','x < 13'],['5','8','3 < x < 13']],9:[['4','7','x'],['4','7','3 < x < 11'],['4','7','x 为整数'],['4','7','共 7 种']],17:[['腰？','腰？','底？'],['4','4','9：不能围成'],['9','9','4：能围成'],['9','9','4；周长 22 cm']]};
+  const v=data[questionNumber][Math.min(k,3)];
+  if((questionNumber===3&&k<=1)||(questionNumber===17&&k===1)){
+   const equal=questionNumber===3;
+   return svg(text(250,38,equal?'2 + 3 = 5：拉直，不能围成':'4 + 4 < 9：留有缺口，不能围成','accent')+line([75,170],[425,170],'blue')+line([75,135],[equal?215:230,135],'active trace')+line([equal?215:230,135],[equal?425:385,135],'green trace')+text(140,112,equal?'2':'4')+text(310,112,equal?'3':'4')+text(250,205,equal?'最长边 5':'最长边 9'));
+  }
+  return svg(triangle([235,45],[85,195],[405,195],k===0?0:Math.min(k,3))+text(135,110,v[0],'accent')+text(338,110,v[1],'accent')+text(245,235,v[2],'accent'));
+ }
+ const A=[235,40],B=[85,205],C=[405,205],D=[245,205];let out='';
+ if(kind==='sides'){
+  const step=Math.min(k,3);out=text(250,27,'短 + 短 ＞ 长，才能围成三角形','label');
+  if(step===0){out=out+triangle(A,B,C,k)+text(135,110,'a','accent')+text(335,110,'b','accent')+text(245,230,'c','accent')}
+  else if(step<3){const end=step===1?395:425;out+=line([75,170],[425,170],'blue')+line([75,145],[215,145],'active trace')+line([215,145],[end,145],'green trace')+text(140,125,'3')+text(300,125,'4')+text(250,199,step===1?'最长边 8；短边合计 7，留有缺口':'最长边 7；短边合计 7，三点共线');if(step===1)out+=line([395,145],[425,145],'dash')}
+  else out+=triangle([200,65],[80,205],[400,205],2)+text(125,124,'3','accent')+text(315,118,'4','accent')+text(250,230,'5','accent');
+  return svg(out)
+ }
+ if(kind==='angles'&&labels){out=triangle(A,B,C,k>0?Math.min(k,3):0);out+=text(236,85,labels[0],'accent')+text(133,188,labels[1],'accent')+text(354,188,labels[2],'accent');if(k>0)out+=text(250,246,'∠A + ∠B + ∠C = 180°','tiny');return svg(out)}
+ if(kind==='angles'&&tab===0){
+  const a=[250,35],b=[145,144],c=[365,144];out=triangle(a,b,c);let sA=angle(a,c),sizeA=angle(a,b)-sA,sB=angle(b,a),sizeB=-sB,sC=180,sizeC=(angle(c,a)+360)%360-180;
+  out+=line([135,233],[365,233],'dash');
+  out+=wedgeMove(a,sA,sizeA,[250,233],180,k>=1,colors[0]);out+=wedgeMove(b,sB,sizeB,[250,233],180+sizeA,k>=2,colors[1]);out+=wedgeMove(c,sC,sizeC,[250,233],180+sizeA+sizeB,k>=2,colors[2]);
+  out+=text(250,193,k>=2?'拼成平角：180°':'保持角度不变，移动三个角','tiny');
+  if(k>=3){out+=line([135,35],[385,35],'blue dash trace')+text(406,39,'∥ BC','tiny')}
+  return svg(out)
+ }
+ if(kind==='exterior'||kind==='angles'){
+  out=triangle(A,[80,205],[340,205],k===1?1:0)+line([340,205],[455,205],k>=1?'active trace':'')+dot([455,205],'D',0,19);
+  out+=sector([340,205],32,angle([340,205],A)+360,360,colors[0]);out+=text(236,78,labels?labels[0]:'α','accent')+text(118,187,labels?labels[1]:'β','accent')+text(319,195,labels?labels[2]:'γ');
+  if(k>=1)out+=text(392,168,'外角','accent');if(k>=2)out+=text(250,245,'外角 = α + β = 180° − γ','accent');return svg(out)
+ }
+ if(kind==='suspend'||(kind==='centroid'&&tab===1)){
+  const P=[120,60],Q=[370,60],G=[245,145];out=polygon([[120,60],[300,40],[370,60],[405,170],[300,220],[100,200],[75,120]],'#e8eee2');
+  out+=`<path class="geom" d="M120 60 L300 40 L370 60 L405 170 L300 220 L100 200 L75 120 Z"/>`+dot(P,'P',-12,-9)+dot(Q,'Q',12,-9);
+  if(k>=1)out+=line(P,[352,218],'blue dash trace')+text(355,232,'ℓ₁','accent');if(k>=2)out+=line(Q,[138,218],'green dash trace')+dot(G,'G',0,-12)+text(130,233,'ℓ₂','accent');if(k>=3)out+=`<circle cx="245" cy="145" r="14" fill="#e4b94c55" class="fade-in"/>`;
+  out+=text(250,20,'两次铅垂线标记，画回同一薄板姿态','tiny');return svg(out)
+ }
+ if(kind==='centroid'){
+  const E=mid(A,C),F=mid(A,B),G=[(A[0]+B[0]+C[0])/3,150];out=triangle(A,B,C);if(k>=1)out+=line(A,D,'blue trace')+dot(D,'D',0,20);if(k>=2)out+=line(B,E,'green trace')+dot(E,'E',15,0)+dot(G,'G',14,-4);if(k>=3)out+=line(C,F,'dash active trace')+dot(F,'F',-14,0);return svg(out)
+ }
+ if(kind==='obtuse'||(kind==='segments'&&tab===0&&k===3)){
+  const a=[100,45],b=[205,205],c=[410,205],h=[248,121.4],foot=[100,205];out=triangle(a,b,c)+line(foot,b,'dash')+dot(foot,'K',0,20);if(k>=1)out+=line(b,h,'blue trace')+dot(h,'H',12,-6)+`<path d="M237,116 L232,125 L243,131" class="geom blue"/>`;if(k>=2)out+=line(a,foot,'active trace')+`<path d="M100 191 L114 191 L114 205" class="geom active"/>`;out+=text(325,243,'BH 在内部，AK 在外部','tiny');return svg(out)
+ }
+ if(kind==='heightbisector'){
+  // ∠B=50°、∠C=70° 的几何位置；高与角平分线按实际方向绘制。
+  const a=[230.06,50],b=[100,205],c=[286.47,205],h=[230.06,205],d=[202.73,205];out=triangle(a,b,c);if(k>=1)out+=line(a,d,'green trace')+dot(d,'D',-9,20);if(k>=2)out+=line(a,h,'blue trace')+dot(h,'H',7,20)+`<path d="M230 193 L218 193 L218 205" class="geom blue"/>`;if(k>=3)out+=sector(a,48,90,100,colors[0])+text(265,115,'10°','accent');out+=text(131,188,'50°')+text(263,187,'70°');return svg(out)
+ }
+ if(kind==='incenter'){
+  const a=[245,32],b=[135,208],c=[355,208],I=[245,147.03];out=triangle(a,b,c);if(k>=1)out+=line(b,I,'green trace');if(k>=2)out+=line(c,I,'blue trace')+dot(I,'I',0,-13);if(k>=3)out+=sector(I,28,angle(I,c),angle(I,b),colors[0])+text(245,192,'122°','accent');out+=text(245,75,'64°');return svg(out)
+ }
+ if(kind==='right'){
+  const a=[115,45],b=[400,205],c=[115,205];out=triangle(a,b,c,k===1?2:0)+`<path d="M115 191 L129 191 L129 205" class="geom blue"/>`;if(k>=1)out+=text(148,102,k>=3?'54°':'x+18°','accent')+text(330,189,k>=3?'36°':'x°','accent');return svg(out)
+ }
+ if(kind==='height'||kind==='median'||kind==='bisector'||kind==='segments'){
+  const type=kind==='segments'?['height','median','bisector'][tab]:kind;let p=type==='height'?[235,205]:type==='median'?D:[240,205];out=triangle(A,B,C);if(k>=1){out+=line(A,p,(type==='height'?'blue':type==='median'?'green':'active')+' trace')+dot(p,type==='height'&&questionNumber!==5?'H':'D',0,20)}
+  if(k>=2){if(type==='height')out+=`<path class="geom blue" d="M235 192 L248 192 L248 205"/>`;if(type==='median')out+=line([162,198],[168,212],'active')+line([322,198],[328,212],'active');if(type==='bisector')out+=sector(A,39,angle(A,C),angle(A,p),colors[0])+sector(A,31,angle(A,p),angle(A,B),colors[0])}
+  if(k>=3)out+=text(250,246,type==='height'?'垂直 → 对应底上的高':type==='median'?'BD = DC → 对边中点':'∠BAD = ∠DAC → 顶角平分','accent');return svg(out)
+ }
+ out=triangle(A,B,C,k===1?1:k===2?2:k===3?3:0);if(k>=2)out+=sector(A,35,angle(A,C),angle(A,B),colors[0])+sector(B,31,angle(B,A),0,colors[1])+sector(C,31,180,angle(C,A)+360,colors[2]);if(k>=3)out+=text(250,246,'角找顶点；边找两个端点','tiny');return svg(out)
+}
+function questionAnnotations(n,k){
+ let extra='';
+ if(n===5&&k>=1)extra+=text(265,130,'6 cm','accent')+text(250,239,'10 cm','accent');
+ if(n===5&&k>=3)extra+=text(370,45,'S = 30 cm²','accent');
+ if(n===6&&k>=1)extra+=text(250,246,'BC = 14 cm','tiny');
+ if(n===6&&k>=3)extra+=text(165,188,'7 cm','accent')+text(325,188,'7 cm','accent');
+ if(n===7&&k>=1)extra+=text(350,50,'∠BAC = 76°','tiny');
+ if(n===7&&k>=3)extra+=text(211,117,'38°','accent')+text(271,117,'38°','accent');
+ if(n===10&&k>=3)extra+=text(170,153,'24 cm²','accent')+text(315,153,'24 cm²','accent');
+ if(n===13&&k>=2)extra+=text(395,142,'115°','accent');
+ if(n===15&&k>=1)extra+=text(395,142,'126°','accent');
+ return extra;
+}
+const players=new Map();let mastered=new Set();let storageOK=true;
+try{mastered=new Set(JSON.parse(localStorage.getItem('triangle13-mastered-v1')||'[]').filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch(e){storageOK=false}
+function playerHTML(id){return `<div class="stage"><div class="visual" id="${id}-visual"></div><div class="diagram-note">示意图 · 计算以题目条件为准</div><div class="controls"><button class="primary" data-action="play" aria-label="${id.startsWith('q')?'播放解题动画':'播放知识动画'}">${id.startsWith('q')?'播放解题动画':'播放动画'}</button><button data-action="prev" aria-label="上一步">← 上一步</button><button data-action="next" aria-label="下一步">下一步 →</button><button data-action="reset">重播 / 重置</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>`}
+function stop(p){if(p.timer){clearInterval(p.timer);p.timer=null}p.root.querySelector('[data-action="play"]').textContent=p.pos<0?(p.isQ?'播放解题动画':'播放动画'):'自动播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function renderPlayer(p){
+ const k=Math.max(0,p.pos);p.root.querySelector('.visual').innerHTML=diagram(p.kind,k,p.tab,p.labels,p.questionNumber);
+ if(p.isQ&&p.pos>=0)p.root.querySelector('.visual svg').insertAdjacentHTML('beforeend',questionAnnotations(p.questionNumber,k));
+ const cap=p.root.querySelector('.caption');
+ if(p.pos<0){cap.innerHTML=p.isQ?'<strong>先独立思考，再查看第一步。</strong>点击播放，先认识用到的定理，再展开图形和计算。':'<strong>准备观察</strong>点击播放，也可以用「下一步」逐步查看。'}
+ else if(p.isQ){cap.innerHTML=`<strong>${k===0?'第 1 步 · 用到的定理':'第 '+(k+1)+' 步 · '+(k===p.steps.length-1?'结论与检查':'推理与代入')}</strong>${p.steps[k]}`}
+ else cap.innerHTML=`<strong>${p.steps[k][0]}</strong>${p.steps[k][1]}`;
+ p.root.querySelector('.count').textContent=`${p.pos<0?0:p.pos+1} / ${p.steps.length}`;
+ p.root.querySelector('[data-action="prev"]').disabled=p.pos<0;
+ p.root.querySelector('[data-action="next"]').disabled=p.pos===p.steps.length-1;
+ if(p.isQ){p.article.querySelectorAll('.step').forEach((el,i)=>{el.classList.toggle('revealed',i<=p.pos);el.classList.toggle('current',i===p.pos);el.querySelector('.step-content').textContent=i<=p.pos?p.steps[i]:'完成上一阶段后显示本步内容。'})}
+}
+function initPlayer(id,config){const root=document.getElementById(id);const p={...config,root,tab:0,pos:-1,timer:null};players.set(id,p);root.addEventListener('click',e=>{const btn=e.target.closest('[data-action]');if(!btn)return;let action=btn.dataset.action;
+ if(action==='play'){if(p.timer){stop(p);return}stopAll(p);if(p.pos>=p.steps.length-1)p.pos=-1;p.pos++;renderPlayer(p);btn.textContent='暂停';p.timer=setInterval(()=>{if(p.pos<p.steps.length-1){p.pos++;renderPlayer(p)}if(p.pos>=p.steps.length-1)stop(p)},3000)}
+ else{stop(p);if(action==='next')p.pos=Math.min(p.steps.length-1,p.pos+1);if(action==='prev')p.pos=Math.max(-1,p.pos-1);if(action==='reset')p.pos=-1;renderPlayer(p)}});renderPlayer(p);return p}
+$('#lessons').innerHTML=lessons.map(l=>`<section class="lesson" id="${l.id}"><div class="lesson-top"><span class="pill">${l.sec}</span><h3>${l.title}</h3></div><p class="core">${l.core}</p><div class="lesson-grid"><div>${l.tabs?`<div class="tab-row" role="group" aria-label="切换演示">${l.tabs.map((v,i)=>`<button data-tab="${i}" class="${i===0?'active':''}" aria-pressed="${i===0}">${v}</button>`).join('')}</div>`:''}<div id="l-${l.id}">${playerHTML('l-'+l.id)}</div></div><div><div class="memory"><span class="tag">必须背★</span><p>${l.memory}</p><small>${l.note}</small></div><div class="pitfall"><strong>易错提醒</strong><br>${l.pitfall}</div>${l.id==='segments'?'<p class="hint">「高」演示最后一步展示钝角三角形；直角三角形中，两条直角边互为对方的高。</p>':''}${l.id==='centroid'?'<p class="hint">实验提醒：采用轻薄安全材料；需要打孔或使用尖锐支撑物时由成人协助。图示悬挂线为两次实验的合并记录。</p>':''}</div></div></section>`).join('');
+lessons.forEach(l=>{const p=initPlayer('l-'+l.id,{kind:l.kind,steps:l.steps,isQ:false});document.getElementById(l.id).querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{stop(p);p.tab=+btn.dataset.tab;p.pos=-1;p.steps=l.id==='angles'&&p.tab===1?[
+ ['识别外角','将 BC 延长至 D，∠ACD 是一个外角。∠A、∠B 是与它不相邻的两个内角。'],
+ ['先用平角关系','B、C、D 在同一直线上，所以 ∠ACD+∠ACB=180°。'],
+ ['减去相邻内角','∠ACD=180°−∠ACB；又由内角和，∠A+∠B=180°−∠ACB。'],
+ ['得到外角性质','所以 ∠ACD=∠A+∠B。由于内角均大于 0°，这个外角分别大于 ∠A 和 ∠B。']
+ ]:l.steps;document.getElementById(l.id).querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn))});renderPlayer(p)}))});
+$('#questions').innerHTML=qs.map(q=>`<details class="exercise" id="question-${q.n}" data-difficulty="${q.d}"><summary><span class="qno">${String(q.n).padStart(2,'0')}</span><span class="qtitle">${q.title}</span><span class="qsec">${q.s}</span><span class="difficulty" aria-label="${q.d}星难度">${'★'.repeat(q.d)}</span><span class="chevron">›</span></summary><div class="qbody"><p class="question">${q.q}</p><div class="solution-grid"><div id="q${q.n}">${playerHTML('q'+q.n)}</div><div><div class="steps" aria-label="分步解题过程">${q.steps.map((s,i)=>`<div class="step ${i===0?'theorem':''}"><span class="step-label">${i===0?'01 / 用到的定理':String(i+1).padStart(2,'0')+' / '+(i===q.steps.length-1?'结论与检查':'推理与代入')}</span><span class="step-content">完成上一阶段后显示本步内容。</span></div>`).join('')}</div><label class="done-row"><input type="checkbox" data-mastered="${q.n}" ${mastered.has(q.n)?'checked':''}>我能独立复述本题的思路</label></div></div></div></details>`).join('');
+qs.forEach(q=>{const article=document.getElementById('question-'+q.n);const p=initPlayer('q'+q.n,{kind:q.kind,labels:q.labels,questionNumber:q.n,steps:q.steps,isQ:true,article});article.addEventListener('toggle',()=>{if(!article.open)stop(p);else stopAll(p)})});
+let filter=0;
+function updateProgress(){const count=mastered.size;$('#progress-fill').style.width=(count*5)+'%';$('#progress-text').textContent=`已掌握 ${count} / 20 · ${storageOK?'记录保存在当前浏览器；更换浏览器或移动文件后可能需要重新勾选':'当前浏览器无法保存，勾选仅在本次打开有效'}`}
+function applyFilter(){let visible=0;qs.forEach(q=>{const el=document.getElementById('question-'+q.n);el.hidden=(filter!==0&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n));if(el.hidden)stop(players.get('q'+q.n));else visible++});let empty=$('#empty-state');if(!empty){empty=document.createElement('p');empty.id='empty-state';empty.className='empty';$('#questions').append(empty)}empty.textContent='当前筛选下没有题目，试试其他筛选条件。';empty.hidden=visible>0}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));applyFilter()});
+$('#only-undone').addEventListener('change',applyFilter);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem('triangle13-mastered-v1',JSON.stringify([...mastered]))}catch(err){storageOK=false}updateProgress();applyFilter()});
+$('#expand-all').addEventListener('click',()=>document.querySelectorAll('details.exercise:not([hidden])').forEach(el=>el.open=true));$('#collapse-all').addEventListener('click',()=>document.querySelectorAll('details.exercise').forEach(el=>el.open=false));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());
+updateProgress();applyFilter();
+</script>
+</body></html>
