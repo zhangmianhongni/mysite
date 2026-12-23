@@ -49,6 +49,14 @@ h1{font-size:clamp(32px,5vw,56px);line-height:1.12;font-weight:700;letter-spacin
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .stat{padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.78);font-size:12px;color:var(--muted)}
 .stat b{font-size:16px;color:var(--text);font-weight:700;margin-right:5px;font-family:ui-monospace,monospace}
+.jump-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.jump-btn{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:12.5px;font-weight:600;
+  padding:7px 15px;border-radius:999px;color:#fff;background:var(--violet);border:1px solid var(--violet);
+  box-shadow:0 6px 18px rgba(124,58,237,.24);transition:.2s;
+}
+.jump-btn:hover{background:#6d28d9;transform:translateY(-2px);box-shadow:0 10px 24px rgba(124,58,237,.32)}
+.section-title[id]{scroll-margin-top:24px}
 .section-title{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:34px 0 18px}
 .section-title::after{content:"";flex:1;height:1px;background:var(--line)}
 .panel{border:1px solid rgba(15,23,42,.09);border-radius:var(--radius);background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(255,255,255,.8));backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(15,23,42,.06)}
@@ -82,10 +90,12 @@ h1{font-size:clamp(32px,5vw,56px);line-height:1.12;font-weight:700;letter-spacin
 .quick-years{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .qy{border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.8);color:var(--muted);padding:3px 9px;border-radius:7px;font-size:11px;cursor:pointer;font-family:ui-monospace,monospace;transition:.2s}
 .qy:hover,.qy.on{border-color:var(--violet);color:var(--violet);background:rgba(124,58,237,.08)}
-.scale-strip{position:relative;height:26px;margin:14px 0 4px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff}
-.scale-seg{position:absolute;top:0;bottom:0;opacity:.42}
-.scale-line{position:absolute;top:0;bottom:0;width:2px;background:var(--violet);z-index:3;display:none}
-.scale-lbl{position:absolute;top:12px;left:6px;font-size:10.5px;color:var(--muted);white-space:nowrap;letter-spacing:.04em}
+.scale-strip{position:relative;height:20px;margin:8px 0 0;border-radius:999px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.scale-seg{position:absolute;top:0;bottom:0;opacity:.55}
+.scale-line{position:absolute;top:0;bottom:0;width:2px;background:var(--violet);z-index:3;display:none;box-shadow:0 0 0 1px #fff}
+.scale-legend{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:9px;font-size:11px;color:var(--muted)}
+.scale-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.scale-legend i{width:8px;height:8px;border-radius:2px;display:inline-block;flex:none}
 .stage-band{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .stage-card{flex:1;min-width:190px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.8)}
 .stage-card .sc-name{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px}
@@ -184,6 +194,7 @@ footer a:hover{text-decoration:underline}
     <h1>中国近代史</h1>
     <p class="lead">从鸦片战争的炮火到开国大典的礼炮，一百零九年里，侵略与抗争、沉沦与觉醒交织。按时间线系统梳理重大事件与战争，逐条对应背景、经过、结果、影响与中考考点，铭记历史，理解来路。</p>
     <div class="stats" id="stats"></div>
+    <div class="jump-bar"><a class="jump-btn" href="#exam-hub">专题速查 ↓</a></div>
   </header>
 
   <div class="stage-band" id="stageBand"></div>
@@ -214,6 +225,7 @@ footer a:hover{text-decoration:underline}
       <span class="slice-info" id="sliceInfo">拖动滑块或点快捷年份，定位当年事件</span>
     </div>
     <div class="scale-strip" id="scaleStrip"></div>
+    <div class="scale-legend" id="scaleLegend"></div>
     <div class="slice-bar" style="margin-top:12px">
       <input type="range" id="sliceRange" min="1839" max="1949" value="1839" aria-label="年份切片">
       <input type="number" id="sliceNum" class="slice-num" min="1839" max="1949" placeholder="年份">
@@ -225,7 +237,7 @@ footer a:hover{text-decoration:underline}
   <div class="section-title">事件时间轴 <span style="font-size:11px;font-weight:400;letter-spacing:0;text-transform:none">点击任意事件展开详情</span></div>
   <div class="timeline" id="timeline"></div>
 
-  <div class="section-title">专题速查</div>
+  <div class="section-title" id="exam-hub">专题速查</div>
   <div class="tables">
     <div class="panel">
       <div style="padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
@@ -259,6 +271,56 @@ footer a:hover{text-decoration:underline}
     <div class="panel">
       <div style="padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700">六、易错辨析（中考高频坑点）</div>
       <div style="padding:18px 20px"><div class="card-grid" id="pitfallCards"></div></div>
+    </div>
+
+    <div class="panel">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700">七、近代重要人物速查</div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>人物</th><th>阶级 / 派别</th><th>主要活动与定位</th></tr></thead>
+        <tbody>
+          <tr><td><b>林则徐、魏源</b></td><td>地主阶级抵抗派</td><td>林则徐虎门销烟、组织译《四洲志》，「开眼看世界的第一人」；魏源编《海国图志》，提出「师夷长技以制夷」</td></tr>
+          <tr><td><b>洪秀全、洪仁玕</b></td><td>农民阶级</td><td>金田起义、定都天京、颁《天朝田亩制度》；洪仁玕《资政新篇》主张学习西方</td></tr>
+          <tr><td><b>奕䜣、曾国藩、李鸿章、左宗棠、张之洞</b></td><td>地主阶级洋务派</td><td>洋务运动「自强」「求富」；左宗棠另收复新疆；曾国藩湘军、李鸿章淮军镇压太平天国；李鸿章签《马关条约》《辛丑条约》</td></tr>
+          <tr><td><b>关天培、陈化成、邓世昌、左宝贵、丁汝昌、聂士成、佟麟阁、赵登禹</b></td><td>爱国官兵</td><td>分别在虎门、吴淞、黄海、平壤、威海卫、天津、北平南苑抗击外敌壮烈殉国，体现不屈抗争精神</td></tr>
+          <tr><td><b>康有为、梁启超、谭嗣同、严复</b></td><td>资产阶级维新派</td><td>公车上书、戊戌变法（百日维新），谭嗣同「戊戌六君子」之一；严复译《天演论》宣传进化论</td></tr>
+          <tr><td><b>孙中山、黄兴、宋教仁</b></td><td>资产阶级革命派</td><td>兴中会、同盟会与三民主义，领导辛亥革命、建立中华民国、颁布《临时约法》，晚年改组国民党促成第一次国共合作</td></tr>
+          <tr><td><b>袁世凯、段祺瑞、张作霖</b></td><td>北洋军阀</td><td>袁世凯窃取革命果实、复辟帝制 83 天；其后北洋军阀分裂割据混战</td></tr>
+          <tr><td><b>陈独秀、李大钊、胡适、鲁迅</b></td><td>新文化派 / 中共先驱</td><td>《新青年》、民主与科学、白话文；李大钊率先传播马克思主义；陈独秀、李大钊为中国共产党主要创始人</td></tr>
+          <tr><td><b>毛泽东、周恩来、朱德、刘少奇、邓小平</b></td><td>中国共产党</td><td>毛泽东领导秋收起义、井冈山、遵义会议、抗战、中共七大、重庆谈判、开国大典；周恩来南昌起义、西安事变斡旋；朱德南昌与井冈山会师、八路军总指挥；邓小平任淮海总前委书记、率军跃进大别山</td></tr>
+          <tr><td><b>张学良、杨虎城、李宗仁、彭德怀、傅作义</b></td><td>民国军政人物</td><td>张、杨发动西安事变；李宗仁指挥台儿庄战役；彭德怀指挥百团大战；傅作义促成北平和平解放</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="panel">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700">八、中国共产党革命历程关键节点</div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>时间</th><th>会议 / 事件</th><th>核心内容或历史地位</th></tr></thead>
+        <tbody>
+          <tr><td>1921.7</td><td>中共一大（上海→嘉兴南湖）</td><td>中国共产党成立，开天辟地的大事变</td></tr>
+          <tr><td>1922</td><td>中共二大</td><td><span class="hl">第一次提出彻底的反帝反封建民主革命纲领</span></td></tr>
+          <tr><td>1923 / 1924</td><td>中共三大 / 国民党一大</td><td>决定国共合作；1924 第一次国共合作正式形成、黄埔军校创办</td></tr>
+          <tr><td>1927.8</td><td>南昌起义</td><td>武装反抗国民党反动派第一枪、建军节</td></tr>
+          <tr><td>1927.8—10</td><td>八七会议 / 秋收起义 / 三湾改编</td><td>确定土地革命与武装反抗方针；「支部建在连上」；建井冈山根据地</td></tr>
+          <tr><td>1928 / 1931</td><td>井冈山会师 / 中华苏维埃共和国</td><td>红四军成立；瑞金建政、土地革命</td></tr>
+          <tr><td>1935.1</td><td><b>遵义会议</b></td><td><span class="hl">党的历史上生死攸关的转折点，从幼年走向成熟</span></td></tr>
+          <tr><td>1935.12 / 1936.12</td><td>一二·九运动 / 西安事变</td><td>抗日救亡新高潮；和平解决使十年内战基本结束、统一战线初步形成</td></tr>
+          <tr><td>1937.9 / 1940</td><td>第二次国共合作正式形成 / 百团大战</td><td>抗日民族统一战线正式建立；敌后战场大规模进攻</td></tr>
+          <tr><td>1945.4—6</td><td>中共七大（延安）</td><td>确立<span class="hl">毛泽东思想为党的指导思想</span>并写入党章</td></tr>
+          <tr><td>1947 / 1948—1949</td><td>跃进大别山 / 三大战役</td><td>战略进攻序幕；辽沈、淮海、平津歼灭改编国民党军 150 余万，主力基本被消灭</td></tr>
+          <tr><td>1949.3 / 10.1</td><td>七届二中全会 / 开国大典</td><td>「两个务必」、工作重心转向城市；新中国成立、新民主主义革命基本胜利</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="panel">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700">九、近代经济与社会生活变迁</div>
+      <div style="padding:18px 20px"><div class="card-grid">
+        <div class="info-card"><h3>自然经济逐步解体</h3><p>鸦片战争后洋布洋纱大量输入，「男耕女织」的传统结构被打破，中国被迫卷入资本主义世界市场；但广大内地自然经济仍长期占主导，解体过程<b>缓慢且不平衡</b>。</p></div>
+        <div class="info-card"><h3>民族资本主义的曲折历程</h3><ul><li><b>产生</b>：19 世纪六七十年代（上海发昌机器厂、广东南海继昌隆缫丝厂、天津贻来牟机器磨坊）</li><li><b>初步发展</b>：甲午战后，清政府放宽民间设厂限制，张謇办大生纱厂</li><li><b>短暂春天</b>：一战期间（1912—1919），欧洲列强暂时放松侵华，荣宗敬、荣德生等发展面粉与纺织业</li><li><b>受挫</b>：一战后列强卷土重来；抗战与解放战争时期受官僚资本与战争摧残</li></ul></div>
+        <div class="info-card"><h3>社会生活与风俗</h3><p>民国后剪辫、易服、废缠足，改称呼为「先生」「君」，废跪拜行握手礼；饮食、服饰、住房呈现中西合璧（中山装、旗袍、西式洋楼）；但城乡、沿海与内地差异显著。</p></div>
+        <div class="info-card"><h3>交通、传媒与教育</h3><p>轮船、铁路（淞沪铁路、京张铁路詹天佑）、电车、汽车与电报、电话陆续出现；《申报》（1872）、商务印书馆（1897）、电影传入；京师同文馆（1862）→ 京师大学堂（1898）→ <b>1905 年废除科举</b>，新式教育体系逐步建立。</p></div>
+      </div></div>
     </div>
   </div>
 
@@ -874,12 +936,14 @@ function renderStatic(){
     .map(y => `<button class="qy" data-year="${y}">${y}</button>`).join("");
 
   const y0=1839, y1=1949, span=y1-y0;
+  const bounds=[1839,1912,1927,1945,1949];
   $("scaleStrip").innerHTML = STAGES.map((s,i) => {
-    const a=i===0?1839:[1840,1912,1927,1945][i], b=[1912,1927,1945,1949][i];
+    const a=bounds[i], b=bounds[i+1];
     const left=((a-y0)/span*100).toFixed(2), w=((b-a)/span*100).toFixed(2);
-    return `<div class="scale-seg" style="left:${left}%;width:${w}%;background:${s.color}"></div>
-      <div class="scale-lbl" style="left:calc(${left}% + 4px)">${s.name} ${s.range}</div>`;
+    return `<div class="scale-seg" style="left:${left}%;width:${w}%;background:${s.color}" title="${s.name} ${s.range}"></div>`;
   }).join("") + `<div class="scale-line" id="scaleLine"></div>`;
+  $("scaleLegend").innerHTML = STAGES.map(s =>
+    `<span><i style="background:${s.color}"></i>${s.name} ${s.range}</span>`).join("");
 
   $("treatyTable").innerHTML = `<thead><tr><th>条约</th><th>年份</th><th>交战方</th><th>主要内容</th><th>影响</th></tr></thead><tbody>${TREATIES.map(r =>
     `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("")}</tbody>`;

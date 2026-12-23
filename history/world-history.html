@@ -49,6 +49,14 @@ h1{font-size:clamp(32px,5vw,56px);line-height:1.12;font-weight:700;letter-spacin
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .stat{padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.78);font-size:12px;color:var(--muted)}
 .stat b{font-size:16px;color:var(--text);font-weight:700;margin-right:5px;font-family:ui-monospace,monospace}
+.jump-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.jump-btn{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:12.5px;font-weight:600;
+  padding:7px 15px;border-radius:999px;color:#fff;background:var(--violet);border:1px solid var(--violet);
+  box-shadow:0 6px 18px rgba(124,58,237,.24);transition:.2s;
+}
+.jump-btn:hover{background:#6d28d9;transform:translateY(-2px);box-shadow:0 10px 24px rgba(124,58,237,.32)}
+.section-title[id]{scroll-margin-top:24px}
 .section-title{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:34px 0 18px}
 .section-title::after{content:"";flex:1;height:1px;background:var(--line)}
 .panel{border:1px solid rgba(15,23,42,.09);border-radius:var(--radius);background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(255,255,255,.8));backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(15,23,42,.06)}
@@ -147,6 +155,7 @@ footer a:hover{text-decoration:underline}
     <h1>世界史</h1>
     <p class="lead">从两河流域的楔形文字到全球化时代，按时代与地区双维度梳理各大文明的兴衰、帝国的更迭、思想与科技的突破及国际体系的演变。每条均标注所属国家 / 文明与地区，避免张冠李戴。</p>
     <div class="stats" id="stats"></div>
+    <div class="jump-bar"><a class="jump-btn" href="#exam-hub">专题速查 ↓</a></div>
   </header>
 
   <div class="era-band" id="eraBand"></div>
@@ -169,7 +178,7 @@ footer a:hover{text-decoration:underline}
   <div class="section-title">世界史时间轴 <span style="font-size:11px;font-weight:400;letter-spacing:0;text-transform:none">点击事件展开详情</span></div>
   <div class="timeline" id="timeline"></div>
 
-  <div class="section-title">专题速查</div>
+  <div class="section-title" id="exam-hub">专题速查</div>
   <div class="panel" style="margin-bottom:18px">
     <div style="padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700">一、中外同期横向对照（材料题高频）</div>
     <div class="tbl-wrap"><table id="compareTable"></table></div>
@@ -185,6 +194,63 @@ footer a:hover{text-decoration:underline}
   <div class="panel" style="margin-bottom:18px">
     <div style="padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700">四、易错辨析（国家 / 年代 / 人物）</div>
     <div style="padding:18px 20px"><div class="card-grid" id="pitfallCards"></div></div>
+  </div>
+
+  <div class="panel" style="margin-bottom:18px">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700">五、近代思想解放运动对照</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>运动</th><th>时间与中心</th><th>核心主张</th><th>代表人物</th><th>历史作用</th></tr></thead>
+      <tbody>
+        <tr><td><b>文艺复兴</b></td><td>14—16 世纪，意大利→欧洲</td><td><b>人文主义</b>：以人为中心、肯定世俗生活，借复兴古希腊罗马文化反神学束缚</td><td>但丁、彼特拉克、薄伽丘、达·芬奇、米开朗琪罗、拉斐尔、莎士比亚</td><td>资产阶级思想解放，为近代科学与新航路开辟奠基</td></tr>
+        <tr><td><b>宗教改革</b></td><td>1517 起，德意志→欧洲</td><td><b>因信称义</b>、《圣经》高于教皇，反教皇与赎罪券（在基督教内部改革）</td><td>马丁·路德、加尔文、亨利八世</td><td>打破天主教一统，形成新教，促进民族国家与资本主义发展</td></tr>
+        <tr><td><b>启蒙运动</b></td><td>17—18 世纪，英国兴起、法国高潮</td><td><b>理性主义</b>：天赋人权、自由平等、社会契约、三权分立、反对专制与教会特权</td><td>伏尔泰、孟德斯鸠（《论法的精神》）、卢梭（《社会契约论》）</td><td>为美国独立战争、法国大革命及近代政治制度设计提供理论蓝图</td></tr>
+        <tr><td><b>马克思主义诞生</b></td><td>1848 年，伦敦</td><td>《共产党宣言》系统阐述科学社会主义，揭示资本主义必然被社会主义取代，号召无产阶级革命</td><td>马克思、恩格斯</td><td>国际工人运动有了科学理论指导；第一国际（1864）、巴黎公社（1871）、俄国十月革命（1917）与之相连，并深刻影响中国</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="panel" style="margin-bottom:18px">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700">六、两次工业革命对照</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>比较项</th><th>第一次工业革命</th><th>第二次工业革命</th></tr></thead>
+      <tbody>
+        <tr><td>时间</td><td>18 世纪 60 年代—19 世纪中期</td><td>19 世纪 70 年代—20 世纪初</td></tr>
+        <tr><td>领先国家</td><td><b>英国</b>最先，随后法、美等跟进</td><td><b>美国、德国</b>领先，英、法、日等跟进</td></tr>
+        <tr><td>标志与动力</td><td>珍妮机、<b>瓦特改良蒸汽机</b>；「蒸汽时代」</td><td><b>电力与内燃机</b>；「电气时代」</td></tr>
+        <tr><td>主要产业</td><td>棉纺织、采煤、冶铁、铁路运输</td><td>电力、电器、汽车、飞机、石油化工、钢铁</td></tr>
+        <tr><td>代表人物</td><td>哈格里夫斯、瓦特、斯蒂芬森（英）、富尔顿（美）</td><td>西门子（德）、爱迪生（美）、本茨（德）、莱特兄弟（美）、诺贝尔（瑞典）</td></tr>
+        <tr><td>生产组织</td><td><b>大机器工厂</b>取代手工工场</td><td><b>垄断组织</b>（托拉斯、卡特尔）形成，进入垄断资本主义（帝国主义）</td></tr>
+        <tr><td>世界市场</td><td><span class="hl">初步形成</span>；商品输出为主</td><td><span class="hl">最终形成</span>；资本输出为主，掀起瓜分世界狂潮</td></tr>
+        <tr><td>与中国关联</td><td>英国发动鸦片战争（1840），中国被迫开放</td><td>甲午战争、《马关条约》允许设厂、瓜分狂潮，洋务运动破产</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="panel" style="margin-bottom:18px">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700">七、两次世界大战对照</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>比较项</th><th>第一次世界大战（1914—1918）</th><th>第二次世界大战（1939—1945）</th></tr></thead>
+      <tbody>
+        <tr><td>根本原因</td><td colspan="2">帝国主义国家政治经济发展不平衡（二战另有 1929 经济大危机与法西斯专政推波助澜）</td></tr>
+        <tr><td>导火线 / 起点</td><td>1914 萨拉热窝事件；奥匈向塞尔维亚宣战</td><td>1939.9.1 德国闪击波兰，英法对德宣战</td></tr>
+        <tr><td>对阵双方</td><td>同盟国（德、奥匈、奥斯曼、保加利亚；意后倒戈）vs 协约国（英、法、俄、美、意等）</td><td>轴心国（德、意、日）vs <b>世界反法西斯同盟</b>（1942《联合国家宣言》，中、美、苏、英等 26 国起）</td></tr>
+        <tr><td>转折点</td><td>1916 <b>凡尔登战役</b>（「绞肉机」）</td><td>1942—1943 <b>斯大林格勒战役</b>（中途岛、阿拉曼分别为太平洋、北非转折）</td></tr>
+        <tr><td>扩大 / 新战场</td><td>1917 美国参战、俄国十月革命后退出</td><td>1941 苏德战争与珍珠港事件达最大规模；1944 诺曼底登陆开辟欧洲第二战场</td></tr>
+        <tr><td>性质</td><td><span class="hl">帝国主义掠夺战争</span></td><td><span class="hl">世界反法西斯正义战争</span></td></tr>
+        <tr><td>结果与体系</td><td>同盟国败；四大帝国瓦解，形成<b>凡尔赛—华盛顿体系</b>、国际联盟</td><td>轴心国败；法西斯被摧毁，形成<b>雅尔塔体系</b>、联合国，殖民体系加速瓦解</td></tr>
+        <tr><td>与中国</td><td>派劳工支援协约国；巴黎和会山东问题引发五四运动</td><td>中国战场为东方主战场，1931—1945 十四年抗战，1945 中国台湾光复、成为联合国创始会员国与安理会常任理事国</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="panel" style="margin-bottom:18px">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700">八、世界史重要人物速查</div>
+    <div style="padding:18px 20px"><div class="card-grid">
+      <div class="info-card"><h3>政治家与改革者</h3><p>伯里克利（雅典民主）、屋大维（罗马帝国）、查士丁尼（拜占庭）、穆罕默德（伊斯兰教与阿拉伯）、源赖朝与德川家康（日本幕府）、成吉思汗与忽必烈（蒙古与元）、苏莱曼一世（奥斯曼）、彼得一世与亚历山大二世（俄国）、克伦威尔（英国）、华盛顿与林肯（美国）、拿破仑（法国）、俾斯麦（德国）、明治天皇与伊藤博文（日本）、列宁与斯大林（苏联）、罗斯福（美国新政）、丘吉尔（英国抗战）、曼德拉（南非）、卡斯特罗（古巴）。</p></div>
+      <div class="info-card"><h3>思想家与科学家</h3><p>苏格拉底、柏拉图、亚里士多德（古希腊）；但丁、达·芬奇、莎士比亚（文艺复兴）；马丁·路德、加尔文（宗教改革）；哥白尼（波兰，日心说）、伽利略（意大利，实验科学）、牛顿（英国，经典力学）；伏尔泰、孟德斯鸠、卢梭（启蒙运动）；马克思、恩格斯（科学社会主义）；达尔文（英国，进化论）、爱因斯坦（相对论）、居里夫人（放射性）。</p></div>
+      <div class="info-card"><h3>航海家与探险者</h3><p>迪亚士（葡萄牙，好望角）、哥伦布（西班牙，抵达美洲）、达·伽马（葡萄牙，抵达印度）、麦哲伦船队（西班牙，环球航行）、郑和（中国明朝，七下西洋，1405—1433）。<b>注意：哥伦布至死认为自己到达的是亚洲附近，美洲之名源自亚美利哥。</b></p></div>
+      <div class="info-card"><h3>易混国别提醒</h3><ul><li>牛顿—英国，伽利略—意大利，哥白尼—波兰，爱因斯坦—德国/瑞士/美国（犹太裔）</li><li>贝多芬—德国，梵高—荷兰，列夫·托尔斯泰—俄国，巴尔扎克—法国，狄更斯—英国</li><li>希特勒—德国，墨索里尼—意大利，东条英机—日本，佛朗哥—西班牙</li></ul></div>
+    </div></div>
   </div>
 
   <footer>

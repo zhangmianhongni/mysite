@@ -255,6 +255,31 @@ mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2
   .dcard .d-side{border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px;
     flex-direction:row;align-items:center;justify-content:space-between}
 }
+.jump-bar{margin-top:16px}
+.jump-btn{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:12.5px;font-weight:600;
+  padding:7px 15px;border-radius:999px;color:#fff;background:var(--violet);border:1px solid var(--violet);
+  box-shadow:0 6px 18px rgba(124,58,237,.24);transition:.2s;
+}
+.jump-btn:hover{background:#6d28d9;transform:translateY(-2px)}
+.sec-title[id]{scroll-margin-top:24px}
+.exam-hub{display:grid;gap:16px;margin-bottom:36px}
+.eh-panel{border:1px solid rgba(15,23,42,.09);border-radius:var(--radius);background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(255,255,255,.8));backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(15,23,42,.05);overflow:hidden}
+.eh-head{padding:15px 20px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700}
+.eh-head span{font-size:11.5px;color:var(--muted);font-weight:400;margin-left:8px}
+.eh-body{padding:16px 20px}
+.eh-scroll{overflow-x:auto}
+.eh-tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:620px}
+.eh-tbl th,.eh-tbl td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);line-height:1.65;vertical-align:top}
+.eh-tbl th{font-size:11.5px;color:var(--muted);background:rgba(15,23,42,.03);font-weight:700;white-space:nowrap}
+.eh-tbl a{color:var(--violet);text-decoration:none;font-weight:600}
+.eh-tbl a:hover{text-decoration:underline}
+.eh-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.eh-card{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:rgba(255,255,255,.75);font-size:12.5px;line-height:1.7}
+.eh-card h4{font-size:13px;color:var(--cyan);margin-bottom:6px}
+.eh-card a{color:var(--violet);text-decoration:none;font-weight:650}
+.eh-card a:hover{text-decoration:underline}
+.eh-mnemonic{font-size:15px;font-weight:700;color:var(--violet);letter-spacing:.04em;margin:8px 0}
 </style>
 </head>
 <body>
@@ -267,7 +292,8 @@ mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2
   <header class="hero">
     <div class="kicker">中国古代历史 · 朝代与帝王检索</div>
     <h1>中国古代历史 · 朝代总览</h1>
-    <p class="lead">从夏商周到明清，收录 71 个政权、461 位君主、290 条关键节点。按时间轴纵览起止跨度、都城与在位时长，支持年份切片、搜索定位、关键节点分类与朝代详情。</p>
+    <p class="lead">从夏商周到明清，收录 71 个政权、461 位君主、294 条关键节点。按时间轴纵览起止跨度、都城与在位时长，支持年份切片、搜索定位、关键节点分类与朝代详情。</p>
+    <div class="jump-bar"><a class="jump-btn" href="#exam-hub">专题速查 ↓</a></div>
   </header>
 
   <div class="searchbar">
@@ -310,6 +336,106 @@ mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2
 
   <div class="sec-title">朝代列表</div>
   <main class="dlist" id="grid"></main>
+
+  <div class="sec-title" id="exam-hub">专题速查</div>
+  <section class="exam-hub">
+    <div class="eh-panel">
+      <div class="eh-head">一、朝代更替顺序速记<span>主线与并立政权对照</span></div>
+      <div class="eh-body">
+        <div class="eh-mnemonic">夏商与西周，东周分两段；春秋和战国，一统秦两汉；三分魏蜀吴，二晋前后延；南北朝并立，隋唐五代传；宋元明清后，皇朝至此完。</div>
+        <div class="eh-scroll"><table class="eh-tbl">
+          <thead><tr><th>时段</th><th>主线王朝</th><th>同期并立 / 分支</th><th>关键节点</th></tr></thead>
+          <tbody>
+            <tr><td>先秦</td><td>夏（约前2070—前1600）→ 商（约前1600—前1046）→ 西周（前1046—前771）→ 东周（前770—前256）</td><td>春秋（前770—前476）五霸；战国（前475—前221）七雄</td><td>鸣条之战、牧野之战、三家分晋、长平之战</td></tr>
+            <tr><td>秦汉</td><td>秦（前221—前207）→ 西汉（前202—公元9）→ 新（9—23）→ 东汉（25—220）</td><td>楚汉、匈奴、西域诸国</td><td>秦统一、郡县制、丝绸之路、官渡与赤壁（汉末）</td></tr>
+            <tr><td>魏晋南北朝</td><td>三国（魏220—266、蜀221—263、吴229—280）→ 西晋（266—316）→ 东晋（317—420）</td><td>南朝：宋齐梁陈；北朝：北魏／东魏／西魏／北齐／北周；十六国</td><td>淝水之战、孝文帝改革、前秦与北魏统一北方</td></tr>
+            <tr><td>隋唐五代</td><td>隋（581—618）→ 唐（618—907，含武周690—705）→ 五代（后梁、后唐、后晋、后汉、后周）</td><td>十国（902—979，北汉为唯一北方十国）、契丹（辽）</td><td>隋灭陈统一、科举、安史之乱、黄巢起义、高平之战</td></tr>
+            <tr><td>宋辽金夏元</td><td>北宋（960—1127）→ 南宋（1127—1279）→ 元（1271—1368）</td><td>辽（916—1125）、西夏（1038—1227）、金（1115—1234）、西辽、大理</td><td>澶渊之盟、靖康之变、崖山海战、行省制度</td></tr>
+            <tr><td>明清</td><td>明（1368—1644）→ 清（1636—1912，1644 入关定都北京）</td><td>南明、大顺、郑氏、准噶尔等</td><td>废丞相设内阁、郑和下西洋、雅克萨之战、郑成功收复中国台湾</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="eh-panel">
+      <div class="eh-head">二、统一与分裂对照<span>中考高频分期</span></div>
+      <div class="eh-body"><div class="eh-cards">
+        <div class="eh-card"><h4>四次结束长期分裂的大一统</h4><ul><li><b>秦（前221）</b>：结束春秋战国五百余年分裂</li><li><b>西晋（280）</b>：灭吴结束三国，仅统一 36 年</li><li><b>隋（589）</b>：灭陈结束近三百年南北朝分裂</li><li><b>元（1279）</b>：崖山海战后结束宋辽金夏长期并立</li></ul></div>
+        <div class="eh-card"><h4>四大长期分裂 / 并立时期</h4><ul><li>春秋战国（前770—前221）</li><li>三国两晋南北朝（220—589）</li><li>五代十国（907—979）</li><li>宋辽金夏并立（916—1279）</li></ul></div>
+        <div class="eh-card"><h4>易错判定</h4><p><b>北宋不是大一统王朝</b>：只统一中原与南方，燕云十六州在辽、河西在西夏，与辽、西夏并立；<b>东晋、南宋均为偏安政权</b>。大一统王朝通常指秦、西汉、东汉、西晋、隋、唐、元、明、清。</p></div>
+      </div></div>
+    </div>
+
+    <div class="eh-panel">
+      <div class="eh-head">三、历代制度演变速查<span>中央官制 · 地方行政 · 选官 · 赋税</span></div>
+      <div class="eh-body"><div class="eh-scroll"><table class="eh-tbl">
+        <thead><tr><th>线索</th><th>演变顺序（→）</th><th>要点</th></tr></thead>
+        <tbody>
+          <tr><td><b>中央官制</b></td><td>三公九卿（秦）→ 中朝/外朝（西汉）→ 三省六部（隋唐）→ 二府三司（北宋）→ 废丞相设内阁（明）→ 军机处（清）</td><td>相权不断削弱、皇权不断加强；<b>军机处标志君主专制达到顶峰</b></td></tr>
+          <tr><td><b>地方行政</b></td><td>分封制（西周）→ 郡县制（秦全面推行）→ 郡国并行（西汉）→ 州县（东汉末起）→ 道/路/省 → <b>行省制（元）</b>→ 三司与府州县（明）</td><td>郡县制非秦首创、<b>全国推行于秦</b>；行省制始于元，是今日「省」的源头</td></tr>
+          <tr><td><b>选官制度</b></td><td>世卿世禄（先秦）→ 察举制（汉，举孝廉）→ 九品中正制（魏晋南北朝）→ <b>科举制（隋创立、唐完善、明清八股、1905 废）</b></td><td>标准由血缘、品行门第转向考试才学；科举扩大统治基础、促进社会流动</td></tr>
+          <tr><td><b>赋税制度</b></td><td>初税亩（前594，承认土地私有）→ 租赋（秦汉）→ 均田制 + 租庸调（北魏—唐前期）→ <b>两税法（780，按资产）</b>→ 一条鞭法（明，折银）→ 摊丁入亩（清雍正）</td><td>征税标准由<b>人丁为主转向资产土地为主</b>，人身依附关系逐步松弛</td></tr>
+          <tr><td><b>兵制</b></td><td>征兵制（秦汉）→ 府兵制（西魏—唐前期）→ 募兵制（唐后期）→ 更戍法/禁军（北宋）→ 卫所制（明）→ 八旗与绿营（清）</td><td>唐中期节度使权重导致安史之乱与藩镇割据；北宋「重文轻武」</td></tr>
+        </tbody>
+      </table></div></div>
+    </div>
+
+    <div class="eh-panel">
+      <div class="eh-head">四、著名战役与以少胜多速查<span>点击可进入战役地图动画</span></div>
+      <div class="eh-body"><div class="eh-scroll"><table class="eh-tbl">
+        <thead><tr><th>战役 / 事件</th><th>年份</th><th>交战方</th><th>主将</th><th>地位与结论</th><th>动画</th></tr></thead>
+        <tbody>
+          <tr><td>牧野之战</td><td>前1046</td><td>周 vs 商</td><td>周武王、姜尚</td><td>商军倒戈，商亡周立、分封诸侯</td><td><a href="battles.html#muye-1">▶ 查看</a></td></tr>
+          <tr><td>长平之战</td><td>前260</td><td>秦 vs 赵</td><td>白起 vs 赵括</td><td>战国最大歼灭战，纸上谈兵，赵主力覆没</td><td><a href="battles.html#changping-1">▶ 查看</a></td></tr>
+          <tr><td>秦灭六国</td><td>前230—前221</td><td>秦 vs 六国</td><td>王翦、王贲、内史腾</td><td>韩赵魏楚燕齐顺序，建立首个大一统帝国</td><td><a href="battles.html#qin-six-1">▶ 查看</a></td></tr>
+          <tr><td>巨鹿之战</td><td>前207</td><td>楚 vs 秦</td><td>项羽 vs 章邯、王离</td><td>破釜沉舟、以少胜多，歼灭秦军主力</td><td><a href="battles.html#julu-1">▶ 查看</a></td></tr>
+          <tr><td>垓下之战</td><td>前202</td><td>汉 vs 楚</td><td>刘邦、韩信 vs 项羽</td><td>四面楚歌、霸王别姬，西汉建立</td><td><a href="battles.html#gaixia-1">▶ 查看</a></td></tr>
+          <tr><td>官渡之战</td><td>200</td><td>曹操 vs 袁绍</td><td>曹操、许攸</td><td>火烧乌巢、以少胜多，奠定统一北方基础</td><td><a href="battles.html#guandu-1">▶ 查看</a></td></tr>
+          <tr><td>赤壁之战</td><td>208</td><td>孙刘 vs 曹操</td><td>周瑜、黄盖</td><td>火攻、以少胜多，为三国鼎立奠基</td><td><a href="battles.html#chibi-1">▶ 查看</a></td></tr>
+          <tr><td>淝水之战</td><td>383</td><td>东晋 vs 前秦</td><td>谢安、谢玄 vs 苻坚</td><td>以少胜多，风声鹤唳草木皆兵，前秦瓦解</td><td><a href="battles.html#feishui-1">▶ 查看</a></td></tr>
+          <tr><td>隋灭陈</td><td>589</td><td>隋 vs 陈</td><td>贺若弼、韩擒虎</td><td>两路渡江，结束南北朝、统一全国</td><td><a href="battles.html#sui-chen-1">▶ 查看</a></td></tr>
+          <tr><td>安史之乱</td><td>755—763</td><td>唐 vs 安史叛军</td><td>郭子仪、李光弼 vs 安禄山</td><td>唐朝由盛转衰，藩镇割据形成</td><td><a href="battles.html#anshi-1">▶ 查看</a></td></tr>
+          <tr><td colspan="6" style="color:var(--muted)">其余鸣条之战、夷陵之战、侯景之乱、前秦统一北方、北周灭齐、高平之战、黄巢起义、澶渊之盟、靖康之变、崖山海战、土木堡之变、清军入关、郑成功收复中国台湾、雅克萨之战等共 <b>29 场</b>，详见 <a href="battles.html">战役地图动画</a>。</td></tr>
+        </tbody>
+      </table></div></div>
+    </div>
+
+    <div class="eh-panel">
+      <div class="eh-head">五、易错辨析<span>高频丢分点</span></div>
+      <div class="eh-body"><div class="eh-cards">
+        <div class="eh-card"><h4>分期与纪年</h4><ul><li>春秋（前770—前476）与战国（前475—前221）以<b>三家分晋、田氏代齐</b>为格局标志</li><li>公元前年份数字越大越早：<b>前221 早于前202</b></li><li>民国纪年 = 公元 − 1911；西元无「公元 0 年」</li></ul></div>
+        <div class="eh-card"><h4>政权与人物</h4><ul><li>三国正式建立顺序：<b>魏220 → 蜀221 → 吴229</b>，赤壁之战（208）时三国均未建国</li><li>西汉刘邦（前202）、东汉刘秀（25）；西晋司马炎（266）、东晋司马睿（317）</li><li>北宋赵匡胤（960），南宋赵构（1127）；明朱元璋（1368），清皇太极 1636 改国号、1644 入关</li></ul></div>
+        <div class="eh-card"><h4>制度与战役</h4><ul><li>郡县制<b>全国推行于秦</b>而非秦首创；科举制<b>创立于隋、完善于唐</b>；行省制始于元</li><li>秦灭六国<b>开始于前230（灭韩）、完成于前221（灭齐）</b>，代国前222才灭</li><li>歼秦主力的是项羽（巨鹿），直接灭秦的是刘邦入咸阳；亡北宋的是金、亡南宋的是元</li><li>统一北方：前秦（376）、北魏（439）、北周（577）；统一全国：秦、西晋、隋、元</li></ul></div>
+      </div></div>
+    </div>
+
+    <div class="eh-panel">
+      <div class="eh-head">六、配套工具与三大历史板块<span>一键直达</span></div>
+      <div class="eh-body"><div class="eh-cards">
+        <div class="eh-card"><h4>古代史工具页</h4><p><a href="era-lookup.html">年号 ↔ 公元互查</a> · <a href="xia-shang-chronology.html">夏商纪年对照</a> · <a href="themes.html">制度文化对外专题</a> · <a href="rulers.html">帝王排行榜与对比</a> · <a href="battles.html">战役地图动画（29 场）</a></p></div>
+        <div class="eh-card"><h4>中国近代史</h4><p><a href="modern-china.html">中国近代史 · 1840—1949</a>：43 条重大事件、条约速查、半殖民地化进程、抗战双战场与易错辨析。</p></div>
+        <div class="eh-card"><h4>世界史</h4><p><a href="world-history.html">世界史 · 古代文明至当代</a>：40 条事件、时代×地区双维度、中外同期对照、重要帝国与国际体系。</p></div>
+      </div></div>
+    </div>
+
+    <div class="eh-panel">
+      <div class="eh-head">七、都城古今对照与经济文化里程碑<span>材料题常见地名与成就</span></div>
+      <div class="eh-body"><div class="eh-scroll"><table class="eh-tbl">
+        <thead><tr><th>古地名</th><th>今地名</th><th>作为都城 / 要地的政权</th></tr></thead>
+        <tbody>
+          <tr><td>咸阳</td><td>陕西咸阳</td><td>秦</td></tr>
+          <tr><td>长安 / 大兴</td><td>陕西西安</td><td>西汉、隋（大兴）、唐（东都洛阳）；西晋末、前秦、后秦、北周亦都长安</td></tr>
+          <tr><td>洛邑 / 洛阳</td><td>河南洛阳</td><td>东周、东汉、曹魏、西晋、北魏（孝文帝迁都后）、武周</td></tr>
+          <tr><td>大梁 / 汴京 / 东京</td><td>河南开封</td><td>战国魏、北宋</td></tr>
+          <tr><td>建业 / 建康</td><td>江苏南京</td><td>孙吴、东晋、南朝宋齐梁陈（「六朝古都」）；明初应天府</td></tr>
+          <tr><td>临安</td><td>浙江杭州</td><td>南宋</td></tr>
+          <tr><td>大都 / 中都 / 京师</td><td>北京</td><td>辽南京、金中都、元大都、明清北京（1421 明成祖迁都）</td></tr>
+          <tr><td>兴庆府、盛京、邺城、临淄、郢、寿春</td><td>银川、沈阳、河北临漳、山东淄博、湖北荆州、安徽寿县</td><td>西夏、清（入关前）、曹魏与北齐、齐国、楚国（郢/寿春）</td></tr>
+          <tr><td colspan="3" style="color:var(--muted)"><b>经济文化里程碑：</b>铁犁牛耕与都江堰（战国）→ 灵渠、丝绸之路、蔡伦改进造纸术（秦汉）→ 祖冲之圆周率、赵州桥、大运河（魏晋隋）→ 雕版印刷、唐诗、两税法（唐）→ 活字印刷、指南针航海、交子、张择端《清明上河图》（宋）→ 元曲、青花瓷、行省制（元）→ 郑和下西洋、《本草纲目》《天工开物》《农政全书》、四大名著（明清）→ 京剧（清中期形成）。</td></tr>
+        </tbody>
+      </table></div></div>
+    </div>
+  </section>
 
   <footer>
     <span>御剑飞星 · 学习与兴趣的自留地 · 纪年以传统史学通行断代为准，争议处已标注</span>
