@@ -94,19 +94,33 @@ h1{font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:700;letter-spacin
   padding:3px 9px;border-radius:999px;cursor:pointer;transition:.2s;font-weight:400}
 .sort-ctrl button:hover{border-color:rgba(8,145,178,.4);color:var(--text)}
 .sort-ctrl button.on{background:rgba(8,145,178,.12);border-color:rgba(8,145,178,.45);color:var(--cyan)}
-.timeline-scroll{overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
-.timeline{position:relative;min-width:860px}
-.ticks{position:relative;height:26px;border-bottom:1px solid var(--line)}
-.tick{position:absolute;top:0;transform:translateX(-50%);font-size:11px;color:var(--faint);white-space:nowrap;font-family:ui-monospace,monospace}
-.tick::after{content:"";position:absolute;left:50%;bottom:-26px;width:1px;height:26px;background:var(--line)}
-.lanes{position:relative;padding-top:10px}
-.lane{position:relative;height:34px;margin-bottom:6px}
-.tbar{position:absolute;top:3px;height:28px;border-radius:8px;display:flex;align-items:center;gap:6px;
-  padding:0 9px;color:#fff;font-size:12px;white-space:nowrap;cursor:pointer;overflow:hidden;
-  border:1px solid rgba(255,255,255,.35);box-shadow:0 3px 10px rgba(15,23,42,.10);transition:.2s;min-width:18px}
-.tbar:hover{transform:translateY(-2px);filter:brightness(1.08);z-index:5;box-shadow:0 8px 20px rgba(15,23,42,.18)}
-.tbar.active{outline:2px solid var(--text);outline-offset:1px;z-index:6}
-.tbar small{opacity:.85;font-size:10px}
+.vt-scroll{max-height:520px;overflow-y:auto;padding:4px 8px 4px 4px;scrollbar-width:thin;scrollbar-color:rgba(8,145,178,.35) transparent}
+.vt-scroll.expanded{max-height:none}
+.vt{position:relative;padding-left:164px}
+.vt-axis{position:absolute;left:148px;top:8px;bottom:8px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--cyan),var(--violet),var(--pink))}
+.vt-group{position:relative;display:flex;align-items:center;gap:10px;margin:16px 0 8px;height:20px}
+.vt-group:first-of-type{margin-top:4px}
+.vt-group span{position:absolute;left:-164px;width:140px;text-align:right;font-size:11px;font-weight:600;color:var(--cyan);letter-spacing:.08em}
+.vt-group::before{content:"";position:absolute;left:-20px;width:10px;height:10px;border-radius:50%;
+  background:#fff;border:2px solid var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+.vt-group::after{content:"";flex:1;height:1px;background:var(--line)}
+.vt-row{position:relative;display:flex;align-items:center;min-height:36px;padding:3px 0;cursor:pointer}
+.vt-year{position:absolute;left:-164px;width:134px;text-align:right;font-size:11px;color:var(--muted);
+  font-family:ui-monospace,SFMono-Regular,monospace;white-space:nowrap}
+.vt-dot{position:absolute;left:-20px;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;
+  background:#fff;border:2px solid var(--violet);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+.vt-row.unified .vt-dot{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.20)}
+.vt-bar{display:flex;align-items:center;gap:8px;min-width:96px;height:28px;padding:0 11px;border-radius:8px;
+  color:#fff;font-size:12px;white-space:nowrap;overflow:hidden;
+  border:1px solid rgba(255,255,255,.35);box-shadow:0 3px 10px rgba(15,23,42,.10);transition:.22s}
+.vt-row:hover .vt-bar{transform:translateX(5px);filter:brightness(1.06);box-shadow:0 6px 16px rgba(15,23,42,.16)}
+.vt-row.active .vt-bar{outline:2px solid var(--text);outline-offset:1px}
+.vt-row:not(.unified) .vt-bar{margin-left:18px}
+.vt-bar small{opacity:.85;font-size:10px;font-family:ui-monospace,monospace}
+.vt-expand{border:1px solid var(--line);background:#fff;color:var(--muted);font-size:11px;
+  padding:4px 10px;border-radius:999px;cursor:pointer;transition:.2s}
+.vt-expand:hover{border-color:rgba(8,145,178,.4);color:var(--text)}
 .sec-title{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
   color:var(--muted);margin:6px 0 20px}
 .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -218,12 +232,13 @@ mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2
   <section class="panel">
     <div class="panel-head">
       <h2>时间轴总览</h2>
-      <span class="hint">按年代比例排布 · 并立政权分行 · 点击色条查看详情</span>
+      <span class="hint">自上而下按年代展开 · 并立政权缩进并列 · 点击查看详情</span>
       <div class="range-ctrl" id="rangeCtrl"></div>
     </div>
-    <div class="timeline-scroll">
-      <div class="timeline" id="timeline"></div>
+    <div class="vt-scroll" id="vtScroll">
+      <div class="vt" id="timeline"></div>
     </div>
+    <div style="margin-top:10px;text-align:right"><button class="vt-expand" id="vtExpand">展开全部</button></div>
   </section>
 
   <div class="sec-title">朝代卡片</div>
@@ -1074,8 +1089,6 @@ const RANGES = {
   middle:{ label:"魏晋·隋唐五代", min:200, max:960 },
   late:  { label:"宋元·明清", min:900, max:1920 }
 };
-let viewMin = RANGES.all.min, viewMax = RANGES.all.max;
-const pct = y => ((y - viewMin) / (viewMax - viewMin)) * 100;
 const fy = y => y < 0 ? "前" + (-y) : String(y);
 const yrText = d => `${fy(d.start)}—${d.end < 0 ? "前" + (-d.end) : d.end}年`;
 const spanOf = d => Math.abs(d.end - d.start);
@@ -1126,31 +1139,35 @@ function renderRangeCtrl(){
 
 function renderTimeline(){
   const r = RANGES[state.range];
-  viewMin = r.min; viewMax = r.max;
-  const list = filtered().filter(d => d.end >= viewMin && d.start <= viewMax);
-  const ticks = [-2000,-1500,-1000,-500,0,500,1000,1500,1900].filter(y => y > viewMin + 40 && y < viewMax - 40);
-  const laneEnds = [];
-  const bars = [];
+  const list = filtered()
+    .filter(d => d.end >= r.min && d.start <= r.max)
+    .sort((a,b) => a.start - b.start || a.end - b.end);
+  const maxSpan = Math.max(1, ...list.map(spanOf));
+  let html = `<div class="vt-axis"></div>`;
+  let curEra = null;
   list.forEach(d => {
-    const left = Math.max(0, pct(d.start)), right = Math.min(100, pct(d.end));
-    let lane = laneEnds.findIndex(x => x + 0.4 < left);
-    if (lane === -1) { lane = laneEnds.length; laneEnds.push(right); }
-    else laneEnds[lane] = Math.max(laneEnds[lane], right);
-    bars.push({ d, left, width: Math.max(right - left, 0.7), lane });
+    if (d.era !== curEra) {
+      curEra = d.era;
+      html += `<div class="vt-group"><span>${esc(curEra)}</span></div>`;
+    }
+    const w = Math.max(22, Math.round(Math.sqrt(spanOf(d) / maxSpan) * 100));
+    const yearLabel = d.start === d.end ? fy(d.start) : `${fy(d.start)}—${fy(d.end)}`;
+    html += `<div class="vt-row ${d.unified ? "unified" : ""} ${state.activeId === d.id ? "active" : ""}" data-id="${d.id}">
+      <span class="vt-year">${yearLabel}</span>
+      <span class="vt-dot"></span>
+      <span class="vt-bar" style="width:${w}%;background:${ERA_COLORS[d.era] || "var(--cyan)"}"
+        title="${esc(d.name)} ${yrText(d)}"><span>${esc(d.name)}</span><small>${spanOf(d)}年</small></span>
+    </div>`;
   });
-  const laneCount = Math.max(laneEnds.length, 1);
-  let html = `<div class="ticks">${ticks.map(y =>
-    `<span class="tick" style="left:${pct(y)}%">${y === 0 ? "公元" : (y<0 ? "前"+(-y) : y)}</span>`
-  ).join("")}</div><div class="lanes" style="height:${laneCount*34}px">`;
-  bars.forEach(b => {
-    html += `<div class="tbar ${state.activeId === b.d.id ? "active" : ""}" data-id="${b.d.id}"
-      style="left:${b.left}%;width:${b.width}%;top:${b.lane*34+3}px;background:${ERA_COLORS[b.d.era] || "var(--cyan)"}"
-      title="${esc(b.d.name)} ${yrText(b.d)}"><span>${esc(b.d.name)}</span><small>${spanOf(b.d)}年</small></div>`;
-  });
-  html += "</div>";
+  if (!list.length) html += `<div class="stub">当前筛选条件下无政权</div>`;
   $("timeline").innerHTML = html;
-  $("timeline").querySelectorAll(".tbar").forEach(el => el.onclick = () => openDrawer(el.dataset.id));
+  $("timeline").querySelectorAll(".vt-row").forEach(el => el.onclick = () => openDrawer(el.dataset.id));
 }
+$("vtExpand").onclick = () => {
+  const box = $("vtScroll");
+  const expanded = box.classList.toggle("expanded");
+  $("vtExpand").textContent = expanded ? "收起时间轴" : "展开全部";
+};
 
 function renderCards(){
   const list = filtered();
@@ -1272,7 +1289,7 @@ function openDrawer(id){
   $("drawer").classList.add("show");
   $("drawer").setAttribute("aria-hidden","false");
   $("drawer").scrollTop = 0;
-  $("timeline").querySelectorAll(".tbar").forEach(el => el.classList.toggle("active", el.dataset.id === id));
+  $("timeline").querySelectorAll(".vt-row").forEach(el => el.classList.toggle("active", el.dataset.id === id));
   history.replaceState(null,"","#"+id);
 }
 function closeDrawer(){
@@ -1280,7 +1297,7 @@ function closeDrawer(){
   $("mask").classList.remove("show");
   $("drawer").classList.remove("show");
   $("drawer").setAttribute("aria-hidden","true");
-  $("timeline").querySelectorAll(".tbar").forEach(el => el.classList.remove("active"));
+  $("timeline").querySelectorAll(".vt-row").forEach(el => el.classList.remove("active"));
   history.replaceState(null,"",location.pathname + location.search);
 }
 $("mask").onclick = closeDrawer;
