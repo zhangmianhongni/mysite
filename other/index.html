@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>other · 页面导览</title>
+<style>
+:root{
+  --bg:#070b14;
+  --bg-2:#0b1120;
+  --panel:rgba(17,26,46,.72);
+  --line:rgba(148,163,184,.16);
+  --text:#e8eefc;
+  --muted:#94a3b8;
+  --cyan:#22d3ee;
+  --violet:#a855f7;
+  --pink:#ec4899;
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
+  position:relative;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(60vw 50vh at 12% 8%,rgba(34,211,238,.16),transparent 60%),
+    radial-gradient(55vw 50vh at 88% 18%,rgba(168,85,247,.18),transparent 60%),
+    radial-gradient(45vw 45vh at 50% 96%,rgba(236,72,153,.12),transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg-2));
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(148,163,184,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,163,184,.055) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 80%);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:72px 28px 96px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px;margin-bottom:56px;
+  border:1px solid var(--line);border-radius:999px;
+  background:rgba(15,23,42,.55);backdrop-filter:blur(14px);
+  font-size:13px;color:var(--muted);
+}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600;letter-spacing:.04em}
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 14px var(--cyan);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
+.badge{
+  padding:4px 12px;border-radius:999px;
+  border:1px solid rgba(34,211,238,.35);
+  background:rgba(34,211,238,.08);color:var(--cyan);
+  font-variant-numeric:tabular-nums;
+}
+.hero{margin-bottom:52px;position:relative}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:18px;
+}
+.kicker::before{content:"";width:26px;height:1px;background:var(--cyan)}
+h1{
+  font-size:clamp(36px,6vw,62px);line-height:1.12;font-weight:700;
+  letter-spacing:-.02em;margin-bottom:18px;
+  background:linear-gradient(100deg,#fff 10%,#a5f3fc 45%,#d8b4fe 75%,#f9a8d4 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{max-width:640px;color:var(--muted);font-size:15px}
+.section-title{
+  display:flex;align-items:center;gap:14px;
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:22px;
+}
+.section-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.card{
+  --mx:50%;--my:50%;
+  position:relative;display:flex;flex-direction:column;min-height:250px;
+  padding:28px;border-radius:var(--radius);
+  text-decoration:none;color:inherit;overflow:hidden;
+  border:1px solid var(--line);
+  background:linear-gradient(155deg,rgba(30,41,59,.72),rgba(15,23,42,.88));
+  backdrop-filter:blur(16px);
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .32s,box-shadow .32s;
+  animation:rise .6s cubic-bezier(.2,.8,.2,1) both;
+  animation-delay:calc(var(--i) * 90ms);
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.card::before{
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .32s;
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(34,211,238,.18),transparent 62%);
+}
+.card::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));
+  transform:scaleX(0);transform-origin:left;transition:transform .38s cubic-bezier(.2,.8,.2,1);
+}
+.card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(34,211,238,.45);
+  box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(34,211,238,.12);
+}
+.card:hover::before,.card:hover::after{opacity:1;transform:scaleX(1)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:26px;position:relative}
+.idx{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;color:var(--cyan);letter-spacing:.12em;
+  padding:5px 10px;border-radius:8px;
+  border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.07);
+}
+.glyph{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(34,211,238,.2),rgba(168,85,247,.2));
+  border:1px solid rgba(168,85,247,.35);
+}
+.glyph svg{width:20px;height:20px;fill:none;stroke:var(--cyan);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h2{font-size:21px;line-height:1.35;font-weight:650;margin-bottom:10px;position:relative}
+.card p{font-size:13.5px;color:var(--muted);position:relative;flex:1}
+.card-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:24px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--muted);position:relative;
+}
+.arrow{
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--text);
+  transition:transform .3s,background .3s,border-color .3s,color .3s;
+}
+.arrow svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .arrow{transform:translateX(4px);background:var(--cyan);border-color:var(--cyan);color:#04101a}
+.empty{
+  padding:56px 28px;text-align:center;color:var(--muted);
+  border:1px dashed var(--line);border-radius:var(--radius);
+}
+footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--cyan);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media (max-width:640px){
+  .wrap{padding:40px 18px 64px}
+  .topbar{margin-bottom:36px}
+  .hero{margin-bottom:36px}
+  .card{min-height:220px;padding:22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand"><span class="dot"></span>other / 页面导览</span>
+    <span class="badge" id="count">0 个页面</span>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">Collection</div>
+    <h1>探索 other 目录下的页面</h1>
+    <p class="lead">每一张卡片对应本目录中的一份 HTML 文档，点击即可直达完整内容。新增页面时，在文件底部的 PAGES 列表中追加一项即可自动出现在导览中。</p>
+  </header>
+
+  <div class="section-title">页面列表</div>
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    <span>静态站点 · GitHub Pages · 相对路径直连</span>
+    <a href="../">返回站点根目录</a>
+  </footer>
+</div>
+
+<script>
+/* 新增页面：把 html 放到 other/ 目录，并在下面追加一项 { file, title, desc, tag } */
+const PAGES = [
+  {
+    file: "生产力与AI关系.html",
+    title: "生产力 · 生产工具 · 生产关系",
+    desc: "AI 时代的一张图解：从生产力、生产工具到生产关系的演变脉络与内在联系。",
+    tag: "图解 · AI"
+  }
+];
+
+const grid = document.getElementById("grid");
+const count = document.getElementById("count");
+count.textContent = PAGES.length + " 个页面";
+
+if (!PAGES.length) {
+  grid.innerHTML = '<div class="empty">暂无页面，将 HTML 放入本目录并更新 PAGES 列表即可。</div>';
+} else {
+  grid.innerHTML = PAGES.map((p, i) => `
+    <a class="card" style="--i:${i}" href="${encodeURIComponent(p.file)}">
+      <div class="card-top">
+        <span class="idx">${String(i + 1).padStart(2, "0")}</span>
+        <span class="glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+        </span>
+      </div>
+      <h2>${p.title}</h2>
+      <p>${p.desc || ""}</p>
+      <div class="card-foot">
+        <span>${p.tag || "HTML"}</span>
+        <span class="arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </a>
+  `).join("");
+
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+}
+</script>
+</body>
+</html>
