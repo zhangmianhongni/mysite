@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>战役地图动画 · 御剑飞星</title>
+<style>
+:root{
+  --bg:#f7f9ff;
+  --bg-2:#eef2ff;
+  --line:rgba(15,23,42,.10);
+  --text:#0f172a;
+  --muted:#64748b;
+  --faint:#94a3b8;
+  --cyan:#0891b2;
+  --violet:#7c3aed;
+  --pink:#db2777;
+  --qin:#7c3aed;
+  --qin-soft:#ede9fe;
+  --radius:20px;
+  --grad:linear-gradient(100deg,#0f172a 8%,#0891b2 42%,#7c3aed 74%,#db2777 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  position:relative;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(60vw 50vh at 12% 8%,rgba(34,211,238,.30),transparent 60%),
+    radial-gradient(55vw 50vh at 88% 18%,rgba(168,85,247,.26),transparent 60%),
+    radial-gradient(45vw 45vh at 50% 96%,rgba(236,72,153,.20),transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg-2));
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 80%);
+}
+.wrap{max-width:1320px;margin:0 auto;padding:32px 28px 88px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 18px;margin-bottom:34px;border:1px solid rgba(15,23,42,.08);border-radius:999px;
+  background:rgba(255,255,255,.78);backdrop-filter:blur(14px);
+  box-shadow:0 10px 30px rgba(15,23,42,.06);font-size:13px;color:var(--muted);
+}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600;letter-spacing:.04em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(8,145,178,.65);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
+.top-links{display:flex;gap:8px;flex-wrap:wrap}
+.backBtn{
+  display:inline-flex;align-items:center;gap:5px;text-decoration:none;
+  padding:5px 13px;border-radius:999px;font-size:12px;color:var(--cyan);
+  border:1px solid rgba(8,145,178,.32);background:rgba(8,145,178,.08);transition:.2s;
+}
+.backBtn:hover{background:rgba(8,145,178,.16);border-color:var(--cyan)}
+.hero{margin-bottom:26px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--cyan)}
+h1{
+  font-size:clamp(30px,4.6vw,50px);line-height:1.14;font-weight:700;letter-spacing:-.02em;margin-bottom:10px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{max-width:760px;color:var(--muted);font-size:14.5px}
+.battle-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btab{
+  border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.8);color:var(--text);
+  padding:9px 16px;border-radius:999px;font-size:13px;cursor:pointer;transition:.22s;
+  font-family:inherit;display:inline-flex;align-items:center;gap:8px;
+}
+.btab:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.btab.on{background:var(--text);color:#fff;border-color:var(--text)}
+.btab .t-year{font-family:ui-monospace,monospace;font-size:11px;opacity:.72}
+
+.stage{
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);gap:20px;align-items:stretch;
+}
+.panel{
+  border:1px solid rgba(15,23,42,.09);border-radius:var(--radius);
+  background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(255,255,255,.78));
+  backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(15,23,42,.06);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.map-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:15px 20px;border-bottom:1px solid var(--line);
+}
+.map-title{font-size:15px;font-weight:650}
+.map-sub{font-size:12px;color:var(--muted)}
+.year-chip{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13px;font-weight:700;color:#fff;background:var(--violet);
+  padding:5px 12px;border-radius:999px;letter-spacing:.04em;
+  box-shadow:0 4px 14px rgba(124,58,237,.28);
+}
+.map-box{position:relative;background:#f2f6fb;flex:1;min-height:420px}
+#map{display:block;width:100%;height:100%;min-height:420px}
+.map-note{
+  padding:9px 18px;font-size:11.5px;color:var(--faint);border-top:1px solid var(--line);
+  background:rgba(255,255,255,.6);line-height:1.5;
+}
+.legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block;border:1px solid rgba(15,23,42,.22)}
+.sw.qin{background:#c4b5fd}
+.sw.other{background:#f8fafc}
+.sw.river{background:#38bdf8;height:3px;border-radius:2px;border:0}
+.sw.arrow{background:var(--violet);height:3px;border-radius:2px;border:0}
+
+.territory{
+  stroke:#ffffff;stroke-width:2.4;stroke-linejoin:round;
+  transition:fill .75s cubic-bezier(.2,.8,.2,1),stroke .75s ease,opacity .75s ease;
+  cursor:pointer;
+}
+.territory:hover{filter:brightness(.96)}
+.territory.annexed{stroke:#c4b5fd;stroke-width:2.2}
+.territory.just-conquered{animation:flash 1.15s ease-out}
+@keyframes flash{0%{filter:brightness(1.35)}100%{filter:brightness(1)}}
+.state-label{
+  font-size:21px;font-weight:700;fill:#0f172a;paint-order:stroke;stroke:rgba(255,255,255,.9);stroke-width:4px;
+  pointer-events:none;transition:fill .6s ease,opacity .6s ease;letter-spacing:.06em;
+}
+.state-label.annexed{fill:#5b21b6}
+.state-label.faded{opacity:.45}
+.river{fill:none;stroke:#38bdf8;stroke-width:3.2;stroke-linecap:round;opacity:.8}
+.river-label{font-size:11px;fill:#0284c7;opacity:.85;letter-spacing:.14em}
+.mountain{fill:none;stroke:#94a3b8;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+.gridline{stroke:rgba(15,23,42,.06);stroke-width:1;stroke-dasharray:4 6}
+.sea-label{font-size:12px;fill:#7dd3fc;letter-spacing:.35em;writing-mode:vertical-rl}
+.city-dot{fill:#fff;stroke:#334155;stroke-width:1.6;transition:fill .5s ease,stroke .5s ease}
+.city-dot.capital{fill:#0f172a;stroke:#fff;stroke-width:2.2}
+.city-dot.fallen{fill:var(--violet);stroke:#fff;stroke-width:2.2}
+.city-label{
+  font-size:11.5px;fill:#334155;paint-order:stroke;stroke:rgba(255,255,255,.92);stroke-width:3.4px;
+  pointer-events:none;font-weight:500;
+}
+.city-label.capital{font-weight:700;fill:#0f172a}
+.march-line{fill:none;stroke:var(--violet);stroke-width:4;stroke-linecap:round;stroke-dasharray:9 6;opacity:.95}
+.march-draw{fill:none;stroke:var(--violet);stroke-width:3;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:drawLine 1.25s cubic-bezier(.35,.05,.25,1) forwards}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+.march-head{fill:var(--violet);stroke:#fff;stroke-width:2}
+.compass{stroke:#64748b;stroke-width:1.3;fill:none}
+.compass-n{fill:#64748b;font-size:11px;font-weight:700;text-anchor:middle}
+.scale-bar{stroke:#64748b;stroke-width:1.2}
+.scale-txt{fill:#64748b;font-size:10px}
+
+.story{padding:20px 22px;gap:14px}
+.step-kicker{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--cyan);font-weight:600;letter-spacing:.08em}
+.step-no{
+  font-family:ui-monospace,monospace;font-size:11px;padding:4px 9px;border-radius:8px;
+  background:rgba(8,145,178,.1);border:1px solid rgba(8,145,178,.28);color:var(--cyan);
+}
+.story-body{animation:fadeUp .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.story h2{font-size:26px;line-height:1.25;font-weight:700;margin:6px 0 8px;letter-spacing:-.01em}
+.story .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.meta-pill{font-size:11.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.75);color:var(--muted)}
+.meta-pill b{color:var(--text);font-weight:600}
+.story .desc{font-size:13.5px;color:var(--text);line-height:1.75;margin-bottom:14px}
+.story-card{
+  border-radius:14px;padding:12px 14px;margin-bottom:10px;
+  border:1px solid rgba(8,145,178,.2);background:rgba(8,145,178,.06);
+}
+.story-card h3{font-size:12px;letter-spacing:.1em;color:var(--cyan);margin-bottom:5px;font-weight:700}
+.story-card p{font-size:12.8px;color:var(--text);line-height:1.65}
+.story-card.exam{border-color:rgba(219,39,119,.22);background:rgba(219,39,119,.055)}
+.story-card.exam h3{color:var(--pink)}
+.story-card.source{border-color:rgba(15,23,42,.1);background:rgba(15,23,42,.035)}
+.story-card.source h3{color:var(--muted)}
+.story-card.source .orig{font-size:12.8px;color:var(--text);font-family:"Songti SC","SimSun",serif}
+.story-card.source .trans{font-size:12px;color:var(--muted);margin-top:4px}
+.story .spacer{flex:1}
+
+.controls{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-top:18px;padding:14px 20px;border-radius:16px;
+  border:1px solid rgba(15,23,42,.09);background:rgba(255,255,255,.82);backdrop-filter:blur(12px);
+  box-shadow:0 8px 24px rgba(15,23,42,.05);
+}
+.ctrl-btn{
+  border:1px solid rgba(15,23,42,.14);background:#fff;color:var(--text);
+  padding:8px 15px;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit;transition:.2s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.ctrl-btn:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px)}
+.ctrl-btn.primary{background:var(--violet);border-color:var(--violet);color:#fff}
+.ctrl-btn.primary:hover{background:#6d28d9;color:#fff}
+.ctrl-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.ctrl-progress{flex:1;min-width:160px;display:flex;align-items:center;gap:10px}
+.ctrl-progress input[type=range]{flex:1;accent-color:var(--violet);cursor:pointer}
+.step-count{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);white-space:nowrap}
+.speed-btn{font-family:ui-monospace,monospace;font-size:12px;min-width:54px;justify-content:center}
+
+.timeline{margin-top:18px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.tstep{
+  position:relative;text-align:left;border:1px solid rgba(15,23,42,.1);border-radius:13px;
+  background:rgba(255,255,255,.78);padding:11px 12px;cursor:pointer;font-family:inherit;transition:.22s;
+  overflow:hidden;
+}
+.tstep::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:transparent;transition:background .22s}
+.tstep:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.tstep.on{border-color:var(--violet);background:#fff;box-shadow:0 8px 22px rgba(124,58,237,.14)}
+.tstep.on::before{background:var(--violet)}
+.tstep.done::before{background:#c4b5fd}
+.tstep .ty{font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
+.tstep.on .ty{color:var(--violet);font-weight:700}
+.tstep .tt{font-size:13px;font-weight:650;color:var(--text);display:block;line-height:1.35}
+.tstep .tk{font-size:11px;color:var(--faint);display:block;margin-top:3px}
+
+.exam-panel{
+  margin-top:24px;padding:24px 26px;border-radius:var(--radius);
+  border:1px solid rgba(15,23,42,.09);background:rgba(255,255,255,.86);backdrop-filter:blur(14px);
+  box-shadow:0 12px 32px rgba(15,23,42,.05);
+}
+.exam-panel h2{font-size:19px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.exam-panel h2::before{content:"";width:4px;height:20px;border-radius:3px;background:var(--pink)}
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.exam-box{border:1px solid var(--line);border-radius:14px;padding:15px 17px;background:rgba(255,255,255,.7)}
+.exam-box h3{font-size:13px;color:var(--cyan);font-weight:700;margin-bottom:8px;letter-spacing:.04em}
+.exam-box p,.exam-box li{font-size:12.8px;color:var(--text);line-height:1.7}
+.exam-box ul{padding-left:18px}
+.exam-box .mnemonic{font-size:16px;font-weight:700;letter-spacing:.06em;color:var(--violet);margin:4px 0 6px}
+.exam-box .order{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.exam-box .order span{
+  font-size:12px;font-weight:650;padding:3px 9px;border-radius:7px;
+  background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.24);color:#5b21b6;
+}
+.exam-box .order i{font-style:normal;color:var(--faint);align-self:center;font-size:11px}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--cyan);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media (max-width:980px){
+  .stage{grid-template-columns:1fr}
+  .timeline{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .wrap{padding:22px 14px 64px}
+  .map-box,#map{min-height:320px}
+  .timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .story h2{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand"><span class="dot"></span>历史 · 战役地图动画</span>
+    <div class="top-links">
+      <a class="backBtn" href="dynasties.html#qin">← 返回秦朝详情</a>
+      <a class="backBtn" href="index.html">历史栏目</a>
+      <a class="backBtn" href="../">← 返回总导航</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">Battles &amp; Maps</div>
+    <h1>战役地图动画</h1>
+    <p class="lead">用一张方位准确、边界清晰的形势图，顺着时间与行军路线，把重大战役与统一进程一步步看懂。每步同步讲解经过、主将、中考考点与史料原句。</p>
+    <div class="battle-tabs" id="battleTabs"></div>
+  </header>
+
+  <main class="stage">
+    <section class="panel">
+      <div class="map-head">
+        <div>
+          <div class="map-title" id="mapTitle">秦灭六国 · 战国晚期形势图</div>
+          <div class="map-sub" id="mapSub">前 230 — 前 221 年 · 按灭国顺序逐步推进</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div class="legend">
+            <span><i class="sw qin"></i>已并入秦</span>
+            <span><i class="sw other"></i>独立政权</span>
+            <span><i class="sw river"></i>黄河 / 长江</span>
+            <span><i class="sw arrow"></i>秦军进兵方向</span>
+          </div>
+          <span class="year-chip" id="yearChip">前 230 年</span>
+        </div>
+      </div>
+      <div class="map-box">
+        <svg id="map" viewBox="0 0 1000 660" role="img" aria-label="战国晚期七雄形势与秦灭六国进军路线示意图">
+          <defs>
+            <marker id="arrowMarker" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M1 1L9 5L1 9" fill="none" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+
+          <g id="gridLayer">
+            <line class="gridline" x1="60" y1="170" x2="950" y2="170"/>
+            <line class="gridline" x1="60" y1="270" x2="950" y2="270"/>
+            <line class="gridline" x1="60" y1="370" x2="950" y2="370"/>
+            <line class="gridline" x1="60" y1="470" x2="950" y2="470"/>
+            <line class="gridline" x1="240" y1="60" x2="240" y2="600"/>
+            <line class="gridline" x1="460" y1="60" x2="460" y2="600"/>
+            <line class="gridline" x1="640" y1="60" x2="640" y2="600"/>
+            <line class="gridline" x1="820" y1="60" x2="820" y2="600"/>
+          </g>
+
+          <text class="sea-label" x="975" y="230">渤海 · 东海</text>
+
+          <g id="territoryLayer"></g>
+
+          <g id="geoLayer">
+            <path class="river" d="M 60,300 C 170,302 265,332 337,346 C 400,352 470,340 513,330 C 570,318 612,282 660,265 C 692,252 712,236 735,220"/>
+            <text class="river-label" x="150" y="294">黄河</text>
+            <text class="river-label" x="682" y="257">黄河</text>
+            <path class="river" d="M 70,560 C 160,545 250,520 380,495 C 440,505 480,500 520,495 C 580,520 640,530 700,450 C 760,435 802,450 845,455"/>
+            <text class="river-label" x="210" y="528">长江</text>
+            <text class="river-label" x="742" y="447">长江</text>
+            <path class="mountain" d="M 545,192 l 9,-13 9,13 M 545,215 l 9,-13 9,13 M 545,238 l 9,-13 9,13"/>
+            <text class="river-label" x="571" y="220" style="fill:#94a3b8;letter-spacing:.06em">太行</text>
+            <path class="mountain" d="M 350,322 l 8,-12 8,12 M 368,330 l 8,-12 8,12"/>
+            <text class="river-label" x="332" y="315" style="fill:#94a3b8;letter-spacing:.06em">崤函</text>
+            <path class="mountain" d="M 365,452 l 9,-13 9,13 M 385,466 l 9,-13 9,13"/>
+            <text class="river-label" x="340" y="468" style="fill:#94a3b8;letter-spacing:.06em">巫山</text>
+          </g>
+
+          <g id="labelLayer"></g>
+          <g id="marchLayer"></g>
+          <g id="cityLayer"></g>
+
+          <g id="compass">
+            <circle class="compass" cx="905" cy="556" r="26"/>
+            <line class="compass" x1="905" y1="578" x2="905" y2="534"/>
+            <path class="compass" d="M 899,542 L 905,532 L 911,542"/>
+            <text class="compass-n" x="905" y="529">北</text>
+          </g>
+          <g id="scale">
+            <line class="scale-bar" x1="80" y1="622" x2="220" y2="622"/>
+            <line class="scale-bar" x1="80" y1="617" x2="80" y2="627"/>
+            <line class="scale-bar" x1="220" y1="617" x2="220" y2="627"/>
+            <text class="scale-txt" x="80" y="614">示意比例 · 约 300 公里</text>
+          </g>
+        </svg>
+      </div>
+      <div class="map-note">本图为历史形势示意图，仅表示战国晚期各政权的大致方位与疆域范围，边界非精确考订，不代表现代行政区划或国界；参考《中国历史地图集》及通行史料绘制。</div>
+    </section>
+
+    <aside class="panel story" id="story"></aside>
+  </main>
+
+  <div class="controls">
+    <button class="ctrl-btn" id="prevBtn" title="上一步（←）">← 上一步</button>
+    <button class="ctrl-btn primary" id="playBtn" title="自动播放（空格）">▶ 自动播放</button>
+    <button class="ctrl-btn" id="nextBtn" title="下一步（→）">下一步 →</button>
+    <button class="ctrl-btn" id="replayBtn" title="重播本战役">↺ 重来</button>
+    <div class="ctrl-progress">
+      <input type="range" id="range" min="0" max="6" value="0" aria-label="步骤进度">
+      <span class="step-count" id="stepCount">1 / 7</span>
+    </div>
+    <button class="ctrl-btn speed-btn" id="speedBtn" title="切换播放速度">1.0×</button>
+  </div>
+
+  <nav class="timeline" id="timeline" aria-label="灭六国时间轴"></nav>
+
+  <section class="exam-panel">
+    <h2>中考速记 · 秦统一六国</h2>
+    <div class="exam-grid">
+      <div class="exam-box">
+        <h3>统一顺序与口诀</h3>
+        <div class="order">
+          <span>韩</span><i>→</i><span>赵</span><i>→</i><span>魏</span><i>→</i><span>楚</span><i>→</i><span>燕</span><i>→</i><span>齐</span>
+        </div>
+        <div class="mnemonic">喊赵薇去演戏</div>
+        <p>前 230 年灭韩开启统一战争，前 221 年灭齐完成统一；共历时约十年，嬴政定都咸阳，称「始皇帝」。</p>
+      </div>
+      <div class="exam-box">
+        <h3>统一的历史意义（高频简答）</h3>
+        <ul>
+          <li>结束了春秋战国以来长期分裂混战的局面。</li>
+          <li>建立了我国历史上<strong>第一个统一的多民族的封建国家</strong>。</li>
+          <li>奠定此后两千多年中央集权政治制度的基本格局。</li>
+        </ul>
+      </div>
+      <div class="exam-box">
+        <h3>巩固统一的措施（对应考点）</h3>
+        <ul>
+          <li><strong>政治</strong>：皇帝制、三公九卿、废分封行郡县。</li>
+          <li><strong>文化</strong>：书同文，以小篆为标准文字。</li>
+          <li><strong>经济</strong>：统一货币（圆形方孔半两钱）、统一度量衡。</li>
+          <li><strong>交通</strong>：车同轨、修驰道与灵渠。</li>
+          <li><strong>边防</strong>：北击匈奴修长城，南征百越。</li>
+        </ul>
+      </div>
+      <div class="exam-box">
+        <h3>易错辨析</h3>
+        <ul>
+          <li>灭六国<strong>开始</strong>于前 230 年（灭韩），<strong>完成</strong>于前 221 年（灭齐），勿混。</li>
+          <li>前 228 年破赵后，赵公子嘉奔代自立，<strong>代国至前 222 年才灭</strong>。</li>
+          <li>「第一个统一的多民族封建国家」是<strong>秦朝</strong>，不是夏、商、周。</li>
+          <li>郡县制始于春秋战国、<strong>全国推行</strong>于秦，非秦首创。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>御剑飞星 · 历史学习与兴趣的自留地</span>
+    <a href="dynasties.html#qin">返回朝代总览 · 秦朝</a>
+  </footer>
+</div>
+
+<script>
+/* 统一坐标系：x = 60 + (lon-104)*44，y = 60 + (42-lat)*38.6，所有战役共用此投影基准 */
+const STATES = [
+  { id:"qin", name:"秦", color:"#ede9fe", border:"#7c3aed", path:"M 60,220 L 180,200 L 280,185 L 360,210 L 380,290 L 390,350 L 430,380 L 410,430 L 360,470 L 300,520 L 250,600 L 60,600 Z", lx:215, ly:430 },
+  { id:"zhao", name:"赵", color:"#fef3c7", border:"#d97706", path:"M 280,185 L 360,150 L 440,120 L 520,140 L 580,170 L 570,230 L 520,270 L 460,290 L 380,290 L 360,210 Z", lx:470, ly:210 },
+  { id:"yan", name:"燕", color:"#ccfbf1", border:"#0d9488", path:"M 440,120 L 520,140 L 580,170 L 660,130 L 950,80 L 950,200 L 820,220 L 720,230 L 660,205 L 580,170 Z", lx:775, ly:160 },
+  { id:"qi", name:"齐", color:"#ffedd5", border:"#ea580c", path:"M 580,170 L 660,205 L 720,230 L 820,220 L 950,200 L 950,300 L 880,330 L 820,360 L 740,355 L 660,370 L 600,350 L 550,320 L 520,270 L 570,230 Z", lx:755, ly:290 },
+  { id:"wei", name:"魏", color:"#e0f2fe", border:"#0284c7", path:"M 380,290 L 460,290 L 520,270 L 550,320 L 600,350 L 560,365 L 500,350 L 450,350 L 390,350 Z", lx:478, ly:315 },
+  { id:"han", name:"韩", color:"#d1fae5", border:"#059669", path:"M 390,350 L 450,350 L 500,350 L 560,365 L 540,390 L 470,390 L 430,380 Z", lx:480, ly:375 },
+  { id:"chu", name:"楚", color:"#fce7f3", border:"#db2777", path:"M 410,430 L 430,380 L 470,390 L 540,390 L 560,365 L 600,350 L 660,370 L 740,355 L 820,360 L 880,330 L 950,300 L 950,600 L 250,600 L 300,520 L 360,470 Z", lx:640, ly:505 }
+];
+const CITIES = [
+  { name:"咸阳", x:267, y:357, capital:true },
+  { name:"函谷关", x:364, y:349 },
+  { name:"新郑", x:487, y:353, of:"han" },
+  { name:"大梁", x:513, y:338, of:"wei" },
+  { name:"邯郸", x:522, y:268, of:"zhao" },
+  { name:"代", x:504, y:133, of:"zhao" },
+  { name:"蓟", x:606, y:141, of:"yan" },
+  { name:"辽东", x:905, y:95, of:"yan" },
+  { name:"临淄", x:689, y:261, of:"qi" },
+  { name:"寿春", x:623, y:423, of:"chu" },
+  { name:"郢", x:421, y:511, of:"chu" }
+];
+
+const BATTLES = {
+  "qin-six": {
+    id:"qin-six",
+    title:"秦灭六国",
+    year:"前 230 — 前 221",
+    mapTitle:"秦灭六国 · 战国晚期形势图",
+    mapSub:"前 230 — 前 221 年 · 按灭国顺序逐步推进",
+    steps:[
+      {
+        year:-230, title:"灭韩 · 拉开统一序幕", target:"han", general:"内史腾",
+        march:"M 267,357 C 320,352 405,350 487,353",
+        desc:"韩国地处秦东出中原的咽喉，且国力最弱。前 230 年秦派内史腾率军南下，一举攻破新郑，俘韩王安，置颍川郡。韩国成为六国中最先被灭的一国。",
+        exam:"★★★ 常考：秦统一战争「首灭韩」；韩的位置在秦与魏、楚之间，是秦东进的第一道门槛。",
+        mnemonic:"第一步：韩（喊）—— 喊出统一第一声",
+        quote:"「（秦王政）十七年，内史腾攻韩，得韩王安，尽纳其地，以其地为郡，命曰颍川。」",
+        trans:"《史记·秦始皇本纪》：秦王政十七年，内史腾攻韩，俘获韩王安，收其全部土地设颍川郡。"
+      },
+      {
+        year:-228, title:"破赵 · 主力对决", target:"zhao", general:"王翦、羌瘣",
+        march:"M 267,357 C 320,315 370,275 430,266 S 490,268 522,268",
+        desc:"赵国是六国中军力最强、抵抗最烈者。秦以王翦为将猛攻邯郸，前 228 年破赵，俘赵王迁。赵公子嘉率宗族奔代（今河北蔚县一带），自立为代王，赵地余部延续至前 222 年方灭。",
+        exam:"★★★ 易错：前 228 年「破赵」不等于赵彻底灭亡，代国残余直到前 222 年才被秦攻灭。",
+        mnemonic:"第二步：赵（赵）—— 最硬的一仗，王翦破邯郸",
+        quote:"「十九年，王翦、羌瘣尽定取赵地东阳，得赵王。」",
+        trans:"《史记·秦始皇本纪》：秦王政十九年，王翦、羌瘣全部平定赵地东阳，俘获赵王迁。"
+      },
+      {
+        year:-225, title:"灭魏 · 水灌大梁", target:"wei", general:"王贲",
+        march:"M 267,357 C 330,352 390,348 430,343 S 480,340 513,338",
+        desc:"魏都大梁（今河南开封）城高池深，久攻不下。王贲引黄河、鸿沟之水灌城，前 225 年大梁陷落，魏王假出降，秦置大梁郡（后改河南郡）。",
+        exam:"★★ 常考：水灌大梁是古代「以水代兵」的典型战例；魏国都城大梁，与「三家分晋」后的魏国早期都城安邑相区别。",
+        mnemonic:"第三步：魏（薇）—— 引水灌大梁，一灌而下",
+        quote:"「二十二年，王贲攻魏，引河沟灌大梁，大梁城坏，其王请降，尽取其地。」",
+        trans:"《史记·秦始皇本纪》：秦王政二十二年，王贲攻魏，引河沟水灌大梁，城墙崩坏，魏王请降，秦尽取其地。"
+      },
+      {
+        year:-223, title:"灭楚 · 六十万大军", target:"chu", general:"王翦、蒙武",
+        march:"M 267,357 C 320,385 360,415 450,420 S 560,425 623,423",
+        desc:"楚国疆域最大、兵力最盛。李信率二十万伐楚受挫后，秦王政复起王翦，倾国调集六十万大军，坚壁挫锐、伺机出击，前 223 年攻破寿春，俘楚王负刍。次年悉平楚地余部，置楚郡。",
+        exam:"★★★ 高频：灭楚是统一战争中规模最大、耗时最久的一战，体现王翦「以众击寡、持重待机」的用兵策略。",
+        mnemonic:"第四步：楚（去）—— 六十万大军，收官前最硬的仗",
+        quote:"「秦将王翦、蒙武遂破楚国，虏楚王负刍，灭楚名为郡云。」",
+        trans:"《史记·楚世家》：秦将王翦、蒙武攻破楚国，俘楚王负刍，灭楚设郡。"
+      },
+      {
+        year:-222, title:"灭燕并代 · 扫平东北", target:"yan", general:"王贲",
+        march:"M 522,268 C 560,220 580,175 606,141 S 780,105 905,95",
+        desc:"前 227 年荆轲刺秦后，秦增兵伐燕。前 222 年王贲率军攻取辽东，俘燕王喜，燕亡；同年回师灭代，俘代王嘉。至此赵、燕两国残余全部扫清。",
+        exam:"★★ 连线：荆轲刺秦（前 227）→ 秦加速攻燕（前 226）→ 灭燕与代（前 222）；注意「代」是赵公子嘉所建，非燕国领地。",
+        mnemonic:"第五步：燕（演）—— 辽东俘燕王，顺手灭代",
+        quote:"「二十五年，王贲攻燕辽东，得燕王喜。还攻代，虏代王嘉。」",
+        trans:"《史记·秦始皇本纪》：秦王政二十五年，王贲攻取燕国辽东，俘燕王喜；回师攻代，俘代王嘉。"
+      },
+      {
+        year:-221, title:"灭齐 · 六王毕四海一", target:"qi", general:"王贲",
+        march:"M 606,141 C 640,180 660,215 689,261",
+        desc:"齐相后胜受贿劝齐王建「不战而降」，西界不设备。前 221 年王贲自燕南南下直趋临淄，齐王建出降，齐亡。至此六国尽灭，秦完成统一。",
+        exam:"★★★ 常考：齐是最后一个被灭的国家，且几乎「不战而降」；灭齐之年（前 221）即秦朝建立之年。",
+        mnemonic:"第六步：齐（戏）—— 收场最安静，不战而降",
+        quote:"「二十六年，齐王建与其相后胜发兵守其西界，不通秦。秦使将军王贲从燕南攻齐，得齐王建。」",
+        trans:"《史记·秦始皇本纪》：秦王政二十六年，秦派王贲从燕地南面攻齐，俘获齐王建。"
+      },
+      {
+        year:-221, title:"称始皇帝 · 建立大一统帝国", target:null, general:"秦始皇嬴政",
+        march:null,
+        desc:"六国既灭，秦王政认为自己「德兼三皇、功过五帝」，自称「始皇帝」，定都咸阳。废分封、行郡县，统一文字、货币、度量衡与车轨，中国历史进入大一统的中央集权时代。",
+        exam:"★★★ 必背：前 221 年秦统一，建立我国历史上第一个统一的多民族的封建国家；配套措施分政治、文化、经济、交通、边防五类记忆。",
+        mnemonic:"收官：一统天下，皇帝制 + 郡县制 + 书同文车同轨",
+        quote:"「秦初并天下，令丞相、御史曰：『……寡人以眇眇之身，兴兵诛暴乱，赖宗庙之灵，六王咸伏其辜，天下大定。今名号不更，无以称成功，传后世。其议帝号。』」",
+        trans:"《史记·秦始皇本纪》：秦刚统一天下，令丞相、御史商议帝号，最终定「皇帝」之称，嬴政为始皇帝。"
+      }
+    ]
+  }
+};
+
+const fy = y => y < 0 ? "前" + (-y) : String(y);
+const MAP_NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs) => {
+  const n = document.createElementNS(MAP_NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  return n;
+};
+const $ = id => document.getElementById(id);
+let battle = BATTLES["qin-six"];
+let step = 0;
+let playing = false;
+let timer = null;
+let speed = 1;
+
+function renderTabs(){
+  $("battleTabs").innerHTML = Object.values(BATTLES).map(b =>
+    `<button class="btab on" data-battle="${b.id}">${b.title}<span class="t-year">${b.year}</span></button>`
+  ).join("") + `<button class="btab" disabled style="opacity:.5;cursor:default">更多战役 · 陆续制作中</button>`;
+}
+
+function renderTimeline(){
+  $("timeline").innerHTML = battle.steps.map((s,i) => `
+    <button class="tstep ${i === step ? "on" : ""} ${i < step ? "done" : ""}" data-step="${i}">
+      <span class="ty">${fy(s.year)} 年</span>
+      <span class="tt">${s.title.split(" · ")[0]}</span>
+      <span class="tk">${s.general || ""}</span>
+    </button>
+  `).join("");
+  $("timeline").querySelectorAll("[data-step]").forEach(b => b.onclick = () => setStep(+b.dataset.step));
+}
+
+function renderMap(){
+  const s = battle.steps[step];
+  const conquered = new Set(battle.steps.slice(0, step + 1).map(x => x.target).filter(Boolean));
+  const just = s.target;
+  const qin = STATES.find(x => x.id === "qin");
+
+  $("territoryLayer").innerHTML = "";
+  $("labelLayer").innerHTML = "";
+  STATES.forEach(st => {
+    const isConq = st.id !== "qin" && conquered.has(st.id);
+    const p = el("path", {
+      d: st.path, class: "territory" + (isConq ? " annexed" : "") + (st.id === just ? " just-conquered" : ""),
+      fill: isConq ? "#e5ddfb" : st.color,
+      stroke: isConq ? "#a78bfa" : "#ffffff"
+    });
+    p.dataset.state = st.id;
+    p.setAttribute("aria-label", st.name + (isConq ? "（已并入秦）" : ""));
+    $("territoryLayer").appendChild(p);
+
+    const t = el("text", {
+      x: st.lx, y: st.ly, "text-anchor": "middle",
+      class: "state-label" + (isConq ? " annexed" : "") + (st.id === "qin" ? "" : (conquered.size > 4 ? " faded" : ""))
+    });
+    t.textContent = st.name;
+    $("labelLayer").appendChild(t);
+  });
+
+  $("cityLayer").innerHTML = "";
+  CITIES.forEach(c => {
+    const fallen = c.of && conquered.has(c.of);
+    const dot = el("circle", {
+      cx: c.x, cy: c.y, r: c.capital ? 6 : 3.8,
+      class: "city-dot" + (c.capital ? " capital" : "") + (fallen ? " fallen" : "")
+    });
+    $("cityLayer").appendChild(dot);
+    const lb = el("text", {
+      x: c.x + 8, y: c.y + 4,
+      class: "city-label" + (c.capital ? " capital" : "")
+    });
+    lb.textContent = c.name + (fallen ? " · 秦" : "");
+    $("cityLayer").appendChild(lb);
+  });
+
+  $("marchLayer").innerHTML = "";
+  if (s.march) {
+    const ghost = el("path", { d: s.march, class: "march-line", "marker-end": "url(#arrowMarker)" });
+    $("marchLayer").appendChild(ghost);
+    const draw = el("path", { d: s.march, class: "march-draw" });
+    draw.id = "activeMarch";
+    $("marchLayer").appendChild(draw);
+    const head = el("circle", { cx: 0, cy: 0, r: 5, class: "march-head" });
+    const motion = el("animateMotion", { dur: "1.25s", fill: "freeze", repeatCount: "1", calcMode: "spline", keySplines: ".35 .05 .25 1", keyTimes: "0;1" });
+    const mpath = el("mpath", { href: "#activeMarch" });
+    mpath.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#activeMarch");
+    motion.appendChild(mpath);
+    head.appendChild(motion);
+    $("marchLayer").appendChild(head);
+  } else {
+    const halo = el("circle", { cx: 267, cy: 357, r: 14, fill: "none", stroke: "#7c3aed", "stroke-width": 2.5 });
+    const anim = el("animate", { attributeName: "r", values: "8;34;8", dur: "2.2s", repeatCount: "indefinite" });
+    const op = el("animate", { attributeName: "opacity", values: ".9;0;.9", dur: "2.2s", repeatCount: "indefinite" });
+    halo.appendChild(anim); halo.appendChild(op);
+    $("marchLayer").appendChild(halo);
+  }
+}
+
+function renderStory(){
+  const s = battle.steps[step];
+  const conquered = battle.steps.slice(0, step + 1).filter(x => x.target).length;
+  $("yearChip").textContent = fy(s.year) + " 年";
+  $("story").innerHTML = `
+    <div class="step-kicker">
+      <span class="step-no">STEP ${String(step + 1).padStart(2,"0")} / ${String(battle.steps.length).padStart(2,"0")}</span>
+      <span>已灭 ${conquered} / 6 国</span>
+    </div>
+    <div class="story-body">
+      <h2>${s.title}</h2>
+      <div class="meta">
+        <span class="meta-pill">时间 <b>${fy(s.year)} 年</b></span>
+        <span class="meta-pill">主将 <b>${s.general}</b></span>
+      </div>
+      <p class="desc">${s.desc}</p>
+      <div class="story-card"><h3>记忆锚点</h3><p>${s.mnemonic}</p></div>
+      <div class="story-card exam"><h3>中考考点</h3><p>${s.exam}</p></div>
+      <div class="story-card source"><h3>史料原句</h3><p class="orig">${s.quote}</p><p class="trans">${s.trans}</p></div>
+    </div>
+    <div class="spacer"></div>
+  `;
+}
+
+function render(){
+  $("mapTitle").textContent = battle.mapTitle;
+  $("mapSub").textContent = battle.mapSub;
+  $("range").max = battle.steps.length - 1;
+  $("range").value = step;
+  $("stepCount").textContent = (step + 1) + " / " + battle.steps.length;
+  $("prevBtn").disabled = step === 0;
+  $("nextBtn").disabled = step === battle.steps.length - 1;
+  $("playBtn").textContent = playing ? "⏸ 暂停播放" : "▶ 自动播放";
+  renderTimeline();
+  renderMap();
+  renderStory();
+}
+
+function setStep(i){
+  step = Math.max(0, Math.min(battle.steps.length - 1, i));
+  render();
+}
+function stopPlay(){
+  playing = false;
+  if (timer) { clearInterval(timer); timer = null; }
+  $("playBtn").textContent = "▶ 自动播放";
+}
+function startPlay(){
+  if (step >= battle.steps.length - 1) step = 0;
+  playing = true;
+  render();
+  timer = setInterval(() => {
+    if (step >= battle.steps.length - 1) { stopPlay(); return; }
+    setStep(step + 1);
+  }, Math.round(4200 / speed));
+}
+function loadHash(){
+  const raw = location.hash.replace(/^#/, "");
+  if (!raw) return;
+  const m = raw.match(/^([a-z0-9-]+)(?:-(\d+))?$/);
+  if (m && BATTLES[m[1]]) {
+    battle = BATTLES[m[1]];
+    step = m[2] ? Math.min(battle.steps.length - 1, Math.max(0, +m[2] - 1)) : 0;
+  }
+}
+function syncHash(){
+  const target = "#" + battle.id + "-" + (step + 1);
+  if (location.hash !== target) history.replaceState(null, "", target);
+}
+
+$("prevBtn").onclick = () => { stopPlay(); setStep(step - 1); syncHash(); };
+$("nextBtn").onclick = () => { stopPlay(); setStep(step + 1); syncHash(); };
+$("replayBtn").onclick = () => { stopPlay(); setStep(0); syncHash(); };
+$("playBtn").onclick = () => { playing ? stopPlay() : startPlay(); };
+$("range").oninput = e => { stopPlay(); setStep(+e.target.value); syncHash(); };
+$("speedBtn").onclick = () => {
+  speed = speed === 1 ? 1.5 : (speed === 1.5 ? 0.7 : 1);
+  $("speedBtn").textContent = speed.toFixed(1) + "×";
+  if (playing) { stopPlay(); startPlay(); }
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") { stopPlay(); setStep(step + 1); syncHash(); }
+  else if (e.key === "ArrowLeft") { stopPlay(); setStep(step - 1); syncHash(); }
+  else if (e.key === " ") { e.preventDefault(); playing ? stopPlay() : startPlay(); }
+});
+window.addEventListener("hashchange", () => { stopPlay(); loadHash(); render(); });
+
+loadHash();
+renderTabs();
+render();
+syncHash();
+</script>
+</body>
+</html>

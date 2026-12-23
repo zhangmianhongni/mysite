@@ -233,6 +233,8 @@ h1{font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:700;letter-spacin
 .titem .ty{font-size:11px;font-family:ui-monospace,monospace;color:var(--cyan);font-weight:600}
 .titem b{display:block;font-size:13.5px;margin:2px 0}
 .titem p{font-size:12.5px;color:var(--muted)}
+.ev-battle{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:11px;text-decoration:none;color:var(--violet);border:1px solid rgba(124,58,237,.3);background:rgba(124,58,237,.08);transition:.2s}
+.ev-battle:hover{background:var(--violet);border-color:var(--violet);color:#fff}
 .stub{font-size:12.5px;color:var(--faint);padding:14px 16px;border:1px dashed var(--line-strong);border-radius:10px;background:#fff}
 .chips{display:flex;gap:7px;flex-wrap:wrap}
 .pill{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(8,145,178,.09);color:var(--cyan);border:1px solid rgba(8,145,178,.25)}
@@ -331,7 +333,7 @@ mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2
 const R = (temple,name,era,from,to,note) => Array.isArray(from)
   ? {temple,name,era,periods:from,note}
   : {temple,name,era,from,to,note};
-const E = (year,title,desc,cat) => ({year,title,desc,cat});
+const E = (year,title,desc,cat,battleId) => ({year,title,desc,cat,battleId});
 const DYNASTIES = [{
   id:"xia", name:"夏", fullName:"夏朝", alias:["有夏"], start:-2077, end:-1600, era:"先秦", unified:true,
   capital:"阳城、斟鄩（今河南一带）", founder:"禹",
@@ -417,7 +419,7 @@ const DYNASTIES = [{
   rulers:[
     R("始皇帝","嬴政","",-221,-210),R("二世皇帝","胡亥","",-209,-207),R("秦王子婴","嬴子婴","",-207,-207,"在位仅四十六日，称王不称帝")
   ],
-  events:[E(-221,"统一六国，称始皇帝","秦王政灭齐，建立首个大一统帝国。"),E(-221,"书同文、车同轨、统一度量衡","推行郡县制与小篆，奠定中央集权制度。"),
+  events:[E(-221,"统一六国，称始皇帝","秦王政灭齐，建立首个大一统帝国。",null,"qin-six"),E(-221,"书同文、车同轨、统一度量衡","推行郡县制与小篆，奠定中央集权制度。"),
     E(-213,"焚书坑儒","强化思想控制，争议极大。"),E(-209,"陈胜吴广起义","大泽乡起义，揭开关东反秦序幕。"),
     E(-207,"巨鹿之战与子婴降汉","项羽破秦军主力，刘邦入咸阳，秦亡。")],
   parallel:["张楚（陈胜）","西楚（项羽）","汉（刘邦）"], tags:["首个大一统","郡县制","二世而亡"],
@@ -1816,7 +1818,7 @@ function renderDrawer(d){
     `<button data-cat="${c}" class="${state.eventCat === c ? "on" : ""}">${c}${catCounts[c] ? " " + catCounts[c] : ""}</button>`
   ).join("")}</div>` : "";
   const eventHtml = shownEvents.length ? `<div class="tline">${shownEvents.map(e => `
-    <div class="titem"><span class="ev-cat">${esc(e.cat)}</span><span class="ty">${fy(e.year)} 年</span><b>${esc(e.title)}</b><p>${esc(e.desc || "")}</p></div>
+    <div class="titem"><span class="ev-cat">${esc(e.cat)}</span><span class="ty">${fy(e.year)} 年</span><b>${esc(e.title)}</b><p>${esc(e.desc || "")}</p>${e.battleId ? `<a class="ev-battle" href="battles.html#${esc(e.battleId)}" target="_blank" rel="noopener">▶ 地图动画</a>` : ""}</div>
   `).join("")}</div>` : `<div class="stub">${events.length ? "该分类下暂无关键节点" : "关键节点待补充（预留扩展位，可直接追加到 events 数组）。"}</div>`;
 
   const parallel = d.parallel || [];
