@@ -23,7 +23,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
 body{
-  background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;
+  background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;overflow-x:clip;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   position:relative;
 }
@@ -79,8 +79,14 @@ h1{
 .btab .t-year{font-family:ui-monospace,monospace;font-size:11px;opacity:.72}
 
 .stage{
-  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);gap:20px;align-items:stretch;
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);
+  grid-template-areas:"map story" "controls controls" "timeline timeline";
+  gap:20px;align-items:stretch;
 }
+.map-panel{grid-area:map}
+.story{grid-area:story}
+.controls{grid-area:controls}
+.timeline{grid-area:timeline}
 .panel{
   border:1px solid rgba(15,23,42,.09);border-radius:var(--radius);
   background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(255,255,255,.78));
@@ -179,8 +185,8 @@ h1{
 
 .controls{
   display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-  margin-top:18px;padding:14px 20px;border-radius:16px;
-  border:1px solid rgba(15,23,42,.09);background:rgba(255,255,255,.82);backdrop-filter:blur(12px);
+  padding:14px 20px;border-radius:16px;
+  border:1px solid rgba(15,23,42,.09);background:rgba(255,255,255,.88);backdrop-filter:blur(12px);
   box-shadow:0 8px 24px rgba(15,23,42,.05);
 }
 .ctrl-btn{
@@ -197,7 +203,7 @@ h1{
 .step-count{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);white-space:nowrap}
 .speed-btn{font-family:ui-monospace,monospace;font-size:12px;min-width:54px;justify-content:center}
 
-.timeline{margin-top:18px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.timeline{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
 .tstep{
   position:relative;text-align:left;border:1px solid rgba(15,23,42,.1);border-radius:13px;
   background:rgba(255,255,255,.78);padding:11px 12px;cursor:pointer;font-family:inherit;transition:.22s;
@@ -236,12 +242,23 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-si
 footer a{color:var(--cyan);text-decoration:none}
 footer a:hover{text-decoration:underline}
 @media (max-width:980px){
-  .stage{grid-template-columns:1fr}
+  .stage{
+    grid-template-columns:1fr;
+    grid-template-areas:"map" "controls" "timeline" "story";
+  }
+  .controls{
+    position:sticky;bottom:0;z-index:20;
+    padding:10px 12px;gap:8px;background:rgba(255,255,255,.95);
+    box-shadow:0 -6px 22px rgba(15,23,42,.10);
+  }
   .timeline{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:600px){
   .wrap{padding:22px 14px 64px}
-  .map-box,#map{min-height:320px}
+  .map-box,#map{min-height:300px}
+  .controls{padding:8px 10px;gap:6px}
+  .controls .ctrl-btn{padding:6px 9px;font-size:12px}
+  .ctrl-progress{min-width:140px}
   .timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
   .story h2{font-size:22px}
 }
@@ -266,7 +283,7 @@ footer a:hover{text-decoration:underline}
   </header>
 
   <main class="stage">
-    <section class="panel">
+    <section class="panel map-panel">
       <div class="map-head">
         <div>
           <div class="map-title" id="mapTitle">秦灭六国 · 战国晚期形势图</div>
@@ -341,22 +358,22 @@ footer a:hover{text-decoration:underline}
       <div class="map-note">本图为历史形势示意图，仅表示战国晚期各政权的大致方位与疆域范围，边界非精确考订，不代表现代行政区划或国界；参考《中国历史地图集》及通行史料绘制。</div>
     </section>
 
+    <div class="controls">
+      <button class="ctrl-btn" id="prevBtn" title="上一步（←）">← 上一步</button>
+      <button class="ctrl-btn primary" id="playBtn" title="自动播放（空格）">▶ 自动播放</button>
+      <button class="ctrl-btn" id="nextBtn" title="下一步（→）">下一步 →</button>
+      <button class="ctrl-btn" id="replayBtn" title="重播本战役">↺ 重来</button>
+      <div class="ctrl-progress">
+        <input type="range" id="range" min="0" max="6" value="0" aria-label="步骤进度">
+        <span class="step-count" id="stepCount">1 / 7</span>
+      </div>
+      <button class="ctrl-btn speed-btn" id="speedBtn" title="切换播放速度">1.0×</button>
+    </div>
+
+    <nav class="timeline" id="timeline" aria-label="灭六国时间轴"></nav>
+
     <aside class="panel story" id="story"></aside>
   </main>
-
-  <div class="controls">
-    <button class="ctrl-btn" id="prevBtn" title="上一步（←）">← 上一步</button>
-    <button class="ctrl-btn primary" id="playBtn" title="自动播放（空格）">▶ 自动播放</button>
-    <button class="ctrl-btn" id="nextBtn" title="下一步（→）">下一步 →</button>
-    <button class="ctrl-btn" id="replayBtn" title="重播本战役">↺ 重来</button>
-    <div class="ctrl-progress">
-      <input type="range" id="range" min="0" max="6" value="0" aria-label="步骤进度">
-      <span class="step-count" id="stepCount">1 / 7</span>
-    </div>
-    <button class="ctrl-btn speed-btn" id="speedBtn" title="切换播放速度">1.0×</button>
-  </div>
-
-  <nav class="timeline" id="timeline" aria-label="灭六国时间轴"></nav>
 
   <section class="exam-panel">
     <h2>中考速记 · 秦统一六国</h2>
