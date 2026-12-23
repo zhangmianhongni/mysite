@@ -6,77 +6,60 @@
 <title>战役地图动画 · 御剑飞星</title>
 <style>
 :root{
-  --bg:#f7f9ff;
-  --bg-2:#eef2ff;
-  --line:rgba(15,23,42,.10);
-  --text:#0f172a;
-  --muted:#64748b;
-  --faint:#94a3b8;
-  --cyan:#0891b2;
-  --violet:#7c3aed;
-  --pink:#db2777;
-  --qin:#7c3aed;
-  --qin-soft:#ede9fe;
-  --radius:20px;
+  --bg:#f7f9ff;--bg-2:#eef2ff;--line:rgba(15,23,42,.10);--text:#0f172a;--muted:#64748b;
+  --faint:#94a3b8;--cyan:#0891b2;--violet:#7c3aed;--pink:#db2777;--radius:20px;
   --grad:linear-gradient(100deg,#0f172a 8%,#0891b2 42%,#7c3aed 74%,#db2777 100%);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
 body{
   background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;overflow-x:clip;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  position:relative;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;position:relative;
 }
 body::before{
   content:"";position:fixed;inset:0;z-index:-2;
-  background:
-    radial-gradient(60vw 50vh at 12% 8%,rgba(34,211,238,.30),transparent 60%),
+  background:radial-gradient(60vw 50vh at 12% 8%,rgba(34,211,238,.30),transparent 60%),
     radial-gradient(55vw 50vh at 88% 18%,rgba(168,85,247,.26),transparent 60%),
     radial-gradient(45vw 45vh at 50% 96%,rgba(236,72,153,.20),transparent 60%),
     linear-gradient(180deg,var(--bg),var(--bg-2));
 }
 body::after{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px);
-  background-size:44px 44px;
-  mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 80%);
+  background-image:linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 80%);
 }
 .wrap{max-width:1320px;margin:0 auto;padding:32px 28px 88px}
 .topbar{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px 18px;margin-bottom:34px;border:1px solid rgba(15,23,42,.08);border-radius:999px;
-  background:rgba(255,255,255,.78);backdrop-filter:blur(14px);
-  box-shadow:0 10px 30px rgba(15,23,42,.06);font-size:13px;color:var(--muted);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;margin-bottom:34px;
+  border:1px solid rgba(15,23,42,.08);border-radius:999px;background:rgba(255,255,255,.78);
+  backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(15,23,42,.06);font-size:13px;color:var(--muted);
 }
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600;letter-spacing:.04em}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(8,145,178,.65);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
 .top-links{display:flex;gap:8px;flex-wrap:wrap}
 .backBtn{
-  display:inline-flex;align-items:center;gap:5px;text-decoration:none;
-  padding:5px 13px;border-radius:999px;font-size:12px;color:var(--cyan);
-  border:1px solid rgba(8,145,178,.32);background:rgba(8,145,178,.08);transition:.2s;
+  display:inline-flex;align-items:center;gap:5px;text-decoration:none;padding:5px 13px;border-radius:999px;
+  font-size:12px;color:var(--cyan);border:1px solid rgba(8,145,178,.32);background:rgba(8,145,178,.08);transition:.2s;
 }
 .backBtn:hover{background:rgba(8,145,178,.16);border-color:var(--cyan)}
-.hero{margin-bottom:26px}
+.hero{margin-bottom:24px}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
 .kicker::before{content:"";width:26px;height:1px;background:var(--cyan)}
-h1{
-  font-size:clamp(30px,4.6vw,50px);line-height:1.14;font-weight:700;letter-spacing:-.02em;margin-bottom:10px;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.lead{max-width:760px;color:var(--muted);font-size:14.5px}
-.battle-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.14;font-weight:700;letter-spacing:-.02em;margin-bottom:10px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:800px;color:var(--muted);font-size:14.5px}
+.battle-nav{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.era-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.era-tag{font-size:11px;color:var(--faint);letter-spacing:.1em;min-width:76px;font-weight:600}
 .btab{
   border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.8);color:var(--text);
-  padding:9px 16px;border-radius:999px;font-size:13px;cursor:pointer;transition:.22s;
-  font-family:inherit;display:inline-flex;align-items:center;gap:8px;
+  padding:7px 13px;border-radius:999px;font-size:12.5px;cursor:pointer;transition:.22s;font-family:inherit;
+  display:inline-flex;align-items:center;gap:6px;
 }
 .btab:hover{border-color:var(--cyan);transform:translateY(-1px)}
 .btab.on{background:var(--text);color:#fff;border-color:var(--text)}
-.btab .t-year{font-family:ui-monospace,monospace;font-size:11px;opacity:.72}
+.btab .t-year{font-family:ui-monospace,monospace;font-size:10.5px;opacity:.72}
 
 .stage{
   display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);
@@ -93,62 +76,39 @@ h1{
   backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(15,23,42,.06);
   overflow:hidden;display:flex;flex-direction:column;
 }
-.map-head{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding:15px 20px;border-bottom:1px solid var(--line);
-}
+.map-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 20px;border-bottom:1px solid var(--line)}
 .map-title{font-size:15px;font-weight:650}
 .map-sub{font-size:12px;color:var(--muted)}
-.year-chip{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:13px;font-weight:700;color:#fff;background:var(--violet);
-  padding:5px 12px;border-radius:999px;letter-spacing:.04em;
-  box-shadow:0 4px 14px rgba(124,58,237,.28);
-}
+.year-chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:700;color:#fff;background:var(--violet);
+  padding:5px 12px;border-radius:999px;letter-spacing:.04em;box-shadow:0 4px 14px rgba(124,58,237,.28)}
 .map-box{position:relative;background:#f2f6fb;flex:1;min-height:420px}
 #map{display:block;width:100%;height:100%;min-height:420px}
-.map-note{
-  padding:9px 18px;font-size:11.5px;color:var(--faint);border-top:1px solid var(--line);
-  background:rgba(255,255,255,.6);line-height:1.5;
-}
+.map-note{padding:9px 18px;font-size:11.5px;color:var(--faint);border-top:1px solid var(--line);background:rgba(255,255,255,.6);line-height:1.5}
 .legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .sw{width:10px;height:10px;border-radius:3px;display:inline-block;border:1px solid rgba(15,23,42,.22)}
-.sw.qin{background:#c4b5fd}
-.sw.other{background:#f8fafc}
-.sw.river{background:#38bdf8;height:3px;border-radius:2px;border:0}
-.sw.arrow{background:var(--violet);height:3px;border-radius:2px;border:0}
+.sw.qin{background:#c4b5fd}.sw.other{background:#f8fafc}.sw.river{background:#38bdf8;height:3px;border-radius:2px;border:0}.sw.arrow{background:var(--violet);height:3px;border-radius:2px;border:0}
 
-.territory{
-  stroke:#ffffff;stroke-width:2.4;stroke-linejoin:round;
-  transition:fill .75s cubic-bezier(.2,.8,.2,1),stroke .75s ease,opacity .75s ease;
-  cursor:pointer;
-}
+.territory{stroke:#ffffff;stroke-width:2.4;stroke-linejoin:round;transition:fill .75s cubic-bezier(.2,.8,.2,1),stroke .75s ease,opacity .75s ease}
 .territory:hover{filter:brightness(.96)}
 .territory.annexed{stroke:#c4b5fd;stroke-width:2.2}
 .territory.just-conquered{animation:flash 1.15s ease-out}
 @keyframes flash{0%{filter:brightness(1.35)}100%{filter:brightness(1)}}
-.state-label{
-  font-size:21px;font-weight:700;fill:#0f172a;paint-order:stroke;stroke:rgba(255,255,255,.9);stroke-width:4px;
-  pointer-events:none;transition:fill .6s ease,opacity .6s ease;letter-spacing:.06em;
-}
+.state-label{font-size:20px;font-weight:700;fill:#0f172a;paint-order:stroke;stroke:rgba(255,255,255,.9);stroke-width:4px;pointer-events:none;transition:fill .6s ease,opacity .6s ease;letter-spacing:.05em}
 .state-label.annexed{fill:#5b21b6}
 .state-label.faded{opacity:.45}
 .river{fill:none;stroke:#38bdf8;stroke-width:3.2;stroke-linecap:round;opacity:.8}
-.river-label{font-size:11px;fill:#0284c7;opacity:.85;letter-spacing:.14em}
+.river-label{font-size:11px;fill:#0284c7;opacity:.9;letter-spacing:.12em}
 .mountain{fill:none;stroke:#94a3b8;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
 .gridline{stroke:rgba(15,23,42,.06);stroke-width:1;stroke-dasharray:4 6}
-.sea-label{font-size:12px;fill:#7dd3fc;letter-spacing:.35em;writing-mode:vertical-rl}
+.sea-label{font-size:12px;fill:#7dd3fc;letter-spacing:.3em;writing-mode:vertical-rl}
 .city-dot{fill:#fff;stroke:#334155;stroke-width:1.6;transition:fill .5s ease,stroke .5s ease}
 .city-dot.capital{fill:#0f172a;stroke:#fff;stroke-width:2.2}
 .city-dot.fallen{fill:var(--violet);stroke:#fff;stroke-width:2.2}
-.city-label{
-  font-size:11.5px;fill:#334155;paint-order:stroke;stroke:rgba(255,255,255,.92);stroke-width:3.4px;
-  pointer-events:none;font-weight:500;
-}
+.city-label{font-size:11.5px;fill:#334155;paint-order:stroke;stroke:rgba(255,255,255,.92);stroke-width:3.4px;pointer-events:none;font-weight:500}
 .city-label.capital{font-weight:700;fill:#0f172a}
-.march-line{fill:none;stroke:var(--violet);stroke-width:4;stroke-linecap:round;stroke-dasharray:9 6;opacity:.95}
-.march-draw{fill:none;stroke:var(--violet);stroke-width:3;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:drawLine 1.25s cubic-bezier(.35,.05,.25,1) forwards}
+.march-line{fill:none;stroke:var(--violet);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:9 6;opacity:.95}
+.march-draw{fill:none;stroke:var(--violet);stroke-width:3;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:drawLine 1.25s cubic-bezier(.35,.05,.25,1) forwards}
 @keyframes drawLine{to{stroke-dashoffset:0}}
 .march-head{fill:var(--violet);stroke:#fff;stroke-width:2}
 .compass{stroke:#64748b;stroke-width:1.3;fill:none}
@@ -158,21 +118,15 @@ h1{
 
 .story{padding:20px 22px;gap:14px}
 .step-kicker{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--cyan);font-weight:600;letter-spacing:.08em}
-.step-no{
-  font-family:ui-monospace,monospace;font-size:11px;padding:4px 9px;border-radius:8px;
-  background:rgba(8,145,178,.1);border:1px solid rgba(8,145,178,.28);color:var(--cyan);
-}
+.step-no{font-family:ui-monospace,monospace;font-size:11px;padding:4px 9px;border-radius:8px;background:rgba(8,145,178,.1);border:1px solid rgba(8,145,178,.28);color:var(--cyan)}
 .story-body{animation:fadeUp .42s cubic-bezier(.2,.8,.2,1)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.story h2{font-size:26px;line-height:1.25;font-weight:700;margin:6px 0 8px;letter-spacing:-.01em}
+.story h2{font-size:25px;line-height:1.25;font-weight:700;margin:6px 0 8px;letter-spacing:-.01em}
 .story .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .meta-pill{font-size:11.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.75);color:var(--muted)}
 .meta-pill b{color:var(--text);font-weight:600}
 .story .desc{font-size:13.5px;color:var(--text);line-height:1.75;margin-bottom:14px}
-.story-card{
-  border-radius:14px;padding:12px 14px;margin-bottom:10px;
-  border:1px solid rgba(8,145,178,.2);background:rgba(8,145,178,.06);
-}
+.story-card{border-radius:14px;padding:12px 14px;margin-bottom:10px;border:1px solid rgba(8,145,178,.2);background:rgba(8,145,178,.06)}
 .story-card h3{font-size:12px;letter-spacing:.1em;color:var(--cyan);margin-bottom:5px;font-weight:700}
 .story-card p{font-size:12.8px;color:var(--text);line-height:1.65}
 .story-card.exam{border-color:rgba(219,39,119,.22);background:rgba(219,39,119,.055)}
@@ -183,17 +137,9 @@ h1{
 .story-card.source .trans{font-size:12px;color:var(--muted);margin-top:4px}
 .story .spacer{flex:1}
 
-.controls{
-  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-  padding:14px 20px;border-radius:16px;
-  border:1px solid rgba(15,23,42,.09);background:rgba(255,255,255,.88);backdrop-filter:blur(12px);
-  box-shadow:0 8px 24px rgba(15,23,42,.05);
-}
-.ctrl-btn{
-  border:1px solid rgba(15,23,42,.14);background:#fff;color:var(--text);
-  padding:8px 15px;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit;transition:.2s;
-  display:inline-flex;align-items:center;gap:6px;
-}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-radius:16px;
+  border:1px solid rgba(15,23,42,.09);background:rgba(255,255,255,.88);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(15,23,42,.05)}
+.ctrl-btn{border:1px solid rgba(15,23,42,.14);background:#fff;color:var(--text);padding:8px 15px;border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit;transition:.2s;display:inline-flex;align-items:center;gap:6px}
 .ctrl-btn:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px)}
 .ctrl-btn.primary{background:var(--violet);border-color:var(--violet);color:#fff}
 .ctrl-btn.primary:hover{background:#6d28d9;color:#fff}
@@ -204,11 +150,10 @@ h1{
 .speed-btn{font-family:ui-monospace,monospace;font-size:12px;min-width:54px;justify-content:center}
 
 .timeline{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
-.tstep{
-  position:relative;text-align:left;border:1px solid rgba(15,23,42,.1);border-radius:13px;
-  background:rgba(255,255,255,.78);padding:11px 12px;cursor:pointer;font-family:inherit;transition:.22s;
-  overflow:hidden;
-}
+.timeline[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.timeline[data-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.timeline[data-cols="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tstep{position:relative;text-align:left;border:1px solid rgba(15,23,42,.1);border-radius:13px;background:rgba(255,255,255,.78);padding:11px 12px;cursor:pointer;font-family:inherit;transition:.22s;overflow:hidden}
 .tstep::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:transparent;transition:background .22s}
 .tstep:hover{transform:translateY(-2px);border-color:var(--cyan)}
 .tstep.on{border-color:var(--violet);background:#fff;box-shadow:0 8px 22px rgba(124,58,237,.14)}
@@ -219,11 +164,7 @@ h1{
 .tstep .tt{font-size:13px;font-weight:650;color:var(--text);display:block;line-height:1.35}
 .tstep .tk{font-size:11px;color:var(--faint);display:block;margin-top:3px}
 
-.exam-panel{
-  margin-top:24px;padding:24px 26px;border-radius:var(--radius);
-  border:1px solid rgba(15,23,42,.09);background:rgba(255,255,255,.86);backdrop-filter:blur(14px);
-  box-shadow:0 12px 32px rgba(15,23,42,.05);
-}
+.exam-panel{margin-top:24px;padding:24px 26px;border-radius:var(--radius);border:1px solid rgba(15,23,42,.09);background:rgba(255,255,255,.86);backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(15,23,42,.05)}
 .exam-panel h2{font-size:19px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
 .exam-panel h2::before{content:"";width:4px;height:20px;border-radius:3px;background:var(--pink)}
 .exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
@@ -233,25 +174,16 @@ h1{
 .exam-box ul{padding-left:18px}
 .exam-box .mnemonic{font-size:16px;font-weight:700;letter-spacing:.06em;color:var(--violet);margin:4px 0 6px}
 .exam-box .order{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.exam-box .order span{
-  font-size:12px;font-weight:650;padding:3px 9px;border-radius:7px;
-  background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.24);color:#5b21b6;
-}
+.exam-box .order span{font-size:12px;font-weight:650;padding:3px 9px;border-radius:7px;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.24);color:#5b21b6}
 .exam-box .order i{font-style:normal;color:var(--faint);align-self:center;font-size:11px}
 footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--cyan);text-decoration:none}
 footer a:hover{text-decoration:underline}
 @media (max-width:980px){
-  .stage{
-    grid-template-columns:1fr;
-    grid-template-areas:"map" "controls" "timeline" "story";
-  }
-  .controls{
-    position:sticky;bottom:0;z-index:20;
-    padding:10px 12px;gap:8px;background:rgba(255,255,255,.95);
-    box-shadow:0 -6px 22px rgba(15,23,42,.10);
-  }
-  .timeline{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stage{grid-template-columns:1fr;grid-template-areas:"map" "controls" "timeline" "story"}
+  .controls{position:sticky;bottom:0;z-index:20;padding:10px 12px;gap:8px;background:rgba(255,255,255,.95);box-shadow:0 -6px 22px rgba(15,23,42,.10)}
+  .timeline,.timeline[data-cols]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .era-tag{min-width:100%}
 }
 @media (max-width:600px){
   .wrap{padding:22px 14px 64px}
@@ -259,7 +191,7 @@ footer a:hover{text-decoration:underline}
   .controls{padding:8px 10px;gap:6px}
   .controls .ctrl-btn{padding:6px 9px;font-size:12px}
   .ctrl-progress{min-width:140px}
-  .timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .timeline,.timeline[data-cols]{grid-template-columns:repeat(2,minmax(0,1fr))}
   .story h2{font-size:22px}
 }
 </style>
@@ -269,7 +201,7 @@ footer a:hover{text-decoration:underline}
   <div class="topbar">
     <span class="brand"><span class="dot"></span>历史 · 战役地图动画</span>
     <div class="top-links">
-      <a class="backBtn" href="dynasties.html#qin">← 返回秦朝详情</a>
+      <a class="backBtn" id="backDynasty" href="dynasties.html#qin">← 返回朝代详情</a>
       <a class="backBtn" href="index.html">历史栏目</a>
       <a class="backBtn" href="../">← 返回总导航</a>
     </div>
@@ -278,84 +210,55 @@ footer a:hover{text-decoration:underline}
   <header class="hero">
     <div class="kicker">Battles &amp; Maps</div>
     <h1>战役地图动画</h1>
-    <p class="lead">用一张方位准确、边界清晰的形势图，顺着时间与行军路线，把重大战役与统一进程一步步看懂。每步同步讲解经过、主将、中考考点与史料原句。</p>
-    <div class="battle-tabs" id="battleTabs"></div>
+    <p class="lead">按朝代收录著名战役与影响重大的战争，用方位准确的形势图顺着时间与行军路线逐步演示，同步讲解经过、主将、中考考点与史料原句。</p>
+    <div class="battle-nav" id="battleNav"></div>
   </header>
 
   <main class="stage">
     <section class="panel map-panel">
       <div class="map-head">
         <div>
-          <div class="map-title" id="mapTitle">秦灭六国 · 战国晚期形势图</div>
-          <div class="map-sub" id="mapSub">前 230 — 前 221 年 · 按灭国顺序逐步推进</div>
+          <div class="map-title" id="mapTitle"></div>
+          <div class="map-sub" id="mapSub"></div>
         </div>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
           <div class="legend">
-            <span><i class="sw qin"></i>已并入秦</span>
-            <span><i class="sw other"></i>独立政权</span>
-            <span><i class="sw river"></i>黄河 / 长江</span>
-            <span><i class="sw arrow"></i>秦军进兵方向</span>
+            <span><i class="sw qin"></i>目标势力 / 已控制</span>
+            <span><i class="sw other"></i>独立势力</span>
+            <span><i class="sw river"></i>水系</span>
+            <span><i class="sw arrow"></i>进军方向</span>
           </div>
-          <span class="year-chip" id="yearChip">前 230 年</span>
+          <span class="year-chip" id="yearChip"></span>
         </div>
       </div>
       <div class="map-box">
-        <svg id="map" viewBox="0 0 1000 660" role="img" aria-label="战国晚期七雄形势与秦灭六国进军路线示意图">
+        <svg id="map" viewBox="0 0 1000 660" role="img" aria-label="历史战役形势与进军路线示意图">
           <defs>
             <marker id="arrowMarker" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M1 1L9 5L1 9" fill="none" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </marker>
           </defs>
-
-          <g id="gridLayer">
-            <line class="gridline" x1="60" y1="170" x2="950" y2="170"/>
-            <line class="gridline" x1="60" y1="270" x2="950" y2="270"/>
-            <line class="gridline" x1="60" y1="370" x2="950" y2="370"/>
-            <line class="gridline" x1="60" y1="470" x2="950" y2="470"/>
-            <line class="gridline" x1="240" y1="60" x2="240" y2="600"/>
-            <line class="gridline" x1="460" y1="60" x2="460" y2="600"/>
-            <line class="gridline" x1="640" y1="60" x2="640" y2="600"/>
-            <line class="gridline" x1="820" y1="60" x2="820" y2="600"/>
-          </g>
-
-          <text class="sea-label" x="975" y="230">渤海 · 东海</text>
-
+          <g id="gridLayer"></g>
           <g id="territoryLayer"></g>
-
-          <g id="geoLayer">
-            <path class="river" d="M 60,300 C 170,302 265,332 337,346 C 400,352 470,340 513,330 C 570,318 612,282 660,265 C 692,252 712,236 735,220"/>
-            <text class="river-label" x="150" y="294">黄河</text>
-            <text class="river-label" x="682" y="257">黄河</text>
-            <path class="river" d="M 70,560 C 160,545 250,520 380,495 C 440,505 480,500 520,495 C 580,520 640,530 700,450 C 760,435 802,450 845,455"/>
-            <text class="river-label" x="210" y="528">长江</text>
-            <text class="river-label" x="742" y="447">长江</text>
-            <path class="mountain" d="M 545,192 l 9,-13 9,13 M 545,215 l 9,-13 9,13 M 545,238 l 9,-13 9,13"/>
-            <text class="river-label" x="571" y="220" style="fill:#94a3b8;letter-spacing:.06em">太行</text>
-            <path class="mountain" d="M 350,322 l 8,-12 8,12 M 368,330 l 8,-12 8,12"/>
-            <text class="river-label" x="332" y="315" style="fill:#94a3b8;letter-spacing:.06em">崤函</text>
-            <path class="mountain" d="M 365,452 l 9,-13 9,13 M 385,466 l 9,-13 9,13"/>
-            <text class="river-label" x="340" y="468" style="fill:#94a3b8;letter-spacing:.06em">巫山</text>
-          </g>
-
+          <g id="geoLayer"></g>
           <g id="labelLayer"></g>
           <g id="marchLayer"></g>
           <g id="cityLayer"></g>
-
           <g id="compass">
-            <circle class="compass" cx="905" cy="556" r="26"/>
-            <line class="compass" x1="905" y1="578" x2="905" y2="534"/>
-            <path class="compass" d="M 899,542 L 905,532 L 911,542"/>
-            <text class="compass-n" x="905" y="529">北</text>
+            <circle class="compass" cx="930" cy="590" r="24"/>
+            <line class="compass" x1="930" y1="610" x2="930" y2="570"/>
+            <path class="compass" d="M924,579 L930,569 L936,579"/>
+            <text class="compass-n" x="930" y="566">北</text>
           </g>
           <g id="scale">
-            <line class="scale-bar" x1="80" y1="622" x2="220" y2="622"/>
-            <line class="scale-bar" x1="80" y1="617" x2="80" y2="627"/>
-            <line class="scale-bar" x1="220" y1="617" x2="220" y2="627"/>
-            <text class="scale-txt" x="80" y="614">示意比例 · 约 300 公里</text>
+            <line class="scale-bar" x1="70" y1="632" x2="190" y2="632"/>
+            <line class="scale-bar" x1="70" y1="627" x2="70" y2="637"/>
+            <line class="scale-bar" x1="190" y1="627" x2="190" y2="637"/>
+            <text class="scale-txt" id="scaleTxt" x="70" y="624">示意比例</text>
           </g>
         </svg>
       </div>
-      <div class="map-note">本图为历史形势示意图，仅表示战国晚期各政权的大致方位与疆域范围，边界非精确考订，不代表现代行政区划或国界；参考《中国历史地图集》及通行史料绘制。</div>
+      <div class="map-note">本图为历史形势示意图，仅表示当时各政权、势力的大致方位与疆域范围，边界非精确考订，不代表现代行政区划或国界；参考《中国历史地图集》及通行史料绘制。</div>
     </section>
 
     <div class="controls">
@@ -364,165 +267,580 @@ footer a:hover{text-decoration:underline}
       <button class="ctrl-btn" id="nextBtn" title="下一步（→）">下一步 →</button>
       <button class="ctrl-btn" id="replayBtn" title="重播本战役">↺ 重来</button>
       <div class="ctrl-progress">
-        <input type="range" id="range" min="0" max="6" value="0" aria-label="步骤进度">
-        <span class="step-count" id="stepCount">1 / 7</span>
+        <input type="range" id="range" min="0" max="3" value="0" aria-label="步骤进度">
+        <span class="step-count" id="stepCount">1 / 4</span>
       </div>
       <button class="ctrl-btn speed-btn" id="speedBtn" title="切换播放速度">1.0×</button>
     </div>
 
-    <nav class="timeline" id="timeline" aria-label="灭六国时间轴"></nav>
+    <nav class="timeline" id="timeline" aria-label="战役时间轴"></nav>
 
     <aside class="panel story" id="story"></aside>
   </main>
 
-  <section class="exam-panel">
-    <h2>中考速记 · 秦统一六国</h2>
-    <div class="exam-grid">
-      <div class="exam-box">
-        <h3>统一顺序与口诀</h3>
-        <div class="order">
-          <span>韩</span><i>→</i><span>赵</span><i>→</i><span>魏</span><i>→</i><span>楚</span><i>→</i><span>燕</span><i>→</i><span>齐</span>
-        </div>
-        <div class="mnemonic">喊赵薇去演戏</div>
-        <p>前 230 年灭韩开启统一战争，前 221 年灭齐完成统一；共历时约十年，嬴政定都咸阳，称「始皇帝」。</p>
-      </div>
-      <div class="exam-box">
-        <h3>统一的历史意义（高频简答）</h3>
-        <ul>
-          <li>结束了春秋战国以来长期分裂混战的局面。</li>
-          <li>建立了我国历史上<strong>第一个统一的多民族的封建国家</strong>。</li>
-          <li>奠定此后两千多年中央集权政治制度的基本格局。</li>
-        </ul>
-      </div>
-      <div class="exam-box">
-        <h3>巩固统一的措施（对应考点）</h3>
-        <ul>
-          <li><strong>政治</strong>：皇帝制、三公九卿、废分封行郡县。</li>
-          <li><strong>文化</strong>：书同文，以小篆为标准文字。</li>
-          <li><strong>经济</strong>：统一货币（圆形方孔半两钱）、统一度量衡。</li>
-          <li><strong>交通</strong>：车同轨、修驰道与灵渠。</li>
-          <li><strong>边防</strong>：北击匈奴修长城，南征百越。</li>
-        </ul>
-      </div>
-      <div class="exam-box">
-        <h3>易错辨析</h3>
-        <ul>
-          <li>灭六国<strong>开始</strong>于前 230 年（灭韩），<strong>完成</strong>于前 221 年（灭齐），勿混。</li>
-          <li>前 228 年破赵后，赵公子嘉奔代自立，<strong>代国至前 222 年才灭</strong>。</li>
-          <li>「第一个统一的多民族封建国家」是<strong>秦朝</strong>，不是夏、商、周。</li>
-          <li>郡县制始于春秋战国、<strong>全国推行</strong>于秦，非秦首创。</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+  <section class="exam-panel" id="examPanel"></section>
 
   <footer>
     <span>御剑飞星 · 历史学习与兴趣的自留地</span>
-    <a href="dynasties.html#qin">返回朝代总览 · 秦朝</a>
+    <a id="footDynasty" href="dynasties.html">返回朝代总览</a>
   </footer>
 </div>
 
 <script>
-/* 统一坐标系：x = 60 + (lon-104)*44，y = 60 + (42-lat)*38.6，所有战役共用此投影基准 */
-const STATES = [
-  { id:"qin", name:"秦", color:"#ede9fe", border:"#7c3aed", path:"M 60,220 L 180,200 L 280,185 L 360,210 L 380,290 L 390,350 L 430,380 L 410,430 L 360,470 L 300,520 L 250,600 L 60,600 Z", lx:215, ly:430 },
-  { id:"zhao", name:"赵", color:"#fef3c7", border:"#d97706", path:"M 280,185 L 360,150 L 440,120 L 520,140 L 580,170 L 570,230 L 520,270 L 460,290 L 380,290 L 360,210 Z", lx:470, ly:210 },
-  { id:"yan", name:"燕", color:"#ccfbf1", border:"#0d9488", path:"M 440,120 L 520,140 L 580,170 L 660,130 L 950,80 L 950,200 L 820,220 L 720,230 L 660,205 L 580,170 Z", lx:775, ly:160 },
-  { id:"qi", name:"齐", color:"#ffedd5", border:"#ea580c", path:"M 580,170 L 660,205 L 720,230 L 820,220 L 950,200 L 950,300 L 880,330 L 820,360 L 740,355 L 660,370 L 600,350 L 550,320 L 520,270 L 570,230 Z", lx:755, ly:290 },
-  { id:"wei", name:"魏", color:"#e0f2fe", border:"#0284c7", path:"M 380,290 L 460,290 L 520,270 L 550,320 L 600,350 L 560,365 L 500,350 L 450,350 L 390,350 Z", lx:478, ly:315 },
-  { id:"han", name:"韩", color:"#d1fae5", border:"#059669", path:"M 390,350 L 450,350 L 500,350 L 560,365 L 540,390 L 470,390 L 430,380 Z", lx:480, ly:375 },
-  { id:"chu", name:"楚", color:"#fce7f3", border:"#db2777", path:"M 410,430 L 430,380 L 470,390 L 540,390 L 560,365 L 600,350 L 660,370 L 740,355 L 820,360 L 880,330 L 950,300 L 950,600 L 250,600 L 300,520 L 360,470 Z", lx:640, ly:505 }
-];
-const CITIES = [
-  { name:"咸阳", x:267, y:357, capital:true },
-  { name:"函谷关", x:364, y:349 },
-  { name:"新郑", x:487, y:353, of:"han" },
-  { name:"大梁", x:513, y:338, of:"wei" },
-  { name:"邯郸", x:522, y:268, of:"zhao" },
-  { name:"代", x:504, y:133, of:"zhao" },
-  { name:"蓟", x:606, y:141, of:"yan" },
-  { name:"辽东", x:905, y:95, of:"yan" },
-  { name:"临淄", x:689, y:261, of:"qi" },
-  { name:"寿春", x:623, y:423, of:"chu" },
-  { name:"郢", x:421, y:511, of:"chu" }
-];
-
-const BATTLES = {
-  "qin-six": {
-    id:"qin-six",
-    title:"秦灭六国",
-    year:"前 230 — 前 221",
-    mapTitle:"秦灭六国 · 战国晚期形势图",
-    mapSub:"前 230 — 前 221 年 · 按灭国顺序逐步推进",
-    steps:[
-      {
-        year:-230, title:"灭韩 · 拉开统一序幕", target:"han", general:"内史腾",
-        march:"M 267,357 C 320,352 405,350 487,353",
-        desc:"韩国地处秦东出中原的咽喉，且国力最弱。前 230 年秦派内史腾率军南下，一举攻破新郑，俘韩王安，置颍川郡。韩国成为六国中最先被灭的一国。",
-        exam:"★★★ 常考：秦统一战争「首灭韩」；韩的位置在秦与魏、楚之间，是秦东进的第一道门槛。",
-        mnemonic:"第一步：韩（喊）—— 喊出统一第一声",
-        quote:"「（秦王政）十七年，内史腾攻韩，得韩王安，尽纳其地，以其地为郡，命曰颍川。」",
-        trans:"《史记·秦始皇本纪》：秦王政十七年，内史腾攻韩，俘获韩王安，收其全部土地设颍川郡。"
-      },
-      {
-        year:-228, title:"破赵 · 主力对决", target:"zhao", general:"王翦、羌瘣",
-        march:"M 267,357 C 320,315 370,275 430,266 S 490,268 522,268",
-        desc:"赵国是六国中军力最强、抵抗最烈者。秦以王翦为将猛攻邯郸，前 228 年破赵，俘赵王迁。赵公子嘉率宗族奔代（今河北蔚县一带），自立为代王，赵地余部延续至前 222 年方灭。",
-        exam:"★★★ 易错：前 228 年「破赵」不等于赵彻底灭亡，代国残余直到前 222 年才被秦攻灭。",
-        mnemonic:"第二步：赵（赵）—— 最硬的一仗，王翦破邯郸",
-        quote:"「十九年，王翦、羌瘣尽定取赵地东阳，得赵王。」",
-        trans:"《史记·秦始皇本纪》：秦王政十九年，王翦、羌瘣全部平定赵地东阳，俘获赵王迁。"
-      },
-      {
-        year:-225, title:"灭魏 · 水灌大梁", target:"wei", general:"王贲",
-        march:"M 267,357 C 330,352 390,348 430,343 S 480,340 513,338",
-        desc:"魏都大梁（今河南开封）城高池深，久攻不下。王贲引黄河、鸿沟之水灌城，前 225 年大梁陷落，魏王假出降，秦置大梁郡（后改河南郡）。",
-        exam:"★★ 常考：水灌大梁是古代「以水代兵」的典型战例；魏国都城大梁，与「三家分晋」后的魏国早期都城安邑相区别。",
-        mnemonic:"第三步：魏（薇）—— 引水灌大梁，一灌而下",
-        quote:"「二十二年，王贲攻魏，引河沟灌大梁，大梁城坏，其王请降，尽取其地。」",
-        trans:"《史记·秦始皇本纪》：秦王政二十二年，王贲攻魏，引河沟水灌大梁，城墙崩坏，魏王请降，秦尽取其地。"
-      },
-      {
-        year:-223, title:"灭楚 · 六十万大军", target:"chu", general:"王翦、蒙武",
-        march:"M 267,357 C 320,385 360,415 450,420 S 560,425 623,423",
-        desc:"楚国疆域最大、兵力最盛。李信率二十万伐楚受挫后，秦王政复起王翦，倾国调集六十万大军，坚壁挫锐、伺机出击，前 223 年攻破寿春，俘楚王负刍。次年悉平楚地余部，置楚郡。",
-        exam:"★★★ 高频：灭楚是统一战争中规模最大、耗时最久的一战，体现王翦「以众击寡、持重待机」的用兵策略。",
-        mnemonic:"第四步：楚（去）—— 六十万大军，收官前最硬的仗",
-        quote:"「秦将王翦、蒙武遂破楚国，虏楚王负刍，灭楚名为郡云。」",
-        trans:"《史记·楚世家》：秦将王翦、蒙武攻破楚国，俘楚王负刍，灭楚设郡。"
-      },
-      {
-        year:-222, title:"灭燕并代 · 扫平东北", target:"yan", general:"王贲",
-        march:"M 522,268 C 560,220 580,175 606,141 S 780,105 905,95",
-        desc:"前 227 年荆轲刺秦后，秦增兵伐燕。前 222 年王贲率军攻取辽东，俘燕王喜，燕亡；同年回师灭代，俘代王嘉。至此赵、燕两国残余全部扫清。",
-        exam:"★★ 连线：荆轲刺秦（前 227）→ 秦加速攻燕（前 226）→ 灭燕与代（前 222）；注意「代」是赵公子嘉所建，非燕国领地。",
-        mnemonic:"第五步：燕（演）—— 辽东俘燕王，顺手灭代",
-        quote:"「二十五年，王贲攻燕辽东，得燕王喜。还攻代，虏代王嘉。」",
-        trans:"《史记·秦始皇本纪》：秦王政二十五年，王贲攻取燕国辽东，俘燕王喜；回师攻代，俘代王嘉。"
-      },
-      {
-        year:-221, title:"灭齐 · 六王毕四海一", target:"qi", general:"王贲",
-        march:"M 606,141 C 640,180 660,215 689,261",
-        desc:"齐相后胜受贿劝齐王建「不战而降」，西界不设备。前 221 年王贲自燕南南下直趋临淄，齐王建出降，齐亡。至此六国尽灭，秦完成统一。",
-        exam:"★★★ 常考：齐是最后一个被灭的国家，且几乎「不战而降」；灭齐之年（前 221）即秦朝建立之年。",
-        mnemonic:"第六步：齐（戏）—— 收场最安静，不战而降",
-        quote:"「二十六年，齐王建与其相后胜发兵守其西界，不通秦。秦使将军王贲从燕南攻齐，得齐王建。」",
-        trans:"《史记·秦始皇本纪》：秦王政二十六年，秦派王贲从燕地南面攻齐，俘获齐王建。"
-      },
-      {
-        year:-221, title:"称始皇帝 · 建立大一统帝国", target:null, general:"秦始皇嬴政",
-        march:null,
-        desc:"六国既灭，秦王政认为自己「德兼三皇、功过五帝」，自称「始皇帝」，定都咸阳。废分封、行郡县，统一文字、货币、度量衡与车轨，中国历史进入大一统的中央集权时代。",
-        exam:"★★★ 必背：前 221 年秦统一，建立我国历史上第一个统一的多民族的封建国家；配套措施分政治、文化、经济、交通、边防五类记忆。",
-        mnemonic:"收官：一统天下，皇帝制 + 郡县制 + 书同文车同轨",
-        quote:"「秦初并天下，令丞相、御史曰：『……寡人以眇眇之身，兴兵诛暴乱，赖宗庙之灵，六王咸伏其辜，天下大定。今名号不更，无以称成功，传后世。其议帝号。』」",
-        trans:"《史记·秦始皇本纪》：秦刚统一天下，令丞相、御史商议帝号，最终定「皇帝」之称，嬴政为始皇帝。"
-      }
-    ]
-  }
+/* ===== 场景数据驱动引擎 =====
+   所有地理要素以经纬度 [lon, lat] 定义，引擎按每场战役的 lonRange/latRange 等比投影到画布，
+   保证方位正确、比例合理、不同战役地图都能充分占满视野。扩展新战役只需在 BATTLES 追加对象。 */
+const ERAS = ["先秦","秦汉","魏晋南北朝","隋唐五代","宋辽金夏元","明清"];
+const COLORS = {
+  qin:{fill:"#ede9fe",border:"#7c3aed"}, han:{fill:"#fef3c7",border:"#d97706"},
+  chu:{fill:"#fce7f3",border:"#db2777"}, zhao:{fill:"#ffedd5",border:"#ea580c"},
+  wei:{fill:"#e0f2fe",border:"#0284c7"}, yan:{fill:"#ccfbf1",border:"#0d9488"},
+  qi:{fill:"#dcfce7",border:"#16a34a"}, shang:{fill:"#fef9c3",border:"#ca8a04"},
+  zhou:{fill:"#e0e7ff",border:"#4f46e5"}, tang:{fill:"#ffe4e6",border:"#e11d48"},
+  reb:{fill:"#fee2e2",border:"#dc2626"}, shu:{fill:"#d1fae5",border:"#059669"},
+  wu:{fill:"#e0f2fe",border:"#0369a1"}, jin:{fill:"#f3e8ff",border:"#9333ea"},
+  sui:{fill:"#ede9fe",border:"#6d28d9"}, chen:{fill:"#fce7f3",border:"#db2777"},
+  qianqin:{fill:"#fef3c7",border:"#d97706"}, dongjin:{fill:"#dbeafe",border:"#2563eb"},
+  yuan:{fill:"#ffedd5",border:"#ea580c"}, song:{fill:"#ccfbf1",border:"#0d9488"},
+  ming:{fill:"#dcfce7",border:"#15803d"}, qing:{fill:"#e0e7ff",border:"#4338ca"},
+  default:{fill:"#f1f5f9",border:"#64748b"}
 };
-
+const AC = id => COLORS[id] || COLORS.default;
 const fy = y => y < 0 ? "前" + (-y) : String(y);
+
+const BATTLES = [
+/* ============ 先秦 ============ */
+{
+  id:"mingtiao", era:"先秦", title:"鸣条之战", short:"商汤灭夏", year:"约前 1600", home:"shang",
+  mapTitle:"鸣条之战 · 夏商之际形势图", mapSub:"约前 1600 年 · 商汤自亳北上伐夏，决战鸣条",
+  scene:{
+    lonRange:[109,118], latRange:[30,37],
+    states:[
+      {id:"shang",name:"商",color:"#fef9c3",points:[[114.2,33.4],[118,33.4],[118,37],[114.6,36.8],[113.8,35.2],[113.4,34.1]],label:[116,35.1]},
+      {id:"xia",name:"夏",color:"#e0e7ff",points:[[109,30],[113.4,34.1],[113.8,35.2],[112.2,36.2],[110.6,36.4],[109,35.2]],label:[110.8,32.6]}
+    ],
+    cities:[
+      {name:"亳",lon:115.6,lat:34.4,capital:true},{name:"斟鄩",lon:112.7,lat:34.7,capital:true},
+      {name:"鸣条",lon:111.2,lat:35.2},{name:"南巢",lon:117.9,lat:31.6}
+    ],
+    rivers:[{name:"黄河",points:[[109,35.2],[110.8,34.8],[112.4,34.9],[114.2,35.1],[116,36.2],[118,36.8]],label:[113,35.5]}],
+    mountains:[{name:"太行",points:[[112.9,36.8],[113.1,36.1],[113.2,35.4]]}],
+    sea:"东海"
+  },
+  steps:[
+    {year:-1600,title:"商汤起兵 · 吊民伐罪",general:"商汤、伊尹",target:null,
+     march:[[115.6,34.4],[114.4,34.7],[113.2,34.9]],desc:"夏桀暴虐失民心，商汤任用伊尹修德振兵，以「吊民伐罪」为号召自亳（今河南商丘一带，地点有争议）起兵北上，诸侯多归附。",
+     exam:"★★ 识记：商汤灭夏、建立商朝；「时日曷丧，予及汝皆亡」出自《尚书·汤誓》，反映夏桀失民心。",
+     mnemonic:"汤伐夏：亳 → 鸣条 → 桀奔南巢",
+     quote:"「时日曷丧？予及汝皆亡！」",trans:"《尚书·汤誓》：百姓诅咒夏桀，愿与这太阳一同灭亡，形容民怨极深。"},
+    {year:-1600,title:"鸣条决战 · 夏桀败逃",general:"商汤",target:"xia",
+     march:[[113.2,34.9],[112.2,35.1],[111.2,35.2]],desc:"两军战于鸣条（今山西夏县西北，地点另有河南封丘等说），夏军溃败，桀奔南巢（今安徽巢湖一带），夏亡。商汤回师亳，建立商朝。",
+     exam:"★★★ 易错：鸣条之战是「商灭夏」的决定性战役，约前 1600 年，属《夏商周断代工程》推定年代，非确切纪年。",
+     mnemonic:"鸣条一战，夏桀南巢",
+     quote:"「桀奔南巢，汤遂代夏。」",trans:"《史记·夏本纪》等载：夏桀逃奔南巢，商汤遂取代夏朝。"}
+  ],
+  cards:[
+    {title:"年代与考据",html:"约前 1600 年属《夏商周断代工程》推算，亳与鸣条的具体地望学界有争议；中考一般只要求掌握「商汤灭夏、鸣条之战」。"},
+    {title:"历史意义",html:"中国历史上<strong>第一次以武力改朝换代</strong>，「汤武革命」成为后世改朝换代的合法性范式，与「牧野之战」并称。"}
+  ]
+},
+{
+  id:"muye", era:"先秦", title:"牧野之战", short:"武王灭商", year:"前 1046", home:"western_zhou",
+  mapTitle:"牧野之战 · 周灭商形势图", mapSub:"前 1046 年 · 周武王率联军东出孟津，决战牧野",
+  scene:{
+    lonRange:[107,116.5], latRange:[32.5,37.5],
+    states:[
+      {id:"zhou",name:"周",color:"#e0e7ff",points:[[107,32.5],[110.8,32.5],[111.6,34.2],[112.2,36.2],[109.6,37.5],[107,37.5]],label:[109.2,35.4]},
+      {id:"shang",name:"商",color:"#fef9c3",points:[[111.6,34.2],[114.9,33.4],[116.5,34.8],[116.5,37.5],[112.2,36.2]],label:[114.6,36.3]}
+    ],
+    cities:[
+      {name:"镐京",lon:108.9,lat:34.2,capital:true},{name:"孟津",lon:112.5,lat:34.8},
+      {name:"牧野",lon:114.2,lat:35.4},{name:"朝歌",lon:114.2,lat:35.6,capital:true}
+    ],
+    rivers:[{name:"黄河",points:[[107,35.1],[109.3,34.6],[110.3,34.6],[112.5,34.9],[114.5,35.7],[116.5,36.3]],label:[110,35.1]}],
+    mountains:[{name:"崤函",points:[[110.6,34.4],[111.1,34.3],[111.6,34.2]]}],
+    sea:"东海"
+  },
+  steps:[
+    {year:-1046,title:"孟津会盟 · 联军东征",general:"周武王、姜尚",target:null,
+     march:[[108.9,34.2],[110.4,34.5],[112.5,34.8]],desc:"周武王继文王之志，载文王木主，率庸、蜀、羌、髳等部族联军自镐京东出，在孟津会盟诸侯，誓师伐纣。",
+     exam:"★★ 连线：周文王奠基 → 周武王孟津会盟 → 牧野之战灭商 → 西周建立，定都镐京。",
+     mnemonic:"孟津会盟，八百诸侯",
+     quote:"「武王五年，东观兵，至于孟津，诸侯不期而会者八百。」",trans:"《史记·周本纪》：武王东进至孟津检阅军队，不约而来的诸侯有八百之多。"},
+    {year:-1046,title:"牧野誓师 · 商军倒戈",general:"周武王、姜尚",target:"shang",
+     march:[[112.5,34.8],[113.5,35.1],[114.2,35.4]],desc:"商纣王仓促武装奴隶与战俘迎战。周武王于牧野宣读《牧誓》，姜尚率先锋挑战，商军前阵倒戈，全线崩溃。",
+     exam:"★★★ 高频：牧野之战「以少胜多」、商军倒戈，前 1046 年商亡周立。",
+     mnemonic:"牧野倒戈，纣王自焚",
+     quote:"「前徒倒戈，攻于后以北，血流漂杵。」",trans:"《尚书·武成》：商军前锋倒转兵器攻击后队，商军大败。"},
+    {year:-1046,title:"商亡周立 · 分封诸侯",general:"周武王、周公旦",target:null,
+     march:[[114.2,35.4],[114.2,35.6]],desc:"纣王自焚于鹿台，商亡。武王定都镐京，实行分封制、宗法制与礼乐制度，封邦建国以屏藩王室，西周开始。",
+     exam:"★★★ 必背：西周三大制度（分封制、宗法制、礼乐制）及其作用，分封对象包括宗亲、功臣与先代贵族。",
+     mnemonic:"分封宗法礼乐，西周立国三支柱",
+     quote:"「武王既克殷，乃偃武修文，归马于华山之阳，放牛于桃林之野。」",trans:"《尚书·武成》：武王灭商后休养生息，不再用兵。"}
+  ],
+  cards:[
+    {title:"中考速记",html:"前 1046 年、牧野之战、周武王、商纣王、定都镐京、分封制；与「鸣条之战（汤灭夏）」对照记忆，合称「汤武革命」。"},
+    {title:"史料辨析",html:"「血流漂杵」出自《尚书·武成》，孟子曾质疑其夸张（《孟子·尽心下》），可作为材料题中「史料需互证」的例子。"}
+  ]
+},
+{
+  id:"changping", era:"先秦", title:"长平之战", short:"秦赵决战", year:"前 260", home:"zhao",
+  mapTitle:"长平之战 · 秦赵上党之争", mapSub:"前 260 年 · 白起截断粮道，赵括败亡",
+  scene:{
+    lonRange:[108,116.5], latRange:[34.0,38.0],
+    states:[
+      {id:"qin",name:"秦",color:"#ede9fe",points:[[108,34.5],[111.3,34.5],[111.6,36.0],[110.8,38],[108,38]],label:[109.6,36.3]},
+      {id:"zhao",name:"赵",color:"#ffedd5",points:[[111.6,36.0],[113.1,36.0],[114.5,36.6],[116.5,38],[110.8,38]],label:[114.2,37.4]},
+      {id:"wei",name:"魏",color:"#e0f2fe",points:[[111.3,34.5],[114.5,34.5],[116.5,36.0],[114.5,36.6],[113.1,36.0],[111.6,36.0]],label:[114.6,35.3]}
+    ],
+    cities:[
+      {name:"咸阳",lon:108.7,lat:34.3,capital:true},{name:"邯郸",lon:114.5,lat:36.6,capital:true},
+      {name:"上党",lon:113.0,lat:36.8},{name:"长平",lon:112.9,lat:35.8},{name:"大梁",lon:114.3,lat:34.8}
+    ],
+    rivers:[{name:"黄河",points:[[108,35.3],[110.3,34.6],[111.6,35.1],[114.3,35.0],[116.5,36.4]],label:[110,35.2]}],
+    mountains:[{name:"太行",points:[[113.1,37.8],[113.2,36.9],[113.0,36.0],[112.8,35.2]]}],
+    sea:"东海"
+  },
+  steps:[
+    {year:-262,title:"上党归赵 · 秦赵结怨",general:"韩献上党、赵孝成王",target:null,
+     march:[[113.0,36.8],[112.9,35.8]],desc:"秦攻韩，切断上党（今山西长治）与韩本土联系。韩上党守冯亭献地于赵，赵接手上党，秦赵直接对峙于长平一线。",
+     exam:"★★ 因果链：秦攻韩 → 韩献上党于赵 → 秦赵长平决战 → 赵国衰败 → 秦统一加速。",
+     mnemonic:"冯亭献上党，祸起长平",
+     quote:"「韩献上党于赵，赵受之，秦怒。」",trans:"《史记·赵世家》：韩国将上党献给赵国，赵国接受，秦因此发兵攻赵。"},
+    {year:-260,title:"赵括代廉颇 · 白起设伏",general:"赵括、白起",target:"zhao",
+     march:[[108.7,34.3],[110.5,35.3],[112.0,35.7],[112.9,35.8]],desc:"廉颇坚壁固守，秦军久攻不下，遂行反间计使赵以赵括代将；秦亦秘以白起为主将。赵括主动出击，秦军佯败诱敌，另以奇兵绝其后路、截断粮道。",
+     exam:"★★★ 高频成语「纸上谈兵」即出赵括；白起为秦名将，此战是战国规模最大的歼灭战。",
+     mnemonic:"廉颇坚守，赵括冒进，白起断粮",
+     quote:"「赵括既代廉颇，悉更约束，易置军吏。秦将白起闻之，纵奇兵，佯败走，而绝其粮道。」",trans:"《史记·廉颇蔺相如列传》：赵括全盘更改廉颇部署，白起佯败并截断赵军粮道。"},
+    {year:-260,title:"赵军覆没 · 秦统一转折",general:"白起",target:null,
+     march:[[112.9,35.8],[113.7,36.3]],desc:"赵军被围四十六日，粮尽，赵括突围被射杀，余众投降；白起坑杀赵卒约四十万（数字或有夸大）。赵国主力尽失，东方六国再无力单独抗秦。",
+     exam:"★★★ 意义：长平之战后六国抗秦格局瓦解，秦统一六国只是时间问题；注意「坑杀降卒」的史学记载需辨证看待。",
+     mnemonic:"一战定乾坤，六国再无抗秦主力",
+     quote:"「括军败，卒四十万人降武安君。武安君……乃挟诈而尽阬杀之。」",trans:"《史记·白起王翦列传》：赵括败亡，降卒约四十万被白起坑杀。"}
+  ],
+  cards:[
+    {title:"中考速记",html:"时间 <strong>前 260 年</strong>、交战方 <strong>秦 vs 赵</strong>、主将 <strong>白起 vs 赵括</strong>、成语 <strong>纸上谈兵</strong>、地位 <strong>战国最大规模歼灭战</strong>。"},
+    {title:"易错辨析",html:"长平之战属于<strong>战国后期</strong>（不是春秋）；廉颇并非战败被俘，而是被赵王以反间计撤换；「四十万」为史料记载，学界认为或有夸张。"}
+  ]
+},
+{
+  id:"qin-six", era:"先秦", title:"秦灭六国", short:"统一六国", year:"前 230—前 221", home:"qin", conquerSuffix:" · 秦",
+  mapTitle:"秦灭六国 · 战国晚期形势图", mapSub:"前 230 — 前 221 年 · 按灭国顺序逐步推进",
+  scene:{
+    lonRange:[104,124.5], latRange:[28,42],
+    states:[
+      {id:"qin",name:"秦",color:"#ede9fe",points:[[104,37.85],[106.73,38.37],[109,38.76],[110.82,38.11],[111.27,36.04],[111.5,34.49],[112.41,33.71],[111.95,32.41],[110.82,31.38],[109.45,30.08],[108.32,28.01],[104,28.01]],label:[106.6,31.0]},
+      {id:"zhao",name:"赵",color:"#ffedd5",points:[[109,38.76],[110.82,39.67],[112.64,40.45],[114.45,39.93],[115.82,39.15],[115.59,37.6],[114.45,36.56],[113.09,36.04],[111.27,36.04],[110.82,38.11]],label:[112.8,38.0]},
+      {id:"yan",name:"燕",color:"#ccfbf1",points:[[112.64,40.45],[114.45,39.93],[115.82,39.15],[117.64,40.19],[124.23,41.48],[124.23,38.37],[121.27,37.85],[119,37.6],[117.64,38.24],[115.82,39.15]],label:[120.0,40.3]},
+      {id:"qi",name:"齐",color:"#dcfce7",points:[[115.82,39.15],[117.64,38.24],[119,37.6],[121.27,37.85],[124.23,38.37],[124.23,35.78],[122.64,35.01],[121.27,34.23],[119.45,34.36],[117.64,33.97],[116.27,34.49],[115.14,35.26],[114.45,36.56],[115.59,37.6]],label:[119.5,36.0]},
+      {id:"wei",name:"魏",color:"#e0f2fe",points:[[111.27,36.04],[113.09,36.04],[114.45,36.56],[115.14,35.26],[116.27,34.49],[115.36,34.1],[114,34.49],[112.86,34.49],[111.5,34.49]],label:[113.6,35.2]},
+      {id:"han",name:"韩",color:"#d1fae5",points:[[111.5,34.49],[112.86,34.49],[114,34.49],[115.36,34.1],[114.91,33.45],[113.32,33.45],[112.41,33.71]],label:[113.6,33.8]},
+      {id:"chu",name:"楚",color:"#fce7f3",points:[[111.95,32.41],[112.41,33.71],[113.32,33.45],[114.91,33.45],[115.36,34.1],[116.27,34.49],[117.64,33.97],[119.45,34.36],[121.27,34.23],[122.64,35.01],[124.23,35.78],[124.23,28.01],[108.32,28.01],[109.45,30.08],[110.82,31.38]],label:[116.0,30.5]}
+    ],
+    cities:[
+      {name:"咸阳",lon:108.7,lat:34.3,capital:true},{name:"函谷关",lon:110.9,lat:34.5},
+      {name:"新郑",lon:113.7,lat:34.4,of:"han"},{name:"大梁",lon:114.3,lat:34.8,of:"wei"},
+      {name:"邯郸",lon:114.5,lat:36.6,of:"zhao"},{name:"代",lon:114.1,lat:40.1,of:"zhao"},
+      {name:"蓟",lon:116.4,lat:39.9,of:"yan"},{name:"辽东",lon:123.2,lat:41.1,of:"yan"},
+      {name:"临淄",lon:118.3,lat:36.8,of:"qi"},{name:"寿春",lon:116.8,lat:32.6,of:"chu"},
+      {name:"郢",lon:112.2,lat:30.3,of:"chu"}
+    ],
+    rivers:[
+      {name:"黄河",points:[[104,36.2],[107.2,35.8],[110.3,34.6],[113,34.9],[114.3,35.0],[117,36.6],[119.2,37.7]],label:[105.8,36.2]},
+      {name:"长江",points:[[104,28.9],[106.5,29.5],[111.3,30.7],[114.3,30.6],[118.8,32.1],[121.5,31.5]],label:[108.5,29.7]}
+    ],
+    mountains:[
+      {name:"太行",points:[[113.4,38.0],[113.5,37.0],[113.4,36.0]]},
+      {name:"崤函",points:[[110.6,34.6],[111.1,34.5],[111.6,34.4]]},
+      {name:"巫山",points:[[110.3,31.2],[110.5,30.7],[110.7,30.2]]}
+    ],
+    sea:"渤海 · 东海"
+  },
+  steps:[
+    {year:-230,title:"灭韩 · 拉开统一序幕",general:"内史腾",target:"han",
+     march:[[108.7,34.3],[110.9,34.5],[113.7,34.4]],desc:"韩国地处秦东出中原的咽喉，国力最弱。前 230 年秦派内史腾攻破新郑，俘韩王安，置颍川郡，韩国最先被灭。",
+     exam:"★★★ 常考：秦统一战争「首灭韩」；韩位于秦与魏、楚之间，是秦东进第一道门槛。",
+     mnemonic:"第一步：韩（喊）—— 喊出统一第一声",
+     quote:"「十七年，内史腾攻韩，得韩王安，尽纳其地，以其地为郡，命曰颍川。」",trans:"《史记·秦始皇本纪》：秦王政十七年，内史腾攻韩，俘韩王安，设颍川郡。"},
+    {year:-228,title:"破赵 · 主力对决",general:"王翦、羌瘣",target:"zhao",
+     march:[[108.7,34.3],[110.5,35.7],[112.5,36.5],[114.5,36.6]],desc:"赵国军力最强、抵抗最烈。王翦猛攻邯郸，前 228 年破赵俘赵王迁。赵公子嘉奔代自立为代王，余部至前 222 年方灭。",
+     exam:"★★★ 易错：前 228 年「破赵」不等于赵彻底灭亡，代国残余直到前 222 年才被秦攻灭。",
+     mnemonic:"第二步：赵（赵）—— 最硬的一仗，王翦破邯郸",
+     quote:"「十九年，王翦、羌瘣尽定取赵地东阳，得赵王。」",trans:"《史记·秦始皇本纪》：秦王政十九年，王翦、羌瘣平定赵地东阳，俘获赵王迁。"},
+    {year:-225,title:"灭魏 · 水灌大梁",general:"王贲",target:"wei",
+     march:[[108.7,34.3],[110.9,34.5],[112.5,34.7],[114.3,34.8]],desc:"魏都大梁城高池深，王贲引黄河、鸿沟之水灌城，前 225 年大梁陷落，魏王假出降，秦置大梁郡。",
+     exam:"★★ 常考：水灌大梁是古代「以水代兵」典型战例；区分魏早期都城安邑与后期都城大梁。",
+     mnemonic:"第三步：魏（薇）—— 引水灌大梁，一灌而下",
+     quote:"「二十二年，王贲攻魏，引河沟灌大梁，大梁城坏，其王请降，尽取其地。」",trans:"《史记·秦始皇本纪》：王贲引水灌大梁，城墙崩坏，魏王请降。"},
+    {year:-223,title:"灭楚 · 六十万大军",general:"王翦、蒙武",target:"chu",
+     march:[[108.7,34.3],[110.9,33.4],[113.5,32.8],[116.8,32.6]],desc:"楚国疆域最大。李信二十万伐楚受挫后，秦王政复起王翦，倾国调六十万大军坚壁待机，前 223 年攻破寿春，俘楚王负刍，次年悉平楚地。",
+     exam:"★★★ 高频：灭楚是统一战争中规模最大的一战，体现王翦「以众击寡、持重待机」的用兵方略。",
+     mnemonic:"第四步：楚（去）—— 六十万大军，收官前最硬的仗",
+     quote:"「秦将王翦、蒙武遂破楚国，虏楚王负刍，灭楚名为郡云。」",trans:"《史记·楚世家》：秦将王翦、蒙武攻破楚国，俘楚王负刍，灭楚设郡。"},
+    {year:-222,title:"灭燕并代 · 扫平东北",general:"王贲",target:"yan",
+     march:[[114.5,36.6],[115.8,38.0],[116.4,39.9],[123.2,41.1]],desc:"荆轲刺秦后秦增兵伐燕。前 222 年王贲攻取辽东，俘燕王喜，燕亡；同年回师灭代，俘代王嘉，赵燕残余全部扫清。",
+     exam:"★★ 连线：荆轲刺秦（前 227）→ 秦攻燕（前 226）→ 灭燕并代（前 222）；代是赵公子嘉所建，非燕地。",
+     mnemonic:"第五步：燕（演）—— 辽东俘燕王，顺手灭代",
+     quote:"「二十五年，王贲攻燕辽东，得燕王喜。还攻代，虏代王嘉。」",trans:"《史记·秦始皇本纪》：王贲攻取燕辽东俘燕王喜，回师攻代俘代王嘉。"},
+    {year:-221,title:"灭齐 · 六王毕四海一",general:"王贲",target:"qi",
+     march:[[116.4,39.9],[117.6,38.3],[118.3,36.8]],desc:"齐相后胜受贿劝齐王建不战而降，西界不设备。前 221 年王贲自燕南直趋临淄，齐王建出降，六国尽灭。",
+     exam:"★★★ 常考：齐是最后一个被灭的国家，几乎不战而降；灭齐之年（前 221）即秦朝建立之年。",
+     mnemonic:"第六步：齐（戏）—— 收场最安静，不战而降",
+     quote:"「二十六年，秦使将军王贲从燕南攻齐，得齐王建。」",trans:"《史记·秦始皇本纪》：秦王政二十六年，王贲从燕南攻齐，俘齐王建。"},
+    {year:-221,title:"称始皇帝 · 建立大一统帝国",general:"秦始皇嬴政",target:null,march:null,
+     desc:"秦王政自称「始皇帝」，定都咸阳，废分封行郡县，统一文字、货币、度量衡与车轨，中国进入大一统中央集权时代。",
+     exam:"★★★ 必背：前 221 年秦统一，建立我国历史上第一个统一的多民族的封建国家；措施分政治、文化、经济、交通、边防五类。",
+     mnemonic:"收官：一统天下，皇帝制 + 郡县制 + 书同文车同轨",
+     quote:"「六王咸伏其辜，天下大定。……其议帝号。」",trans:"《史记·秦始皇本纪》：六王均已伏罪，天下大定，令群臣商议帝号。"}
+  ],
+  cards:[
+    {title:"统一顺序与口诀",html:"<div class=\"order\"><span>韩</span><i>→</i><span>赵</span><i>→</i><span>魏</span><i>→</i><span>楚</span><i>→</i><span>燕</span><i>→</i><span>齐</span></div><div class=\"mnemonic\">喊赵薇去演戏</div><p>前 230 灭韩开始，前 221 灭齐完成，历时约十年。</p>"},
+    {title:"统一的历史意义",html:"结束春秋战国以来长期分裂；建立我国历史上<strong>第一个统一的多民族的封建国家</strong>；奠定两千多年中央集权基本格局。"},
+    {title:"巩固统一措施",html:"政治：皇帝制、三公九卿、郡县制；文化：书同文（小篆）；经济：统一货币（半两钱）、度量衡；交通：车同轨、驰道、灵渠；边防：北击匈奴修长城、南征百越。"},
+    {title:"易错辨析",html:"开始于前 230（灭韩）、完成于前 221（灭齐）；代国前 222 才灭；「第一个统一的多民族封建国家」是秦朝；郡县制全国推行于秦，非秦首创。"}
+  ]
+},
+{
+  id:"julu", era:"秦汉", title:"巨鹿之战", short:"破釜沉舟", year:"前 207", home:"qin",
+  mapTitle:"巨鹿之战 · 秦末楚军北上", mapSub:"前 207 年 · 项羽渡漳河破釜沉舟，歼灭秦军主力",
+  scene:{
+    lonRange:[113.5,117.8], latRange:[34.3,38.2],
+    states:[
+      {id:"qin",name:"秦军",color:"#ede9fe",points:[[113.5,34.3],[116.2,34.3],[117.8,36.2],[117.2,38.2],[114.6,37.6],[114.2,36.2]],label:[115.6,35.2]},
+      {id:"chu",name:"楚军",color:"#fce7f3",points:[[113.5,34.3],[114.6,37.6],[117.2,38.2],[113.5,38.2]],label:[114.0,37.4]},
+      {id:"zhao",name:"赵（被围）",color:"#ffedd5",points:[[114.2,36.2],[114.6,37.6],[117.2,38.2],[117.8,36.2]],label:[116.4,37.1]}
+    ],
+    cities:[
+      {name:"彭城",lon:117.2,lat:34.3,capital:true},{name:"定陶",lon:115.1,lat:35.1},
+      {name:"漳河",lon:114.8,lat:36.4},{name:"巨鹿",lon:115.1,lat:37.1},{name:"咸阳",lon:108.7,lat:34.3}
+    ],
+    rivers:[{name:"漳河",points:[[113.8,36.5],[114.8,36.4],[116.0,36.6],[117.4,36.9]],label:[114.1,36.7]}],
+    mountains:[{name:"太行",points:[[113.8,38.1],[113.9,37.2],[114.0,36.3]]}],
+    sea:"渤海"
+  },
+  steps:[
+    {year:-208,title:"章邯破项梁 · 秦军围巨鹿",general:"章邯、王离",target:null,
+     march:[[115.1,35.1],[115.0,36.1],[115.1,37.1]],desc:"秦将章邯在定陶击破项梁军，转而北上与王离合围赵王歇于巨鹿。赵王困守孤城，诸侯援军畏秦不敢进。",
+     exam:"★★ 背景：秦末农民起义中，章邯带领骊山刑徒组成的秦军一度镇压各地起义，是秦军最后主力。",
+     mnemonic:"章邯围巨鹿，诸侯壁旁观",
+     quote:"「章邯已破项梁军矣，则以为楚地兵不足忧，乃渡河击赵，大破之。」",trans:"《史记·项羽本纪》：章邯破项梁后渡河北上攻赵，大破赵军并围巨鹿。"},
+    {year:-207,title:"破釜沉舟 · 九战九捷",general:"项羽",target:"qin",
+     march:[[117.2,34.3],[115.8,35.4],[114.8,36.4],[115.1,37.1]],desc:"楚怀王命宋义为上将、项羽为副将救赵，项羽杀宋义夺权，率军渡漳河，凿沉渡船、打破釜甑，只带三日粮，以示必死之心。楚军以一当十，九战九捷，大破秦军，王离被俘。",
+     exam:"★★★ 必背成语「破釜沉舟」；巨鹿之战<strong>歼灭秦军主力</strong>，是以少胜多的著名战役。",
+     mnemonic:"渡漳河，沉船破釜，九战破秦",
+     quote:"「项羽乃悉引兵渡河，皆沉船，破釜甑，烧庐舍，持三日粮，以示士卒必死，无一还心。」",trans:"《史记·项羽本纪》：项羽率全军渡河，沉船破锅，只带三天干粮，表示决不退回。"},
+    {year:-207,title:"章邯投降 · 秦亡在即",general:"项羽、章邯",target:null,
+     march:[[115.1,37.1],[114.8,36.2]],desc:"巨鹿大败后章邯率二十余万秦军残部投降，沿途新安坑杀降卒。同年刘邦自武关入咸阳，秦王子婴出降，秦朝灭亡。",
+     exam:"★★★ 易错辨析：<strong>歼灭秦军主力</strong>的是项羽（巨鹿之战），<strong>直接灭秦</strong>的是刘邦入咸阳（前 207），二者勿混。",
+     mnemonic:"项羽破主力，刘邦入咸阳",
+     quote:"「秦王子婴素车白马，系颈以组，封皇帝玺符节，降轵道旁。」",trans:"《史记·高祖本纪》：秦王子婴乘车白马、颈系丝带，捧玺符在轵道旁向刘邦投降。"}
+  ],
+  cards:[
+    {title:"中考速记",html:"前 207 年、项羽、<strong>破釜沉舟</strong>、<strong>以少胜多</strong>、歼灭秦军主力；对照「垓下之战（前 202）」看项羽由盛转衰。"},
+    {title:"因果链",html:"陈胜吴广起义（前 209）→ 章邯镇压、围巨鹿 → 巨鹿之战歼秦主力 → 刘邦入关灭秦 → 楚汉之争 → 垓下之战。"}
+  ]
+},
+{
+  id:"gaixia", era:"秦汉", title:"垓下之战", short:"楚汉终局", year:"前 202", home:"western_han",
+  mapTitle:"垓下之战 · 楚汉合围", mapSub:"前 202 年 · 汉军合围垓下，项羽突围乌江自刎",
+  scene:{
+    lonRange:[113,119.5], latRange:[30.5,35.8],
+    states:[
+      {id:"han",name:"汉",color:"#fef3c7",points:[[113,30.5],[116.2,30.5],[116.8,32.9],[115.2,34.6],[113,35.8]],label:[114.2,33.2]},
+      {id:"chu",name:"楚",color:"#fce7f3",points:[[116.2,30.5],[119.5,30.5],[119.5,35.8],[115.2,34.6],[116.8,32.9]],label:[118.0,34.2]},
+      {id:"qi",name:"齐（韩信）",color:"#dcfce7",points:[[115.2,34.6],[119.5,35.8],[119.5,34.8],[117,34.4]],label:[118.1,35.4]}
+    ],
+    cities:[
+      {name:"长安",lon:108.9,lat:34.3},{name:"洛阳",lon:112.4,lat:34.6},
+      {name:"彭城",lon:117.2,lat:34.3,capital:true},{name:"垓下",lon:117.2,lat:33.4},
+      {name:"乌江",lon:118.3,lat:31.8}
+    ],
+    rivers:[
+      {name:"黄河",points:[[113,35.0],[115,34.9],[117,35.2],[119.5,35.8]],label:[114.2,35.3]},
+      {name:"长江",points:[[113,30.8],[116,31.4],[118.3,31.8],[119.5,32.2]],label:[114.6,31.2]}
+    ],
+    mountains:[{name:"泰山",points:[[117.0,36.3],[117.1,35.9],[117.2,35.6]]}],
+    sea:"东海"
+  },
+  steps:[
+    {year:-203,title:"鸿沟议和 · 刘邦背约追击",general:"刘邦、张良、陈平",target:null,
+     march:[[113.6,34.8],[115.4,34.4],[117.0,34.0]],desc:"楚汉相持日久，双方约以鸿沟为界「西归汉、东归楚」。项羽引兵东撤，刘邦纳张良、陈平之策撕毁和约，并许以封地调动韩信、彭越、英布合围。",
+     exam:"★★ 成语「鸿沟」即源于此，后引申为界限分明；刘邦能胜在于<strong>知人善任、约法三章、得民心</strong>。",
+     mnemonic:"鸿沟议和是缓兵，背约合围定乾坤",
+     quote:"「项王乃与汉约，中分天下，割鸿沟以西者为汉，鸿沟而东者为楚。」",trans:"《史记·项羽本纪》：项羽与刘邦约定以鸿沟为界，西属汉、东属楚。"},
+    {year:-202,title:"四面楚歌 · 霸王别姬",general:"韩信、项羽",target:"chu",
+     march:[[116.0,33.4],[117.2,33.4],[118.0,33.6]],desc:"韩信率三十万军正面推进，彭越、英布等从侧翼合围于垓下。夜闻四面楚歌，项羽以为楚地尽失，慷慨悲歌「力拔山兮气盖世」，突围南走。",
+     exam:"★★★ 高频成语：四面楚歌、霸王别姬；体现项羽「勇而无谋、刚愎自用」，刘邦「善纳谏、能用人」。",
+     mnemonic:"四面楚歌，霸王别姬，突围乌江",
+     quote:"「项王军壁垓下，兵少食尽，汉军及诸侯兵围之数重。夜闻汉军四面皆楚歌，项王乃大惊。」",trans:"《史记·项羽本纪》：项羽驻军垓下，粮尽兵少，夜闻四面皆唱楚歌，大惊失色。"},
+    {year:-202,title:"乌江自刎 · 西汉建立",general:"刘邦",target:null,
+     march:[[117.2,33.4],[118.3,31.8]],desc:"项羽突围至乌江（今安徽和县东北），自觉「无颜见江东父老」，自刎而死。刘邦即皇帝位，初定都洛阳，后迁长安，西汉建立。",
+     exam:"★★★ 必背：前 202 年刘邦建立汉朝，定都长安，史称西汉；楚汉之争性质是<strong>争夺帝位的战争</strong>，已非农民起义。",
+     mnemonic:"乌江自刎，汉定长安",
+     quote:"「汉王乃即天子位，……定都长安。」",trans:"《史记·高祖本纪》：刘邦即皇帝位，后定都长安，建立西汉。"}
+  ],
+  cards:[
+    {title:"中考速记",html:"前 202 年、垓下之战、四面楚歌、霸王别姬、乌江自刎、刘邦建西汉定都长安；与<strong>巨鹿之战（前 207）</strong>对照看项羽胜负转折。"},
+    {title:"易错辨析",html:"陈胜吴广起义（前 209）是<strong>农民起义</strong>；楚汉之争（前 206—前 202）是<strong>统治集团争夺帝位</strong>的战争，性质不同。"}
+  ]
+},
+{
+  id:"guandu", era:"秦汉", title:"官渡之战", short:"火烧乌巢", year:"200", home:"wei",
+  mapTitle:"官渡之战 · 曹操袁绍对峙", mapSub:"200 年 · 曹操夜袭乌巢，以少胜多定北方",
+  scene:{
+    lonRange:[113.0,116.5], latRange:[33.4,36.8],
+    states:[
+      {id:"yuan",name:"袁绍军",color:"#ffedd5",points:[[113.6,36.0],[116.5,36.8],[116.5,34.9],[114.8,34.9],[114.0,35.4]],label:[115.6,36.1]},
+      {id:"cao",name:"曹操军",color:"#fef3c7",points:[[113.0,33.4],[116.5,33.4],[116.5,34.9],[114.8,34.9],[114.0,35.4],[113.6,36.0],[113.0,35.6]],label:[113.7,34.0]}
+    ],
+    cities:[
+      {name:"许昌",lon:113.9,lat:34.0,capital:true},{name:"邺城",lon:114.4,lat:36.3,capital:true},
+      {name:"黎阳",lon:114.5,lat:35.7},{name:"白马",lon:114.5,lat:35.1},
+      {name:"官渡",lon:113.9,lat:34.8},{name:"乌巢",lon:113.8,lat:34.9}
+    ],
+    rivers:[{name:"黄河",points:[[113.0,35.0],[114.0,35.1],[114.5,35.7],[116.5,36.0]],label:[113.4,35.3]}],
+    mountains:[{name:"太行",points:[[113.8,36.7],[114.0,36.2],[114.2,35.8]]}],
+    sea:"东海"
+  },
+  steps:[
+    {year:200,title:"袁绍南下 · 曹操退守官渡",general:"袁绍、曹操",target:null,
+     march:[[114.4,36.3],[114.5,35.7],[114.5,35.1],[113.9,34.8]],desc:"袁绍统河北十万大军南下攻许昌，曹操兵少粮乏，采纳荀攸、郭嘉之策退守官渡，深沟高垒与袁军相持，并派兵袭烧袁军粮草于白马、延津。",
+     exam:"★★★ 背景：官渡之战是东汉末年<strong>以少胜多</strong>的典范，曹操当时「兵不满万」的说法见于《三国志》注，学界对兵力数字有讨论。",
+     mnemonic:"袁绍南下，曹操退守官渡",
+     quote:"「绍众十余万，屯营稍前，依沙堆为屯，东西数十里。公亦分营与相当。」",trans:"《三国志·武帝纪》注引《魏书》：袁绍十余万大军连营数十里，曹操分营相持。"},
+    {year:200,title:"许攸来投 · 夜袭乌巢",general:"曹操、许攸",target:"yuan",
+     march:[[113.9,34.8],[113.8,34.9]],desc:"袁绍谋士许攸因受猜忌投奔曹操，告以袁军粮草尽屯乌巢。曹操亲率精骑五千，用袁军旗号夜袭乌巢，尽烧粮草，袁军军心动摇，张郃、高览降曹。",
+     exam:"★★★ 高频：关键转折是<strong>火烧乌巢</strong>；体现曹操「善纳谏、果断机变」，袁绍「多谋寡断、用人不疑不足」。",
+     mnemonic:"许攸献计，一把火烧掉袁绍粮草",
+     quote:"「公乃自将步骑五千人夜往……尽燔其粮谷宝货，斩督将眭元进等。」",trans:"《三国志·武帝纪》：曹操亲率五千步骑夜袭乌巢，尽烧袁军粮草辎重。"},
+    {year:200,title:"袁军溃败 · 奠定统一北方",general:"曹操",target:null,
+     march:[[113.9,34.8],[114.4,36.3]],desc:"袁军失去粮草后全线崩溃，袁绍仅率八百余骑北逃。曹操收降其众，此后逐步肃清袁氏残余，统一北方，为后来赤壁南下奠定基础。",
+     exam:"★★★ 意义：官渡之战为曹操<strong>统一北方奠定基础</strong>；与赤壁之战（208）、夷陵之战（222）并称「三国三大以少胜多战役」。",
+     mnemonic:"官渡定北方，赤壁定三分",
+     quote:"「绍弃甲宵遁，公收其图书及许昌、邺中吏民。」",trans:"《三国志·武帝纪》：袁绍弃甲连夜逃走，曹操收缴其图书与邺中吏民。"}
+  ],
+  cards:[
+    {title:"中考速记",html:"200 年、<strong>曹操 vs 袁绍</strong>、火烧乌巢、<strong>以少胜多</strong>、为曹操统一北方奠定基础。"},
+    {title:"易错辨析",html:"官渡之战<strong>只是统一北方的基础</strong>，并非统一全国；曹操统一北方后南下，在赤壁被孙刘联军击败，才有三国鼎立。"}
+  ]
+},
+{
+  id:"chibi", era:"秦汉", title:"赤壁之战", short:"孙刘破曹", year:"208", home:"wu",
+  mapTitle:"赤壁之战 · 孙刘联军抗曹", mapSub:"208 年 · 黄盖诈降火攻，曹军北撤，三分格局成形",
+  scene:{
+    lonRange:[111.5,120.5], latRange:[29.0,34.2],
+    states:[
+      {id:"cao",name:"曹操军",color:"#fef3c7",points:[[111.5,29.6],[114.8,29.6],[116.2,30.3],[117.6,31.4],[120.5,33.5],[111.5,33.5]],label:[113.6,31.6]},
+      {id:"sun",name:"孙权军",color:"#e0f2fe",points:[[116.2,30.3],[117.6,31.4],[120.5,31.4],[120.5,33.5],[117.6,31.4]],label:[119.2,31.9]},
+      {id:"liu",name:"刘备军",color:"#d1fae5",points:[[111.5,29.0],[116.2,29.0],[116.2,30.3],[114.8,29.6],[111.5,29.6]],label:[112.8,29.3]}
+    ],
+    cities:[
+      {name:"江陵",lon:112.2,lat:30.3},{name:"夏口",lon:114.3,lat:30.6},
+      {name:"赤壁",lon:113.9,lat:29.8},{name:"华容道",lon:112.6,lat:29.9},
+      {name:"柴桑",lon:115.9,lat:29.7},{name:"建业",lon:118.8,lat:32.1,capital:true}
+    ],
+    rivers:[
+      {name:"长江",points:[[111.5,30.4],[112.4,30.3],[114.3,30.6],[115.9,29.8],[118.8,32.1],[120.5,32.0]],label:[116.8,30.4]},
+      {name:"汉水",points:[[112.6,32.8],[113.6,31.6],[114.3,30.6]],label:[113.0,32.0]}
+    ],
+    mountains:[{name:"巫山",points:[[111.7,30.9],[111.9,30.5],[112.1,30.1]]}],
+    sea:"东海"
+  },
+  steps:[
+    {year:208,title:"曹操南下 · 孙刘结盟",general:"曹操、孙权、刘备、诸葛亮",target:null,
+     march:[[113.9,34.0],[112.2,30.3],[114.3,30.6]],desc:"曹操统一北方后率军南下，荆州刘琮投降，刘备败走夏口。诸葛亮赴柴桑说服孙权联刘抗曹，孙权任周瑜、程普为左右都督，率军西上，孙刘联军会于赤壁。",
+     exam:"★★★ 连线：曹操南下 → 荆州降 → 刘备败走夏口 → 诸葛亮舌战群儒 / 孙刘结盟 → 赤壁火攻。",
+     mnemonic:"曹操南下，孙刘联手",
+     quote:"「权遂遣瑜及程普等与备并力逆曹公，遇于赤壁。」",trans:"《三国志·吴主传》：孙权派周瑜、程普与刘备合力迎击曹操，相遇于赤壁。"},
+    {year:208,title:"黄盖诈降 · 火攻赤壁",general:"周瑜、黄盖",target:"cao",
+     march:[[114.3,30.6],[113.9,29.8],[112.6,29.9]],desc:"曹军不习水战，以铁链连船。黄盖献诈降计，率蒙冲斗舰载薪草膏油顺风纵火，曹军船阵焚毁，延及岸上营寨，孙刘联军乘势猛攻，曹军大败。",
+     exam:"★★★ 必背：以少胜多、<strong>火攻</strong>、周瑜、黄盖、诸葛亮借东风为《三国演义》文学演绎，正史未载借东风。",
+     mnemonic:"连环船 + 诈降 + 火攻，一把火烧出三分天下",
+     quote:"「时东南风急，盖以十舰最著前……同时发火，火烈风猛，船往如箭，烧尽北船，延及岸上营落。」",trans:"《三国志·周瑜传》注引《江表传》：东南风急，黄盖十船同时纵火，火势蔓延烧尽曹军战船与岸上营寨。"},
+    {year:208,title:"三分格局 · 鼎立奠基",general:"曹操、孙权、刘备",target:null,
+     march:[[112.6,29.9],[112.2,30.3]],desc:"曹操自华容道北撤，留曹仁守江陵，退回北方；孙权巩固江东，刘备乘势取荆南四郡、后入蜀取益州。三方疆域初成，为 220—229 年魏蜀吴三国鼎立奠定基础。",
+     exam:"★★★ 意义：赤壁之战<strong>为三国鼎立局面奠定基础</strong>；注意此时三国尚未正式建立（魏 220、蜀 221、吴 229）。",
+     mnemonic:"赤壁一败，三分天下",
+     quote:"「公引军从华容道步归，遇泥泞，道不通，天又大风，悉使羸兵负草填之，骑乃得过。」",trans:"《三国志·武帝纪》注引《山阳公载记》：曹操从华容道步行撤退，遇泥泞大风，令瘦弱士兵背草铺路才得通过。"}
+  ],
+  cards:[
+    {title:"中考速记",html:"208 年、<strong>孙刘联军 vs 曹操</strong>、周瑜、黄盖、火攻、<strong>以少胜多</strong>、为三国鼎立奠定基础。"},
+    {title:"史料与文学辨析",html:"「借东风」「草船借箭」「苦肉计」等主要见于《三国演义》，正史《三国志》只载黄盖诈降与火攻；中考材料题常考「文学作品与史实的区别」。"}
+  ]
+},
+{
+  id:"yiling", era:"秦汉", title:"夷陵之战", short:"陆逊破蜀", year:"222", home:"shu_han",
+  mapTitle:"夷陵之战 · 蜀吴三峡攻防", mapSub:"222 年 · 陆逊以逸待劳，火攻连营七百里",
+  scene:{
+    lonRange:[103.5,119.8], latRange:[29.5,32.6],
+    states:[
+      {id:"shu",name:"蜀汉",color:"#d1fae5",points:[[103.5,29.5],[112.0,29.5],[112.0,31.4],[109.5,31.6],[103.5,32.6]],label:[105.8,30.5]},
+      {id:"wu",name:"孙吴",color:"#e0f2fe",points:[[112.0,29.5],[119.8,29.5],[119.8,32.6],[112.0,31.4]],label:[116.5,31.6]}
+    ],
+    cities:[
+      {name:"成都",lon:104.1,lat:30.7,capital:true},{name:"永安（白帝城）",lon:109.5,lat:31.0},
+      {name:"夷陵 · 猇亭",lon:111.3,lat:30.7},{name:"江陵",lon:112.2,lat:30.3},
+      {name:"建业",lon:118.8,lat:32.1,capital:true}
+    ],
+    rivers:[{name:"长江",points:[[103.5,29.7],[106.5,29.6],[109.5,31.0],[111.3,30.7],[112.2,30.3],[116.0,30.2],[118.8,32.1]],label:[107.8,30.0]}],
+    mountains:[{name:"巫山",points:[[109.8,31.4],[110.1,30.9],[110.4,30.4]]}],
+    sea:"东海"
+  },
+  steps:[
+    {year:221,title:"刘备伐吴 · 出峡东进",general:"刘备",target:null,
+     march:[[104.1,30.7],[109.5,31.0],[111.3,30.7]],desc:"关羽失荆州遇害后，刘备为报关羽之仇、夺回荆州，不顾群臣劝阻亲率大军伐吴，诸葛亮留守成都。蜀军出三峡推进至夷陵、猇亭一线。",
+     exam:"★★ 因果：关羽败走麦城（219）→ 荆州归吴 → 刘备伐吴 → 夷陵败退 → 白帝城托孤 → 蜀吴复盟。",
+     mnemonic:"为关羽报仇，刘备东征出三峡",
+     quote:"「先主忿孙权之袭关羽，将东征，秋七月，遂帅诸军伐吴。」",trans:"《三国志·先主传》：刘备愤恨孙权袭击关羽，率诸军东征孙吴。"},
+    {year:222,title:"陆逊避战 · 相持数月",general:"陆逊、刘备",target:null,
+     march:[[112.2,30.3],[111.5,30.7]],desc:"孙权任命年轻将领陆逊为大都督。陆逊见蜀军士气盛、据山险，遂主动退守夷道、猇亭，坚壁不战，相持半年之久，待蜀军疲惫、盛夏酷暑。",
+     exam:"★★★ 战术：陆逊「以逸待劳、避其锐气」，与官渡、赤壁同属以少胜多、后发制人的经典战例。",
+     mnemonic:"陆逊退让半年，等的就是盛夏",
+     quote:"「逊曰：『备举军东下，锐气始盛，且乘高守险，难可卒攻……但当育其精锐，以观其变。』」",trans:"《三国志·陆逊传》：陆逊认为刘备初来锐气正盛、依山守险，不可急攻，应养精蓄锐静观其变。"},
+    {year:222,title:"火烧连营 · 蜀吴复盟",general:"陆逊",target:"shu",
+     march:[[111.5,30.7],[110.4,30.8],[109.5,31.0]],desc:"蜀军沿山林结营七百余里，陆逊顺风纵火，诸营同时起火，蜀军大溃，舟船器械尽失。刘备仅率残部退回白帝城，次年病逝托孤诸葛亮；蜀吴重新结盟共抗曹魏。",
+     exam:"★★★ 易错：「连营七百里」为史载，火攻者是<strong>陆逊</strong>（非周瑜）；此战之后三国疆域基本稳定。",
+     mnemonic:"陆逊一把火，刘备退白帝",
+     quote:"「逊命诸军同时俱攻，斩张南、冯习及胡王沙摩柯等首，破其四十余营。」",trans:"《三国志·陆逊传》：陆逊命各军同时进攻，攻破蜀军四十余营。"}
+  ],
+  cards:[
+    {title:"中考速记",html:"222 年、<strong>陆逊 vs 刘备</strong>、以逸待劳、火烧连营、蜀吴由交恶重归联盟。"},
+    {title:"三大战役对照",html:"官渡（曹操胜袁绍，定北方）· 赤壁（孙刘胜曹操，定三分）· 夷陵（陆逊胜刘备，稳三分），均为<strong>以少胜多</strong>。"}
+  ]
+},
+{
+  id:"feishui", era:"魏晋南北朝", title:"淝水之战", short:"风声鹤唳", year:"383", home:"eastern_jin",
+  mapTitle:"淝水之战 · 前秦南下与东晋抵御", mapSub:"383 年 · 苻坚大军溃于淝水，北方重归分裂",
+  scene:{
+    lonRange:[107.5,120.8], latRange:[30.8,36.5],
+    states:[
+      {id:"qianqin",name:"前秦",color:"#fef3c7",points:[[107.5,30.8],[116.0,30.8],[116.8,32.6],[115.8,33.6],[120.8,36.5],[107.5,36.5]],label:[111.2,34.6]},
+      {id:"dongjin",name:"东晋",color:"#dbeafe",points:[[116.0,30.8],[120.8,30.8],[120.8,36.5],[115.8,33.6],[116.8,32.6]],label:[119.0,31.8]}
+    ],
+    cities:[
+      {name:"长安",lon:108.9,lat:34.3,capital:true},{name:"洛阳",lon:112.4,lat:34.6},
+      {name:"寿阳（寿春）",lon:116.8,lat:32.6},{name:"八公山",lon:116.7,lat:32.7},
+      {name:"淝水",lon:116.7,lat:32.55},{name:"建康",lon:118.8,lat:32.1,capital:true}
+    ],
+    rivers:[
+      {name:"淮河",points:[[115.2,32.5],[116.8,32.6],[118.4,32.7],[120.8,32.9]],label:[115.6,32.8]},
+      {name:"黄河",points:[[107.5,35.0],[110.3,34.6],[112.4,34.9],[116.0,35.7],[120.8,36.4]],label:[109.0,35.2]}
+    ],
+    mountains:[{name:"八公山",points:[[116.3,32.8],[116.7,32.9],[117.0,32.8]]}],
+    sea:"东海"
+  },
+  steps:[
+    {year:376,title:"前秦统一北方 · 苻坚南征",general:"苻坚、苻融",target:null,
+     march:[[108.9,34.3],[112.4,34.6],[116.8,32.6]],desc:"前秦苻坚任用汉人王猛改革，先后灭前凉、代、前燕、前秦统一北方（376）。王猛死后苻坚不顾群臣与太子劝阻，倾国南下，前锋攻陷寿阳，东晋都城建康震动。",
+     exam:"★★ 背景：前秦是十六国中唯一短暂统一北方的政权，苻坚「投鞭断流」即出自此役前的大话。",
+     mnemonic:"王猛治秦定北方，苻坚骄傲投鞭断流",
+     quote:"「坚曰：『以吾之众旅，投鞭于江，足断其流。』」",trans:"《晋书·苻坚载记》：苻坚夸口兵马众多，把马鞭投入长江就足以截断江流。"},
+    {year:383,title:"谢玄挑战 · 秦军后退阵乱",general:"谢安、谢玄、苻坚",target:"qianqin",
+     march:[[118.8,32.1],[117.7,32.4],[116.7,32.55]],desc:"东晋谢安坐镇建康，遣谢玄率北府兵八万迎战。两军夹淝水列阵，谢玄遣使请秦军稍退以决胜负，苻坚欲「半渡而击」，不料秦军一退不可止，阵脚大乱，晋军趁势渡水猛攻。",
+     exam:"★★★ 高频：以少胜多、<strong>淝水之战</strong>、谢安谢玄、苻坚、「半渡而击」落空；成语「风声鹤唳」「草木皆兵」「投鞭断流」皆出此役。",
+     mnemonic:"请君稍退，一退不可收拾",
+     quote:"「坚众小却，玄与琰、伊等以精锐八千涉渡淝水……秦兵遂溃。」",trans:"《晋书·谢玄传》：秦军稍退，谢玄率精锐八千渡淝水猛攻，秦军溃败。"},
+    {year:383,title:"前秦瓦解 · 南北对峙延续",general:"苻坚、谢安",target:null,
+     march:[[116.7,32.55],[112.4,34.6]],desc:"秦军溃逃中闻风声鹤唳、望八公山草木皆以为晋兵，苻坚中箭北逃，前秦迅速分裂，北方重陷割据；东晋保住江南，南北对峙局面延续至隋灭陈（589）。",
+     exam:"★★★ 意义：前秦统一北方昙花一现，<strong>北方重新分裂</strong>，东晋得以偏安，为南朝与北朝长期并立埋下伏笔。",
+     mnemonic:"风声鹤唳草木皆兵，前秦一夜瓦解",
+     quote:"「闻风声鹤唳，皆以为王师已至。」",trans:"《晋书·谢玄传》：溃逃的秦兵听到风声与鹤鸣，都以为是东晋追兵已到。"}
+  ],
+  cards:[
+    {title:"中考速记",html:"383 年、<strong>前秦 vs 东晋</strong>、苻坚 / 谢安谢玄、以少胜多、风声鹤唳、草木皆兵、投鞭断流。"},
+    {title:"易错辨析",html:"统一北方的是<strong>前秦</strong>（不是北魏）；前秦在淝水之战后瓦解，北魏到 439 年才统一北方；「投鞭断流」是苻坚战前自负之语。"}
+  ]
+},
+{
+  id:"sui-chen", era:"隋唐五代", title:"隋灭陈", short:"隋统一全国", year:"589", home:"sui",
+  mapTitle:"隋灭陈 · 渡过长江统一全国", mapSub:"589 年 · 贺若弼、韩擒虎两路渡江，合围建康",
+  scene:{
+    lonRange:[107.5,121.0], latRange:[29.5,35.5],
+    states:[
+      {id:"sui",name:"隋",color:"#ede9fe",points:[[107.5,29.5],[116.0,29.5],[117.0,31.6],[119.6,32.3],[121.0,33.0],[121.0,35.5],[107.5,35.5]],label:[111.5,33.6]},
+      {id:"chen",name:"陈",color:"#fce7f3",points:[[107.5,29.5],[116.0,29.5],[117.0,31.6],[119.6,32.3],[121.0,33.0],[121.0,29.5]],label:[115.5,30.5]}
+    ],
+    cities:[
+      {name:"大兴（长安）",lon:108.9,lat:34.3,capital:true},{name:"洛阳",lon:112.4,lat:34.6},
+      {name:"江陵",lon:112.2,lat:30.3},{name:"采石",lon:118.5,lat:31.7},
+      {name:"广陵",lon:119.4,lat:32.4},{name:"建康",lon:118.8,lat:32.1,capital:true}
+    ],
+    rivers:[
+      {name:"长江",points:[[107.5,30.0],[110.5,30.6],[112.2,30.3],[116.0,30.8],[118.5,31.7],[119.6,32.2],[121.0,31.7]],label:[114.2,30.9]},
+      {name:"黄河",points:[[107.5,35.0],[110.3,34.6],[112.4,34.9],[116.5,35.3],[121.0,35.5]],label:[109.0,35.2]}
+    ],
+    mountains:[{name:"巫山",points:[[110.0,31.0],[110.3,30.6],[110.6,30.2]]}],
+    sea:"东海"
+  },
+  steps:[
+    {year:581,title:"隋立国备战 · 陈后主荒政",general:"隋文帝杨坚、杨素",target:null,
+     march:[[108.9,34.3],[112.2,30.3],[116.0,30.8]],desc:"581 年杨坚代周建隋，积累粮草、训练水师，命杨素在永安造大船楼船顺江东下；陈后主陈叔宝沉溺声色、荒废政事，长江防线松弛。",
+     exam:"★★ 连线：581 隋建立 → 589 灭陈统一 → 结束西晋末以来近三百年分裂（南北朝结束）。",
+     mnemonic:"隋修楼船备战，陈后主醉生梦死",
+     quote:"「高祖……乃大举伐陈，以晋王广为元帅，杨素、贺若弼、韩擒虎并为行军总管。」",trans:"《隋书·高祖纪》：隋文帝大举伐陈，以晋王杨广为元帅，杨素、贺若弼、韩擒虎为行军总管。"},
+    {year:589,title:"两路渡江 · 贺若弼与韩擒虎",general:"贺若弼、韩擒虎",target:"chen",
+     march:[[119.4,32.4],[118.8,32.1]],desc:"589 年正月，贺若弼自广陵（今江苏扬州）渡江，韩擒虎自采石（今安徽马鞍山）率五百精骑夜渡，陈军守将任忠迎降，两路合围建康。",
+     exam:"★★★ 高频：渡江两路主将<strong>贺若弼、韩擒虎</strong>；「韩擒虎」常被误写，注意与「贺若弼」区分。",
+     mnemonic:"广陵贺若弼，采石韩擒虎",
+     quote:"「擒虎率精骑五百，直趋朱雀门，陈后主降。」",trans:"《隋书·韩擒虎传》：韩擒虎率五百精骑直抵朱雀门，陈后主出降。"},
+    {year:589,title:"陈亡统一 · 南北重归一统",general:"隋文帝杨坚",target:null,
+     march:[[118.8,32.1],[108.9,34.3]],desc:"陈后主被俘，陈亡，隋统一全国。隋推行州县制、统一度量衡、开凿大运河、创立科举与三省六部，为唐宋盛世奠基。",
+     exam:"★★★ 必背：589 年隋灭陈统一全国，结束长期分裂；隋与秦相似——均结束长期分裂、二世而亡、制度为后世沿用。",
+     mnemonic:"秦隋对照：都统一、都短命、都留制度",
+     quote:"「九年，平陈，天下合为一。」",trans:"《隋书·高祖纪》：开皇九年平定陈国，天下重新统一。"}
+  ],
+  cards:[
+    {title:"中考速记",html:"581 年隋建立、<strong>589 年隋灭陈统一全国</strong>、贺若弼 / 韩擒虎、陈后主、结束南北朝分裂。"},
+    {title:"秦隋对比（高频材料题）",html:"相同：结束长期分裂、建立大一统、二世而亡、开创制度（郡县 / 三省六部与科举）、大兴工程（长城 / 大运河）；启示：<strong>暴政失民心、治国需休养生息</strong>。"}
+  ]
+},
+{
+  id:"anshi", era:"隋唐五代", title:"安史之乱", short:"唐由盛转衰", year:"755—763", home:"tang",
+  mapTitle:"安史之乱 · 范阳起兵与两京陷落", mapSub:"755—763 年 · 叛军南下，唐由盛转衰",
+  scene:{
+    lonRange:[106.5,118.5], latRange:[33.5,40.5],
+    states:[
+      {id:"tang",name:"唐（朝廷）",color:"#ffe4e6",points:[[106.5,33.5],[114.0,33.5],[113.6,35.2],[111.0,36.8],[108.0,38.5],[106.5,40.5]],label:[108.5,35.4]},
+      {id:"reb",name:"安史叛军",color:"#fee2e2",points:[[111.0,36.8],[113.6,35.2],[114.0,33.5],[118.5,33.5],[118.5,40.5],[108.0,38.5]],label:[116.0,38.2]}
+    ],
+    cities:[
+      {name:"范阳（幽州）",lon:116.4,lat:39.9,capital:true},{name:"常山",lon:114.6,lat:38.1},
+      {name:"洛阳",lon:112.4,lat:34.6,capital:true},{name:"潼关",lon:110.3,lat:34.5},
+      {name:"长安",lon:108.9,lat:34.3,capital:true},{name:"马嵬坡",lon:108.4,lat:34.3},
+      {name:"灵武",lon:107.0,lat:37.8},{name:"睢阳",lon:115.6,lat:34.4}
+    ],
+    rivers:[
+      {name:"黄河",points:[[106.5,36.0],[110.3,34.6],[112.4,34.9],[115.0,35.8],[118.5,37.0]],label:[107.8,35.6]},
+      {name:"渭水",points:[[106.8,34.4],[108.9,34.3],[110.3,34.6]],label:[107.2,34.0]}
+    ],
+    mountains:[{name:"太行",points:[[113.6,39.8],[113.8,38.4],[113.9,37.0]]}],
+    sea:"渤海"
+  },
+  steps:[
+    {year:755,title:"范阳起兵 · 攻陷洛阳",general:"安禄山、史思明",target:"tang",
+     march:[[116.4,39.9],[114.6,38.1],[112.4,34.6]],desc:"节度使安禄山以「讨伐杨国忠」为名，率范阳、平卢、河东三镇十五万兵南下，沿途州县望风瓦解，迅速攻陷东都洛阳，自称大燕皇帝。",
+     exam:"★★★ 背景：唐玄宗前期<strong>设节度使、外重内轻</strong>，安禄山兼领三镇节度使，兵权财权集于一身，是叛乱根源。",
+     mnemonic:"安禄山范阳起兵，一路南下破洛阳",
+     quote:"「禄山发所部兵及同罗、奚、契丹、室韦凡十五万众，号二十万，反于范阳。」",trans:"《资治通鉴·唐纪》：安禄山率所部及各族兵共十五万、号称二十万，在范阳起兵反唐。"},
+    {year:756,title:"破潼关 · 马嵬坡与灵武即位",general:"唐玄宗、杨贵妃、唐肃宗",target:null,
+     march:[[112.4,34.6],[110.3,34.5],[108.9,34.3],[107.0,37.8]],desc:"哥舒翰被迫出关迎战大败，潼关失守，长安震动。唐玄宗携杨贵妃西逃，至马嵬坡禁军哗变，杨贵妃被赐死；太子李亨北上灵武即帝位（唐肃宗），改元至德。",
+     exam:"★★★ 高频：马嵬坡兵变、杨贵妃之死、唐肃宗灵武即位；杜甫《春望》《石壕吏》即写于此期。",
+     mnemonic:"潼关破，马嵬死，灵武即位",
+     quote:"「六军不发无奈何，宛转蛾眉马前死。」",trans:"白居易《长恨歌》：禁军不肯前行，杨贵妃死于马前（文学作品，与史实大势相符）。"},
+    {year:757,title:"收复两京 · 叛乱平定",general:"郭子仪、李光弼、张巡",target:"reb",
+     march:[[107.0,37.8],[110.3,34.5],[112.4,34.6],[116.4,39.9]],desc:"郭子仪、李光弼率军反攻，借回纥兵先后收复长安、洛阳；睢阳守将张巡、许远孤城死守屏障江淮。763 年史朝义自尽，历时八年的安史之乱平定。",
+     exam:"★★★ 必背意义：对社会经济造成极大破坏，<strong>唐朝由盛转衰</strong>；中央权力削弱，形成<strong>藩镇割据</strong>，后世五代十国即其延续。",
+     mnemonic:"郭李收两京，藩镇割据留后患",
+     quote:"「自是天下大乱，藩镇相望于内地，大者连州十余，小者犹兼三四。」",trans:"《新唐书·藩镇传》：此后藩镇遍布内地，大者连跨十余州，拥兵自重。"}
+  ],
+  cards:[
+    {title:"中考速记",html:"755—763 年、安禄山 / 史思明、范阳起兵、马嵬坡、郭子仪 / 李光弼、<strong>唐朝由盛转衰</strong>、藩镇割据。"},
+    {title:"因果链",html:"开元盛世 → 节度使权重、外重内轻 → 安史之乱 → 经济重心南移加速、藩镇割据 → 黄巢起义 → 907 年唐亡 → 五代十国。"}
+  ]
+},
+/* BATTLES_DATA_END */
+];
+
 const MAP_NS = "http://www.w3.org/2000/svg";
 const el = (tag, attrs) => {
   const n = document.createElementNS(MAP_NS, tag);
@@ -530,131 +848,203 @@ const el = (tag, attrs) => {
   return n;
 };
 const $ = id => document.getElementById(id);
-let battle = BATTLES["qin-six"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let battle = BATTLES[0];
 let step = 0;
 let playing = false;
 let timer = null;
 let speed = 1;
 
-function renderTabs(){
-  $("battleTabs").innerHTML = Object.values(BATTLES).map(b =>
-    `<button class="btab on" data-battle="${b.id}">${b.title}<span class="t-year">${b.year}</span></button>`
-  ).join("") + `<button class="btab" disabled style="opacity:.5;cursor:default">更多战役 · 陆续制作中</button>`;
+function projector(sc){
+  const [lo0,lo1] = sc.lonRange, [la0,la1] = sc.latRange;
+  const W = 880, H = 540, X0 = 60, Y0 = 60;
+  const k = Math.min(W/(lo1-lo0), H/(la1-la0));
+  const ox = X0 + (W - k*(lo1-lo0))/2;
+  const oy = Y0 + (H - k*(la1-la0))/2;
+  return (lon,lat) => [+(ox + k*(lon-lo0)).toFixed(1), +(oy + k*(la1-lat)).toFixed(1)];
+}
+function polyPath(pts, P){ return pts.map((p,i) => (i?"L":"M") + P(p[0],p[1]).join(",")).join(" ") + " Z"; }
+function smoothPath(pts, P){
+  const q = pts.map(p => P(p[0],p[1]));
+  if (q.length < 3) return q.map((p,i) => (i?"L":"M") + p.join(",")).join(" ");
+  let d = `M ${q[0][0]},${q[0][1]}`;
+  for (let i=1;i<q.length-1;i++){
+    const mx = +((q[i][0]+q[i+1][0])/2).toFixed(1), my = +((q[i][1]+q[i+1][1])/2).toFixed(1);
+    d += ` Q ${q[i][0]},${q[i][1]} ${mx},${my}`;
+  }
+  return d + ` L ${q[q.length-1][0]},${q[q.length-1][1]}`;
+}
+
+function renderNav(){
+  $("battleNav").innerHTML = ERAS.map(era => {
+    const list = BATTLES.filter(b => b.era === era);
+    if (!list.length) return "";
+    return `<div class="era-row"><span class="era-tag">${era}</span>${list.map(b =>
+      `<button class="btab ${b.id === battle.id ? "on" : ""}" data-battle="${b.id}">${b.title}<span class="t-year">${b.year}</span></button>`
+    ).join("")}</div>`;
+  }).join("");
+  $("battleNav").querySelectorAll("[data-battle]").forEach(btn => {
+    btn.onclick = () => {
+      stopPlay();
+      battle = BATTLES.find(b => b.id === btn.dataset.battle);
+      step = 0;
+      render();
+      syncHash();
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
+  });
+}
+
+function renderScene(){
+  const P = projector(battle.scene);
+  const s = battle.steps[step];
+  const conquered = new Set(battle.steps.slice(0, step + 1).map(x => x.target).filter(Boolean));
+  for (const id of ["gridLayer","territoryLayer","geoLayer","labelLayer","marchLayer","cityLayer"]) $(id).innerHTML = "";
+
+  const [lo0,lo1] = battle.scene.lonRange, [la0,la1] = battle.scene.latRange;
+  for (let i=1;i<5;i++){
+    const x = P(lo0 + (lo1-lo0)*i/5, la0)[0];
+    $("gridLayer").appendChild(el("line",{class:"gridline",x1:x,y1:60,x2:x,y2:600}));
+    const y = P(lo0, la1 - (la1-la0)*i/5)[1];
+    $("gridLayer").appendChild(el("line",{class:"gridline",x1:60,y1:y,x2:940,y2:y}));
+  }
+  const km = Math.round((130 / ((940-60)/(lo1-lo0)) * 111 * Math.cos(((la0+la1)/2)*Math.PI/180)) / 50) * 50;
+  $("scaleTxt").textContent = `示意比例 · 约 ${Math.max(50,km)} 公里`;
+
+  battle.scene.states.forEach(st => {
+    const isConq = conquered.has(st.id);
+    const just = s.target === st.id;
+    const p = el("path",{
+      d: polyPath(st.points,P), class:"territory" + (isConq ? " annexed" : "") + (just ? " just-conquered" : ""),
+      fill: isConq ? "#e5ddfb" : st.color, stroke: isConq ? "#a78bfa" : "#ffffff"
+    });
+    p.setAttribute("aria-label", st.name + (isConq ? "（本步目标）" : ""));
+    $("territoryLayer").appendChild(p);
+    const lp = P(st.label[0], st.label[1]);
+    const t = el("text",{x:lp[0],y:lp[1],"text-anchor":"middle",class:"state-label" + (isConq ? " annexed" : "")});
+    t.textContent = st.name;
+    $("labelLayer").appendChild(t);
+  });
+
+  (battle.scene.rivers || []).forEach(r => {
+    $("geoLayer").appendChild(el("path",{d:smoothPath(r.points,P),class:"river"}));
+    if (r.label){ const lp = P(r.label[0],r.label[1]); const t = el("text",{x:lp[0],y:lp[1],class:"river-label"}); t.textContent = r.name; $("geoLayer").appendChild(t); }
+  });
+  (battle.scene.mountains || []).forEach(m => {
+    const q = m.points.map(p => P(p[0],p[1]));
+    let d = `M ${q[0][0]},${q[0][1]}`;
+    for (let i=1;i<q.length;i++){
+      const x=(q[i-1][0]+q[i][0])/2, y=(q[i-1][1]+q[i][1])/2;
+      d += ` L ${x},${y-9} L ${q[i][0]},${q[i][1]}`;
+    }
+    $("geoLayer").appendChild(el("path",{d,class:"mountain"}));
+    const last = q[q.length-1];
+    const t = el("text",{x:last[0]+8,y:last[1]+4,class:"river-label",style:"fill:#94a3b8;letter-spacing:.06em"});
+    t.textContent = m.name;
+    $("geoLayer").appendChild(t);
+  });
+  if (battle.scene.sea){
+    const st = el("text",{x:974,y:215,class:"sea-label"});
+    st.textContent = battle.scene.sea;
+    $("geoLayer").appendChild(st);
+  }
+
+  (battle.scene.cities || []).forEach(c => {
+    const cp = P(c.lon,c.lat);
+    const fallen = c.of && conquered.has(c.of);
+    $("cityLayer").appendChild(el("circle",{cx:cp[0],cy:cp[1],r:c.capital?6:3.8,
+      class:"city-dot" + (c.capital?" capital":"") + (fallen?" fallen":"")}));
+    const lb = el("text",{x:cp[0]+8,y:cp[1]+4,class:"city-label" + (c.capital?" capital":"")});
+    lb.textContent = c.name + (fallen ? (battle.conquerSuffix || "") : "");
+    $("cityLayer").appendChild(lb);
+  });
+
+  $("marchLayer").innerHTML = "";
+  if (s.march && s.march.length >= 2){
+    const d = smoothPath(s.march,P);
+    $("marchLayer").appendChild(el("path",{d,class:"march-line","marker-end":"url(#arrowMarker)"}));
+    const draw = el("path",{d,class:"march-draw"});
+    draw.id = "activeMarch";
+    $("marchLayer").appendChild(draw);
+    const head = el("circle",{cx:0,cy:0,r:5,class:"march-head"});
+    const motion = el("animateMotion",{dur:"1.25s",fill:"freeze",repeatCount:"1",calcMode:"spline",keySplines:".35 .05 .25 1",keyTimes:"0;1"});
+    const mpath = el("mpath",{href:"#activeMarch"});
+    mpath.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href","#activeMarch");
+    motion.appendChild(mpath); head.appendChild(motion);
+    $("marchLayer").appendChild(head);
+  } else {
+    const focus = (battle.scene.cities || [])[0];
+    if (focus){
+      const fp = P(focus.lon,focus.lat);
+      const halo = el("circle",{cx:fp[0],cy:fp[1],r:14,fill:"none",stroke:"#7c3aed","stroke-width":2.5});
+      halo.appendChild(el("animate",{attributeName:"r",values:"8;34;8",dur:"2.2s",repeatCount:"indefinite"}));
+      halo.appendChild(el("animate",{attributeName:"opacity",values:".9;0;.9",dur:"2.2s",repeatCount:"indefinite"}));
+      $("marchLayer").appendChild(halo);
+    }
+  }
 }
 
 function renderTimeline(){
+  const n = battle.steps.length;
+  $("timeline").dataset.cols = n <= 3 ? "3" : (n <= 5 ? "5" : (n <= 7 ? "7" : String(n)));
   $("timeline").innerHTML = battle.steps.map((s,i) => `
     <button class="tstep ${i === step ? "on" : ""} ${i < step ? "done" : ""}" data-step="${i}">
       <span class="ty">${fy(s.year)} 年</span>
-      <span class="tt">${s.title.split(" · ")[0]}</span>
-      <span class="tk">${s.general || ""}</span>
+      <span class="tt">${esc(s.title.split(" · ")[0])}</span>
+      <span class="tk">${esc(s.general || "")}</span>
     </button>
   `).join("");
   $("timeline").querySelectorAll("[data-step]").forEach(b => b.onclick = () => setStep(+b.dataset.step));
 }
 
-function renderMap(){
-  const s = battle.steps[step];
-  const conquered = new Set(battle.steps.slice(0, step + 1).map(x => x.target).filter(Boolean));
-  const just = s.target;
-  const qin = STATES.find(x => x.id === "qin");
-
-  $("territoryLayer").innerHTML = "";
-  $("labelLayer").innerHTML = "";
-  STATES.forEach(st => {
-    const isConq = st.id !== "qin" && conquered.has(st.id);
-    const p = el("path", {
-      d: st.path, class: "territory" + (isConq ? " annexed" : "") + (st.id === just ? " just-conquered" : ""),
-      fill: isConq ? "#e5ddfb" : st.color,
-      stroke: isConq ? "#a78bfa" : "#ffffff"
-    });
-    p.dataset.state = st.id;
-    p.setAttribute("aria-label", st.name + (isConq ? "（已并入秦）" : ""));
-    $("territoryLayer").appendChild(p);
-
-    const t = el("text", {
-      x: st.lx, y: st.ly, "text-anchor": "middle",
-      class: "state-label" + (isConq ? " annexed" : "") + (st.id === "qin" ? "" : (conquered.size > 4 ? " faded" : ""))
-    });
-    t.textContent = st.name;
-    $("labelLayer").appendChild(t);
-  });
-
-  $("cityLayer").innerHTML = "";
-  CITIES.forEach(c => {
-    const fallen = c.of && conquered.has(c.of);
-    const dot = el("circle", {
-      cx: c.x, cy: c.y, r: c.capital ? 6 : 3.8,
-      class: "city-dot" + (c.capital ? " capital" : "") + (fallen ? " fallen" : "")
-    });
-    $("cityLayer").appendChild(dot);
-    const lb = el("text", {
-      x: c.x + 8, y: c.y + 4,
-      class: "city-label" + (c.capital ? " capital" : "")
-    });
-    lb.textContent = c.name + (fallen ? " · 秦" : "");
-    $("cityLayer").appendChild(lb);
-  });
-
-  $("marchLayer").innerHTML = "";
-  if (s.march) {
-    const ghost = el("path", { d: s.march, class: "march-line", "marker-end": "url(#arrowMarker)" });
-    $("marchLayer").appendChild(ghost);
-    const draw = el("path", { d: s.march, class: "march-draw" });
-    draw.id = "activeMarch";
-    $("marchLayer").appendChild(draw);
-    const head = el("circle", { cx: 0, cy: 0, r: 5, class: "march-head" });
-    const motion = el("animateMotion", { dur: "1.25s", fill: "freeze", repeatCount: "1", calcMode: "spline", keySplines: ".35 .05 .25 1", keyTimes: "0;1" });
-    const mpath = el("mpath", { href: "#activeMarch" });
-    mpath.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#activeMarch");
-    motion.appendChild(mpath);
-    head.appendChild(motion);
-    $("marchLayer").appendChild(head);
-  } else {
-    const halo = el("circle", { cx: 267, cy: 357, r: 14, fill: "none", stroke: "#7c3aed", "stroke-width": 2.5 });
-    const anim = el("animate", { attributeName: "r", values: "8;34;8", dur: "2.2s", repeatCount: "indefinite" });
-    const op = el("animate", { attributeName: "opacity", values: ".9;0;.9", dur: "2.2s", repeatCount: "indefinite" });
-    halo.appendChild(anim); halo.appendChild(op);
-    $("marchLayer").appendChild(halo);
-  }
-}
-
 function renderStory(){
   const s = battle.steps[step];
-  const conquered = battle.steps.slice(0, step + 1).filter(x => x.target).length;
   $("yearChip").textContent = fy(s.year) + " 年";
   $("story").innerHTML = `
     <div class="step-kicker">
-      <span class="step-no">STEP ${String(step + 1).padStart(2,"0")} / ${String(battle.steps.length).padStart(2,"0")}</span>
-      <span>已灭 ${conquered} / 6 国</span>
+      <span class="step-no">STEP ${String(step+1).padStart(2,"0")} / ${String(battle.steps.length).padStart(2,"0")}</span>
+      <span>${esc(battle.era)} · ${esc(battle.title)}</span>
     </div>
     <div class="story-body">
-      <h2>${s.title}</h2>
+      <h2>${esc(s.title)}</h2>
       <div class="meta">
         <span class="meta-pill">时间 <b>${fy(s.year)} 年</b></span>
-        <span class="meta-pill">主将 <b>${s.general}</b></span>
+        <span class="meta-pill">主将 <b>${esc(s.general)}</b></span>
       </div>
       <p class="desc">${s.desc}</p>
-      <div class="story-card"><h3>记忆锚点</h3><p>${s.mnemonic}</p></div>
+      <div class="story-card"><h3>记忆锚点</h3><p>${esc(s.mnemonic)}</p></div>
       <div class="story-card exam"><h3>中考考点</h3><p>${s.exam}</p></div>
-      <div class="story-card source"><h3>史料原句</h3><p class="orig">${s.quote}</p><p class="trans">${s.trans}</p></div>
+      <div class="story-card source"><h3>史料原句</h3><p class="orig">${esc(s.quote)}</p><p class="trans">${esc(s.trans)}</p></div>
     </div>
     <div class="spacer"></div>
   `;
 }
 
+function renderExam(){
+  const cards = battle.cards || [];
+  $("examPanel").style.display = cards.length ? "" : "none";
+  if (!cards.length) return;
+  $("examPanel").innerHTML = `<h2>中考速记 · ${esc(battle.title)}</h2><div class="exam-grid">${cards.map(c =>
+    `<div class="exam-box"><h3>${esc(c.title)}</h3>${c.html}</div>`).join("")}</div>`;
+}
+
 function render(){
   $("mapTitle").textContent = battle.mapTitle;
   $("mapSub").textContent = battle.mapSub;
+  $("backDynasty").href = `dynasties.html#${battle.home}`;
+  $("footDynasty").href = `dynasties.html#${battle.home}`;
   $("range").max = battle.steps.length - 1;
   $("range").value = step;
   $("stepCount").textContent = (step + 1) + " / " + battle.steps.length;
   $("prevBtn").disabled = step === 0;
   $("nextBtn").disabled = step === battle.steps.length - 1;
   $("playBtn").textContent = playing ? "⏸ 暂停播放" : "▶ 自动播放";
+  renderNav();
   renderTimeline();
-  renderMap();
+  renderScene();
   renderStory();
+  renderExam();
 }
 
 function setStep(i){
@@ -677,11 +1067,13 @@ function startPlay(){
 }
 function loadHash(){
   const raw = location.hash.replace(/^#/, "");
-  if (!raw) return;
   const m = raw.match(/^([a-z0-9-]+)(?:-(\d+))?$/);
-  if (m && BATTLES[m[1]]) {
-    battle = BATTLES[m[1]];
-    step = m[2] ? Math.min(battle.steps.length - 1, Math.max(0, +m[2] - 1)) : 0;
+  if (m){
+    const target = BATTLES.find(b => b.id === m[1]);
+    if (target){
+      battle = target;
+      step = m[2] ? Math.min(battle.steps.length-1, Math.max(0, +m[2]-1)) : 0;
+    }
   }
 }
 function syncHash(){
@@ -689,8 +1081,8 @@ function syncHash(){
   if (location.hash !== target) history.replaceState(null, "", target);
 }
 
-$("prevBtn").onclick = () => { stopPlay(); setStep(step - 1); syncHash(); };
-$("nextBtn").onclick = () => { stopPlay(); setStep(step + 1); syncHash(); };
+$("prevBtn").onclick = () => { stopPlay(); setStep(step-1); syncHash(); };
+$("nextBtn").onclick = () => { stopPlay(); setStep(step+1); syncHash(); };
 $("replayBtn").onclick = () => { stopPlay(); setStep(0); syncHash(); };
 $("playBtn").onclick = () => { playing ? stopPlay() : startPlay(); };
 $("range").oninput = e => { stopPlay(); setStep(+e.target.value); syncHash(); };
@@ -700,14 +1092,13 @@ $("speedBtn").onclick = () => {
   if (playing) { stopPlay(); startPlay(); }
 };
 document.addEventListener("keydown", e => {
-  if (e.key === "ArrowRight") { stopPlay(); setStep(step + 1); syncHash(); }
-  else if (e.key === "ArrowLeft") { stopPlay(); setStep(step - 1); syncHash(); }
+  if (e.key === "ArrowRight") { stopPlay(); setStep(step+1); syncHash(); }
+  else if (e.key === "ArrowLeft") { stopPlay(); setStep(step-1); syncHash(); }
   else if (e.key === " ") { e.preventDefault(); playing ? stopPlay() : startPlay(); }
 });
 window.addEventListener("hashchange", () => { stopPlay(); loadHash(); render(); });
 
 loadHash();
-renderTabs();
 render();
 syncHash();
 </script>
