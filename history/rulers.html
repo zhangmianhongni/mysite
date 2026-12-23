@@ -56,10 +56,20 @@ h1{font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:700;letter-spacin
   padding:6px 14px;border-radius:999px;font-size:12px;cursor:pointer;transition:.2s}
 .chip:hover{border-color:rgba(8,145,178,.4);color:var(--text)}
 .chip.on{background:var(--cyan);border-color:var(--cyan);color:#fff;box-shadow:0 6px 16px rgba(8,145,178,.25)}
-.tbl-wrap{overflow-x:auto;max-height:560px;overflow-y:auto;scrollbar-width:thin}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-size:11px;color:var(--faint);font-weight:500;padding:9px 10px;border-bottom:1px solid var(--line-strong);white-space:nowrap;position:sticky;top:0;background:rgba(255,255,255,.96);z-index:1}
-td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl-wrap{overflow-x:hidden;max-height:560px;overflow-y:auto;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+th{text-align:left;font-size:11px;color:var(--faint);font-weight:500;padding:9px 8px;border-bottom:1px solid var(--line-strong);white-space:nowrap;position:sticky;top:0;background:rgba(255,255,255,.96);z-index:1}
+th:nth-child(1){width:40px}
+th:nth-child(2){width:15%}
+th:nth-child(3){width:10%}
+th:nth-child(4){width:10%}
+th:nth-child(6){width:132px}
+th:nth-child(7){width:134px}
+th:nth-child(8){width:64px}
+td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+td:last-child{text-align:center}
+.era-name{white-space:normal}
+.era-cell{white-space:normal;overflow-wrap:anywhere;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 tr:last-child td{border-bottom:0}
 tr:hover td{background:rgba(8,145,178,.04)}
 .rank{font-family:ui-monospace,monospace;color:var(--faint);font-size:12px;width:42px}
@@ -104,7 +114,21 @@ tr:hover td{background:rgba(8,145,178,.04)}
 footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--cyan);text-decoration:none}
-@media(max-width:760px){.cmp-grid{grid-template-columns:1fr}.cmp-vs{padding:6px 0}}
+@media(max-width:760px){
+  .cmp-grid{grid-template-columns:1fr}.cmp-vs{padding:6px 0}
+  .tbl-wrap{overflow:visible;max-height:none}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#fff;position:relative}
+  td{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:4px 0;border:0;
+    white-space:normal;overflow:visible;text-overflow:clip}
+  td::before{content:attr(data-label);font-size:11px;color:var(--faint);margin-right:auto;flex:none}
+  td.rank{position:absolute;right:12px;top:8px;width:auto;padding:0;color:var(--cyan);font-weight:700}
+  td.rank::before{display:none}
+  td.name{font-size:15px}
+  .era-cell{-webkit-line-clamp:unset;overflow:visible;text-align:right}
+  .dur{justify-content:flex-end}
+}
 @media(max-width:640px){.wrap{padding:24px 16px 64px}.panel{padding:18px}}
 </style>
 </head>
@@ -198,14 +222,14 @@ function renderRank(){
       + (r[8] ? '<span class="badge">开国</span>' : '') + (r[9] ? '<span class="badge">末代</span>' : '');
     const picked = state.cmpA === RULER_DATA.indexOf(r) || state.cmpB === RULER_DATA.indexOf(r);
     return `<tr>
-      <td class="rank">${i+1}</td>
-      <td>${esc(r[2] || "—")}${tags}</td>
-      <td class="name">${esc(r[3] || "—")}</td>
-      <td><a class="dyn-link" href="./dynasties.html#${esc(r[0])}">${esc(r[1])}</a></td>
-      <td class="era-name">${esc(r[4] || "—")}</td>
-      <td class="era">${timeText(r)}</td>
-      <td><div class="dur"><i style="width:${Math.max(3,(y/max)*72)}px"></i><span>${y ? y+" 年" : "不足一年"}</span></div></td>
-      <td><button class="pick ${picked?"on":""}" data-idx="${RULER_DATA.indexOf(r)}">对比</button></td>
+      <td class="rank" data-label="排名">${i+1}</td>
+      <td data-label="庙号 / 称号">${esc(r[2] || "—")}${tags}</td>
+      <td class="name" data-label="姓名">${esc(r[3] || "—")}</td>
+      <td data-label="朝代"><a class="dyn-link" href="./dynasties.html#${esc(r[0])}">${esc(r[1])}</a></td>
+      <td class="era-name" data-label="年号"><div class="era-cell" title="${esc(r[4] || "—")}">${esc(r[4] || "—")}</div></td>
+      <td class="era" data-label="在位时间">${timeText(r)}</td>
+      <td data-label="在位时长"><div class="dur"><i style="width:${Math.max(3,(y/max)*72)}px"></i><span>${y ? y+" 年" : "不足一年"}</span></div></td>
+      <td data-label="对比"><button class="pick ${picked?"on":""}" data-idx="${RULER_DATA.indexOf(r)}">对比</button></td>
     </tr>`;
   }).join("") : `<tr><td colspan="8" class="empty">该榜单暂无数据</td></tr>`;
   $("rankBody").querySelectorAll(".pick").forEach(b => b.onclick = () => {
