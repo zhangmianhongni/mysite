@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>夏商绝对纪年多方案对照 · 御剑飞星</title>
+<style>
+:root{--bg:#f7f9ff;--bg-2:#eef2ff;--line:rgba(15,23,42,.10);--text:#0f172a;--muted:#64748b;
+  --faint:#94a3b8;--cyan:#0891b2;--violet:#7c3aed;--pink:#db2777;--amber:#d97706;
+  --neon:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink))}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);line-height:1.7;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(60vw 50vh at 12% 8%,rgba(34,211,238,.30),transparent 60%),
+  radial-gradient(55vw 50vh at 88% 18%,rgba(168,85,247,.26),transparent 60%),
+  radial-gradient(45vw 45vh at 50% 98%,rgba(236,72,153,.20),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg-2))}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 80%)}
+.wrap{max-width:1160px;margin:0 auto;padding:40px 28px 96px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:12px 18px;margin-bottom:44px;border:1px solid rgba(15,23,42,.08);border-radius:999px;
+  background:rgba(255,255,255,.78);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(15,23,42,.06);font-size:13px;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(8,145,178,.65)}
+.backBtn{display:inline-flex;align-items:center;gap:5px;text-decoration:none;padding:5px 13px;border-radius:999px;
+  font-size:12px;color:var(--cyan);border:1px solid rgba(8,145,178,.32);background:rgba(8,145,178,.08);transition:.2s}
+.backBtn:hover{background:rgba(8,145,178,.16);border-color:var(--cyan)}
+.hero{margin-bottom:34px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.2em;color:var(--cyan);margin-bottom:14px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--cyan)}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:700;letter-spacing:-.02em;margin-bottom:14px;
+  background:linear-gradient(100deg,#0f172a 8%,#0891b2 42%,#7c3aed 74%,#db2777 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:760px;color:var(--muted);font-size:14px}
+.hero::after{content:"";display:block;width:96px;height:3px;margin-top:22px;border-radius:3px;background:var(--neon)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{border:1px solid var(--line);background:rgba(255,255,255,.78);color:var(--muted);
+  padding:8px 16px;border-radius:999px;font-size:12.5px;cursor:pointer;transition:.2s}
+.tab:hover{border-color:rgba(8,145,178,.4);color:var(--text)}
+.tab.on{background:var(--cyan);border-color:var(--cyan);color:#fff;box-shadow:0 6px 16px rgba(8,145,178,.25)}
+.panel{border:1px solid rgba(15,23,42,.08);border-radius:18px;background:rgba(255,255,255,.86);
+  backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(15,23,42,.06);padding:24px;position:relative;overflow:hidden;margin-bottom:18px}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--neon);opacity:.65}
+.panel h2{font-size:17px;font-weight:650;margin-bottom:6px}
+.panel .note{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;color:var(--faint);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:rgba(8,145,178,.04)}
+.yr{font-family:ui-monospace,SFMono-Regular,monospace;color:var(--cyan);font-weight:600;white-space:nowrap}
+.pill{display:inline-block;font-size:10px;padding:3px 9px;border-radius:999px;
+  background:rgba(8,145,178,.09);color:var(--cyan);border:1px solid rgba(8,145,178,.25);white-space:nowrap}
+.pill.warn{background:rgba(217,119,6,.10);color:var(--amber);border-color:rgba(217,119,6,.25)}
+.pill.violet{background:rgba(124,58,237,.09);color:var(--violet);border-color:rgba(124,58,237,.25)}
+a{color:var(--violet);text-decoration:none}
+a:hover{text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{padding:20px;border-radius:14px;border:1px solid var(--line);background:#fff;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--neon);opacity:.7}
+.card h3{font-size:15px;font-weight:650;margin-bottom:8px}
+.card p{font-size:13px;color:var(--muted)}
+.quote{padding:14px 18px;border-left:3px solid var(--cyan);background:rgba(8,145,178,.06);
+  border-radius:0 10px 10px 0;font-size:13px;color:var(--text);margin:14px 0}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:640px){.wrap{padding:24px 16px 64px}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand"><span class="dot"></span>历史 · 夏商绝对纪年对照</span>
+    <a class="backBtn" href="./index.html">← 返回历史栏目</a>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">Chronology Comparison</div>
+    <h1>夏商绝对纪年 · 多方案对照</h1>
+    <p class="lead">夏、商两代缺乏当时文字纪年，公元前 841 年（西周共和）以前的确切年代至今存在多种方案。本页对照「夏商周断代工程」、《皇极经世》、刘歆传统年代、《剑桥中国上古史》等主要结论，并说明本站的取舍与争议所在。</p>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+
+  <footer>
+    <span>御剑飞星 · 学习与兴趣的自留地 · 上古年代皆为约数，请以学术文献为准</span>
+    <a href="./dynasties.html">前往朝代总览</a>
+  </footer>
+</div>
+
+<script>
+const TABS = ["方案总览","商后期王年对照","依据与争议","本站取舍"];
+let active = TABS[0];
+const $ = id => document.getElementById(id);
+
+const VIEWS = {
+  "方案总览": `
+    <section class="panel">
+      <h2>三代起止年主要方案对照</h2>
+      <div class="note">公元前年份以负号标注；「—」表示该方案在本表未列出对应数据。</div>
+      <div class="tbl-wrap"><table><thead><tr><th>方案 / 来源</th><th>夏</th><th>商</th><th>商周分界（武王伐纣）</th><th>西周</th><th>方法与性质</th></tr></thead><tbody>
+        <tr><td><b>夏商周断代工程</b>（2000）<br><span class="pill">本站主用</span></td>
+          <td class="yr">约前2070—前1600</td><td class="yr">前1600—前1046</td><td class="yr">前1046</td><td class="yr">前1046—前771</td>
+          <td>文献 + 天文推算 + AMS 碳十四 + 金文历谱，国家「九五」重点科研项目</td></tr>
+        <tr><td><b>《竹书纪年》王年体系</b><br><span class="pill violet">夏王年参考</span></td>
+          <td class="yr">约前2077—前1600</td><td class="yr">采用断代工程框架</td><td class="yr">前1046</td><td class="yr">—</td>
+          <td>以《竹书纪年》通行王年自商周分界倒推，本站夏代 17 王即按此排布</td></tr>
+        <tr><td><b>《皇极经世》</b>（北宋邵雍）</td>
+          <td class="yr">前2224—前1766</td><td class="yr">前1766—前1122</td><td class="yr">前1122</td><td class="yr">前1122—前771</td>
+          <td>宋代易学推演年表，为海外汉学界较常引用的一系传统年代</td></tr>
+        <tr><td><b>刘歆传统年代</b>（《汉书·律历志》）</td>
+          <td class="yr">—</td><td class="yr">积年 629 年</td><td class="yr">前1122</td><td class="yr">—</td>
+          <td>西汉刘歆据《尚书》《国语》等推演，影响后世两千余年</td></tr>
+        <tr><td><b>《剑桥中国上古史》</b></td>
+          <td class="yr">—</td><td class="yr">武丁在前1198以前</td><td class="yr">前1045</td><td class="yr">—</td>
+          <td>海外汉学著作采用的年代框架，与断代工程在商后期相差约 50 年</td></tr>
+        <tr><td><b>武王克商候选年</b><br><span class="pill warn">未定论</span></td>
+          <td colspan="4" class="yr">前1046 / 前1044 / 前1027</td>
+          <td>断代工程据天象与金文历谱提出的三个候选，最终取前1046</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="panel">
+      <h2>关键界标</h2>
+      <div class="cards">
+        <div class="card"><h3>前 841 年 · 共和行政</h3><p>中国历史有确切连续纪年之始。此前的夏、商、西周早期年代均为推算，非当时逐年纪录。</p></div>
+        <div class="card"><h3>约前 1600 年 · 夏商分界</h3><p>断代工程以偃师商城兴建作为商代建立标志，对应二里头文化终结、二里岗文化兴起。</p></div>
+        <div class="card"><h3>约前 1300 年 · 盘庚迁殷</h3><p>工程据《竹书纪年》「盘庚迁殷至纣亡 273 年」推得，殷墟甲骨文自此提供较可靠王年。</p></div>
+        <div class="card"><h3>前 1046 年 · 武王克商</h3><p>利簋铭文「岁在鹑火」与碳十四测年、金文历谱共同支持，但学界仍有前1044、前1027等异议。</p></div>
+      </div>
+    </section>`
+  ,
+  "商后期王年对照": `
+    <section class="panel">
+      <h2>商代后期诸王即位年对照</h2>
+      <div class="note">自武丁起有甲骨文月食记录与《尚书·无逸》在位年数可作锚点，三家差异显著收窄；合作 <a href="./dynasties.html#shang">商朝详情 →</a></div>
+      <div class="tbl-wrap"><table><thead><tr><th>商王</th><th>夏商周断代工程</th><th>《剑桥中国上古史》</th><th>刘歆传统年代</th></tr></thead><tbody>
+        <tr><td><b>武丁</b></td><td class="yr">前1250—前1192（59年）</td><td class="yr">前1198 以前</td><td class="yr">前1324</td></tr>
+        <tr><td><b>祖庚</b></td><td class="yr">前1191 起</td><td class="yr">前1188 后</td><td class="yr">前1265</td></tr>
+        <tr><td><b>祖甲</b></td><td class="yr">—</td><td class="yr">约前1177</td><td class="yr">前1258</td></tr>
+        <tr><td><b>廪辛</b></td><td class="yr">—</td><td class="yr">约前1157</td><td class="yr">前1225</td></tr>
+        <tr><td><b>康丁</b></td><td class="yr">约前1148</td><td class="yr">约前1148</td><td class="yr">前1219</td></tr>
+        <tr><td><b>武乙</b></td><td class="yr">前1147—前1113</td><td class="yr">约前1131</td><td class="yr">前1198</td></tr>
+        <tr><td><b>文丁</b></td><td class="yr">前1112—前1102</td><td class="yr">约前1116</td><td class="yr">前1194</td></tr>
+        <tr><td><b>帝乙</b></td><td class="yr">前1101—前1076</td><td class="yr">前1105</td><td class="yr">前1191</td></tr>
+        <tr><td><b>帝辛（纣）</b></td><td class="yr">前1075—前1046</td><td class="yr">前1086</td><td class="yr">前1154</td></tr>
+      </tbody></table></div>
+      <div class="quote">武丁在位 59 年见于《尚书·无逸》，其元年由武丁、祖庚时期甲骨卜辞中的五次月食记录与公元前 1201—前 1181 年实际月食匹配推得，是商后期年代最重要的锚点。</div>
+    </section>`
+  ,
+  "依据与争议": `
+    <section class="panel">
+      <h2>定年依据</h2>
+      <div class="cards">
+        <div class="card"><h3>文献与天象</h3><p>《尚书》《国语》《竹书纪年》及西周金文（如利簋）所载「岁在鹑火」「天再旦」「五星聚」等天象记录，提供推算锚点。</p></div>
+        <div class="card"><h3>碳十四与贝叶斯匹配</h3><p>对丰镐、殷墟末期、王城岗、瓦店、新砦等遗址地层做 AMS 碳十四测年，结合贝叶斯统计收窄年代区间。</p></div>
+        <div class="card"><h3>考古学文化对应</h3><p>二里头文化四期归入夏代，偃师商城兴建作为商代起点；但二里头是否覆盖完整夏文化、夏代是否始于二里头之前，仍有争论。</p></div>
+        <div class="card"><h3>金文历谱</h3><p>西周约六十件青铜器铭文记有干支、月相、月份与王年，前 841 年共和以后的纪年可逐王核实。</p></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>主要争议</h2>
+      <div class="tbl-wrap"><table><thead><tr><th>争议点</th><th>说明</th></tr></thead><tbody>
+        <tr><td><b>武王伐纣之年</b></td><td>传统文献记载至少 44 种说法，分布在前 1130—前 1018 年之间；工程取前 1046，利簋铭文的另一种解读可得前 1044，金文历谱另有前 1027 等方案。</td></tr>
+        <tr><td><b>「天再旦」解释</b></td><td>工程将古本《竹书纪年》「懿王元年天再旦于郑」释为前 899 年日出日环食，此解读与天文计算受到部分学者质疑。</td></tr>
+        <tr><td><b>夏代积年与考古</b></td><td>文献所载夏代积年长于二里头文化跨度，工程遂将龙山文化晚期王湾三期类型也纳入夏代范围，此处理存在不同意见。</td></tr>
+        <tr><td><b>商代积年</b></td><td>工程给出商 554 年（前1600—前1046），与《古本纪年》「496 年」、《汉书·律历志》「629 年」均不吻合，盘庚迁殷至纣亡 273 年之说亦与工程的 255 年有出入。</td></tr>
+      </tbody></table></div>
+    </section>`
+  ,
+  "本站取舍": `
+    <section class="panel">
+      <h2>本站采用的口径</h2>
+      <div class="note">目标是在「可读、可检索」与「不掩盖学术不确定性」之间取得平衡。</div>
+      <div class="cards">
+        <div class="card"><h3>断代工程为骨架</h3><p>夏约前 2077—前 1600、商前 1600—前 1046、西周前 1046—前 771，与「夏商周断代工程」框架基本一致，差异仅在夏始年的王年拟合。</p></div>
+        <div class="card"><h3>夏王年按《竹书纪年》倒推</h3><p>夏代 17 王起止年自前 1600 按通行王年倒推，使桀、不降等在位年数落在合理区间；「后羿、寒浞代夏」无王期未单列，故与 471 年积年略有出入。</p></div>
+        <div class="card"><h3>显式标注争议</h3><p>夏、商卡片均带「争议纪年」标签，详情「待补充事项」中说明口径；所有上古年代均视为约数。</p></div>
+        <div class="card"><h3>可继续深化</h3><p>后续可补充：夏代各王在位年的多方案逐王对照、商前期王年框架、西周金文历谱基础表。</p></div>
+      </div>
+      <div class="quote">相关页面：<a href="./dynasties.html#xia">夏朝详情</a> · <a href="./dynasties.html#shang">商朝详情</a> · <a href="./dynasties.html#western_zhou">西周详情</a> · <a href="./era-lookup.html">年号互查表</a></div>
+    </section>`
+};
+
+function render(){
+  $("tabs").innerHTML = TABS.map(t => `<button class="tab ${active===t?"on":""}" data-t="${t}">${t}</button>`).join("");
+  $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { active = b.dataset.t; render(); });
+  $("view").innerHTML = VIEWS[active];
+}
+render();
+</script>
+</body>
+</html>

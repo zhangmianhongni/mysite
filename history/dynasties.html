@@ -118,6 +118,14 @@ h1{font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:700;letter-spacin
 .vt-expand{border:1px solid var(--line);background:#fff;color:var(--muted);font-size:11px;
   padding:4px 10px;border-radius:999px;cursor:pointer;transition:.2s}
 .vt-expand:hover{border-color:rgba(8,145,178,.4);color:var(--text)}
+.jump-ctrl{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;flex-wrap:wrap}
+.jump-ctrl input{flex:1;min-width:220px;max-width:460px;padding:7px 13px;border-radius:999px;font-size:12px;
+  border:1px solid var(--line);background:#fff;color:var(--text);outline:none;transition:.2s}
+.jump-ctrl input:focus{border-color:rgba(8,145,178,.55);box-shadow:0 0 0 3px rgba(8,145,178,.10)}
+.jump-ctrl button{border:1px solid var(--cyan);background:var(--cyan);color:#fff;font-size:12px;
+  padding:7px 16px;border-radius:999px;cursor:pointer;transition:.2s}
+.jump-ctrl button:hover{filter:brightness(1.06)}
+.jump-hint{font-size:11px;color:var(--muted)}
 .sec-title{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
   color:var(--muted);margin:6px 0 20px}
 .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -238,6 +246,12 @@ mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2
       <span class="hint">纵轴按年份等比排布 · 竖柱长度对应朝代跨度 · 并立政权横向并列 · 点击查看详情</span>
       <div class="range-ctrl" id="rangeCtrl"></div>
     </div>
+    <div class="jump-ctrl">
+      <input id="jumpInput" list="dynastyList" placeholder="快速跳转：输入朝代名（如 唐、前秦）或年份（如 前221、1644）" autocomplete="off">
+      <datalist id="dynastyList"></datalist>
+      <button id="jumpBtn">跳转</button>
+      <span class="jump-hint" id="jumpHint"></span>
+    </div>
     <div class="vt-scroll" id="vtScroll">
       <div id="timeline"></div>
     </div>
@@ -271,23 +285,24 @@ const R = (temple,name,era,from,to,note) => Array.isArray(from)
   : {temple,name,era,from,to,note};
 const E = (year,title,desc) => ({year,title,desc});
 const DYNASTIES = [{
-  id:"xia", name:"夏", fullName:"夏朝", alias:["有夏"], start:-2070, end:-1600, era:"先秦", unified:true,
+  id:"xia", name:"夏", fullName:"夏朝", alias:["有夏"], start:-2077, end:-1600, era:"先秦", unified:true,
   capital:"阳城、斟鄩（今河南一带）", founder:"禹",
   summary:"传统史学中的首个世袭王朝，由禹传位启开启「家天下」，二里头文化常被视为其考古遗存，具体纪年仍有争议。",
   rulers:[
-    R("禹","姒文命","",-2070,-2061),R("启","姒启","",-2061,-2052),R("太康","姒太康","",-2052,-2035),
-    R("仲康","姒仲康","",-2035,-2025),R("相","姒相","",-2025,-2007),R("少康","姒少康","",-2007,-1989),
-    R("予","姒予","",-1989,-1974),R("槐","姒槐","",-1974,-1953),R("芒","姒芒","",-1953,-1931),
-    R("泄","姒泄","",-1931,-1916),R("不降","姒不降","",-1916,-1848),R("扃","姒扃","",-1848,-1833),
-    R("廑","姒廑","",-1833,-1823),R("孔甲","姒孔甲","",-1823,-1792),R("皋","姒皋","",-1792,-1785),
-    R("发","姒发","",-1785,-1778),R("履癸（桀）","姒履癸","",-1778,-1600)
+    R("禹","姒文命","",-2077,-2069),R("启","姒启","",-2069,-2030),R("太康","姒太康","",-2030,-2001),
+    R("仲康","姒仲康","",-2001,-1988),R("相","姒相","",-1988,-1960),R("少康","姒少康","",-1960,-1939),
+    R("予","姒予","",-1939,-1913),R("槐","姒槐","",-1913,-1869),R("芒","姒芒","",-1869,-1811),
+    R("泄","姒泄","",-1811,-1785),R("不降","姒不降","",-1785,-1726),R("扃","姒扃","",-1726,-1705),
+    R("廑","姒廑","",-1705,-1684),R("孔甲","姒孔甲","",-1684,-1653),R("皋","姒皋","",-1653,-1642),
+    R("发","姒发","",-1642,-1631),R("履癸（桀）","姒履癸","",-1631,-1600)
   ],
-  events:[E(-2070,"禹传启，家天下","禹死后启继位，禅让制转向世袭制，被视为夏朝建立标志。"),
-    E(-2052,"太康失国，后羿代夏","启子太康荒政，东夷后羿夺权，羿、寒浞相继掌权约四十年。"),
-    E(-2007,"少康中兴","少康灭寒浞复国，夏朝一度复兴。"),E(-1823,"孔甲乱政","孔甲好鬼神、政衰，夏室渐失诸侯。"),
+  events:[E(-2069,"禹传启，家天下","禹死后启继位，禅让制转向世袭制，被视为夏朝建立标志。"),
+    E(-2030,"太康失国，后羿代夏","启子太康荒政，东夷后羿夺权，羿、寒浞相继掌权约四十年。"),
+    E(-1960,"少康中兴","少康灭寒浞复国，夏朝一度复兴。"),E(-1684,"孔甲乱政","孔甲好鬼神、政衰，夏室渐失诸侯。"),
     E(-1600,"鸣条之战，商汤灭夏","商汤击败夏桀，夏亡。")],
   parallel:["有扈氏","后羿、寒浞（短暂代夏）","商（侯国）"], tags:["传说纪年","争议纪年","世系完整"],
-  sources:["《史记·夏本纪》","《竹书纪年》","夏商周断代工程"], todo:["夏代绝对纪年与各王在位年数存在多种断代方案，现按通行年表列示"]
+  sources:["《史记·夏本纪》","《竹书纪年》","夏商周断代工程"],
+  todo:["各王起止年按《竹书纪年》通行王年自前1600倒推拟合，有无王期未单列；绝对纪年存争议，详见「夏商绝对纪年多方案对照」"]
 },
 {
   id:"shang", name:"商", fullName:"商朝", alias:["殷","殷商"], start:-1600, end:-1046, era:"先秦", unified:true,
@@ -1077,6 +1092,93 @@ const DYNASTIES = [{
 },
 /* 扩展插入点：新增朝代在此处追加对象，或在任一朝代的 rulers / events / parallel 数组中追加条目 */];
 
+/* 补充关键节点（制度 / 文化 / 对外关系），加载时合并进对应朝代的 events 并按年份排序 */
+const EXTRA_EVENTS = {
+  western_zhou:[
+    E(-1043,"周公制礼作乐","周公旦东征平乱后制礼作乐，确立宗法等级与礼乐秩序。"),
+    E(-827,"宣王中兴","周宣王整顿军政，一度复兴，晚年失利后西周渐衰。")
+  ],
+  eastern_zhou:[
+    E(-536,"子产铸刑书","郑国子产将法律条文铸鼎公布，开成文法公开之先。"),
+    E(-500,"孔子兴私学、周游列国","儒家学派形成，士人阶层崛起，百家争鸣渐起。"),
+    E(-307,"赵武灵王胡服骑射","赵国推行服饰与军事改革，骑兵战力大增。")
+  ],
+  qin:[
+    E(-221,"废分封、行郡县","全国初设三十六郡，官吏由中央任免，大一统官僚体制确立。"),
+    E(-214,"北筑长城、南开灵渠","北击匈奴、南征百越，灵渠沟通湘江与漓江水系。")
+  ],
+  western_han:[
+    E(-134,"兴太学、行察举","设太学、令郡国举孝廉，儒学与选官制度结合。"),
+    E(-118,"盐铁官营与五铢钱","财政与货币统一，强化中央对经济的控制。"),
+    E(-60,"设西域都护府","郑吉任首任西域都护，西域正式纳入中央管辖。")
+  ],
+  eastern_han:[
+    E(132,"张衡造候风地动仪","可测报地震方位，代表汉代科技成就。"),
+    E(175,"蔡邕等校订《熹平石经》","官定儒家经典刻石，统一经文文本。")
+  ],
+  eastern_jin:[
+    E(353,"兰亭雅集","王羲之作《兰亭集序》，玄学清谈与书法艺术鼎盛。")
+  ],
+  northern_wei:[
+    E(471,"孝文帝即位，推行汉化","均田制、三长制与迁都洛阳等改革相继展开。")
+  ],
+  sui:[
+    E(581,"确立三省六部制","尚书、门下、内史三省与六部成型，影响唐宋以降官制。"),
+    E(583,"《开皇律》颁行","删繁就简，确立十恶等法典原则，为唐律奠基。")
+  ],
+  tang:[
+    E(624,"颁武德律、行租庸调制","唐初法制与赋役制度奠基。"),
+    E(627,"贞观之治与三省六部成熟","唐太宗纳谏任贤，政治清明，国力渐盛。"),
+    E(629,"玄奘西行天竺","求取佛经、译经授徒，推动中印文化交流。"),
+    E(753,"鉴真东渡日本","六次东渡终成，传播佛法与盛唐文化。"),
+    E(780,"杨炎推行两税法","赋税由按人丁转向按资产，财政制度重大变革。")
+  ],
+  northern_song:[
+    E(960,"杯酒释兵权","宋太祖解除禁军将领兵权，确立重文抑武国策。"),
+    E(1023,"四川出现官交子","世界最早的纸币，商品经济高度活跃。"),
+    E(1041,"毕昇发明活字印刷","印刷技术革新，推动典籍传播。"),
+    E(1088,"苏颂造水运仪象台","集天文观测、计时与报时于一体的机械成就。")
+  ],
+  southern_song:[
+    E(1119,"《萍洲可谈》记指南针航海","朱彧记载广州海船使用指南针，航海技术领先。"),
+    E(1179,"白鹿洞书院与理学传播","朱熹重修书院、讲学论道，程朱理学体系化。")
+  ],
+  liao:[
+    E(920,"创制契丹文字","耶律阿保机命臣僚制契丹字，文化制度渐成体系。")
+  ],
+  jin:[
+    E(1119,"完颜希尹创制女真文字","女真文字颁行，推动女真文化制度化。")
+  ],
+  yuan:[
+    E(1260,"设中书省与行中书省","行省制度确立，成为后世地方行政基本框架。"),
+    E(1275,"马可·波罗来华","其游历记载促进欧洲对东方的了解。"),
+    E(1280,"郭守敬编《授时历》","回归年测定精度领先世界数百年。")
+  ],
+  ming:[
+    E(1380,"废丞相、权分六部","朱元璋撤销中书省，皇权高度集中，内阁随后形成。"),
+    E(1403,"编纂《永乐大典》","规模空前的类书，保存大量宋元古籍。"),
+    E(1508,"王阳明龙场悟道","心学兴起，影响晚明思想与士风。"),
+    E(1567,"隆庆开关","开放民间海外贸易，美洲白银大量流入。"),
+    E(1582,"利玛窦来华","耶稣会士传入西学，开启中西学术交流。")
+  ],
+  qing:[
+    E(1723,"摊丁入亩","雍正朝将丁税并入田赋，人身依附关系松弛。"),
+    E(1729,"设军机处","君主专制达到顶峰，行政机要效率提高。"),
+    E(1757,"一口通商","限定广州一口对外贸易，十三行独揽洋行事务。"),
+    E(1861,"洋务运动兴起","设总理衙门、办江南制造总局，近代化起步。"),
+    E(1895,"甲午战败与《马关条约》","民族危机空前，刺激维新变法与革命思潮。")
+  ],
+  nan_tang:[
+    E(943,"李璟继位，词学鼎盛","冯延巳、李煜父子推动南唐词风，影响宋词发展。")
+  ],
+  wu_yue:[
+    E(932,"钱元瓘继位，保境安民","两浙持续兴修水利，经济文化繁荣。")
+  ]
+};
+DYNASTIES.forEach(d => {
+  if (EXTRA_EVENTS[d.id]) d.events = (d.events || []).concat(EXTRA_EVENTS[d.id]);
+});
+
 const ERAS = ["全部","先秦","秦汉","魏晋南北朝","隋唐五代","宋辽金夏元","明清"];
 const ERA_COLORS = {
   "先秦":"linear-gradient(90deg,#0d9488,#14b8a6)",
@@ -1252,11 +1354,11 @@ function renderDrawer(d){
         <td>${esc(r.name || "—")}</td>
         <td class="r-era">${esc(r.era || "—")}</td>
         <td class="r-years">${rulerYearsText(r)}</td>
-        <td><div class="r-dur"><div class="r-bar" style="width:${Math.max(4,(dur/maxDur)*72)}px"></div><span>${dur} 年</span></div></td>
+        <td><div class="r-dur"><div class="r-bar" style="width:${Math.max(4,(dur/maxDur)*72)}px"></div><span>${dur ? dur + " 年" : "不足一年"}</span></div></td>
       </tr>`;
     }).join("")}</tbody></table>` : `<div class="stub">君主列表待补充，详见进度文档。</div>`;
 
-  const events = d.events || [];
+  const events = (d.events || []).slice().sort((a,b) => a.year - b.year);
   const eventHtml = events.length ? `<div class="tline">${events.map(e => `
     <div class="titem"><span class="ty">${fy(e.year)} 年</span><b>${esc(e.title)}</b><p>${esc(e.desc || "")}</p></div>
   `).join("")}</div>` : `<div class="stub">关键节点待补充（预留扩展位，可直接追加到 events 数组）。</div>`;
@@ -1335,7 +1437,7 @@ function buildIndex(){
     idx.push({ type:"dynasty", id:d.id, label:d.name, sub:`${yrText(d)} · ${d.fullName || ""} · ${d.capital || ""}`,
       text:[d.name,d.fullName,d.alias,d.era,d.capital,d.founder,d.summary,d.tags].flat().join(" ") });
     (d.rulers || []).forEach(r => idx.push({ type:"ruler", id:d.id, label:`${r.temple || ""} ${r.name || ""}`.trim(),
-      sub:`${d.name} · ${rulerYearsText(r)} · 约${rulerYears(r)}年 · ${r.era || ""}`,
+      sub:`${d.name} · ${rulerYearsText(r)} · ${rulerYears(r) ? "约"+rulerYears(r)+"年" : "不足一年"} · ${r.era || ""}`,
       text:[r.temple,r.name,r.era,r.note,d.name,d.fullName].join(" ") }));
     (d.events || []).forEach(e => idx.push({ type:"event", id:d.id, label:e.title,
       sub:`${d.name} · ${fy(e.year)}年 · ${e.desc || ""}`,
@@ -1377,6 +1479,44 @@ window.addEventListener("hashchange", () => {
 });
 
 function renderAll(){ renderFilters(); renderRangeCtrl(); renderTimeline(); renderCards(); }
+
+$("dynastyList").innerHTML = DYNASTIES.map(d =>
+  `<option value="${esc(d.name)}">${esc(yrText(d))}</option>`).join("");
+
+function jumpTo(raw){
+  const q = raw.trim();
+  if (!q) return;
+  const hint = $("jumpHint");
+  const yearMatch = q.match(/^前?\s*(-?\d{1,4})$/);
+  if (yearMatch) {
+    let y = parseInt(yearMatch[1], 10);
+    if (q.startsWith("前")) y = -Math.abs(y);
+    const r = RANGES[state.range];
+    if (y < r.min || y > r.max) state.range = "all";
+    renderAll();
+    const rr = RANGES[state.range];
+    const H = state.range === "all" ? 2400 : 1400;
+    const top = ((y - rr.min) / (rr.max - rr.min)) * H;
+    $("vtScroll").scrollTo({ left: 0, top: Math.max(0, top - 160), behavior: "smooth" });
+    hint.textContent = `已定位到 ${fy(y)} 年`;
+    return;
+  }
+  const d = DYNASTIES.find(x => x.name === q || x.fullName === q || (x.alias || []).includes(q))
+    || DYNASTIES.find(x => x.name.includes(q) || (x.fullName || "").includes(q) || (x.alias || []).some(a => a.includes(q)));
+  if (!d) { hint.textContent = "未找到匹配的朝代或年份"; return; }
+  if (state.era !== "全部" && state.era !== d.era) state.era = "全部";
+  if (state.unifiedOnly && !d.unified) state.unifiedOnly = false;
+  const r = RANGES[state.range];
+  if (d.start > r.max || d.end < r.min) state.range = "all";
+  renderAll();
+  const bar = $("timeline").querySelector(`.vt-bar[data-id="${d.id}"]`);
+  if (bar) $("vtScroll").scrollTo({ left: Math.max(0, bar.offsetLeft - 140), top: Math.max(0, bar.offsetTop - 160), behavior: "smooth" });
+  hint.textContent = `已定位到 ${d.name}（${yrText(d)}）`;
+  openDrawer(d.id);
+}
+$("jumpBtn").onclick = () => jumpTo($("jumpInput").value);
+$("jumpInput").addEventListener("keydown", e => { if (e.key === "Enter") jumpTo(e.target.value); });
+
 renderAll();
 if (location.hash.slice(1)) openDrawer(location.hash.slice(1));
 </script>
