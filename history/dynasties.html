@@ -84,6 +84,16 @@ h1{font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:700;letter-spacin
 .panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
 .panel-head h2{font-size:16px;font-weight:650;letter-spacing:.02em}
 .panel-head .hint{font-size:12px;color:var(--muted)}
+.range-ctrl{display:flex;gap:6px;flex-wrap:wrap}
+.range-ctrl button{border:1px solid var(--line);background:#fff;color:var(--muted);font-size:11px;
+  padding:4px 10px;border-radius:999px;cursor:pointer;transition:.2s}
+.range-ctrl button:hover{border-color:rgba(8,145,178,.4);color:var(--text)}
+.range-ctrl button.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.sort-ctrl{margin-left:auto;display:flex;gap:6px}
+.sort-ctrl button{border:1px solid var(--line);background:#fff;color:var(--muted);font-size:11px;
+  padding:3px 9px;border-radius:999px;cursor:pointer;transition:.2s;font-weight:400}
+.sort-ctrl button:hover{border-color:rgba(8,145,178,.4);color:var(--text)}
+.sort-ctrl button.on{background:rgba(8,145,178,.12);border-color:rgba(8,145,178,.45);color:var(--cyan)}
 .timeline-scroll{overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
 .timeline{position:relative;min-width:860px}
 .ticks{position:relative;height:26px;border-bottom:1px solid var(--line)}
@@ -168,6 +178,8 @@ h1{font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:700;letter-spacin
 .chips{display:flex;gap:7px;flex-wrap:wrap}
 .pill{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(8,145,178,.09);color:var(--cyan);border:1px solid rgba(8,145,178,.25)}
 .pill.warn{background:rgba(217,119,6,.10);color:var(--amber);border-color:rgba(217,119,6,.25)}
+.pill.clickable{cursor:pointer;transition:.2s}
+.pill.clickable:hover{background:rgba(8,145,178,.18);border-color:var(--cyan);color:var(--cyan)}
 footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--cyan);text-decoration:none}
@@ -191,7 +203,7 @@ mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2
   <header class="hero">
     <div class="kicker">中国历史 · 朝代与帝王检索</div>
     <h1>中国历史 · 朝代总览</h1>
-    <p class="lead">从夏商周到明清，按时间轴纵览历朝历代的起止跨度、都城、帝王与在位时长、关键节点。支持搜索定位到朝代、皇帝与事件。</p>
+    <p class="lead">从夏商周到明清，收录 71 个政权、461 位君主、246 条关键节点。按时间轴纵览起止跨度、都城与在位时长，支持搜索定位到朝代、帝王与事件。</p>
   </header>
 
   <div class="searchbar">
@@ -207,6 +219,7 @@ mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2
     <div class="panel-head">
       <h2>时间轴总览</h2>
       <span class="hint">按年代比例排布 · 并立政权分行 · 点击色条查看详情</span>
+      <div class="range-ctrl" id="rangeCtrl"></div>
     </div>
     <div class="timeline-scroll">
       <div class="timeline" id="timeline"></div>
@@ -252,9 +265,11 @@ const DYNASTIES = [{
     R("发","姒发","",-1785,-1778),R("履癸（桀）","姒履癸","",-1778,-1600)
   ],
   events:[E(-2070,"禹传启，家天下","禹死后启继位，禅让制转向世袭制，被视为夏朝建立标志。"),
-    E(-2007,"少康中兴","少康灭寒浞复国，夏朝一度复兴。"),E(-1600,"鸣条之战，商汤灭夏","商汤击败夏桀，夏亡。")],
-  parallel:["有扈氏","寒浞（短暂代夏）"], tags:["传说纪年","争议纪年","待补充"],
-  sources:["《史记·夏本纪》","《竹书纪年》"], todo:["夏代绝对纪年与各王在位年数存在多种说法，待对照考古与断代工程细化"]
+    E(-2052,"太康失国，后羿代夏","启子太康荒政，东夷后羿夺权，羿、寒浞相继掌权约四十年。"),
+    E(-2007,"少康中兴","少康灭寒浞复国，夏朝一度复兴。"),E(-1823,"孔甲乱政","孔甲好鬼神、政衰，夏室渐失诸侯。"),
+    E(-1600,"鸣条之战，商汤灭夏","商汤击败夏桀，夏亡。")],
+  parallel:["有扈氏","后羿、寒浞（短暂代夏）","商（侯国）"], tags:["传说纪年","争议纪年","世系完整"],
+  sources:["《史记·夏本纪》","《竹书纪年》","夏商周断代工程"], todo:["夏代绝对纪年与各王在位年数存在多种断代方案，现按通行年表列示"]
 },
 {
   id:"shang", name:"商", fullName:"商朝", alias:["殷","殷商"], start:-1600, end:-1046, era:"先秦", unified:true,
@@ -392,7 +407,7 @@ const DYNASTIES = [{
   parallel:["曹魏","孙吴"], tags:["三国鼎立","北伐中原"], sources:["《三国志·蜀书》"], todo:[]
 },
 {
-  id:"wu", name:"吴（孙吴）", fullName:"三国·吴", alias:["东吴"], start:229, end:280, era:"魏晋南北朝", unified:false,
+  id:"wu", name:"吴（孙吴）", fullName:"三国·吴", alias:["东吴","孙吴"], start:229, end:280, era:"魏晋南北朝", unified:false,
   capital:"建业（今南京）", founder:"吴大帝孙权",
   summary:"孙权承父兄基业据江东，229年称帝，开发江南、经营夷洲（今中国台湾）；末帝孙皓降晋，三国归晋。",
   rulers:[R("大帝","孙权","黄武/黄龙/嘉禾等",229,252,"222年称吴王，229年称帝"),
@@ -434,8 +449,8 @@ const DYNASTIES = [{
     R("夏·世祖","赫连勃勃","龙升/凤翔",407,425),R("北凉·武宣王","沮渠蒙逊","永安/玄始",401,433)],
   events:[E(304,"刘渊建汉赵","十六国序幕。"),E(376,"前秦统一北方","苻坚统一北方，与东晋南北对峙。"),
     E(383,"淝水之战","前秦崩溃，北方再度分裂。"),E(439,"北魏灭北凉","十六国结束，北方统一于北魏。")],
-  parallel:["东晋","北魏"], tags:["政权并立","民族融合","待补充"],
-  sources:["《晋书·载记》","《十六国春秋》"], todo:["十六国各政权完整君主表、起止年与都城待逐政权补充"]
+  parallel:["东晋","北魏"], tags:["政权并立","民族融合","总览"],
+  sources:["《晋书·载记》","《十六国春秋》"], todo:["十六国十六国及冉魏、西燕、代国已逐国拆分，见下方独立条目"]
 },
 {
   id:"song_s", name:"宋（南朝宋）", fullName:"南朝宋", alias:["刘宋"], start:420, end:479, era:"魏晋南北朝", unified:false,
@@ -628,8 +643,8 @@ const DYNASTIES = [{
     R("吴越·武肃王","钱镠","",907,932),R("前蜀·高祖","王建","",907,918),
     R("后蜀·高祖","孟知祥","",934,938),R("南汉·高祖","刘䶮","",917,942)],
   events:[E(902,"杨行密受封吴王","十国序幕。"),E(937,"李昪建南唐","南方大国，词学兴盛。"),E(979,"宋灭北汉","十国终结，五代十国时期结束。")],
-  parallel:["五代","辽","宋（960年起）"], tags:["政权并立","经济重心南移","待补充"],
-  sources:["《十国春秋》","《新五代史》"], todo:["十国各政权完整君主表、起止年与都城待逐国补充"]
+  parallel:["五代","辽","宋（960年起）"], tags:["政权并立","经济重心南移","总览"],
+  sources:["《十国春秋》","《新五代史》"], todo:["十国已逐国拆分，见下方独立条目"]
 },
 {
   id:"liao", name:"辽", fullName:"辽朝（契丹）", alias:["契丹","大辽"], start:916, end:1125, era:"宋辽金夏元", unified:false,
@@ -649,11 +664,13 @@ const DYNASTIES = [{
   capital:"虎思斡耳朵（今吉尔吉斯斯坦托克马克附近）", founder:"德宗耶律大石",
   summary:"辽亡后耶律大石率部西迁，重建契丹政权于中亚，存续近百年，1218年为蒙古所灭。",
   rulers:[R("德宗","耶律大石","延庆/康国",1124,1143),R("仁宗","耶律夷列","绍兴",1151,1163),
-    R("末主","耶律直鲁古","",1178,1211)],
-  events:[E(1124,"耶律大石西迁","辽宗室西行，重建政权。"),E(1141,"卡特万之战","大败塞尔柱联军，称雄中亚。"),
-    E(1218,"蒙古灭西辽","西辽亡。")],
-  parallel:["金","南宋","花剌子模","蒙古"], tags:["辽祚延续","中亚政权","待补充"],
-  sources:["《辽史·天祚帝纪》","《西辽史》"], todo:["西辽部分君主世系与在位年存在不同记载，待补充"]
+    R("承天后","耶律普速完","崇福",1164,1178,"仁宗妹，摄政称制"),R("末主","耶律直鲁古","",1178,1211),
+    R("","屈出律","",1211,1218,"乃蛮部王子篡位，非耶律氏")],
+  events:[E(1124,"耶律大石西迁","辽宗室西行，重建政权于叶密立。"),E(1132,"称帝于虎思斡耳朵","西辽正式立国。"),
+    E(1141,"卡特万之战","大败塞尔柱联军，称雄中亚。"),E(1211,"屈出律篡位","耶律直鲁古被架空，政权易主。"),
+    E(1218,"蒙古灭西辽","屈出律被杀，西辽亡。")],
+  parallel:["金","南宋","花剌子模","蒙古","高昌回鹘"], tags:["辽祚延续","中亚政权","女主治国"],
+  sources:["《辽史·天祚帝纪》","《西辽史》"], todo:["西辽部分君主纪年与中亚诸部关系存在不同记载"]
 },
 {
   id:"northern_song", name:"北宋", fullName:"北宋", start:960, end:1127, era:"宋辽金夏元", unified:true,
@@ -745,11 +762,15 @@ const DYNASTIES = [{
   id:"southern_ming", name:"南明", fullName:"南明（明室南渡政权）", start:1644, end:1662, era:"明清", unified:false,
   capital:"南京、福州、肇庆、昆明等", founder:"弘光帝朱由崧",
   summary:"北京陷落后明室宗亲在南方相继建立弘光、隆武、绍武、永历等政权，内部党争与藩镇不和，1662年永历帝被吴三桂所杀，南明亡。",
-  rulers:[R("弘光帝","朱由崧","弘光",1644,1645),R("隆武帝","朱聿键","隆武",1645,1646),
-    R("绍武帝","朱聿鐭","绍武",1646,1646),R("永历帝","朱由榔","永历",1646,1662)],
-  events:[E(1644,"弘光政权立于南京","南明开端。"),E(1662,"永历帝遇害","南明终结，郑成功已于1661年收复中国台湾。")],
-  parallel:["清","大顺","大西"], tags:["明祚延续","政权并立","待补充"], sources:["《明史》","《南明史》"],
-  todo:["南明各政权并立关系与部分君主纪年待细化"]
+  rulers:[R("弘光帝","朱由崧","弘光",1644,1645),R("鲁王（监国）","朱以海","",1645,1653,"在浙东监国，未称帝"),
+    R("隆武帝","朱聿键","隆武",1645,1646),R("绍武帝","朱聿鐭","绍武",1646,1646),
+    R("永历帝","朱由榔","永历",1646,1662)],
+  events:[E(1644,"弘光政权立于南京","南明开端，党争不息。"),E(1645,"扬州、嘉定之变","清军南下，江南抵抗惨烈。"),
+    E(1646,"隆武、绍武相继覆灭","福建、广东两政权并立相争，旋即败亡。"),
+    E(1661,"郑成功收复中国台湾","驱逐荷兰殖民者，建立明郑政权。"),E(1662,"永历帝遇害","吴三桂缢杀永历帝于昆明，南明终结。")],
+  parallel:["清","大顺（李自成）","大西（张献忠）","明郑（中国台湾）"],
+  tags:["明祚延续","政权并立","抗清"], sources:["《明史》","《南明史》","《台湾外记》"],
+  todo:["南明各地监国、藩王政权繁多，后续可补充靖江、潞王等支系"]
 },
 {
   id:"qing", name:"清", fullName:"清朝（含后金）", alias:["大清","后金"], start:1636, end:1912, era:"明清", unified:true,
@@ -769,7 +790,273 @@ const DYNASTIES = [{
     E(1912,"宣统帝退位","两千余年帝制终结，清朝亡。")],
   parallel:["南明","太平天国","列强","中华民国（1912年起）"],
   tags:["康乾盛世","近代变局","帝制终结"], sources:["《清史稿》","《清实录》"], todo:[]
-}
+},
+{
+  id:"chenghan", name:"成汉", fullName:"成汉（成·汉）", start:304, end:347, era:"魏晋南北朝", unified:false,
+  capital:"成都", founder:"成武帝李雄",
+  summary:"巴氐李雄据蜀称王称帝，国号成，338年李寿改国号为汉；为十六国中唯一位于巴蜀的政权，347年亡于东晋桓温。",
+  rulers:[R("太宗·武帝","李雄","建兴/晏平/玉衡",304,334),R("哀帝","李班","",334,334),
+    R("幽帝","李期","玉恒",334,338),R("中宗·昭文帝","李寿","汉兴",338,343),R("末帝","李势","太和/嘉宁",343,347)],
+  events:[E(304,"李雄称成都王","据益州，后于306年称帝，国号成。"),E(338,"李寿改国号为汉","史称成汉。"),E(347,"桓温灭成汉","东晋收复蜀地。")],
+  parallel:["东晋","前赵","前凉"], tags:["十六国","巴蜀政权"], sources:["《晋书·载记》","《华阳国志》"], todo:[]
+},
+{
+  id:"qianzhao", name:"前赵", fullName:"汉赵（前赵）", alias:["汉赵","汉","赵"], start:304, end:329, era:"魏晋南北朝", unified:false,
+  capital:"平阳（今山西临汾）、长安", founder:"汉光文帝刘渊",
+  summary:"匈奴刘渊以「继承汉统」为号建汉，308年称帝，318年刘曜改国号为赵，攻灭西晋；329年亡于后赵。",
+  rulers:[R("高祖·光文帝","刘渊","元熙/永凤/河瑞",304,310),R("","刘和","",310,310),
+    R("烈宗·昭武帝","刘聪","光兴/嘉平/建元/麟嘉",310,318),R("","刘粲","汉昌",318,318),
+    R("景昭帝","刘曜","光初",318,329,"改国号为赵")],
+  events:[E(304,"刘渊称汉王","十六国序幕。"),E(311,"永嘉之乱，攻破洛阳","俘晋怀帝，北方大乱。"),
+    E(316,"攻破长安，西晋亡","俘晋愍帝。"),E(318,"刘曜改国号为赵","史称前赵，迁都长安。"),E(329,"后赵灭前赵","刘曜被俘杀。")],
+  parallel:["成汉","前凉","东晋","后赵"], tags:["十六国","匈奴政权","灭西晋"], sources:["《晋书·载记》"], todo:[]
+},
+{
+  id:"houzhao", name:"后赵", fullName:"后赵", start:319, end:351, era:"魏晋南北朝", unified:false,
+  capital:"襄国（今河北邢台）、邺（今河北临漳）", founder:"赵明帝石勒",
+  summary:"羯族石勒建赵，据有华北大部分地区，329年灭前赵统一北方；石虎当政暴虐，末年冉闵崛起，后赵亡。",
+  rulers:[R("高祖·明帝","石勒","太和/建平",319,333),R("","石弘","延熙",333,334),
+    R("太祖·武帝","石虎","建武/太宁",334,349),R("","石世","",349,349),R("","石遵","",349,349),
+    R("","石鉴","青龙",349,350),R("","石祗","永宁",350,351)],
+  events:[E(319,"石勒称赵王","后赵建立。"),E(329,"灭前赵","统一北方大部分地区。"),E(350,"冉闵杀石鉴，建冉魏","后赵瓦解，次年灭亡。")],
+  parallel:["前赵","前凉","前燕","冉魏","东晋"], tags:["十六国","羯族政权","统一北方"], sources:["《晋书·载记》"], todo:[]
+},
+{
+  id:"qianliang", name:"前凉", fullName:"前凉", start:301, end:376, era:"魏晋南北朝", unified:false,
+  capital:"姑臧（今甘肃武威）", founder:"武公张轨",
+  summary:"汉族张轨任西晋凉州刺史，西晋亡后据河西割据，奉东晋正朔，保境安民、文教兴盛，姑臧成西北重镇；376年亡于前秦。",
+  rulers:[R("武公","张轨","",301,314),R("昭公","张寔","",314,320),R("成公","张茂","",320,324),
+    R("文王","张骏","",324,346),R("桓公","张重华","",346,353),R("威王","张祚","和平",353,355),
+    R("冲公","张玄靓","太始",355,363),R("","张天锡","太清",363,376)],
+  events:[E(301,"张轨出镇凉州","奠定河西张氏基业。"),E(376,"前秦灭前凉","苻坚统一北方，河西归秦。")],
+  parallel:["前赵","后赵","前秦","东晋"], tags:["十六国","汉族政权","河西走廊"], sources:["《晋书·张轨传》"], todo:[]
+},
+{
+  id:"qianyan", name:"前燕", fullName:"前燕", start:337, end:370, era:"魏晋南北朝", unified:false,
+  capital:"龙城（今辽宁朝阳）、蓟、邺", founder:"燕文明王慕容皝",
+  summary:"鲜卑慕容皝建国于辽西，慕容儁称帝并南下定都邺，据有河北山东；370年为前秦所灭。",
+  rulers:[R("太祖·文明王","慕容皝","",337,348),R("烈祖·景昭帝","慕容儁","元玺/光寿",348,360),
+    R("幽帝","慕容暐","建熙",360,370)],
+  events:[E(337,"慕容皝称燕王","前燕建立。"),E(352,"慕容儁称帝","迁都邺城，南下中原。"),E(370,"前秦灭前燕","慕容暐被俘。")],
+  parallel:["后赵","前秦","东晋","高句丽"], tags:["十六国","鲜卑政权"], sources:["《晋书·载记》"], todo:[]
+},
+{
+  id:"qianqin", name:"前秦", fullName:"前秦", start:351, end:394, era:"魏晋南北朝", unified:false,
+  capital:"长安", founder:"秦景明帝苻健",
+  summary:"氐族苻健建秦，苻坚任用王猛、灭前燕前凉代北，376年统一北方；383年淝水大败后瓦解，394年亡于西秦。",
+  rulers:[R("高祖·景明帝","苻健","皇始",351,355),R("厉王","苻生","寿光",355,357),
+    R("世祖·宣昭帝","苻坚","永兴/甘露/建元",357,385),R("哀平帝","苻丕","太安",385,386),
+    R("太宗·高帝","苻登","太初",386,394),R("","苻崇","延初",394,394)],
+  events:[E(351,"苻健称帝，建前秦","定都长安。"),E(376,"灭前凉、代国，统一北方","与东晋南北对峙。"),
+    E(383,"淝水之战","大败于东晋，北方复陷分裂。"),E(394,"西秦灭前秦","前秦亡。")],
+  parallel:["东晋","前燕","前凉","后秦","西秦"], tags:["十六国","氐族政权","统一北方","淝水之战"], sources:["《晋书·载记》"], todo:[]
+},
+{
+  id:"houqin", name:"后秦", fullName:"后秦", start:384, end:417, era:"魏晋南北朝", unified:false,
+  capital:"长安", founder:"秦武昭帝姚苌",
+  summary:"羌族姚苌趁淝水之乱反前秦建国，姚兴继位后崇佛兴学、接纳鸠摩罗什译经，417年亡于东晋刘裕北伐。",
+  rulers:[R("太祖·武昭帝","姚苌","白雀/建初",384,393),R("高祖·文桓帝","姚兴","皇初/弘始",393,416),
+    R("","姚泓","永和",416,417)],
+  events:[E(384,"姚苌称帝，建后秦","趁前秦瓦解据关中。"),E(401,"鸠摩罗什至长安","大规模译经，佛学兴盛。"),E(417,"刘裕灭后秦","东晋短暂收复长安。")],
+  parallel:["前秦","后燕","西秦","东晋"], tags:["十六国","羌族政权","佛经翻译"], sources:["《晋书·载记》"], todo:[]
+},
+{
+  id:"houyan", name:"后燕", fullName:"后燕", start:384, end:407, era:"魏晋南北朝", unified:false,
+  capital:"中山（今河北定州）", founder:"燕武成帝慕容垂",
+  summary:"慕容垂脱离前秦复国，据河北中山，曾灭西燕、南燕别立；参合陂之败后渐衰，407年亡于北燕。",
+  rulers:[R("世祖·武成帝","慕容垂","燕元/建兴",384,396),R("烈宗·惠愍帝","慕容宝","永康",396,398),
+    R("中宗·昭武帝","慕容盛","建平/长乐",398,401),R("","慕容熙","光始/建始",401,407)],
+  events:[E(384,"慕容垂称帝，建后燕","复燕国于中山。"),E(395,"参合陂之战","北魏大败后燕，国力骤衰。"),E(407,"北燕代后燕","慕容熙被杀，后燕亡。")],
+  parallel:["西燕","北魏","南燕","东晋"], tags:["十六国","鲜卑政权"], sources:["《晋书·载记》"], todo:[]
+},
+{
+  id:"xiqin", name:"西秦", fullName:"西秦", start:385, end:431, era:"魏晋南北朝", unified:false,
+  capital:"苑川（今甘肃榆中）、金城、枹罕", founder:"秦宣烈王乞伏国仁",
+  summary:"鲜卑乞伏氏据陇西建国，曾一度降后秦后复国，乞伏炽磐时灭南凉、西秦，431年亡于夏国。",
+  rulers:[R("烈祖·宣烈王","乞伏国仁","建义",385,388),
+    R("高祖·武元王","乞伏乾归","太初/更始",[[388,400],[409,412]],"两度在位，中间降后秦"),
+    R("太祖·文昭王","乞伏炽磐","永康/建弘",412,428),R("","乞伏暮末","永弘",428,431)],
+  events:[E(385,"乞伏国仁称秦牧","西秦建立。"),E(431,"夏灭西秦","乞伏暮末出降，西秦亡。")],
+  parallel:["前秦","后秦","南凉","夏","北凉"], tags:["十六国","鲜卑政权"], sources:["《晋书·载记》"], todo:[]
+},
+{
+  id:"houliang", name:"后凉", fullName:"后凉", start:386, end:403, era:"魏晋南北朝", unified:false,
+  capital:"姑臧（今甘肃武威）", founder:"吕懿武帝吕光",
+  summary:"氐族吕光奉前秦命经略西域，前秦瓦解后据凉州称帝；诸子争位、内乱不止，403年降后秦而亡。",
+  rulers:[R("太祖·懿武帝","吕光","太安/麟嘉/龙飞",386,399),R("","吕绍","",399,399),
+    R("灵帝","吕纂","咸宁",399,401),R("","吕隆","神鼎",401,403)],
+  events:[E(386,"吕光据姑臧称凉王","后凉建立。"),E(403,"吕隆降后秦","后凉亡。")],
+  parallel:["前秦","后秦","南凉","北凉","西凉"], tags:["十六国","氐族政权","河西"], sources:["《晋书·载记》"], todo:[]
+},
+{
+  id:"nanliang", name:"南凉", fullName:"南凉", start:397, end:414, era:"魏晋南北朝", unified:false,
+  capital:"乐都（今青海乐都）、西平", founder:"武王秃发乌孤",
+  summary:"鲜卑秃发氏据河湟建国，联西凉、北凉抗后凉与后秦；秃发傉檀后期穷兵黩武，414年亡于西秦。",
+  rulers:[R("烈祖·武王","秃发乌孤","太初",397,399),R("康王","秃发利鹿孤","建和",399,402),
+    R("景王","秃发傉檀","弘昌/嘉平",402,414)],
+  events:[E(397,"秃发乌孤称武威王","南凉建立。"),E(414,"西秦袭破乐都","秃发傉檀降，南凉亡。")],
+  parallel:["后凉","西秦","北凉","西凉"], tags:["十六国","鲜卑政权","河湟"], sources:["《晋书·载记》"], todo:[]
+},
+{
+  id:"nanyan", name:"南燕", fullName:"南燕", start:398, end:410, era:"魏晋南北朝", unified:false,
+  capital:"广固（今山东青州）", founder:"燕献武帝慕容德",
+  summary:"慕容德率鲜卑慕容部南迁山东建国，据青徐富庶之地；慕容超继位后侵扰东晋淮北，410年刘裕攻破广固，南燕亡。",
+  rulers:[R("世宗·献武帝","慕容德","建平",398,405),R("","慕容超","太上",405,410)],
+  events:[E(398,"慕容德称帝于滑台，后迁广固","南燕建立。"),E(410,"刘裕灭南燕","东晋收复山东，广固城毁。")],
+  parallel:["后燕","东晋","北魏"], tags:["十六国","鲜卑政权","山东"], sources:["《晋书·载记》"], todo:[]
+},
+{
+  id:"xiliang", name:"西凉", fullName:"西凉", start:400, end:421, era:"魏晋南北朝", unified:false,
+  capital:"敦煌、酒泉", founder:"武昭王李暠",
+  summary:"汉族李暠据敦煌建国，重文兴学、骈文兴盛，唐皇室追尊其为先祖；421年亡于北凉。",
+  rulers:[R("太祖·武昭王","李暠","庚子/建初",400,417),R("","李歆","嘉兴",417,420),R("","李恂","永建",420,421)],
+  events:[E(400,"李暠称凉公，建西凉","据敦煌，后迁酒泉。"),E(421,"北凉灭西凉","敦煌陷落，西凉亡。")],
+  parallel:["后凉","南凉","北凉","东晋"], tags:["十六国","汉族政权","敦煌","李唐先祖"], sources:["《晋书·载记》"], todo:[]
+},
+{
+  id:"beiliang", name:"北凉", fullName:"北凉", start:397, end:439, era:"魏晋南北朝", unified:false,
+  capital:"张掖（今甘肃张掖）", founder:"段业、武宣王沮渠蒙逊",
+  summary:"段业初建，沮渠蒙逊夺权后据河西走廊，信仰佛教、开凿石窟；439年亡于北魏，十六国时期随之终结。",
+  rulers:[R("","段业","神玺/天玺",397,401),R("太祖·武宣王","沮渠蒙逊","永安/玄始/承玄/义和",401,433),
+    R("","沮渠牧犍","承和/太和",433,439)],
+  events:[E(397,"段业称凉王","北凉建立。"),E(401,"沮渠蒙逊杀段业自立","北凉进入强盛期。"),E(439,"北魏灭北凉","十六国结束，北方统一。")],
+  parallel:["后凉","南凉","西凉","北魏"], tags:["十六国","卢水胡政权","十六国终结"], sources:["《晋书·载记》","《魏书》"], todo:[]
+},
+{
+  id:"xia_helian", name:"夏（赫连夏）", fullName:"夏（大夏）", alias:["赫连夏"], start:407, end:431, era:"魏晋南北朝", unified:false,
+  capital:"统万城（今陕西靖边）", founder:"夏武烈帝赫连勃勃",
+  summary:"匈奴赫连勃勃据朔方称帝，筑统万城，一度攻入长安；诸子相争，431年亡于吐谷浑。",
+  rulers:[R("世祖·武烈帝","赫连勃勃","龙升/凤翔/昌武/真兴",407,425),
+    R("","赫连昌","承光",425,428),R("","赫连定","胜光",428,431)],
+  events:[E(407,"赫连勃勃称大夏天王","建统万城。"),E(418,"攻占长安","赫连勃勃称帝，旋即东晋刘裕收复。"),E(431,"赫连定被吐谷浑所擒","夏亡。")],
+  parallel:["后秦","西秦","北魏","东晋"], tags:["十六国","匈奴政权","统万城"], sources:["《晋书·载记》"], todo:[]
+},
+{
+  id:"beiyan", name:"北燕", fullName:"北燕", start:407, end:436, era:"魏晋南北朝", unified:false,
+  capital:"龙城（今辽宁朝阳）", founder:"惠懿帝高云、文成帝冯跋",
+  summary:"高云杀慕容熙后建国，冯跋继立、冯弘末代，据辽西；436年北魏攻破龙城，北燕亡。",
+  rulers:[R("惠懿帝","高云（慕容云）","正始",407,409),R("太祖·文成帝","冯跋","太平",409,430),
+    R("昭成帝","冯弘","大兴",430,436)],
+  events:[E(407,"高云称天王","北燕建立。"),E(409,"冯跋代高云","冯氏掌权，保境安民。"),E(436,"北魏灭北燕","冯弘奔高句丽，北燕亡。")],
+  parallel:["后燕","北魏","高句丽"], tags:["十六国","辽西政权"], sources:["《晋书·载记》","《魏书》"], todo:[]
+},
+{
+  id:"ranwei", name:"冉魏", fullName:"冉魏（十六国编外）", start:350, end:352, era:"魏晋南北朝", unified:false,
+  capital:"邺（今河北临漳）", founder:"冉闵",
+  summary:"冉闵趁后赵内乱夺权称帝，国号魏，颁布「杀胡令」引发剧烈民族冲突；两年后被前燕所灭，未列入传统十六国。",
+  rulers:[R("武悼天王","冉闵","永兴",350,352)],
+  events:[E(350,"冉闵称帝，建冉魏","后赵灭亡前后建国。"),E(352,"前燕灭冉魏","冉闵被俘杀。")],
+  parallel:["后赵","前燕","前秦","东晋"], tags:["十六国编外","短命政权","民族冲突"], sources:["《晋书·载记》"], todo:[]
+},
+{
+  id:"xiyan", name:"西燕", fullName:"西燕（十六国编外）", start:384, end:394, era:"魏晋南北朝", unified:false,
+  capital:"长子（今山西长子）", founder:"慕容泓",
+  summary:"鲜卑慕容泓趁前秦淝水之败起兵，与后燕同宗而分立，据山西一带，394年为后燕所灭，未列入传统十六国。",
+  rulers:[R("","慕容泓","燕兴",384,384),R("威帝","慕容冲","更始",385,386),R("","段随","",386,386),
+    R("","慕容顗","",386,386),R("","慕容瑶","",386,386),R("","慕容忠","建平",386,386),
+    R("","慕容永","中兴",386,394)],
+  events:[E(384,"慕容泓起兵，建西燕","前秦瓦解后慕容部复起。"),E(394,"后燕灭西燕","慕容永被杀。")],
+  parallel:["前秦","后燕","东晋"], tags:["十六国编外","鲜卑政权"], sources:["《晋书·载记》"], todo:[]
+},
+{
+  id:"daiguo", name:"代国", fullName:"代国（北魏前身）", start:315, end:376, era:"魏晋南北朝", unified:false,
+  capital:"盛乐（今内蒙古和林格尔）", founder:"拓跋猗卢",
+  summary:"鲜卑拓跋部建立的漠南政权，为北魏前身；376年亡于前秦，386年拓跋珪复国称魏王。",
+  rulers:[R("穆帝","拓跋猗卢","",315,316),R("昭成帝","拓跋什翼犍","建国",338,376)],
+  events:[E(315,"拓跋猗卢受封代王","代国建立。"),E(376,"前秦灭代","什翼犍被杀，拓跋珪后于386年复国建北魏。")],
+  parallel:["前赵","后赵","前燕","前秦"], tags:["十六国编外","北魏前身"], sources:["《魏书·序纪》"], todo:[]
+},
+{
+  id:"wu_yang", name:"吴（杨吴）", fullName:"十国·吴（南吴）", alias:["南吴","杨吴"], start:902, end:937, era:"隋唐五代", unified:false,
+  capital:"江都府（今江苏扬州）", founder:"吴太祖杨行密",
+  summary:"杨行密据淮南受唐封吴王，前期奉唐正朔，919年杨隆演建吴国始立年号，927年杨溥称帝；后期徐温、徐知诰父子专权，937年禅于南唐。",
+  rulers:[R("太祖","杨行密","天复/天祐（唐年号）",902,905),R("烈祖","杨渥","天祐（唐年号）",905,908),
+    R("高祖","杨隆演","天祐（唐）/武义",908,920),R("睿帝","杨溥","武义/顺义/乾贞/大和/天祚",920,937)],
+  events:[E(902,"杨行密受封吴王","十国序幕，据江淮。"),E(919,"杨隆演建吴国、改元武义","正式脱离唐正朔。"),E(937,"徐知诰代吴建南唐","杨吴亡。")],
+  parallel:["后梁","后唐","吴越","闽","楚"], tags:["十国","江淮政权"], sources:["《十国春秋》","《新五代史》"], todo:[]
+},
+{
+  id:"nan_tang", name:"南唐", fullName:"十国·南唐", start:937, end:975, era:"隋唐五代", unified:false,
+  capital:"江宁府（今江苏南京）", founder:"南唐烈祖李昪",
+  summary:"徐知诰（李昪）代吴建国，自称唐室后裔，据江南为十国中疆域最大、文化最盛之国；中主李璟灭闽楚后失江北，后主李煜降宋。",
+  rulers:[R("烈祖","李昪（徐知诰）","昇元",937,943),R("元宗","李璟","保大/中兴/交泰",943,961),
+    R("后主","李煜","奉后周、北宋正朔",961,975,"961—975年在位，词名千古")],
+  events:[E(937,"李昪代吴称帝","南唐建立。"),E(945,"灭闽、951年灭楚","疆域达于极盛。"),
+    E(958,"后周南侵，去帝号称国主","割让江北十四州。"),E(975,"宋军破金陵，李煜出降","南唐亡。")],
+  parallel:["后晋","后汉","后周","北宋","吴越","南汉"], tags:["十国","词学鼎盛","江南文化"], sources:["《十国春秋》","《南唐书》"], todo:[]
+},
+{
+  id:"wu_yue", name:"吴越", fullName:"十国·吴越", start:907, end:978, era:"隋唐五代", unified:false,
+  capital:"西府杭州（今浙江杭州）", founder:"吴越武肃王钱镠",
+  summary:"钱镠据两浙，三世五王始终尊奉中原正朔、保境安民，修海塘、兴水利，两浙富庶甲于东南；978年钱俶纳土归宋，是十国中存续最久者。",
+  rulers:[R("武肃王","钱镠","天宝/宝大/宝正",907,932),R("文穆王","钱元瓘","奉中原正朔",932,941),
+    R("忠献王","钱弘佐","",941,947),R("忠逊王","钱弘倧","",947,947),R("忠懿王","钱弘俶","",947,978)],
+  events:[E(907,"钱镠受后梁封吴越王","吴越立国。"),E(910,"修筑钱塘江海塘","保障两浙农业，至今遗泽。"),E(978,"钱俶纳土归宋","和平统一，吴越亡。")],
+  parallel:["后梁","吴（杨吴）","南唐","闽"], tags:["十国","保境安民","纳土归宋","存续最久"], sources:["《十国春秋》","《吴越备史》"], todo:[]
+},
+{
+  id:"min", name:"闽", fullName:"十国·闽", alias:["闽国"], start:909, end:945, era:"隋唐五代", unified:false,
+  capital:"长乐府（今福建福州）", founder:"闽太祖王审知",
+  summary:"王审知据福建，奉中原正朔、轻徭薄赋、兴学通商，奠基闽地开发；后期王氏内乱、政变迭起，945年亡于南唐。",
+  rulers:[R("太祖","王审知","奉中原正朔",909,925),R("嗣王","王延翰","",925,926),
+    R("惠宗","王延钧","龙启/永和",926,935),R("康宗","王继鹏","通文",935,939),
+    R("景宗","王延羲","永隆",939,944),R("","朱文进","",944,945),R("天德帝","王延政","天德",943,945,"建州另立殷国")],
+  events:[E(909,"王审知受后梁封闽王","闽国立。"),E(933,"王延钧称帝建元","脱离中原正朔。"),E(945,"南唐攻破建州","闽亡，福州归吴越。")],
+  parallel:["吴（杨吴）","南唐","吴越","后唐","后晋"], tags:["十国","福建开发","内乱频繁"], sources:["《十国春秋》"], todo:[]
+},
+{
+  id:"chu_ma", name:"楚（马楚）", fullName:"十国·楚（南楚）", alias:["马楚","南楚"], start:907, end:951, era:"隋唐五代", unified:false,
+  capital:"长沙（潭州）", founder:"楚武穆王马殷",
+  summary:"马殷据湖南，奉中原正朔、不建年号，以茶马贸易致富；遗命兄弟相继引发「众驹争槽」内乱，951年亡于南唐。",
+  rulers:[R("武穆王","马殷","奉中原正朔",907,930),R("衡阳王","马希声","",930,932),
+    R("文昭王","马希范","",932,947),R("废王","马希广","",947,950),R("恭孝王","马希萼","",950,951),
+    R("","马希崇","",951,951)],
+  events:[E(907,"马殷受后梁封楚王","马楚立国。"),E(951,"南唐灭楚","马希崇降，湖南一度归南唐。")],
+  parallel:["南汉","闽","南唐","后唐","后晋"], tags:["十国","茶马贸易","众驹争槽"], sources:["《十国春秋》"], todo:[]
+},
+{
+  id:"nan_han", name:"南汉", fullName:"十国·南汉", start:917, end:971, era:"隋唐五代", unified:false,
+  capital:"兴王府（今广东广州）", founder:"南汉高祖刘䶮",
+  summary:"刘䶮据岭南称帝，依托广州海外贸易致富，历代君主多猜忌残暴、宦官擅权；971年亡于北宋潘美南下。",
+  rulers:[R("高祖","刘䶮","乾亨/白龙/大有",917,942),R("殇帝","刘玢","光天",942,943),
+    R("中宗","刘晟","应乾/乾和",943,958),R("后主","刘鋹","大宝",958,971)],
+  events:[E(917,"刘䶮称帝，国号越，次年改汉","南汉建立，都广州。"),E(971,"宋灭南汉","刘鋹降，岭南归宋。")],
+  parallel:["楚","闽","南唐","北宋"], tags:["十国","海外贸易","宦官专权"], sources:["《十国春秋》"], todo:[]
+},
+{
+  id:"qian_shu", name:"前蜀", fullName:"十国·前蜀", start:907, end:925, era:"隋唐五代", unified:false,
+  capital:"成都", founder:"前蜀高祖王建",
+  summary:"王建据两川，唐亡后称帝于成都，蜀中富庶、文学兴盛；后主王衍荒淫失政，925年后唐庄宗发兵七十日而灭之。",
+  rulers:[R("高祖","王建","武成/永平/通正/天汉/光天",907,918),R("后主","王衍","乾德/咸康",918,925)],
+  events:[E(907,"王建称帝于成都","前蜀建立。"),E(925,"后唐灭前蜀","王衍出降，蜀地归后唐。")],
+  parallel:["后梁","后唐","吴（杨吴）","南汉"], tags:["十国","巴蜀政权","花间词"], sources:["《十国春秋》"], todo:[]
+},
+{
+  id:"hou_shu", name:"后蜀", fullName:"十国·后蜀", start:934, end:965, era:"隋唐五代", unified:false,
+  capital:"成都", founder:"后蜀高祖孟知祥",
+  summary:"后唐西川节度使孟知祥兼并两川称帝，孟昶继位三十余年，蜀中富庶安定、《花间集》编成于此；965年降宋。",
+  rulers:[R("高祖","孟知祥","明德",934,934),R("后主","孟昶","明德/广政",934,965)],
+  events:[E(934,"孟知祥称帝","后蜀建立。"),E(940,"《花间集》编成","词学兴盛，影响后世。"),E(965,"北宋灭后蜀","孟昶出降。")],
+  parallel:["后唐","后晋","后汉","后周","北宋","南唐"], tags:["十国","巴蜀政权","花间集"], sources:["《十国春秋》"], todo:[]
+},
+{
+  id:"jing_nan", name:"荆南（南平）", fullName:"十国·荆南（南平）", alias:["南平","北楚"], start:924, end:963, era:"隋唐五代", unified:false,
+  capital:"江陵（今湖北荆州）", founder:"武信王高季兴",
+  summary:"高季兴据江陵等三州，是十国中最小者，奉中原正朔、不建年号，周旋于南北大国间求存；963年纳土归宋。",
+  rulers:[R("武信王","高季兴","奉中原正朔",924,929),R("文献王","高从诲","",929,948),
+    R("贞懿王","高保融","",948,960),R("贞安王","高保勖","",960,962),R("德仁王","高继冲","",962,963)],
+  events:[E(924,"高季兴受后唐封南平王","荆南立国。"),E(963,"宋军借道袭取江陵","高继冲纳土，荆南亡。")],
+  parallel:["后唐","后晋","后汉","后周","南唐","楚"], tags:["十国","最小政权","周旋大国"], sources:["《十国春秋》"], todo:[]
+},
+{
+  id:"bei_han", name:"北汉", fullName:"十国·北汉", start:951, end:979, era:"隋唐五代", unified:false,
+  capital:"太原（晋阳）", founder:"北汉世祖刘旻",
+  summary:"后汉高祖之弟刘崇（刘旻）于太原称帝，沿汉国号、依附辽朝，地狭民贫却屡抗后周与北宋；979年宋太宗亲征灭之，十国终结。",
+  rulers:[R("世祖","刘旻（刘崇）","乾祐",951,954),R("睿宗","刘钧","天会",954,968),
+    R("少主","刘继恩","",968,968),R("英武帝","刘继元","广运",968,979)],
+  events:[E(951,"刘旻称帝于太原","北汉立国，依附辽。"),E(979,"宋太宗灭北汉","刘继元出降，五代十国时期彻底结束。")],
+  parallel:["后周","北宋","辽"], tags:["十国","唯一北方政权","十国终结"], sources:["《十国春秋》"], todo:[]
+},
 /* 扩展插入点：新增朝代在此处追加对象，或在任一朝代的 rulers / events / parallel 数组中追加条目 */];
 
 const ERAS = ["全部","先秦","秦汉","魏晋南北朝","隋唐五代","宋辽金夏元","明清"];
@@ -781,8 +1068,14 @@ const ERA_COLORS = {
   "宋辽金夏元":"linear-gradient(90deg,#c026d3,#db2777)",
   "明清":"linear-gradient(90deg,#e11d48,#f97316)"
 };
-const MIN_YEAR = -2100, MAX_YEAR = 1920;
-const pct = y => ((y - MIN_YEAR) / (MAX_YEAR - MIN_YEAR)) * 100;
+const RANGES = {
+  all:   { label:"全时段", min:-2100, max:1920 },
+  early: { label:"先秦·秦汉", min:-2100, max:220 },
+  middle:{ label:"魏晋·隋唐五代", min:200, max:960 },
+  late:  { label:"宋元·明清", min:900, max:1920 }
+};
+let viewMin = RANGES.all.min, viewMax = RANGES.all.max;
+const pct = y => ((y - viewMin) / (viewMax - viewMin)) * 100;
 const fy = y => y < 0 ? "前" + (-y) : String(y);
 const yrText = d => `${fy(d.start)}—${d.end < 0 ? "前" + (-d.end) : d.end}年`;
 const spanOf = d => Math.abs(d.end - d.start);
@@ -805,7 +1098,7 @@ function highlight(text, q){
   return s.replace(re,"<mark>$1</mark>");
 }
 
-let state = { era:"全部", unifiedOnly:false, activeId:null, query:"" };
+let state = { era:"全部", unifiedOnly:false, activeId:null, query:"", range:"all", rulerSort:"time" };
 const $ = id => document.getElementById(id);
 
 function filtered(){
@@ -822,24 +1115,31 @@ function renderFilters(){
   $("unifiedOnly").onchange = e => { state.unifiedOnly = e.target.checked; renderAll(); };
 }
 
-function renderTimeline(){
-  const list = filtered();
-  const ticks = [-2000,-1500,-1000,-500,0,500,1000,1500,1900];
-  let html = `<div class="ticks">${ticks.map(y =>
-    `<span class="tick" style="left:${pct(y)}%">${y === 0 ? "公元" : (y<0 ? "前"+(-y) : y)}</span>`
-  ).join("")}</div><div class="lanes">`;
+function renderRangeCtrl(){
+  $("rangeCtrl").innerHTML = Object.entries(RANGES).map(([k,r]) =>
+    `<button class="${state.range === k ? "on" : ""}" data-range="${k}">${r.label}</button>`
+  ).join("");
+  $("rangeCtrl").querySelectorAll("button").forEach(b => b.onclick = () => {
+    state.range = b.dataset.range; renderRangeCtrl(); renderTimeline();
+  });
+}
 
+function renderTimeline(){
+  const r = RANGES[state.range];
+  viewMin = r.min; viewMax = r.max;
+  const list = filtered().filter(d => d.end >= viewMin && d.start <= viewMax);
+  const ticks = [-2000,-1500,-1000,-500,0,500,1000,1500,1900].filter(y => y > viewMin + 40 && y < viewMax - 40);
   const laneEnds = [];
   const bars = [];
   list.forEach(d => {
-    const left = pct(d.start), right = pct(d.end);
+    const left = Math.max(0, pct(d.start)), right = Math.min(100, pct(d.end));
     let lane = laneEnds.findIndex(x => x + 0.4 < left);
     if (lane === -1) { lane = laneEnds.length; laneEnds.push(right); }
     else laneEnds[lane] = Math.max(laneEnds[lane], right);
     bars.push({ d, left, width: Math.max(right - left, 0.7), lane });
   });
   const laneCount = Math.max(laneEnds.length, 1);
-  html = `<div class="ticks">${ticks.map(y =>
+  let html = `<div class="ticks">${ticks.map(y =>
     `<span class="tick" style="left:${pct(y)}%">${y === 0 ? "公元" : (y<0 ? "前"+(-y) : y)}</span>`
   ).join("")}</div><div class="lanes" style="height:${laneCount*34}px">`;
   bars.forEach(b => {
@@ -881,8 +1181,23 @@ function renderCards(){
   });
 }
 
+function findDynastyByLabel(label){
+  const s = label.trim();
+  const exact = DYNASTIES.find(d => d.name === s || d.fullName === s || (d.alias || []).includes(s)
+    || s.startsWith(d.name + "（") || s.startsWith(d.fullName + "（"));
+  if (exact) return exact;
+  const aliasHit = DYNASTIES.find(d => (d.alias || []).some(a => a.length >= 2 && s.includes(a)));
+  if (aliasHit) return aliasHit;
+  if (s.length >= 2) {
+    const hit = DYNASTIES.find(d => d.name.length >= 2 && s.includes(d.name));
+    if (hit) return hit;
+  }
+  return null;
+}
+
 function renderDrawer(d){
-  const rulers = d.rulers || [];
+  const rulers = (d.rulers || []).slice();
+  if (state.rulerSort === "duration") rulers.sort((a,b) => rulerYears(b) - rulerYears(a));
   const maxDur = Math.max(1, ...rulers.map(rulerYears));
   const rulerRows = rulers.length ? `
     <table class="ruler-table"><thead><tr><th>庙号 / 称号</th><th>姓名</th><th>年号</th><th>在位时间</th><th>在位时长</th></tr></thead><tbody>
@@ -903,14 +1218,19 @@ function renderDrawer(d){
   `).join("")}</div>` : `<div class="stub">关键节点待补充（预留扩展位，可直接追加到 events 数组）。</div>`;
 
   const parallel = d.parallel || [];
-  const parallelHtml = parallel.length ? `<div class="chips">${parallel.map(p => `<span class="pill">${esc(p)}</span>`).join("")}</div>`
-    : `<div class="stub">同时期并立政权待补充。</div>`;
+  const parallelHtml = parallel.length ? `<div class="chips">${parallel.map(p => {
+    const target = findDynastyByLabel(p);
+    return target
+      ? `<span class="pill clickable" data-jump="${target.id}" title="点击进入 ${esc(target.name)}">${esc(p)}</span>`
+      : `<span class="pill">${esc(p)}</span>`;
+  }).join("")}</div>` : `<div class="stub">同时期并立政权待补充。</div>`;
 
   const sources = d.sources || [];
   const sourcesHtml = sources.length ? `<div class="chips">${sources.map(s => `<span class="pill">${esc(s)}</span>`).join("")}</div>`
     : `<div class="stub">史料来源待补充。</div>`;
 
   const todo = d.todo || [];
+  const scroll = $("drawer").scrollTop;
   $("drawer").innerHTML = `
     <button class="close" id="closeDrawer" title="关闭">×</button>
     <h2>${esc(d.name)}</h2>
@@ -924,7 +1244,10 @@ function renderDrawer(d){
       <div class="fact"><span>收录君主</span><b>${rulers.length} 位</b></div>
       <div class="fact"><span>关键节点</span><b>${events.length} 条</b></div>
     </div>
-    <div class="d-sec"><h3>帝王与在位时长</h3>${rulerRows}</div>
+    <div class="d-sec"><h3>帝王与在位时长<span class="sort-ctrl">
+      <button data-sort="time" class="${state.rulerSort === "time" ? "on" : ""}">时间顺序</button>
+      <button data-sort="duration" class="${state.rulerSort === "duration" ? "on" : ""}">在位时长</button>
+    </span></h3>${rulerRows}</div>
     <div class="d-sec"><h3>关键节点</h3>${eventHtml}</div>
     <div class="d-sec"><h3>同时期并立政权</h3>${parallelHtml}</div>
     <div class="d-sec"><h3>标签与备注</h3><div class="chips">${(d.tags || []).map(t =>
@@ -932,7 +1255,12 @@ function renderDrawer(d){
     <div class="d-sec"><h3>史料来源</h3>${sourcesHtml}</div>
     ${todo.length ? `<div class="d-sec"><h3>待补充事项</h3><div class="stub">${todo.map(esc).join("；")}</div></div>` : ""}
   `;
+  $("drawer").scrollTop = scroll;
   $("closeDrawer").onclick = closeDrawer;
+  $("drawer").querySelectorAll("[data-sort]").forEach(b => b.onclick = () => {
+    state.rulerSort = b.dataset.sort; renderDrawer(d);
+  });
+  $("drawer").querySelectorAll("[data-jump]").forEach(b => b.onclick = () => openDrawer(b.dataset.jump));
 }
 
 function openDrawer(id){
@@ -1004,7 +1332,7 @@ window.addEventListener("hashchange", () => {
   if (id) openDrawer(id); else closeDrawer();
 });
 
-function renderAll(){ renderFilters(); renderTimeline(); renderCards(); }
+function renderAll(){ renderFilters(); renderRangeCtrl(); renderTimeline(); renderCards(); }
 renderAll();
 if (location.hash.slice(1)) openDrawer(location.hash.slice(1));
 </script>
