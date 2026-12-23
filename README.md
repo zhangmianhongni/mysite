@@ -1,2 +1,91 @@
 # mysite
-静态网站工程
+
+静态网站工程：纯 HTML/CSS/JS 页面按目录组织，直接由 GitHub Pages 发布，无需自建服务器或配置 nginx。
+
+## 访问地址
+
+本仓库使用 GitHub Pages **项目站点**，Source 为 `main` 分支根目录 `(root)`。
+
+- 固定前缀：`https://<username>.github.io/mysite/`
+- 访问规则：**固定前缀 + 目录路径 + html 文件（可选）**
+
+| 仓库内文件 | 互联网访问地址 |
+| --- | --- |
+| `index.html` | `https://<username>.github.io/mysite/` |
+| `about/index.html` | `https://<username>.github.io/mysite/about/` |
+| `docs/guide.html` | `https://<username>.github.io/mysite/docs/guide.html` |
+| `assets/style.css` | `https://<username>.github.io/mysite/assets/style.css` |
+
+> `<username>` 替换为你的 GitHub 用户名（本仓库为 `zhangmianhongni`，即 `https://zhangmianhongni.github.io/mysite/`）。
+
+## 目录结构
+
+仓库 `main` 分支根目录即站点根目录，按业务目录组织静态资源：
+
+```text
+mysite/
+├── .nojekyll              # 必加：空文件，跳过 Jekyll 处理
+├── README.md              # 本规范文档（不会被发布为页面）
+├── index.html             # 站点首页
+├── about/
+│   └── index.html         # 访问 /about/
+├── docs/
+│   ├── index.html         # 访问 /docs/
+│   └── guide.html         # 访问 /docs/guide.html
+└── assets/
+    ├── style.css
+    └── script.js
+```
+
+约定：
+- 每个目录若要支持「省略 html 文件」访问，必须放置 `index.html`。
+- 页面文件与静态资源分开存放（`assets/` 放 css/js/图片，页面按栏目建目录）。
+- 目录和文件名统一使用小写字母、数字与连字符，避免中文、空格和特殊字符。
+
+## 编写规范（重要）
+
+1. **资源路径一律使用相对路径**
+   项目站点前缀带仓库名 `/mysite/`，HTML 中写 `/assets/style.css` 会被解析到域名根路径而 404。
+   正确写法：`assets/style.css`、`./assets/style.css`、`../assets/style.css`；页面间跳转同理用相对路径。
+   若必须使用绝对路径，可通过 `<base href="/mysite/">` 统一设置，但推荐优先使用相对路径。
+
+2. **目录省略 html 文件的前提是存在 `index.html`**
+   GitHub Pages 不会生成目录列表：`/about/` 会寻找 `about/index.html`，没有则返回 404。
+   因此完整文件名访问（`docs/guide.html`）与省略文件名访问（`about/`）都成立，但后者必须靠 `index.html` 支撑。
+
+3. **根目录必须保留空的 `.nojekyll` 文件**
+   GitHub Pages 默认会用 Jekyll 处理仓库内容，导致 `_` 开头的目录或文件（如 `_data/`、`_includes/`、`_layouts/`）被忽略。
+   在根目录放置空文件 `.nojekyll` 即可完全跳过 Jekyll，纯静态站点建议必加。
+
+4. **文件名大小写敏感**
+   仓库路径区分大小写，HTML 中的链接、资源引用必须与文件名完全一致，否则本地正常、线上 404。
+
+5. **自定义域名（可选）**
+   如需使用自有域名，在仓库根目录添加 `CNAME` 文件（内容为域名，如 `example.com`），并在 DNS 添加 CNAME 记录指向 `<username>.github.io`，随后在仓库 `Settings → Pages` 中勾选 `Enforce HTTPS`。
+
+## 发布流程
+
+1. 在 `main` 分支按上述结构新增或修改 HTML 文件。
+2. 提交并推送：
+
+```bash
+git add .
+git commit -m "update: <变更说明>"
+git push origin main
+```
+
+3. 推送后 GitHub Pages 自动重新构建并发布，通常几十秒到几分钟生效。
+4. 访问 `https://<username>.github.io/mysite/` 验证；若未更新，检查 `Settings → Pages` 的 Source 是否为 `main / (root)`，以及 Actions 中的 Pages 构建状态。
+
+## 启用 Pages（首次配置）
+
+仓库 → `Settings` → `Pages` → `Build and deployment`：
+- Source：`Deploy from a branch`
+- Branch：`main`，folder：`/ (root)`
+- 保存后即自动开启 HTTPS。
+
+## 使用限制
+
+- GitHub Free 账号下 Pages 仅支持公开仓库（私有仓库需 GitHub Pro 及以上）。
+- 站点大小不超过 1 GB，带宽软上限约 100 GB/月，单次构建超过 10 分钟会超时。
+- 仅支持静态内容，不支持 PHP、Python 等服务端语言或数据库。
