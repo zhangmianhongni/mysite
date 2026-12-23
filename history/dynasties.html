@@ -124,37 +124,40 @@ h1{font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:700;letter-spacin
 .sec-title{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
   color:var(--muted);margin:6px 0 20px}
 .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.dcard{--mx:50%;--my:50%;position:relative;padding:22px;border-radius:var(--radius);cursor:pointer;overflow:hidden;
-  border:1px solid rgba(15,23,42,.08);background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(255,255,255,.72));
-  box-shadow:0 10px 28px rgba(15,23,42,.06);transition:.28s cubic-bezier(.2,.8,.2,1);animation:rise .45s both}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.dcard::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .28s;
-  background:radial-gradient(360px circle at var(--mx) var(--my),rgba(34,211,238,.22),transparent 62%)}
-.dcard::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--neon);opacity:.6;transition:opacity .28s}
-.dcard:hover{transform:translateY(-6px);border-color:rgba(8,145,178,.45);box-shadow:0 20px 44px rgba(15,23,42,.12)}
-.dcard:hover::before,.dcard:hover::after{opacity:1}
-.dcard .d-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative}
-.dcard h3{font-size:21px;font-weight:700;letter-spacing:.01em}
-.dcard .d-full{font-size:11px;color:var(--faint);margin-top:2px}
-.era-tag{font-size:10px;padding:4px 9px;border-radius:999px;white-space:nowrap;color:var(--cyan);
+.dlist{display:flex;flex-direction:column;gap:12px}
+.dcard{--mx:50%;--my:50%;position:relative;display:grid;grid-template-columns:180px 1fr;gap:22px;
+  padding:18px 22px 18px 26px;border-radius:14px;cursor:pointer;overflow:hidden;
+  border:1px solid rgba(15,23,42,.08);background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(255,255,255,.76));
+  box-shadow:0 8px 24px rgba(15,23,42,.05);transition:.22s cubic-bezier(.2,.8,.2,1);animation:rise .38s both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.dcard::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .22s;
+  background:radial-gradient(360px circle at var(--mx) var(--my),rgba(34,211,238,.18),transparent 62%)}
+.dcard::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--neon);opacity:.75}
+.dcard:hover{transform:translateX(4px);border-color:rgba(8,145,178,.42);box-shadow:0 12px 30px rgba(15,23,42,.10)}
+.dcard:hover::before{opacity:1}
+.dcard .d-side{display:flex;flex-direction:column;justify-content:center;gap:5px;position:relative;
+  border-right:1px solid var(--line);padding-right:18px}
+.dcard .years{font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;color:var(--cyan);font-weight:600;white-space:nowrap}
+.dcard .span{font-size:11.5px;color:var(--muted)}
+.dcard .d-main{position:relative;min-width:0}
+.dcard .d-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;position:relative}
+.dcard h3{font-size:19px;font-weight:700;letter-spacing:.01em}
+.dcard .d-full{font-size:11px;color:var(--faint)}
+.era-tag{font-size:10px;padding:3px 9px;border-radius:999px;white-space:nowrap;color:var(--cyan);
   background:rgba(8,145,178,.09);border:1px solid rgba(8,145,178,.25)}
-.dcard .years{font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;color:var(--cyan);margin:12px 0 4px;position:relative}
-.dcard .span{font-size:12px;color:var(--muted);position:relative}
-.dcard .meta{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);
-  display:flex;gap:14px;flex-wrap:wrap;position:relative}
+.dcard .meta{margin-top:8px;font-size:12px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;position:relative}
 .dcard .meta b{color:var(--text);font-weight:600}
-.dcard .summary{margin-top:10px;font-size:12.5px;color:var(--muted);position:relative;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;position:relative}
+.dcard .summary{margin-top:8px;font-size:12.5px;color:var(--muted);position:relative}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;position:relative}
 .tag{font-size:10px;padding:3px 8px;border-radius:6px;background:rgba(124,58,237,.09);color:var(--violet);border:1px solid rgba(124,58,237,.2)}
 .tag.warn{background:rgba(217,119,6,.10);color:var(--amber);border-color:rgba(217,119,6,.25)}
-.mask{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.38);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.3s}
+.mask{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.34);opacity:0;pointer-events:none;transition:opacity .22s linear}
 .mask.show{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(720px,100vw);z-index:70;background:#fbfcff;
-  box-shadow:-24px 0 60px rgba(15,23,42,.18);transform:translateX(100%);transition:transform .34s cubic-bezier(.2,.8,.2,1);
+  box-shadow:-12px 0 36px rgba(15,23,42,.14);transform:translate3d(100%,0,0);
+  transition:transform .26s cubic-bezier(.25,.8,.25,1);will-change:transform;
   overflow-y:auto;padding:34px 34px 60px}
-.drawer.show{transform:translateX(0)}
+.drawer.show{transform:translate3d(0,0,0)}
 .drawer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--neon)}
 .drawer .close{position:sticky;top:0;float:right;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
   background:#fff;color:var(--text);font-size:18px;cursor:pointer;z-index:2;display:grid;place-items:center;transition:.2s}
@@ -204,6 +207,14 @@ mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2
   .drawer{padding:24px 18px 48px}
   .drawer h2{font-size:30px}
   .toggle{margin-left:0}
+  .dcard{grid-template-columns:1fr;gap:10px;padding:16px 18px 16px 22px}
+  .dcard .d-side{border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px;
+    flex-direction:row;align-items:center;justify-content:space-between}
+  .vt{padding-left:118px}
+  .vt-year,.vt-group span{left:-118px}
+  .vt-year{width:92px;font-size:10px}
+  .vt-group span{width:88px}
+  .vt-axis{left:104px}
 }
 </style>
 </head>
@@ -241,8 +252,8 @@ mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2
     <div style="margin-top:10px;text-align:right"><button class="vt-expand" id="vtExpand">展开全部</button></div>
   </section>
 
-  <div class="sec-title">朝代卡片</div>
-  <main class="grid" id="grid"></main>
+  <div class="sec-title">朝代列表</div>
+  <main class="dlist" id="grid"></main>
 
   <footer>
     <span>御剑飞星 · 学习与兴趣的自留地 · 纪年以传统史学通行断代为准，争议处已标注</span>
@@ -1170,22 +1181,25 @@ $("vtExpand").onclick = () => {
 };
 
 function renderCards(){
-  const list = filtered();
+  const list = filtered().slice().sort((a,b) => a.start - b.start || a.end - b.end);
   $("grid").innerHTML = list.map((d,i) => `
-    <article class="dcard" data-id="${d.id}" style="animation-delay:${Math.min(i,10)*35}ms">
-      <div class="d-top">
-        <div><h3>${esc(d.name)}</h3><div class="d-full">${esc(d.fullName || d.name)}</div></div>
+    <article class="dcard" data-id="${d.id}" style="animation-delay:${Math.min(i,12)*22}ms">
+      <div class="d-side">
+        <div class="years">${yrText(d)}</div>
+        <div class="span">历时约 ${spanOf(d)} 年${d.unified ? " · 统一" : " · 并立"}</div>
         <span class="era-tag">${esc(d.era)}</span>
       </div>
-      <div class="years">${yrText(d)}</div>
-      <div class="span">历时约 ${spanOf(d)} 年${d.unified ? " · 统一王朝" : " · 并立/地方政权"}</div>
-      <div class="meta">
-        <span>都城 <b>${esc(d.capital || "—")}</b></span>
-        <span>君主 <b>${d.rulers ? d.rulers.length : 0}</b> 位</span>
+      <div class="d-main">
+        <div class="d-top"><h3>${esc(d.name)}</h3><span class="d-full">${esc(d.fullName || d.name)}</span></div>
+        <div class="meta">
+          <span>都城 <b>${esc(d.capital || "—")}</b></span>
+          <span>君主 <b>${d.rulers ? d.rulers.length : 0}</b> 位</span>
+          <span>关键节点 <b>${(d.events || []).length}</b> 条</span>
+        </div>
+        <div class="summary">${esc(d.summary || "")}</div>
+        <div class="badges">${(d.tags || []).map(t =>
+          `<span class="tag ${/争议|待补充|传说/.test(t) ? "warn" : ""}">${esc(t)}</span>`).join("")}</div>
       </div>
-      <div class="summary">${esc(d.summary || "")}</div>
-      <div class="badges">${(d.tags || []).map(t =>
-        `<span class="tag ${/争议|待补充|传说/.test(t) ? "warn" : ""}">${esc(t)}</span>`).join("")}</div>
     </article>
   `).join("");
   $("grid").querySelectorAll(".dcard").forEach(el => {
@@ -1285,10 +1299,10 @@ function openDrawer(id){
   if (!d) return;
   state.activeId = id;
   renderDrawer(d);
-  $("mask").classList.add("show");
-  $("drawer").classList.add("show");
-  $("drawer").setAttribute("aria-hidden","false");
   $("drawer").scrollTop = 0;
+  $("mask").classList.add("show");
+  $("drawer").setAttribute("aria-hidden","false");
+  requestAnimationFrame(() => requestAnimationFrame(() => $("drawer").classList.add("show")));
   $("timeline").querySelectorAll(".vt-row").forEach(el => el.classList.toggle("active", el.dataset.id === id));
   history.replaceState(null,"","#"+id);
 }
