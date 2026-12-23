@@ -104,15 +104,16 @@ h1{font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:700;letter-spacin
   font-family:ui-monospace,SFMono-Regular,monospace;white-space:nowrap}
 .vt-tick::before{content:"";position:absolute;left:90px;top:-3px;width:10px;height:10px;border-radius:50%;
   background:#fff;border:2px solid var(--cyan);box-shadow:0 0 0 2px rgba(34,211,238,.16)}
-.vt-bar{position:absolute;width:112px;min-height:24px;border-radius:9px;display:flex;flex-direction:column;
-  align-items:flex-start;justify-content:center;gap:2px;padding:6px 10px;cursor:pointer;overflow:hidden;
-  color:#fff;font-size:12px;line-height:1.25;border:1px solid rgba(255,255,255,.35);
+.vt-bar{position:absolute;width:92px;min-height:26px;border-radius:8px;display:flex;flex-direction:column;
+  align-items:flex-start;justify-content:center;gap:2px;padding:5px 8px;cursor:pointer;overflow:hidden;
+  color:#fff;font-size:11.5px;line-height:1.25;border:1px solid rgba(255,255,255,.35);
   box-shadow:0 4px 12px rgba(15,23,42,.12);transition:transform .18s,filter .18s,box-shadow .18s}
 .vt-bar:hover{transform:translateX(4px);filter:brightness(1.07);box-shadow:0 8px 18px rgba(15,23,42,.18);z-index:4}
 .vt-bar.active{outline:2px solid var(--text);outline-offset:1px;z-index:5}
 .vt-bar b{font-weight:600;white-space:nowrap}
 .vt-bar small{font-size:10px;opacity:.88;font-family:ui-monospace,SFMono-Regular,monospace;white-space:nowrap}
-.vt-bar.short{flex-direction:row;align-items:center;gap:6px;padding:2px 8px}
+.vt-bar.short{flex-direction:row;align-items:center;gap:5px;padding:2px 7px}
+.vt-bar.short b{font-size:11px}
 .vt-bar.short small{display:none}
 .vt-expand{border:1px solid var(--line);background:#fff;color:var(--muted);font-size:11px;
   padding:4px 10px;border-radius:999px;cursor:pointer;transition:.2s}
@@ -1141,7 +1142,8 @@ function renderRangeCtrl(){
 
 function renderTimeline(){
   const r = RANGES[state.range];
-  const H = state.range === "all" ? 1680 : 1120;
+  const H = state.range === "all" ? 2400 : 1400;
+  const MIN_H = 26, GAP = 4, COL = 102;
   const list = filtered()
     .filter(d => d.end >= r.min && d.start <= r.max)
     .sort((a,b) => a.start - b.start || a.end - b.end);
@@ -1150,17 +1152,25 @@ function renderTimeline(){
     .filter(y => y > r.min + 40 && y < r.max - 40);
 
   const laneEnds = [];
+  const laneVisual = [];
   const bars = [];
   list.forEach(d => {
-    let lane = laneEnds.findIndex(end => end <= d.start);
-    if (lane === -1) { lane = laneEnds.length; laneEnds.push(d.end); }
-    else laneEnds[lane] = Math.max(laneEnds[lane], d.end);
     const top = Math.max(0, pos(d.start));
     const bottom = Math.min(H, pos(d.end));
-    bars.push({ d, top, height: Math.max(24, bottom - top), lane });
+    const height = Math.max(MIN_H, bottom - top);
+    let lane = laneEnds.findIndex((end, i) => end <= d.start && laneVisual[i] + GAP <= top);
+    if (lane === -1) {
+      lane = laneEnds.length;
+      laneEnds.push(d.end);
+      laneVisual.push(top + height);
+    } else {
+      laneEnds[lane] = Math.max(laneEnds[lane], d.end);
+      laneVisual[lane] = Math.max(laneVisual[lane], top + height);
+    }
+    bars.push({ d, top, height, lane });
   });
   const laneCount = Math.max(laneEnds.length, 1);
-  const width = 108 + laneCount * 124 + 24;
+  const width = 108 + laneCount * COL + 24;
 
   let html = `<div class="vt-canvas" style="height:${H}px;min-width:${width}px">
     <div class="vt-axis" style="height:${H}px"></div>`;
@@ -1170,7 +1180,7 @@ function renderTimeline(){
   bars.forEach(b => {
     const short = b.height < 46 ? " short" : "";
     html += `<div class="vt-bar${short} ${state.activeId === b.d.id ? "active" : ""}" data-id="${b.d.id}"
-      style="top:${b.top}px;height:${b.height}px;left:${108 + b.lane*124}px;background:${ERA_COLORS[b.d.era] || "var(--cyan)"}"
+      style="top:${b.top}px;height:${b.height}px;left:${108 + b.lane*COL}px;background:${ERA_COLORS[b.d.era] || "var(--cyan)"}"
       title="${esc(b.d.name)} ${yrText(b.d)}（约 ${spanOf(b.d)} 年）"><b>${esc(b.d.name)}</b><small>${spanOf(b.d)}年</small></div>`;
   });
   html += `</div>`;
