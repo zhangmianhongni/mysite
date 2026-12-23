@@ -207,7 +207,14 @@ footer a:hover{text-decoration:underline}
 <script>
 /* 新增页面：把 html 放到 history/ 目录，并在下面追加一项 { file, title, desc, tag }
    有内容后，下方脚本会自动用卡片替换「内容整理中」占位块 */
-const PAGES = [];
+const PAGES = [
+  {
+    file: "dynasties.html",
+    title: "中国历史 · 朝代总览",
+    desc: "从夏商周到明清，42 个政权、340 位君主的时间轴、跨度、在位时长与关键节点检索。",
+    tag: "总览 · 检索"
+  }
+];
 
 const grid = document.getElementById("grid");
 if (PAGES.length) {

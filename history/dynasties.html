@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国历史 · 朝代总览｜御剑飞星</title>
+<style>
+:root{
+  --bg:#f7f9ff;--bg-2:#eef2ff;
+  --line:rgba(15,23,42,.10);--line-strong:rgba(15,23,42,.18);
+  --text:#0f172a;--muted:#64748b;--faint:#94a3b8;
+  --cyan:#0891b2;--violet:#7c3aed;--pink:#db2777;--amber:#d97706;--green:#059669;
+  --card:rgba(255,255,255,.88);--radius:18px;
+  --grad:linear-gradient(100deg,#0f172a 8%,#0891b2 42%,#7c3aed 74%,#db2777 100%);
+  --neon:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);line-height:1.6;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  overflow-x:hidden;position:relative;
+}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(60vw 50vh at 10% 4%,rgba(34,211,238,.30),transparent 60%),
+  radial-gradient(55vw 50vh at 90% 14%,rgba(168,85,247,.24),transparent 60%),
+  radial-gradient(50vw 45vh at 50% 98%,rgba(236,72,153,.16),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg-2));}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(15,23,42,.04) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(15,23,42,.04) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 80%);}
+.wrap{max-width:1240px;margin:0 auto;padding:36px 28px 96px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:12px 18px;margin-bottom:44px;border:1px solid rgba(15,23,42,.08);border-radius:999px;
+  background:rgba(255,255,255,.78);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(15,23,42,.06);
+  font-size:13px;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600;letter-spacing:.03em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(8,145,178,.65)}
+.backBtn{display:inline-flex;align-items:center;gap:5px;text-decoration:none;padding:5px 13px;border-radius:999px;
+  font-size:12px;color:var(--cyan);border:1px solid rgba(8,145,178,.32);background:rgba(8,145,178,.08);transition:.2s}
+.backBtn:hover{background:rgba(8,145,178,.16);border-color:var(--cyan)}
+.hero{margin-bottom:34px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.2em;color:var(--cyan);margin-bottom:14px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--cyan)}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.12;font-weight:700;letter-spacing:-.02em;margin-bottom:14px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:760px;color:var(--muted);font-size:14px}
+.hero::after{content:"";display:block;width:96px;height:3px;margin-top:22px;border-radius:3px;background:var(--neon)}
+.searchbar{position:relative;margin:26px 0 18px}
+.searchbar input{width:100%;padding:15px 52px 15px 46px;border-radius:16px;font-size:15px;
+  border:1px solid rgba(15,23,42,.10);background:rgba(255,255,255,.88);color:var(--text);
+  box-shadow:0 10px 30px rgba(15,23,42,.06);outline:none;transition:.25s;backdrop-filter:blur(12px)}
+.searchbar input:focus{border-color:rgba(8,145,178,.55);box-shadow:0 14px 38px rgba(8,145,178,.14)}
+.searchbar .sicon{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;
+  fill:none;stroke:var(--cyan);stroke-width:2;pointer-events:none}
+.searchbar .kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--faint);
+  border:1px solid var(--line-strong);border-radius:6px;padding:2px 7px;font-family:ui-monospace,monospace;pointer-events:none}
+.results{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;background:rgba(255,255,255,.97);
+  border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(15,23,42,.14);
+  max-height:360px;overflow:auto;display:none;backdrop-filter:blur(16px)}
+.results.show{display:block}
+.res-item{display:flex;align-items:center;gap:12px;padding:11px 16px;cursor:pointer;border-bottom:1px solid var(--line)}
+.res-item:last-child{border-bottom:0}
+.res-item:hover,.res-item.active{background:rgba(8,145,178,.08)}
+.res-type{font-size:10px;padding:3px 8px;border-radius:6px;white-space:nowrap;font-weight:600}
+.res-type.dynasty{color:var(--cyan);background:rgba(8,145,178,.10)}
+.res-type.ruler{color:var(--violet);background:rgba(124,58,237,.10)}
+.res-type.event{color:var(--pink);background:rgba(219,39,119,.10)}
+.res-main{flex:1;min-width:0}
+.res-main b{font-size:14px;font-weight:600}
+.res-main span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.75);color:var(--muted);
+  padding:6px 14px;border-radius:999px;font-size:12.5px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:rgba(8,145,178,.4);color:var(--text)}
+.chip.on{background:var(--cyan);border-color:var(--cyan);color:#fff;box-shadow:0 6px 16px rgba(8,145,178,.25)}
+.toggle{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);cursor:pointer;margin-left:auto;user-select:none}
+.toggle input{accent-color:var(--cyan);cursor:pointer}
+.panel{border:1px solid rgba(15,23,42,.08);border-radius:var(--radius);background:var(--card);
+  backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(15,23,42,.06);padding:24px;margin-bottom:28px;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--neon);opacity:.6}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.panel-head h2{font-size:16px;font-weight:650;letter-spacing:.02em}
+.panel-head .hint{font-size:12px;color:var(--muted)}
+.timeline-scroll{overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+.timeline{position:relative;min-width:860px}
+.ticks{position:relative;height:26px;border-bottom:1px solid var(--line)}
+.tick{position:absolute;top:0;transform:translateX(-50%);font-size:11px;color:var(--faint);white-space:nowrap;font-family:ui-monospace,monospace}
+.tick::after{content:"";position:absolute;left:50%;bottom:-26px;width:1px;height:26px;background:var(--line)}
+.lanes{position:relative;padding-top:10px}
+.lane{position:relative;height:34px;margin-bottom:6px}
+.tbar{position:absolute;top:3px;height:28px;border-radius:8px;display:flex;align-items:center;gap:6px;
+  padding:0 9px;color:#fff;font-size:12px;white-space:nowrap;cursor:pointer;overflow:hidden;
+  border:1px solid rgba(255,255,255,.35);box-shadow:0 3px 10px rgba(15,23,42,.10);transition:.2s;min-width:18px}
+.tbar:hover{transform:translateY(-2px);filter:brightness(1.08);z-index:5;box-shadow:0 8px 20px rgba(15,23,42,.18)}
+.tbar.active{outline:2px solid var(--text);outline-offset:1px;z-index:6}
+.tbar small{opacity:.85;font-size:10px}
+.sec-title{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin:6px 0 20px}
+.sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.dcard{--mx:50%;--my:50%;position:relative;padding:22px;border-radius:var(--radius);cursor:pointer;overflow:hidden;
+  border:1px solid rgba(15,23,42,.08);background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(255,255,255,.72));
+  box-shadow:0 10px 28px rgba(15,23,42,.06);transition:.28s cubic-bezier(.2,.8,.2,1);animation:rise .45s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.dcard::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .28s;
+  background:radial-gradient(360px circle at var(--mx) var(--my),rgba(34,211,238,.22),transparent 62%)}
+.dcard::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--neon);opacity:.6;transition:opacity .28s}
+.dcard:hover{transform:translateY(-6px);border-color:rgba(8,145,178,.45);box-shadow:0 20px 44px rgba(15,23,42,.12)}
+.dcard:hover::before,.dcard:hover::after{opacity:1}
+.dcard .d-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative}
+.dcard h3{font-size:21px;font-weight:700;letter-spacing:.01em}
+.dcard .d-full{font-size:11px;color:var(--faint);margin-top:2px}
+.era-tag{font-size:10px;padding:4px 9px;border-radius:999px;white-space:nowrap;color:var(--cyan);
+  background:rgba(8,145,178,.09);border:1px solid rgba(8,145,178,.25)}
+.dcard .years{font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;color:var(--cyan);margin:12px 0 4px;position:relative}
+.dcard .span{font-size:12px;color:var(--muted);position:relative}
+.dcard .meta{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);
+  display:flex;gap:14px;flex-wrap:wrap;position:relative}
+.dcard .meta b{color:var(--text);font-weight:600}
+.dcard .summary{margin-top:10px;font-size:12.5px;color:var(--muted);position:relative;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;position:relative}
+.tag{font-size:10px;padding:3px 8px;border-radius:6px;background:rgba(124,58,237,.09);color:var(--violet);border:1px solid rgba(124,58,237,.2)}
+.tag.warn{background:rgba(217,119,6,.10);color:var(--amber);border-color:rgba(217,119,6,.25)}
+.mask{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.38);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.3s}
+.mask.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(720px,100vw);z-index:70;background:#fbfcff;
+  box-shadow:-24px 0 60px rgba(15,23,42,.18);transform:translateX(100%);transition:transform .34s cubic-bezier(.2,.8,.2,1);
+  overflow-y:auto;padding:34px 34px 60px}
+.drawer.show{transform:translateX(0)}
+.drawer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--neon)}
+.drawer .close{position:sticky;top:0;float:right;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--text);font-size:18px;cursor:pointer;z-index:2;display:grid;place-items:center;transition:.2s}
+.drawer .close:hover{background:var(--cyan);color:#fff;border-color:var(--cyan)}
+.drawer h2{font-size:36px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;background:var(--grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.drawer .d-sub{font-size:13px;color:var(--cyan);font-family:ui-monospace,monospace;margin-bottom:16px}
+.drawer .d-summary{color:var(--muted);font-size:14px;margin-bottom:22px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:26px}
+.fact{padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.fact span{display:block;font-size:11px;color:var(--faint);margin-bottom:4px}
+.fact b{font-size:14px;font-weight:600;color:var(--text)}
+.d-sec{margin-bottom:28px}
+.d-sec h3{font-size:14px;font-weight:650;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:8px}
+.d-sec h3::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--neon)}
+.ruler-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.ruler-table th{text-align:left;font-size:11px;color:var(--faint);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line-strong)}
+.ruler-table td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ruler-table tr:hover td{background:rgba(8,145,178,.04)}
+.ruler-table .r-name{font-weight:600}
+.ruler-table .r-years{font-family:ui-monospace,monospace;color:var(--cyan);white-space:nowrap}
+.ruler-table .r-era{color:var(--muted)}
+.r-bar{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--cyan),var(--violet));min-width:3px}
+.r-dur{display:flex;align-items:center;gap:8px;min-width:110px}
+.r-dur span{font-size:11px;color:var(--muted);white-space:nowrap}
+.tline{border-left:2px solid rgba(8,145,178,.35);padding-left:18px;margin-left:6px}
+.titem{position:relative;margin-bottom:16px}
+.titem::before{content:"";position:absolute;left:-24px;top:6px;width:10px;height:10px;border-radius:50%;
+  background:var(--cyan);border:2px solid #fff;box-shadow:0 0 0 2px rgba(8,145,178,.3)}
+.titem .ty{font-size:11px;font-family:ui-monospace,monospace;color:var(--cyan);font-weight:600}
+.titem b{display:block;font-size:13.5px;margin:2px 0}
+.titem p{font-size:12.5px;color:var(--muted)}
+.stub{font-size:12.5px;color:var(--faint);padding:14px 16px;border:1px dashed var(--line-strong);border-radius:10px;background:#fff}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.pill{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(8,145,178,.09);color:var(--cyan);border:1px solid rgba(8,145,178,.25)}
+.pill.warn{background:rgba(217,119,6,.10);color:var(--amber);border-color:rgba(217,119,6,.25)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--cyan);text-decoration:none}
+footer a:hover{text-decoration:underline}
+mark{background:rgba(34,211,238,.28);color:inherit;border-radius:3px;padding:0 2px}
+@media(max-width:640px){
+  .wrap{padding:24px 16px 64px}
+  .drawer{padding:24px 18px 48px}
+  .drawer h2{font-size:30px}
+  .toggle{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand"><span class="dot"></span>历史 · 中国历代朝代总览</span>
+    <a class="backBtn" href="./index.html">← 返回历史栏目</a>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">中国历史 · 朝代与帝王检索</div>
+    <h1>中国历史 · 朝代总览</h1>
+    <p class="lead">从夏商周到明清，按时间轴纵览历朝历代的起止跨度、都城、帝王与在位时长、关键节点。支持搜索定位到朝代、皇帝与事件。</p>
+  </header>
+
+  <div class="searchbar">
+    <svg class="sicon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="search" type="search" placeholder="搜索朝代、皇帝、年号、都城或关键节点，如：唐、李世民、玄武门、长安…" autocomplete="off">
+    <span class="kbd">/</span>
+    <div class="results" id="results"></div>
+  </div>
+
+  <div class="filters" id="filters"></div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>时间轴总览</h2>
+      <span class="hint">按年代比例排布 · 并立政权分行 · 点击色条查看详情</span>
+    </div>
+    <div class="timeline-scroll">
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <div class="sec-title">朝代卡片</div>
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    <span>御剑飞星 · 学习与兴趣的自留地 · 纪年以传统史学通行断代为准，争议处已标注</span>
+    <a href="./index.html">返回历史栏目</a>
+  </footer>
+</div>
+
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+
+<script>
+/* =====================================================================
+   数据扩展约定（详见 history/PROGRESS.md）
+   dynasty = {
+     id, name, fullName, alias:[], start, end, era, unified, capital, founder,
+     summary, rulers:[{temple,name,era,from,to | periods:[[from,to]],note}],
+     events:[{year,title,desc}], parallel:[], tags:[], sources:[], todo:[]
+   }
+   公元前用负数表示；未详或争议处在 tags 中标注「争议纪年」「待补充」。
+   ===================================================================== */
+const R = (temple,name,era,from,to,note) => Array.isArray(from)
+  ? {temple,name,era,periods:from,note}
+  : {temple,name,era,from,to,note};
+const E = (year,title,desc) => ({year,title,desc});
+const DYNASTIES = [{
+  id:"xia", name:"夏", fullName:"夏朝", alias:["有夏"], start:-2070, end:-1600, era:"先秦", unified:true,
+  capital:"阳城、斟鄩（今河南一带）", founder:"禹",
+  summary:"传统史学中的首个世袭王朝，由禹传位启开启「家天下」，二里头文化常被视为其考古遗存，具体纪年仍有争议。",
+  rulers:[
+    R("禹","姒文命","",-2070,-2061),R("启","姒启","",-2061,-2052),R("太康","姒太康","",-2052,-2035),
+    R("仲康","姒仲康","",-2035,-2025),R("相","姒相","",-2025,-2007),R("少康","姒少康","",-2007,-1989),
+    R("予","姒予","",-1989,-1974),R("槐","姒槐","",-1974,-1953),R("芒","姒芒","",-1953,-1931),
+    R("泄","姒泄","",-1931,-1916),R("不降","姒不降","",-1916,-1848),R("扃","姒扃","",-1848,-1833),
+    R("廑","姒廑","",-1833,-1823),R("孔甲","姒孔甲","",-1823,-1792),R("皋","姒皋","",-1792,-1785),
+    R("发","姒发","",-1785,-1778),R("履癸（桀）","姒履癸","",-1778,-1600)
+  ],
+  events:[E(-2070,"禹传启，家天下","禹死后启继位，禅让制转向世袭制，被视为夏朝建立标志。"),
+    E(-2007,"少康中兴","少康灭寒浞复国，夏朝一度复兴。"),E(-1600,"鸣条之战，商汤灭夏","商汤击败夏桀，夏亡。")],
+  parallel:["有扈氏","寒浞（短暂代夏）"], tags:["传说纪年","争议纪年","待补充"],
+  sources:["《史记·夏本纪》","《竹书纪年》"], todo:["夏代绝对纪年与各王在位年数存在多种说法，待对照考古与断代工程细化"]
+},
+{
+  id:"shang", name:"商", fullName:"商朝", alias:["殷","殷商"], start:-1600, end:-1046, era:"先秦", unified:true,
+  capital:"亳、殷（今河南安阳）等，多次迁都", founder:"商汤（子履）",
+  summary:"中国首个有同时期文字（甲骨文）印证的王朝，青铜礼乐与祭祀体系成熟，盘庚迁殷后稳定，亡于牧野之战。",
+  rulers:[
+    R("太宗·汤","子履","",-1600,-1588),R("外丙","子胜","",-1588,-1586),R("仲壬","子庸","",-1586,-1584),
+    R("太宗·太甲","子至","",-1584,-1572),R("沃丁","子绚","",-1572,-1543),R("太庚","子辩","",-1543,-1525),
+    R("小甲","子高","",-1525,-1507),R("雍己","子密","",-1507,-1495),R("太戊","子伷","",-1495,-1435),
+    R("仲丁","子庄","",-1435,-1425),R("外壬","子发","",-1425,-1410),R("河亶甲","子整","",-1410,-1401),
+    R("祖乙","子滕","",-1401,-1385),R("祖辛","子旦","",-1385,-1371),R("沃甲","子逾","",-1371,-1356),
+    R("祖丁","子新","",-1356,-1344),R("南庚","子更","",-1344,-1338),R("阳甲","子和","",-1338,-1332),
+    R("盘庚","子旬","",-1332,-1285),R("小辛","子颂","",-1285,-1282),R("小乙","子敛","",-1282,-1274),
+    R("高宗·武丁","子昭","",-1274,-1216),R("祖庚","子跃","",-1216,-1208),R("祖甲","子载","",-1208,-1175),
+    R("廪辛","子先","",-1175,-1168),R("康丁","子嚣","",-1168,-1154),R("武乙","子瞿","",-1154,-1113),
+    R("文丁","子托","",-1113,-1102),R("帝乙","子羡","",-1102,-1076),R("帝辛（纣）","子受","",-1076,-1046)
+  ],
+  events:[E(-1600,"鸣条之战，商汤建商","商汤灭夏，定都亳。"),E(-1332,"盘庚迁殷","盘庚迁都于殷（今安阳），商朝自此稳定，亦称殷商。"),
+    E(-1274,"武丁中兴","武丁任用傅说、妇好，国力达于鼎盛，甲骨卜辞大量留存。"),E(-1046,"牧野之战","周武王伐纣，商亡，商遗民封于宋。")],
+  parallel:["周（西伯侯国）","羌方","鬼方","土方"], tags:["甲骨文印证","争议纪年"],
+  sources:["《史记·殷本纪》","甲骨文","《竹书纪年》"], todo:["部分商王在位年数与先后次序存在不同断代方案"]
+},
+{
+  id:"western_zhou", name:"西周", fullName:"西周", start:-1046, end:-771, era:"先秦", unified:true,
+  capital:"镐京（今西安）、洛邑（成周）", founder:"周武王姬发",
+  summary:"周武王灭商后建立，确立分封制、宗法制与礼乐制度；厉王时国人暴动开启共和行政，幽王时犬戎破镐京而东迁。",
+  rulers:[
+    R("武王","姬发","",-1046,-1043),R("成王","姬诵","",-1042,-1021),R("康王","姬钊","",-1020,-996),
+    R("昭王","姬瑕","",-995,-977),R("穆王","姬满","",-976,-922),R("共王","姬繄扈","",-922,-900),
+    R("懿王","姬囏","",-899,-892),R("孝王","姬辟方","",-891,-886),R("夷王","姬燮","",-885,-878),
+    R("厉王","姬胡","",-877,-841),R("共和行政","周定公、召穆公","共和",-841,-828,"无王，周召共理国政"),
+    R("宣王","姬静","",-827,-782),R("幽王","姬宫湦","",-781,-771)
+  ],
+  events:[E(-1046,"牧野之战与分封","武王灭商，封邦建国，奠定周代礼乐格局。"),E(-841,"国人暴动，共和行政","厉王被逐，中国历史有确切纪年之始。"),
+    E(-771,"犬戎破镐京","幽王被杀，西周结束，平王东迁洛邑。")],
+  parallel:["商遗民（宋）","淮夷","犬戎"], tags:["礼乐分封","确切纪年之始"],
+  sources:["《史记·周本纪》","金文铭刻","夏商周断代工程"], todo:[]
+},
+{
+  id:"eastern_zhou", name:"东周", fullName:"东周（春秋·战国）", start:-770, end:-256, era:"先秦", unified:false,
+  capital:"洛邑（今洛阳）", founder:"周平王姬宜臼",
+  summary:"王室东迁后权威衰微，历经春秋争霸与战国兼并，三家分晋、田氏代齐后形成七雄格局，最终为秦所灭。",
+  rulers:[
+    R("平王","姬宜臼","",-770,-720),R("桓王","姬林","",-719,-697),R("庄王","姬佗","",-696,-682),
+    R("僖王","姬胡齐","",-681,-677),R("惠王","姬阆","",-676,-652),R("襄王","姬郑","",-651,-619),
+    R("顷王","姬壬臣","",-618,-613),R("匡王","姬班","",-612,-607),R("定王","姬瑜","",-606,-586),
+    R("简王","姬夷","",-585,-572),R("灵王","姬泄心","",-571,-545),R("景王","姬贵","",-544,-520),
+    R("悼王","姬猛","",-520,-520),R("敬王","姬匄","",-519,-476),R("元王","姬仁","",-475,-469),
+    R("贞定王","姬介","",-468,-441),R("哀王","姬去疾","",-441,-441),R("思王","姬叔","",-441,-441),
+    R("考王","姬嵬","",-440,-426),R("威烈王","姬午","",-425,-402),R("安王","姬骄","",-401,-376),
+    R("烈王","姬喜","",-375,-369),R("显王","姬扁","",-368,-321),R("慎靓王","姬定","",-320,-315),
+    R("赧王","姬延","",-314,-256)
+  ],
+  events:[E(-770,"平王东迁","东周开始，春秋时代开启。"),E(-651,"齐桓公葵丘会盟","春秋首霸，尊王攘夷。"),
+    E(-403,"三家分晋","韩赵魏列为诸侯，战国格局形成。"),E(-356,"商鞅变法","秦国变法图强，为统一奠基。"),
+    E(-256,"秦灭东周","周赧王卒，周室绝祀。")],
+  parallel:["春秋诸侯（齐、晋、楚、秦、宋等）","战国七雄（齐楚燕韩赵魏秦）"],
+  tags:["春秋争霸","战国兼并","王室衰微"], sources:["《左传》","《史记·周本纪》","《战国策》"], todo:[]
+},
+{
+  id:"qin", name:"秦", fullName:"秦朝", start:-221, end:-207, era:"秦汉", unified:true,
+  capital:"咸阳（今陕西咸阳）", founder:"秦始皇嬴政",
+  summary:"首个大一统中央集权帝国，废分封行郡县，统一文字、货币、度量衡与车轨；二世而亡，制度却为后世沿用两千余年。",
+  rulers:[
+    R("始皇帝","嬴政","",-221,-210),R("二世皇帝","胡亥","",-209,-207),R("秦王子婴","嬴子婴","",-207,-207,"在位仅四十六日，称王不称帝")
+  ],
+  events:[E(-221,"统一六国，称始皇帝","秦王政灭齐，建立首个大一统帝国。"),E(-221,"书同文、车同轨、统一度量衡","推行郡县制与小篆，奠定中央集权制度。"),
+    E(-213,"焚书坑儒","强化思想控制，争议极大。"),E(-209,"陈胜吴广起义","大泽乡起义，揭开关东反秦序幕。"),
+    E(-207,"巨鹿之战与子婴降汉","项羽破秦军主力，刘邦入咸阳，秦亡。")],
+  parallel:["张楚（陈胜）","西楚（项羽）","汉（刘邦）"], tags:["首个大一统","郡县制","二世而亡"],
+  sources:["《史记·秦始皇本纪》","《睡虎地秦简》"], todo:[]
+},
+{
+  id:"western_han", name:"西汉", fullName:"西汉（前汉）", alias:["前汉"], start:-202, end:8, era:"秦汉", unified:true,
+  capital:"长安（今西安）", founder:"汉高祖刘邦",
+  summary:"刘邦建立，经文景之治、汉武盛世，开拓西域、设立丝绸之路，儒学定于一尊；后期外戚专权，终为王莽所代。",
+  rulers:[
+    R("高祖","刘邦","",-202,-195),R("惠帝","刘盈","",-195,-188),R("前少帝","刘恭","",-188,-184,"吕后临朝"),
+    R("后少帝","刘弘","",-184,-180,"吕后临朝，后被废"),R("文帝","刘恒","",-180,-157),R("景帝","刘启","",-156,-141),
+    R("武帝","刘彻","建元/元光等",-140,-87),R("昭帝","刘弗陵","始元/元凤等",-86,-74),R("昌邑王","刘贺","元平",-74,-74,"在位二十七日被废"),
+    R("宣帝","刘询","本始/神爵等",-73,-49),R("元帝","刘奭","初元/永光等",-48,-33),R("成帝","刘骜","建始/河平等",-32,-7),
+    R("哀帝","刘欣","建平/元寿",-6,-3),R("平帝","刘衎","元始",1,5),R("孺子婴","刘婴","居摄/初始",6,8,"王莽摄政，未正式称帝")
+  ],
+  events:[E(-202,"垓下之战，刘邦称帝","楚汉相争结束，西汉建立。"),E(-180,"文景之治","轻徭薄赋、休养生息，国力恢复。"),
+    E(-138,"张骞出使西域","开辟丝绸之路，联通中亚。"),E(-134,"罢黜百家，独尊儒术","汉武帝确立儒学正统地位。"),
+    E(-91,"巫蛊之祸","宫廷大狱，牵连甚广。"),E(-33,"昭君出塞","汉匈和亲，边境暂安。"),E(8,"王莽代汉","西汉亡，新朝建立。")],
+  parallel:["匈奴","南越","西域诸国","吕后临朝（前188—前180）"], tags:["丝路开通","独尊儒术","外戚专权"],
+  sources:["《史记》","《汉书》"], todo:[]
+},
+{
+  id:"xin", name:"新", fullName:"新朝", start:9, end:23, era:"秦汉", unified:true,
+  capital:"常安（长安）", founder:"王莽",
+  summary:"王莽代汉建新，托古改制、推行王田与五均六筦，法令繁苛且屡改，引发绿林、赤眉起义，十四年而亡。",
+  rulers:[R("建兴帝（王莽）","王莽","始建国/天凤/地皇",9,23)],
+  events:[E(9,"王莽称帝，改国号新","以「受禅」名义代汉。"),E(17,"绿林、赤眉起义","民变四起，新朝统治瓦解。"),
+    E(23,"昆阳之战","刘秀以少胜多击溃新军主力，同年王莽被杀。")],
+  parallel:["更始政权（刘玄）","绿林军","赤眉军"], tags:["托古改制","短命王朝"],
+  sources:["《汉书·王莽传》","《后汉书》"], todo:[]
+},
+{
+  id:"eastern_han", name:"东汉", fullName:"东汉（后汉）", alias:["后汉"], start:25, end:220, era:"秦汉", unified:true,
+  capital:"洛阳", founder:"汉光武帝刘秀",
+  summary:"刘秀中兴汉室，度田释奴、光武中兴；明章之治后外戚与宦官交替专权，黄巾起义重创统治，终形成三国鼎立。",
+  rulers:[
+    R("光武帝","刘秀","建武/中元",25,57),R("明帝","刘庄","永平",58,75),R("章帝","刘炟","建初/元和/章和",76,88),
+    R("和帝","刘肇","永元/元兴",89,105),R("殇帝","刘隆","延平",106,106),R("安帝","刘祜","永初/元初等",107,125),
+    R("顺帝","刘保","永建/阳嘉等",126,144),R("冲帝","刘炳","永憙",145,145),R("质帝","刘缵","本初",146,146),
+    R("桓帝","刘志","建和/延熹等",147,167),R("灵帝","刘宏","建宁/光和等",168,189),R("少帝","刘辩","光熹/昭宁",189,189),
+    R("献帝","刘协","永汉/建安等",190,220,"220年禅位于曹丕")
+  ],
+  events:[E(25,"刘秀称帝，定都洛阳","东汉建立，光武中兴。"),E(73,"班超经营西域","重开丝路，西域都护复置。"),
+    E(105,"蔡伦改进造纸术","造纸技术成熟并推广。"),E(166,"第一次党锢之祸","清议士人遭禁锢，宦官势力炽盛。"),
+    E(184,"黄巾起义","张角起事，地方州牧割据由此成形。"),E(220,"曹丕代汉","东汉亡，三国开始。")],
+  parallel:["匈奴","羌","鲜卑","各州牧割据势力"], tags:["光武中兴","外戚宦官交替","州牧割据"],
+  sources:["《后汉书》","《三国志》"], todo:[]
+},
+{
+  id:"wei", name:"魏（曹魏）", fullName:"三国·魏", alias:["曹魏"], start:220, end:266, era:"魏晋南北朝", unified:false,
+  capital:"洛阳", founder:"魏文帝曹丕",
+  summary:"曹丕代汉称帝，据中原北方，行九品中正制；后期司马氏专权，终被西晋取代，为三国中疆域与实力最强者。",
+  rulers:[R("文帝","曹丕","黄初",220,226),R("明帝","曹叡","太和/青龙/景初",227,239),
+    R("齐王","曹芳","正始/嘉平",240,254,"被司马师废"),R("高贵乡公","曹髦","正元/甘露",254,260,"讨司马昭遇弑"),
+    R("元帝","曹奂","景元/咸熙",260,266,"266年禅位于司马炎")],
+  events:[E(220,"曹丕代汉，定都洛阳","九品中正制确立，士族门阀兴起。"),E(249,"高平陵之变","司马懿诛曹爽，司马氏掌权。"),
+    E(263,"灭蜀汉","司马昭遣钟会、邓艾灭蜀。"),E(266,"司马炎代魏","西晋建立。")],
+  parallel:["蜀汉","孙吴"], tags:["三国鼎立","九品中正","司马氏专权"], sources:["《三国志·魏书》"], todo:[]
+},
+{
+  id:"shu_han", name:"蜀汉", fullName:"三国·蜀汉", alias:["汉","季汉"], start:221, end:263, era:"魏晋南北朝", unified:false,
+  capital:"成都", founder:"汉昭烈帝刘备",
+  summary:"刘备以汉室宗亲名义称帝于成都，据益州；诸葛亮辅政北伐中原，后主降魏，为三国中最早灭亡者。",
+  rulers:[R("昭烈帝","刘备","章武",221,223),R("后主","刘禅","建兴/延熙/景耀/炎兴",223,263)],
+  events:[E(221,"刘备称帝","于成都即皇帝位，国号汉。"),E(222,"夷陵之战","刘备伐吴大败，元气大伤。"),
+    E(228,"诸葛亮首次北伐","《出师表》上，北伐曹魏，街亭失守，此后又数次北伐。"),E(263,"邓艾偷渡阴平，后主出降","蜀汉亡。")],
+  parallel:["曹魏","孙吴"], tags:["三国鼎立","北伐中原"], sources:["《三国志·蜀书》"], todo:[]
+},
+{
+  id:"wu", name:"吴（孙吴）", fullName:"三国·吴", alias:["东吴"], start:229, end:280, era:"魏晋南北朝", unified:false,
+  capital:"建业（今南京）", founder:"吴大帝孙权",
+  summary:"孙权承父兄基业据江东，229年称帝，开发江南、经营夷洲（今中国台湾）；末帝孙皓降晋，三国归晋。",
+  rulers:[R("大帝","孙权","黄武/黄龙/嘉禾等",229,252,"222年称吴王，229年称帝"),
+    R("会稽王","孙亮","建兴/五凤/太平",252,258),R("景帝","孙休","永安",258,264),R("末帝","孙皓","元兴/甘露/宝鼎等",264,280)],
+  events:[E(208,"赤壁之战","孙刘联军破曹，奠定三分格局。"),E(229,"孙权称帝，迁都建业","吴正式建国。"),
+    E(230,"卫温、诸葛直抵夷洲","大陆与夷洲（今中国台湾）早期往来记载。"),E(280,"晋灭吴","三国归晋，短暂统一。")],
+  parallel:["曹魏","蜀汉","西晋"], tags:["三国鼎立","开发江南"], sources:["《三国志·吴书》"], todo:[]
+},
+{
+  id:"western_jin", name:"西晋", fullName:"西晋", start:266, end:316, era:"魏晋南北朝", unified:true,
+  capital:"洛阳、长安", founder:"晋武帝司马炎",
+  summary:"司马炎代魏灭吴，结束三国分裂；大封宗室埋下八王之乱祸根，永嘉之乱后北方陷落，宗室南渡建东晋。",
+  rulers:[R("武帝","司马炎","泰始/咸宁/太康",266,290),R("惠帝","司马衷","永熙/元康/永康等",290,307),
+    R("怀帝","司马炽","永嘉",307,313),R("愍帝","司马邺","建兴",313,316)],
+  events:[E(280,"灭吴统一","结束三国，短暂统一全国。"),E(291,"八王之乱","宗室混战十六年，国力耗尽。"),
+    E(311,"永嘉之乱","匈奴汉赵攻破洛阳，北方大乱，衣冠南渡。"),E(316,"长安陷落，西晋亡","愍帝出降，北方进入十六国时期。")],
+  parallel:["汉赵","成汉","东晋（317年起）"], tags:["短暂统一","八王之乱","衣冠南渡"], sources:["《晋书》"], todo:[]
+},
+{
+  id:"eastern_jin", name:"东晋", fullName:"东晋", start:317, end:420, era:"魏晋南北朝", unified:false,
+  capital:"建康（今南京）", founder:"晋元帝司马睿",
+  summary:"司马睿南渡建康，依赖王导、谢安等门阀士族支撑，与北方十六国对峙；淝水之战以少胜多，终为刘裕所代。",
+  rulers:[R("元帝","司马睿","建武/太兴/永昌",317,322),R("明帝","司马绍","太宁",322,325),R("成帝","司马衍","咸和/咸康",325,342),
+    R("康帝","司马岳","建元",342,344),R("穆帝","司马聃","永和/升平",344,361),R("哀帝","司马丕","隆和/兴宁",361,365),
+    R("废帝","司马奕","太和",365,371,"被桓温废"),R("简文帝","司马昱","咸安",371,372),R("孝武帝","司马曜","宁康/太元",372,396),
+    R("安帝","司马德宗","隆安/元兴/义熙",396,418),R("恭帝","司马德文","元熙",418,420)],
+  events:[E(317,"司马睿建康称晋王","东晋建立，门阀政治成形（王与马，共天下）。"),E(383,"淝水之战","谢安指挥以少胜多，前秦溃败，南北对峙延续。"),
+    E(399,"孙恩卢循起义","东南沿海民变，动摇东晋。"),E(420,"刘裕代晋","南朝宋建立。")],
+  parallel:["十六国","北魏（386年起）"], tags:["门阀政治","衣冠南渡","淝水之战"], sources:["《晋书》","《世说新语》"], todo:[]
+},
+{
+  id:"sixteen_kingdoms", name:"十六国", fullName:"五胡十六国", start:304, end:439, era:"魏晋南北朝", unified:false,
+  capital:"长安、洛阳、邺、姑臧等", founder:"刘渊（汉赵）等",
+  summary:"西晋末年至北魏统一北方期间，匈奴、鲜卑、羯、氐、羌等族群在北方及西南建立众多政权，战乱频仍、民族融合加速。",
+  rulers:[R("汉赵·高祖","刘渊","元熙/永凤/河瑞",304,310),R("汉赵·烈宗","刘聪","光兴/建元等",310,318),
+    R("后赵·高祖","石勒","建兴/太和/建平",319,333),R("前燕·太祖","慕容皝","燕元",337,348),
+    R("前秦·世祖","苻健","皇始",351,355),R("前秦·世祖","苻坚","永兴/建元",357,385,"统一北方，淝水战败后瓦解"),
+    R("后秦·太祖","姚苌","建初",384,393),R("后燕·成武帝","慕容垂","建兴",386,396),
+    R("夏·世祖","赫连勃勃","龙升/凤翔",407,425),R("北凉·武宣王","沮渠蒙逊","永安/玄始",401,433)],
+  events:[E(304,"刘渊建汉赵","十六国序幕。"),E(376,"前秦统一北方","苻坚统一北方，与东晋南北对峙。"),
+    E(383,"淝水之战","前秦崩溃，北方再度分裂。"),E(439,"北魏灭北凉","十六国结束，北方统一于北魏。")],
+  parallel:["东晋","北魏"], tags:["政权并立","民族融合","待补充"],
+  sources:["《晋书·载记》","《十六国春秋》"], todo:["十六国各政权完整君主表、起止年与都城待逐政权补充"]
+},
+{
+  id:"song_s", name:"宋（南朝宋）", fullName:"南朝宋", alias:["刘宋"], start:420, end:479, era:"魏晋南北朝", unified:false,
+  capital:"建康（今南京）", founder:"宋武帝刘裕",
+  summary:"刘裕代晋建宋，是南朝疆域最大、国力最强的一朝；后期宗室相残、内乱频仍，终为萧道成所代。",
+  rulers:[R("武帝","刘裕","永初",420,422),R("少帝","刘义符","景平",422,424),R("文帝","刘义隆","元嘉",424,453),
+    R("孝武帝","刘骏","孝建/大明",453,464),R("前废帝","刘子业","永光/景和",464,465),R("明帝","刘彧","泰始/泰豫",465,472),
+    R("后废帝","刘昱","元徽",472,477),R("顺帝","刘准","昇明",477,479)],
+  events:[E(420,"刘裕称帝","南朝开始。"),E(430,"元嘉北伐","宋文帝北伐失利，国力受损。"),E(479,"萧道成代宋","南齐建立。")],
+  parallel:["北魏","北凉等"], tags:["南朝","元嘉之治"], sources:["《宋书》"], todo:[]
+},
+{
+  id:"qi_s", name:"齐（南齐）", fullName:"南朝齐", alias:["萧齐"], start:479, end:502, era:"魏晋南北朝", unified:false,
+  capital:"建康（今南京）", founder:"齐高帝萧道成",
+  summary:"萧道成代宋建齐，享国仅二十三年，宗室屠戮不绝，末帝禅位于萧衍；文学上「永明体」兴起，为唐诗先声。",
+  rulers:[R("高帝","萧道成","建元",479,482),R("武帝","萧赜","永明",482,493),R("郁林王","萧昭业","隆昌",493,494),
+    R("海陵王","萧昭文","延兴",494,494),R("明帝","萧鸾","建武/永泰",494,498),R("东昏侯","萧宝卷","永元",498,501),
+    R("和帝","萧宝融","中兴",501,502)],
+  events:[E(483,"永明体兴盛","沈约等倡声律，近体诗萌芽。"),E(502,"萧衍代齐","梁朝建立。")],
+  parallel:["北魏"], tags:["南朝","短命王朝","永明体"], sources:["《南齐书》"], todo:[]
+},
+{
+  id:"liang", name:"梁", fullName:"南朝梁", alias:["萧梁"], start:502, end:557, era:"魏晋南北朝", unified:false,
+  capital:"建康（今南京）", founder:"梁武帝萧衍",
+  summary:"萧衍在位近五十年，崇佛兴学、文化鼎盛；晚年侯景之乱彻底摧毁江南，梁室四分，后为陈霸先所代。",
+  rulers:[R("武帝","萧衍","天监/普通/大同等",502,549,"在位四十八年，侯景之乱中被饿死"),
+    R("简文帝","萧纲","大宝",549,551),R("元帝","萧绎","承圣",552,554),R("敬帝","萧方智","绍泰/太平",555,557)],
+  events:[E(502,"萧衍称帝","梁朝建立，南朝文化极盛。"),E(548,"侯景之乱","叛军攻陷建康，江南残破，士族凋零。"),
+    E(554,"西魏攻破江陵","梁元帝被杀，梁室衰微。"),E(557,"陈霸先代梁","陈朝建立。")],
+  parallel:["北魏","东魏","西魏"], tags:["南朝","文化鼎盛","侯景之乱"], sources:["《梁书》"], todo:[]
+},
+{
+  id:"chen", name:"陈", fullName:"南朝陈", alias:["陈朝"], start:557, end:589, era:"魏晋南北朝", unified:false,
+  capital:"建康（今南京）", founder:"陈武帝陈霸先",
+  summary:"南朝最后一个王朝，疆域最小；陈后主荒淫，589年隋军渡江灭陈，南北朝结束，中国重归统一。",
+  rulers:[R("武帝","陈霸先","永定",557,559),R("文帝","陈蒨","天嘉/天康",559,566),R("废帝","陈伯宗","光大",566,568),
+    R("宣帝","陈顼","太建",569,582),R("后主","陈叔宝","至德/祯明",582,589)],
+  events:[E(557,"陈霸先称帝","南朝陈建立。"),E(573,"太建北伐","一度收复淮南，后为北周所夺。"),
+    E(589,"隋灭陈","南北统一，南北朝终结。")],
+  parallel:["北齐","北周","隋"], tags:["南朝","南北朝终结"], sources:["《陈书》"], todo:[]
+},
+{
+  id:"northern_wei", name:"北魏", fullName:"北魏（拓跋魏）", alias:["元魏"], start:386, end:534, era:"魏晋南北朝", unified:false,
+  capital:"平城（今大同）、洛阳", founder:"道武帝拓跋珪",
+  summary:"鲜卑拓跋氏建立，439年统一北方，与南朝对峙；孝文帝迁都洛阳、推行汉化改革，后分裂为东魏、西魏。",
+  rulers:[R("道武帝","拓跋珪","登国/皇始/天兴",386,409),R("明元帝","拓跋嗣","永兴/神瑞/泰常",409,423),
+    R("太武帝","拓跋焘","始光/神䴥/正平等",423,452),R("文成帝","拓跋濬","兴安/兴光/太安等",452,465),
+    R("献文帝","拓跋弘","天安/皇兴",465,471),R("孝文帝","拓跋宏（元宏）","延兴/太和",471,499,"迁都洛阳，全面汉化"),
+    R("宣武帝","元恪","景明/正始/永平等",499,515),R("孝明帝","元诩","熙平/神龟/正光等",515,528),
+    R("孝庄帝","元子攸","建义/永安",528,530),R("节闵帝","元恭","普泰",531,532),R("孝武帝","元修","永熙",532,534)],
+  events:[E(386,"拓跋珪复国建魏","北魏建立。"),E(439,"灭北凉，统一北方","十六国结束，南北朝对峙格局形成。"),
+    E(494,"孝文帝迁都洛阳","改汉姓、穿汉服、说汉语，推动民族融合。"),E(523,"六镇起义","边镇兵变，北魏由盛转衰。"),
+    E(534,"孝武帝西奔，北魏分裂","高欢立东魏，宇文泰立西魏。")],
+  parallel:["南朝宋齐梁","柔然"], tags:["统一北方","孝文帝汉化","民族融合"], sources:["《魏书》"], todo:[]
+},
+{
+  id:"eastern_wei", name:"东魏", fullName:"东魏", start:534, end:550, era:"魏晋南北朝", unified:false,
+  capital:"邺（今河北临漳）", founder:"孝静帝元善见（高欢立）",
+  summary:"高欢挟孝静帝迁邺所建，实权握于高氏，与西魏屡次交战；550年高洋代魏建北齐。",
+  rulers:[R("孝静帝","元善见","天平/元象/兴和/武定",534,550)],
+  events:[E(534,"高欢立元善见，迁都邺","东魏建立。"),E(546,"玉壁之战","高欢攻西魏玉壁不克，军力受挫。"),E(550,"高洋代魏","北齐建立。")],
+  parallel:["西魏","梁"], tags:["权臣专政","东西对峙"], sources:["《魏书》","《北齐书》"], todo:[]
+},
+{
+  id:"western_wei", name:"西魏", fullName:"西魏", start:535, end:557, era:"魏晋南北朝", unified:false,
+  capital:"长安（今西安）", founder:"文帝元宝炬（宇文泰立）",
+  summary:"宇文泰拥立元宝炬于长安，创府兵制、行《六条诏书》，国虽小而制度精强，为北周统一北方奠基。",
+  rulers:[R("文帝","元宝炬","大统",535,551),R("废帝","元钦","",551,554,"被宇文泰废"),R("恭帝","拓跋廓","",554,557,"禅位于宇文觉")],
+  events:[E(535,"宇文泰立元宝炬","西魏建立。"),E(542,"府兵制初创","兵农合一，影响隋唐制度。"),E(557,"宇文觉代魏","北周建立。")],
+  parallel:["东魏","梁"], tags:["府兵制","权臣专政"], sources:["《周书》","《北史》"], todo:[]
+},
+{
+  id:"northern_qi", name:"北齐", fullName:"北齐（高齐）", alias:["高齐"], start:550, end:577, era:"魏晋南北朝", unified:false,
+  capital:"邺（今河北临漳）", founder:"文宣帝高洋",
+  summary:"高洋代东魏称帝，据山东、河北富庶之地，军力强盛而君主多暴虐昏乱，577年为北周所灭。",
+  rulers:[R("文宣帝","高洋","天保",550,559),R("废帝","高殷","乾明",559,560),R("孝昭帝","高演","皇建",560,561),
+    R("武成帝","高湛","太宁/河清",561,565),R("后主","高纬","天统/武平/隆化",565,576),R("幼主","高恒","承光",576,577)],
+  events:[E(550,"高洋称帝","北齐建立。"),E(577,"北周灭齐","北齐亡，北方统一于北周。")],
+  parallel:["西魏","北周","陈"], tags:["北朝","暴君频出"], sources:["《北齐书》"], todo:[]
+},
+{
+  id:"northern_zhou", name:"北周", fullName:"北周（宇文周）", alias:["宇文周"], start:557, end:581, era:"魏晋南北朝", unified:false,
+  capital:"长安（今西安）", founder:"孝闵帝宇文觉",
+  summary:"宇文氏代西魏建周，武帝宇文邕灭北齐统一北方；宣帝早逝，静帝年幼，外戚杨坚受禅建隋。",
+  rulers:[R("孝闵帝","宇文觉","",557,557),R("明帝","宇文毓","武成",557,560),R("武帝","宇文邕","保定/天和/建德/宣政",560,578),
+    R("宣帝","宇文赟","大成",578,579),R("静帝","宇文阐","大象/大定",579,581)],
+  events:[E(557,"宇文觉称帝","北周建立。"),E(577,"灭北齐，统一北方","为隋统一全国奠基。"),E(581,"杨坚受禅","隋朝建立，北周亡。")],
+  parallel:["北齐（至577）","陈"], tags:["北朝","统一北方","府兵制"], sources:["《周书》"], todo:[]
+},
+{
+  id:"sui", name:"隋", fullName:"隋朝", start:581, end:618, era:"隋唐五代", unified:true,
+  capital:"大兴（今西安）、东都洛阳", founder:"隋文帝杨坚",
+  summary:"杨坚代周建隋，589年灭陈统一全国，创三省六部制、开科举、修大运河；炀帝急政与征伐引发民变，二世而亡。",
+  rulers:[R("文帝","杨坚","开皇/仁寿",581,604),R("炀帝","杨广","大业",604,618),
+    R("恭帝","杨侑","义宁",617,618,"李渊立，遥尊炀帝为太上皇")],
+  events:[E(581,"杨坚代周建隋","北周静帝禅位。"),E(589,"隋灭陈，统一全国","结束近三百年分裂。"),
+    E(605,"开凿大运河","贯通南北，影响后世经济格局。"),E(605,"始建进士科","科举制度发端。"),
+    E(618,"江都兵变，炀帝被弑","李渊长安称帝，隋亡。")],
+  parallel:["突厥","吐谷浑","李密瓦岗军","王世充（洛阳）"], tags:["重归统一","三省六部","科举发端","大运河"],
+  sources:["《隋书》","《资治通鉴》"], todo:[]
+},
+{
+  id:"tang", name:"唐", fullName:"唐朝", alias:["李唐"], start:618, end:907, era:"隋唐五代", unified:true,
+  capital:"长安（今西安）、东都洛阳", founder:"唐高祖李渊",
+  summary:"李渊建唐，经贞观之治、开元盛世成为当时世界最强盛的帝国之一；安史之乱由盛转衰，藩镇、宦官与朋党交织，终为朱温所代。",
+  rulers:[
+    R("高祖","李渊","武德",618,626),
+    R("太宗","李世民","贞观",626,649),
+    R("高宗","李治","永徽/显庆/麟德等",649,683),
+    R("中宗","李显","嗣圣/神龙/景龙",[[684,684],[705,710]],"两度在位"),
+    R("睿宗","李旦","文明/景云/太极",[[684,690],[710,712]],"两度在位"),
+    R("玄宗","李隆基","先天/开元/天宝",712,756),
+    R("肃宗","李亨","至德/乾元/上元",756,762),
+    R("代宗","李豫","宝应/广德/大历",762,779),
+    R("德宗","李适","建中/兴元/贞元",779,805),
+    R("顺宗","李诵","永贞",805,805,"永贞革新，旋即退位"),
+    R("宪宗","李纯","元和",805,820,"元和中兴，平定藩镇"),
+    R("穆宗","李恒","长庆",820,824),
+    R("敬宗","李湛","宝历",824,827),
+    R("文宗","李昂","大和/开成",827,840),
+    R("武宗","李炎","会昌",840,846,"会昌灭佛"),
+    R("宣宗","李忱","大中",846,859,"大中之治"),
+    R("懿宗","李漼","咸通",859,873),
+    R("僖宗","李儇","乾符/广明/中和/光启/文德",873,888),
+    R("昭宗","李晔","龙纪/大顺/景福/乾宁/光化/天复/天祐",888,904),
+    R("哀帝","李柷","天祐",904,907,"907年禅位于朱温")
+  ],
+  events:[E(626,"玄武门之变","李世民杀建成、元吉，旋即即位，开贞观之治。"),
+    E(641,"文成公主入藏","唐蕃和亲，汉藏交流加深。"),E(690,"武则天称帝，改国号周","武周代唐十五年，705年神龙政变复唐。"),
+    E(713,"开元盛世","玄宗前期政治清明、经济繁盛。"),E(755,"安史之乱","安禄山起兵，唐朝由盛转衰，藩镇割据形成。"),
+    E(875,"黄巢起义","波及全国，唐室统治根基瓦解。"),E(907,"朱温代唐","唐朝亡，五代十国开始。")],
+  parallel:["武周（690—705）","吐蕃","回纥","南诏","渤海国","藩镇"],
+  tags:["盛世","安史之乱","藩镇割据","文化传播"], sources:["《旧唐书》","《新唐书》","《资治通鉴》"],
+  todo:[]
+},
+{
+  id:"wu_zhou", name:"武周", fullName:"武周（武则天政权）", start:690, end:705, era:"隋唐五代", unified:true,
+  capital:"神都洛阳", founder:"武则天（武曌）",
+  summary:"武则天废睿宗称帝，改国号周，为中国历史上唯一女皇帝；开创殿试与武举，晚年神龙政变后复唐。",
+  rulers:[R("则天大圣皇帝","武曌","天授/如意/长寿/延载/证圣/神功/圣历/久视/大足/长安",690,705)],
+  events:[E(690,"武则天称帝","改唐为周，定都神都洛阳。"),E(705,"神龙政变","张柬之等逼武则天退位，唐中宗复辟。")],
+  parallel:["唐（名义中断）","吐蕃","契丹"], tags:["唯一女皇","殿试武举","武周代唐"], sources:["《旧唐书·则天皇后纪》","《新唐书》"], todo:[]
+},
+{
+  id:"later_liang", name:"后梁", fullName:"五代·后梁", alias:["朱梁"], start:907, end:923, era:"隋唐五代", unified:false,
+  capital:"开封（汴州）、洛阳", founder:"梁太祖朱温",
+  summary:"朱温代唐建梁，据中原，与河东李克用、李存勖父子长期争霸，终为后唐所灭，五代由此更迭。",
+  rulers:[R("太祖","朱温（朱全忠）","开平/乾化",907,912),R("郢王","朱友珪","凤历",912,913),R("末帝","朱友贞","乾化/贞明/龙德",913,923)],
+  events:[E(907,"朱温称帝","后梁建立，五代开始。"),E(923,"李存勖灭后梁","后唐建立。")],
+  parallel:["后唐（晋）","吴","前蜀","吴越","闽","楚","南汉"], tags:["五代","中原政权"], sources:["《旧五代史》"], todo:[]
+},
+{
+  id:"later_tang", name:"后唐", fullName:"五代·后唐", start:923, end:936, era:"隋唐五代", unified:false,
+  capital:"洛阳", founder:"唐庄宗李存勖",
+  summary:"李存勖以复兴唐室为号灭后梁，据有中原并灭前蜀；后因兵变与内乱，末帝自焚，石敬瑭引契丹灭后唐。",
+  rulers:[R("庄宗","李存勖","同光",923,926),R("明宗","李嗣源","天成/长兴",926,933),
+    R("闵帝","李从厚","应顺",933,934),R("末帝","李从珂","清泰",934,936)],
+  events:[E(923,"李存勖称帝，灭后梁","后唐建立。"),E(925,"灭前蜀","后唐疆域达五代之最。"),E(936,"石敬瑭引契丹灭后唐","后晋建立，燕云十六州割让契丹。")],
+  parallel:["契丹（辽）","吴","南唐","吴越","后蜀"], tags:["五代","沙陀政权"], sources:["《旧五代史》","《新五代史》"], todo:[]
+},
+{
+  id:"later_jin", name:"后晋", fullName:"五代·后晋", start:936, end:947, era:"隋唐五代", unified:false,
+  capital:"开封（汴州）", founder:"晋高祖石敬瑭",
+  summary:"石敬瑭借契丹兵力称帝，割让燕云十六州，此后中原北门洞开；出帝抗契丹，947年契丹攻破开封，后晋亡。",
+  rulers:[R("高祖","石敬瑭","天福",936,942),R("出帝","石重贵","开运",942,947)],
+  events:[E(936,"割让燕云十六州","石敬瑭称儿皇帝，契丹得燕云，影响此后四百年边防。"),E(947,"契丹灭后晋","辽太宗入开封，后晋亡。")],
+  parallel:["契丹（辽）","南唐","吴越","后蜀"], tags:["五代","燕云十六州"], sources:["《旧五代史》"], todo:[]
+},
+{
+  id:"later_han", name:"后汉", fullName:"五代·后汉", start:947, end:951, era:"隋唐五代", unified:false,
+  capital:"开封（汴州）", founder:"汉高祖刘知远",
+  summary:"刘知远趁契丹北撤称帝，是五代中最短命的中原王朝，仅四年，为郭威所代。",
+  rulers:[R("高祖","刘知远","天福/乾祐",947,948),R("隐帝","刘承祐","乾祐",948,951)],
+  events:[E(947,"刘知远称帝","后汉建立。"),E(951,"郭威兵变代汉","后周建立，刘氏余部建北汉。")],
+  parallel:["辽","北汉","南唐","吴越"], tags:["五代","最短命中原王朝"], sources:["《旧五代史》"], todo:[]
+},
+{
+  id:"later_zhou", name:"后周", fullName:"五代·后周", start:951, end:960, era:"隋唐五代", unified:false,
+  capital:"开封（汴州）", founder:"周太祖郭威",
+  summary:"郭威建周、世宗柴荣励精图治，整军经武、收回部分燕云，为北宋统一奠定基础；恭帝年幼，赵匡胤陈桥兵变代周。",
+  rulers:[R("太祖","郭威","广顺/显德",951,954),R("世宗","柴荣","显德",954,959),R("恭帝","柴宗训","显德",959,960)],
+  events:[E(954,"高平之战","柴荣亲征破北汉，整编禁军。"),E(959,"柴荣病逝","统一大业未竟。"),E(960,"陈桥兵变","赵匡胤代周建宋。")],
+  parallel:["辽","北汉","南唐","吴越","后蜀"], tags:["五代","为宋统一奠基"], sources:["《旧五代史》","《新五代史》"], todo:[]
+},
+{
+  id:"ten_kingdoms", name:"十国", fullName:"五代十国·十国", start:902, end:979, era:"隋唐五代", unified:false,
+  capital:"各政权都城（成都、金陵、杭州、广州等）", founder:"杨行密（吴）等",
+  summary:"与五代并存的南方及河东割据政权总称，含吴、南唐、吴越、前蜀、后蜀、闽、楚、南汉、荆南、北汉，经济文化持续南移。",
+  rulers:[R("吴·太祖","杨行密","",902,905),R("南唐·烈祖","李昪","昇元",937,943),
+    R("吴越·武肃王","钱镠","",907,932),R("前蜀·高祖","王建","",907,918),
+    R("后蜀·高祖","孟知祥","",934,938),R("南汉·高祖","刘䶮","",917,942)],
+  events:[E(902,"杨行密受封吴王","十国序幕。"),E(937,"李昪建南唐","南方大国，词学兴盛。"),E(979,"宋灭北汉","十国终结，五代十国时期结束。")],
+  parallel:["五代","辽","宋（960年起）"], tags:["政权并立","经济重心南移","待补充"],
+  sources:["《十国春秋》","《新五代史》"], todo:["十国各政权完整君主表、起止年与都城待逐国补充"]
+},
+{
+  id:"liao", name:"辽", fullName:"辽朝（契丹）", alias:["契丹","大辽"], start:916, end:1125, era:"宋辽金夏元", unified:false,
+  capital:"上京临潢府（今内蒙古巴林左旗）、中京大定府等", founder:"辽太祖耶律阿保机",
+  summary:"契丹耶律氏建立，行南北面官制兼采农牧，据燕云十六州与北宋长期对峙，1125年为金所灭；宗室耶律大石西迁建西辽。",
+  rulers:[R("太祖","耶律阿保机","神册/天赞/天显",916,926),R("太宗","耶律德光","天显/会同/大同",927,947),
+    R("世宗","耶律阮","天禄",947,951),R("穆宗","耶律璟","应历",951,969),R("景宗","耶律贤","保宁/乾亨",969,982),
+    R("圣宗","耶律隆绪","统和/开泰/太平",982,1031),R("兴宗","耶律宗真","景福/重熙",1031,1055),
+    R("道宗","耶律洪基","清宁/咸雍/大康/大安/寿昌",1055,1101),R("天祚帝","耶律延禧","乾统/天庆/保大",1101,1125)],
+  events:[E(916,"耶律阿保机称帝","契丹建国。"),E(936,"得燕云十六州","后晋石敬瑭割让，辽势大盛。"),
+    E(1005,"澶渊之盟","辽宋约为兄弟之国，百年和平。"),E(1125,"金灭辽","天祚帝被俘，辽亡。")],
+  parallel:["北宋","西夏","金"],
+  tags:["南北面官","澶渊之盟","契丹"], sources:["《辽史》"], todo:[]
+},
+{
+  id:"western_liao", name:"西辽", fullName:"西辽（哈剌契丹）", alias:["哈剌契丹"], start:1124, end:1218, era:"宋辽金夏元", unified:false,
+  capital:"虎思斡耳朵（今吉尔吉斯斯坦托克马克附近）", founder:"德宗耶律大石",
+  summary:"辽亡后耶律大石率部西迁，重建契丹政权于中亚，存续近百年，1218年为蒙古所灭。",
+  rulers:[R("德宗","耶律大石","延庆/康国",1124,1143),R("仁宗","耶律夷列","绍兴",1151,1163),
+    R("末主","耶律直鲁古","",1178,1211)],
+  events:[E(1124,"耶律大石西迁","辽宗室西行，重建政权。"),E(1141,"卡特万之战","大败塞尔柱联军，称雄中亚。"),
+    E(1218,"蒙古灭西辽","西辽亡。")],
+  parallel:["金","南宋","花剌子模","蒙古"], tags:["辽祚延续","中亚政权","待补充"],
+  sources:["《辽史·天祚帝纪》","《西辽史》"], todo:["西辽部分君主世系与在位年存在不同记载，待补充"]
+},
+{
+  id:"northern_song", name:"北宋", fullName:"北宋", start:960, end:1127, era:"宋辽金夏元", unified:true,
+  capital:"东京开封府（今开封）", founder:"宋太祖赵匡胤",
+  summary:"赵匡胤陈桥兵变建宋，收兵权、重文轻武，结束五代割据；商品经济与科技文化高度繁盛，靖康之变后北地尽失。",
+  rulers:[R("太祖","赵匡胤","建隆/乾德/开宝",960,976),R("太宗","赵光义","太平兴国/雍熙/端拱/淳化/至道",976,997),
+    R("真宗","赵恒","咸平/景德/大中祥符/天禧/乾兴",997,1022),R("仁宗","赵祯","天圣/明道/景祐/庆历/皇祐/至和/嘉祐",1022,1063),
+    R("英宗","赵曙","治平",1063,1067),R("神宗","赵顼","熙宁/元丰",1067,1085),R("哲宗","赵煦","元祐/绍圣/元符",1085,1100),
+    R("徽宗","赵佶","建中靖国/崇宁/大观/政和/重和/宣和",1100,1125),R("钦宗","赵桓","靖康",1125,1127)],
+  events:[E(960,"陈桥兵变，杯酒释兵权","北宋建立，中央集权强化，重文抑武。"),E(1005,"澶渊之盟","宋辽和平，岁币换边境安定。"),
+    E(1069,"王安石变法","熙宁新法推行，试图富国强兵。"),E(1127,"靖康之变","金军破开封，徽钦二帝被俘，北宋亡。")],
+  parallel:["辽","西夏","金","大理","吐蕃诸部"], tags:["重文轻武","经济文化繁盛","靖康之变"],
+  sources:["《宋史》","《续资治通鉴长编》"], todo:[]
+},
+{
+  id:"southern_song", name:"南宋", fullName:"南宋", start:1127, end:1279, era:"宋辽金夏元", unified:false,
+  capital:"临安府（今杭州）", founder:"宋高宗赵构",
+  summary:"赵构南渡称帝，据江南与金、蒙古先后对峙；经济重心南移完成，理学与诗词鼎盛，崖山海战后亡于元。",
+  rulers:[R("高宗","赵构","建炎/绍兴",1127,1162),R("孝宗","赵昚","隆兴/乾道/淳熙",1162,1189),
+    R("光宗","赵惇","绍熙",1189,1194),R("宁宗","赵扩","庆元/嘉泰/开禧/嘉定",1194,1224),
+    R("理宗","赵昀","宝庆/绍定/端平/嘉熙/淳祐/宝祐/开庆/景定",1224,1264),R("度宗","赵禥","咸淳",1264,1274),
+    R("恭帝","赵㬎","德祐",1274,1276),R("端宗","赵昰","景炎",1276,1278),R("卫王","赵昺","祥兴",1278,1279)],
+  events:[E(1127,"高宗南渡，定都临安","南宋建立。"),E(1141,"绍兴和议","宋金以淮水—大散关为界，岳飞遇害。"),
+    E(1276,"元军破临安","恭帝出降，南宋朝廷南迁。"),E(1279,"崖山海战","陆秀夫负幼帝投海，南宋亡。")],
+  parallel:["金","西夏","蒙古（元）","大理"], tags:["经济重心南移","理学兴盛","崖山海战"],
+  sources:["《宋史》","《建炎以来系年要录》"], todo:[]
+},
+{
+  id:"western_xia", name:"西夏", fullName:"西夏（大夏）", alias:["白高大夏国"], start:1038, end:1227, era:"宋辽金夏元", unified:false,
+  capital:"兴庆府（今银川）", founder:"夏景宗李元昊",
+  summary:"党项李元昊称帝，创西夏文，据河西走廊，与宋、辽、金三足角逐近两百年，1227年为蒙古所灭。",
+  rulers:[R("景宗","李元昊","显道/开运/广运/大庆/延祚/天授礼法延祚",1038,1048),R("毅宗","李谅祚","延嗣宁国/天祐垂圣/福圣承道/奲都/拱化",1048,1067),
+    R("惠宗","李秉常","乾道/天赐礼盛国庆/大安/永安/贞仪",1067,1086),R("崇宗","李乾顺","永安/贞仪/河清/天仪治平/天祐民安/永安/贞观/雍宁/元德/正德/大德",1086,1139),
+    R("仁宗","李仁孝","大庆/人庆/天盛/乾祐",1139,1193),R("桓宗","李纯祐","天庆",1193,1206),
+    R("襄宗","李安全","应天/皇建",1206,1211),R("神宗","李遵顼","光定",1211,1223),
+    R("献宗","李德旺","乾定",1223,1226),R("末主","李睍","宝义",1226,1227)],
+  events:[E(1038,"李元昊称帝，创西夏文","西夏建国，形成宋辽夏三足格局。"),E(1044,"庆历和议","宋夏议和，西夏得岁赐。"),
+    E(1227,"蒙古灭西夏","成吉思汗病逝于围城期间，西夏亡。")],
+  parallel:["北宋","辽","金","南宋","蒙古"], tags:["西夏文","党项","三国角逐"],
+  sources:["《宋史·夏国传》","《西夏书事》"], todo:["西夏年号与部分君主纪年待核校"]
+},
+{
+  id:"jin", name:"金", fullName:"金朝（女真）", alias:["大金","女真"], start:1115, end:1234, era:"宋辽金夏元", unified:false,
+  capital:"会宁府（今黑龙江阿城）、中都（今北京）、汴京（今开封）", founder:"金太祖完颜阿骨打",
+  summary:"女真完颜氏起兵反辽建国，灭辽破北宋，据有北方百余年；后为蒙古与南宋夹击，1234年亡于蔡州。",
+  rulers:[R("太祖","完颜阿骨打","收国/天辅",1115,1123),R("太宗","完颜晟","天会",1123,1135),
+    R("熙宗","完颜亶","天会/天眷/皇统",1135,1149),R("海陵王","完颜亮","天德/贞元/正隆",1149,1161),
+    R("世宗","完颜雍","大定",1161,1189),R("章宗","完颜璟","明昌/承安/泰和",1189,1208),
+    R("卫绍王","完颜永济","大安/崇庆/至宁",1208,1213),R("宣宗","完颜珣","贞祐/兴定/元光",1213,1224),
+    R("哀宗","完颜守绪","正大/开兴/天兴",1224,1234),R("末帝","完颜承麟","",1234,1234,"在位不足一日，金亡")],
+  events:[E(1115,"阿骨打称帝","金朝建立。"),E(1125,"灭辽","辽亡，金转而攻宋。"),E(1127,"靖康之变，灭北宋","俘徽钦二帝。"),
+    E(1153,"海陵王迁都中都（今北京）","北京首次成为统一北方政权都城。"),E(1234,"蒙宋联军灭金","蔡州城破，金亡。")],
+  parallel:["辽","北宋","南宋","西夏","蒙古"], tags:["女真","灭辽破宋","迁都燕京"], sources:["《金史》"], todo:[]
+},
+{
+  id:"yuan", name:"元", fullName:"元朝", alias:["大元"], start:1271, end:1368, era:"宋辽金夏元", unified:true,
+  capital:"大都（今北京）、上都", founder:"元世祖忽必烈",
+  summary:"忽必烈定国号大元，1279年灭南宋统一全国，创行省制、设宣政院管辖西藏；后期财政与民族矛盾激化，明军北伐后北撤蒙古。",
+  rulers:[R("世祖","忽必烈","中统/至元",1271,1294),R("成宗","铁穆耳","元贞/大德",1294,1307),
+    R("武宗","海山","至大",1307,1311),R("仁宗","爱育黎拔力八达","皇庆/延祐",1311,1320),
+    R("英宗","硕德八剌","至治",1320,1323),R("泰定帝","也孙铁木儿","泰定/致和",1323,1328),
+    R("天顺帝","阿速吉八","天顺",1328,1328),R("文宗","图帖睦尔","天历/至顺",[[1328,1329],[1329,1332]],"两度在位，中间让位明宗"),
+    R("明宗","和世㻋","",1329,1329),R("宁宗","懿璘质班","至顺",1332,1332),
+    R("顺帝（惠宗）","妥懽帖睦尔","元统/至元/至正",1333,1368)],
+  events:[E(1271,"忽必烈定国号大元","元朝正式建立。"),E(1279,"灭南宋，统一全国","崖山海战后全国统一。"),
+    E(1292,"设澎湖巡检司","管辖澎湖与琉球（今中国台湾）地区。"),E(1351,"红巾军起义","元末民变席卷南北。"),
+    E(1368,"明军攻克大都","元顺帝北撤，史称北元，元朝在中原统治结束。")],
+  parallel:["南宋（至1279）","北元","察合台汗国","伊利汗国"], tags:["行省制","统一全国","宣政院辖藏"],
+  sources:["《元史》","《元典章》"], todo:["元末北元世系可另立条目补充"]
+},
+{
+  id:"ming", name:"明", fullName:"明朝", alias:["大明"], start:1368, end:1644, era:"明清", unified:true,
+  capital:"应天府（今南京）、顺天府（今北京）", founder:"明太祖朱元璋",
+  summary:"朱元璋建国，废丞相设内阁，郑和下西洋宣威海外；成祖迁都北京，中后期宦官专权、边患与党争交织，李自成破北京后明亡。",
+  rulers:[R("太祖","朱元璋","洪武",1368,1398),R("惠帝","朱允炆","建文",1398,1402,"靖难之役后失踪"),
+    R("成祖","朱棣","永乐",1402,1424),R("仁宗","朱高炽","洪熙",1424,1425),R("宣宗","朱瞻基","宣德",1425,1435),
+    R("英宗","朱祁镇","正统/天顺",[[1435,1449],[1457,1464]],"两度在位，中间被瓦剌俘虏"),
+    R("代宗","朱祁钰","景泰",1449,1457),R("宪宗","朱见深","成化",1464,1487),R("孝宗","朱祐樘","弘治",1487,1505),
+    R("武宗","朱厚照","正德",1505,1521),R("世宗","朱厚熜","嘉靖",1521,1567),R("穆宗","朱载坖","隆庆",1567,1572),
+    R("神宗","朱翊钧","万历",1572,1620),R("光宗","朱常洛","泰昌",1620,1620,"在位约一月"),
+    R("熹宗","朱由校","天启",1620,1627),R("思宗（崇祯帝）","朱由检","崇祯",1627,1644)],
+  events:[E(1368,"朱元璋称帝，定都南京","明朝建立，北伐元廷。"),E(1405,"郑和首次下西洋","七下西洋，远达东非。"),
+    E(1421,"成祖迁都北京","天子守国门格局形成。"),E(1449,"土木堡之变","英宗被瓦剌俘虏，京师保卫战随后爆发。"),
+    E(1573,"张居正改革","一条鞭法推行，国库充盈。"),E(1644,"李自成破北京，崇祯自缢","明朝亡，清军入关。")],
+  parallel:["北元","瓦剌","鞑靼","南明（1644年起）","大顺（李自成）"], tags:["废丞相设内阁","郑和下西洋","迁都北京"],
+  sources:["《明史》","《明实录》"], todo:[]
+},
+{
+  id:"southern_ming", name:"南明", fullName:"南明（明室南渡政权）", start:1644, end:1662, era:"明清", unified:false,
+  capital:"南京、福州、肇庆、昆明等", founder:"弘光帝朱由崧",
+  summary:"北京陷落后明室宗亲在南方相继建立弘光、隆武、绍武、永历等政权，内部党争与藩镇不和，1662年永历帝被吴三桂所杀，南明亡。",
+  rulers:[R("弘光帝","朱由崧","弘光",1644,1645),R("隆武帝","朱聿键","隆武",1645,1646),
+    R("绍武帝","朱聿鐭","绍武",1646,1646),R("永历帝","朱由榔","永历",1646,1662)],
+  events:[E(1644,"弘光政权立于南京","南明开端。"),E(1662,"永历帝遇害","南明终结，郑成功已于1661年收复中国台湾。")],
+  parallel:["清","大顺","大西"], tags:["明祚延续","政权并立","待补充"], sources:["《明史》","《南明史》"],
+  todo:["南明各政权并立关系与部分君主纪年待细化"]
+},
+{
+  id:"qing", name:"清", fullName:"清朝（含后金）", alias:["大清","后金"], start:1636, end:1912, era:"明清", unified:true,
+  capital:"盛京（今沈阳）、北京", founder:"清太宗皇太极（后金由努尔哈赤建立）",
+  summary:"女真努尔哈赤建后金，皇太极改国号大清；1644年入关统一，康雍乾臻于鼎盛，鸦片战争后屡遭外侮，1912年宣统退位，帝制终结。",
+  rulers:[R("太祖（后金）","努尔哈赤","天命",1616,1626,"后金建立者，未称清帝"),
+    R("太宗","皇太极","天聪/崇德",1626,1643,"1636年改国号大清"),
+    R("世祖","顺治帝福临","顺治",1643,1661,"1644年入关"),R("圣祖","康熙帝玄烨","康熙",1661,1722),
+    R("世宗","雍正帝胤禛","雍正",1722,1735),R("高宗","乾隆帝弘历","乾隆",1735,1796),
+    R("仁宗","嘉庆帝颙琰","嘉庆",1796,1820),R("宣宗","道光帝旻宁","道光",1820,1850),
+    R("文宗","咸丰帝奕詝","咸丰",1850,1861),R("穆宗","同治帝载淳","同治",1861,1875),
+    R("德宗","光绪帝载湉","光绪",1875,1908),R("宣统帝","溥仪","宣统",1908,1912)],
+  events:[E(1636,"皇太极改国号大清","由后金改为大清。"),E(1644,"清军入关，定都北京","顺治帝入关，逐步统一全国。"),
+    E(1662,"郑成功收复中国台湾","驱逐荷兰殖民者。"),E(1684,"设台湾府","隶属福建省，纳入中央管辖。"),
+    E(1840,"鸦片战争","近代史开端，被迫签订不平等条约。"),E(1851,"太平天国运动","席卷南方，清廷倚赖地方团练。"),
+    E(1898,"戊戌变法","维新图强，旋即失败。"),E(1911,"辛亥革命","各省响应独立。"),
+    E(1912,"宣统帝退位","两千余年帝制终结，清朝亡。")],
+  parallel:["南明","太平天国","列强","中华民国（1912年起）"],
+  tags:["康乾盛世","近代变局","帝制终结"], sources:["《清史稿》","《清实录》"], todo:[]
+}
+/* 扩展插入点：新增朝代在此处追加对象，或在任一朝代的 rulers / events / parallel 数组中追加条目 */];
+
+const ERAS = ["全部","先秦","秦汉","魏晋南北朝","隋唐五代","宋辽金夏元","明清"];
+const ERA_COLORS = {
+  "先秦":"linear-gradient(90deg,#0d9488,#14b8a6)",
+  "秦汉":"linear-gradient(90deg,#0891b2,#0284c7)",
+  "魏晋南北朝":"linear-gradient(90deg,#6366f1,#8b5cf6)",
+  "隋唐五代":"linear-gradient(90deg,#7c3aed,#a855f7)",
+  "宋辽金夏元":"linear-gradient(90deg,#c026d3,#db2777)",
+  "明清":"linear-gradient(90deg,#e11d48,#f97316)"
+};
+const MIN_YEAR = -2100, MAX_YEAR = 1920;
+const pct = y => ((y - MIN_YEAR) / (MAX_YEAR - MIN_YEAR)) * 100;
+const fy = y => y < 0 ? "前" + (-y) : String(y);
+const yrText = d => `${fy(d.start)}—${d.end < 0 ? "前" + (-d.end) : d.end}年`;
+const spanOf = d => Math.abs(d.end - d.start);
+
+function rulerPeriods(r){
+  if (Array.isArray(r.periods)) return r.periods;
+  return [[r.from, r.to]];
+}
+function rulerYears(r){
+  return rulerPeriods(r).reduce((s,[a,b]) => s + Math.abs(b - a), 0);
+}
+function rulerYearsText(r){
+  return rulerPeriods(r).map(([a,b]) => `${fy(a)}—${fy(b)}`).join("、");
+}
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function highlight(text, q){
+  const s = esc(text);
+  if (!q) return s;
+  const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + ")","gi");
+  return s.replace(re,"<mark>$1</mark>");
+}
+
+let state = { era:"全部", unifiedOnly:false, activeId:null, query:"" };
+const $ = id => document.getElementById(id);
+
+function filtered(){
+  return DYNASTIES.filter(d => (state.era === "全部" || d.era === state.era) && (!state.unifiedOnly || d.unified));
+}
+
+function renderFilters(){
+  $("filters").innerHTML = ERAS.map(e =>
+    `<button class="chip ${state.era === e ? "on" : ""}" data-era="${e}">${e}</button>`
+  ).join("") + `<label class="toggle"><input type="checkbox" id="unifiedOnly" ${state.unifiedOnly ? "checked" : ""}>仅看统一王朝</label>`;
+  $("filters").querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    state.era = b.dataset.era; renderAll();
+  });
+  $("unifiedOnly").onchange = e => { state.unifiedOnly = e.target.checked; renderAll(); };
+}
+
+function renderTimeline(){
+  const list = filtered();
+  const ticks = [-2000,-1500,-1000,-500,0,500,1000,1500,1900];
+  let html = `<div class="ticks">${ticks.map(y =>
+    `<span class="tick" style="left:${pct(y)}%">${y === 0 ? "公元" : (y<0 ? "前"+(-y) : y)}</span>`
+  ).join("")}</div><div class="lanes">`;
+
+  const laneEnds = [];
+  const bars = [];
+  list.forEach(d => {
+    const left = pct(d.start), right = pct(d.end);
+    let lane = laneEnds.findIndex(x => x + 0.4 < left);
+    if (lane === -1) { lane = laneEnds.length; laneEnds.push(right); }
+    else laneEnds[lane] = Math.max(laneEnds[lane], right);
+    bars.push({ d, left, width: Math.max(right - left, 0.7), lane });
+  });
+  const laneCount = Math.max(laneEnds.length, 1);
+  html = `<div class="ticks">${ticks.map(y =>
+    `<span class="tick" style="left:${pct(y)}%">${y === 0 ? "公元" : (y<0 ? "前"+(-y) : y)}</span>`
+  ).join("")}</div><div class="lanes" style="height:${laneCount*34}px">`;
+  bars.forEach(b => {
+    html += `<div class="tbar ${state.activeId === b.d.id ? "active" : ""}" data-id="${b.d.id}"
+      style="left:${b.left}%;width:${b.width}%;top:${b.lane*34+3}px;background:${ERA_COLORS[b.d.era] || "var(--cyan)"}"
+      title="${esc(b.d.name)} ${yrText(b.d)}"><span>${esc(b.d.name)}</span><small>${spanOf(b.d)}年</small></div>`;
+  });
+  html += "</div>";
+  $("timeline").innerHTML = html;
+  $("timeline").querySelectorAll(".tbar").forEach(el => el.onclick = () => openDrawer(el.dataset.id));
+}
+
+function renderCards(){
+  const list = filtered();
+  $("grid").innerHTML = list.map((d,i) => `
+    <article class="dcard" data-id="${d.id}" style="animation-delay:${Math.min(i,10)*35}ms">
+      <div class="d-top">
+        <div><h3>${esc(d.name)}</h3><div class="d-full">${esc(d.fullName || d.name)}</div></div>
+        <span class="era-tag">${esc(d.era)}</span>
+      </div>
+      <div class="years">${yrText(d)}</div>
+      <div class="span">历时约 ${spanOf(d)} 年${d.unified ? " · 统一王朝" : " · 并立/地方政权"}</div>
+      <div class="meta">
+        <span>都城 <b>${esc(d.capital || "—")}</b></span>
+        <span>君主 <b>${d.rulers ? d.rulers.length : 0}</b> 位</span>
+      </div>
+      <div class="summary">${esc(d.summary || "")}</div>
+      <div class="badges">${(d.tags || []).map(t =>
+        `<span class="tag ${/争议|待补充|传说/.test(t) ? "warn" : ""}">${esc(t)}</span>`).join("")}</div>
+    </article>
+  `).join("");
+  $("grid").querySelectorAll(".dcard").forEach(el => {
+    el.onclick = () => openDrawer(el.dataset.id);
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx",(e.clientX-r.left)+"px");
+      el.style.setProperty("--my",(e.clientY-r.top)+"px");
+    });
+  });
+}
+
+function renderDrawer(d){
+  const rulers = d.rulers || [];
+  const maxDur = Math.max(1, ...rulers.map(rulerYears));
+  const rulerRows = rulers.length ? `
+    <table class="ruler-table"><thead><tr><th>庙号 / 称号</th><th>姓名</th><th>年号</th><th>在位时间</th><th>在位时长</th></tr></thead><tbody>
+    ${rulers.map(r => {
+      const dur = rulerYears(r);
+      return `<tr>
+        <td class="r-name">${esc(r.temple || "—")}</td>
+        <td>${esc(r.name || "—")}</td>
+        <td class="r-era">${esc(r.era || "—")}</td>
+        <td class="r-years">${rulerYearsText(r)}</td>
+        <td><div class="r-dur"><div class="r-bar" style="width:${Math.max(4,(dur/maxDur)*72)}px"></div><span>${dur} 年</span></div></td>
+      </tr>`;
+    }).join("")}</tbody></table>` : `<div class="stub">君主列表待补充，详见进度文档。</div>`;
+
+  const events = d.events || [];
+  const eventHtml = events.length ? `<div class="tline">${events.map(e => `
+    <div class="titem"><span class="ty">${fy(e.year)} 年</span><b>${esc(e.title)}</b><p>${esc(e.desc || "")}</p></div>
+  `).join("")}</div>` : `<div class="stub">关键节点待补充（预留扩展位，可直接追加到 events 数组）。</div>`;
+
+  const parallel = d.parallel || [];
+  const parallelHtml = parallel.length ? `<div class="chips">${parallel.map(p => `<span class="pill">${esc(p)}</span>`).join("")}</div>`
+    : `<div class="stub">同时期并立政权待补充。</div>`;
+
+  const sources = d.sources || [];
+  const sourcesHtml = sources.length ? `<div class="chips">${sources.map(s => `<span class="pill">${esc(s)}</span>`).join("")}</div>`
+    : `<div class="stub">史料来源待补充。</div>`;
+
+  const todo = d.todo || [];
+  $("drawer").innerHTML = `
+    <button class="close" id="closeDrawer" title="关闭">×</button>
+    <h2>${esc(d.name)}</h2>
+    <div class="d-sub">${esc(d.fullName || d.name)} · ${esc(d.era)} · ${yrText(d)}</div>
+    <p class="d-summary">${esc(d.summary || "")}</p>
+    <div class="facts">
+      <div class="fact"><span>起止年份</span><b>${yrText(d)}</b></div>
+      <div class="fact"><span>历时跨度</span><b>约 ${spanOf(d)} 年</b></div>
+      <div class="fact"><span>都城</span><b>${esc(d.capital || "待补充")}</b></div>
+      <div class="fact"><span>开国君主</span><b>${esc(d.founder || "待补充")}</b></div>
+      <div class="fact"><span>收录君主</span><b>${rulers.length} 位</b></div>
+      <div class="fact"><span>关键节点</span><b>${events.length} 条</b></div>
+    </div>
+    <div class="d-sec"><h3>帝王与在位时长</h3>${rulerRows}</div>
+    <div class="d-sec"><h3>关键节点</h3>${eventHtml}</div>
+    <div class="d-sec"><h3>同时期并立政权</h3>${parallelHtml}</div>
+    <div class="d-sec"><h3>标签与备注</h3><div class="chips">${(d.tags || []).map(t =>
+      `<span class="pill ${/争议|待补充|传说/.test(t) ? "warn" : ""}">${esc(t)}</span>`).join("") || '<span class="stub">暂无</span>'}</div></div>
+    <div class="d-sec"><h3>史料来源</h3>${sourcesHtml}</div>
+    ${todo.length ? `<div class="d-sec"><h3>待补充事项</h3><div class="stub">${todo.map(esc).join("；")}</div></div>` : ""}
+  `;
+  $("closeDrawer").onclick = closeDrawer;
+}
+
+function openDrawer(id){
+  const d = DYNASTIES.find(x => x.id === id);
+  if (!d) return;
+  state.activeId = id;
+  renderDrawer(d);
+  $("mask").classList.add("show");
+  $("drawer").classList.add("show");
+  $("drawer").setAttribute("aria-hidden","false");
+  $("drawer").scrollTop = 0;
+  $("timeline").querySelectorAll(".tbar").forEach(el => el.classList.toggle("active", el.dataset.id === id));
+  history.replaceState(null,"","#"+id);
+}
+function closeDrawer(){
+  state.activeId = null;
+  $("mask").classList.remove("show");
+  $("drawer").classList.remove("show");
+  $("drawer").setAttribute("aria-hidden","true");
+  $("timeline").querySelectorAll(".tbar").forEach(el => el.classList.remove("active"));
+  history.replaceState(null,"",location.pathname + location.search);
+}
+$("mask").onclick = closeDrawer;
+
+function buildIndex(){
+  const idx = [];
+  DYNASTIES.forEach(d => {
+    idx.push({ type:"dynasty", id:d.id, label:d.name, sub:`${yrText(d)} · ${d.fullName || ""} · ${d.capital || ""}`,
+      text:[d.name,d.fullName,d.alias,d.era,d.capital,d.founder,d.summary,d.tags].flat().join(" ") });
+    (d.rulers || []).forEach(r => idx.push({ type:"ruler", id:d.id, label:`${r.temple || ""} ${r.name || ""}`.trim(),
+      sub:`${d.name} · ${rulerYearsText(r)} · 约${rulerYears(r)}年 · ${r.era || ""}`,
+      text:[r.temple,r.name,r.era,r.note,d.name,d.fullName].join(" ") }));
+    (d.events || []).forEach(e => idx.push({ type:"event", id:d.id, label:e.title,
+      sub:`${d.name} · ${fy(e.year)}年 · ${e.desc || ""}`,
+      text:[e.title,e.desc,d.name,d.fullName].join(" ") }));
+  });
+  return idx;
+}
+const INDEX = buildIndex();
+const TYPE_LABEL = { dynasty:"朝代", ruler:"帝王", event:"节点" };
+
+function renderResults(q){
+  const box = $("results");
+  const kw = q.trim();
+  if (!kw){ box.classList.remove("show"); return; }
+  const hits = INDEX.filter(x => x.text.toLowerCase().includes(kw.toLowerCase())).slice(0,40);
+  box.innerHTML = hits.length ? hits.map(h => `
+    <div class="res-item" data-id="${h.id}">
+      <span class="res-type ${h.type}">${TYPE_LABEL[h.type]}</span>
+      <div class="res-main"><b>${highlight(h.label,kw)}</b><span>${highlight(h.sub,kw)}</span></div>
+    </div>`).join("") : `<div class="res-empty">未找到与「${esc(kw)}」匹配的朝代、帝王或节点</div>`;
+  box.classList.add("show");
+  box.querySelectorAll(".res-item").forEach(el => el.onclick = () => {
+    openDrawer(el.dataset.id);
+    box.classList.remove("show");
+  });
+}
+$("search").addEventListener("input", e => renderResults(e.target.value));
+$("search").addEventListener("focus", e => { if (e.target.value.trim()) renderResults(e.target.value); });
+document.addEventListener("click", e => {
+  if (!e.target.closest(".searchbar")) $("results").classList.remove("show");
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== $("search")) { e.preventDefault(); $("search").focus(); }
+  if (e.key === "Escape") { closeDrawer(); $("results").classList.remove("show"); $("search").blur(); }
+});
+window.addEventListener("hashchange", () => {
+  const id = location.hash.slice(1);
+  if (id) openDrawer(id); else closeDrawer();
+});
+
+function renderAll(){ renderFilters(); renderTimeline(); renderCards(); }
+renderAll();
+if (location.hash.slice(1)) openDrawer(location.hash.slice(1));
+</script>
+</body>
+</html>
