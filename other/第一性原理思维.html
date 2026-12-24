@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如何用第一性原理思维解决任何问题（扩展版） · mysite</title>
+<meta name="description" content="BookNote 第一性原理思维扩展版全文中文整理：九个理念 + 九十分钟纸上拆解练习，附中文图解、规则速查与可填写的一页纸。">
+<style>
+:root{
+  --bg:#f6f8fd;--bg2:#eef3fb;--panel:rgba(255,255,255,.86);
+  --line:rgba(30,58,94,.12);--text:#142338;--muted:#5e7089;
+  --navy:#1e3a5f;--navy-soft:#e9eff9;--cyan:#0e7490;--violet:#6d4ac4;
+  --accent:#b45309;--radius:18px;
+  --shadow:0 14px 38px rgba(30,58,94,.075);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{
+  background:var(--bg);color:var(--text);line-height:1.85;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px;overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:radial-gradient(55vw 42vh at 10% 0%,rgba(56,189,248,.18),transparent 62%),
+             radial-gradient(48vw 42vh at 92% 12%,rgba(129,140,248,.16),transparent 62%),
+             radial-gradient(50vw 40vh at 50% 100%,rgba(14,116,144,.10),transparent 65%),
+             linear-gradient(180deg,var(--bg),var(--bg2));}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(30,58,94,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(30,58,94,.035) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:linear-gradient(180deg,rgba(0,0,0,.75),transparent 85%);}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px 90px}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:60;margin:0 -24px 34px;padding:10px 24px;
+  background:rgba(255,255,255,.84);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:14px;}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;color:var(--navy);white-space:nowrap}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px rgba(14,116,144,.7)}
+.topnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{padding:6px 11px;border-radius:999px;font-size:13px;color:var(--muted);white-space:nowrap}
+.topnav a:hover{background:var(--navy-soft);color:var(--navy);text-decoration:none}
+.back{font-size:13px;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:5px 13px;background:#fff;white-space:nowrap}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .12s}
+
+/* Hero */
+.hero{padding:26px 0 34px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.18em;color:var(--cyan);font-weight:600;margin-bottom:14px}
+.kicker::before{content:"";width:24px;height:1px;background:var(--cyan)}
+h1{font-size:clamp(28px,4.6vw,46px);line-height:1.22;letter-spacing:-.015em;margin-bottom:16px;
+  background:linear-gradient(100deg,#142338 10%,#1e3a5f 45%,#0e7490 78%,#6d4ac4 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lead{font-size:17px;color:var(--navy);max-width:760px;margin-bottom:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--muted);margin:16px 0 6px}
+.source-link{font-size:13px;color:var(--muted);margin-top:6px;word-break:break-all}
+.reprint{font-size:12px;color:var(--muted);margin-top:2px}
+.core-quote{margin-top:22px;padding:18px 22px;border-left:4px solid var(--navy);border-radius:0 14px 14px 0;
+  background:linear-gradient(90deg,rgba(30,58,94,.07),rgba(255,255,255,.5));font-size:16px;color:var(--navy)}
+
+/* 通用卡片 */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.section-head{display:flex;align-items:baseline;gap:12px;margin:44px 0 18px}
+.section-head h2{font-size:23px;color:var(--navy);letter-spacing:-.01em}
+.section-head .en{font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.section-head::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* 提炼总结 */
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.sum-card{padding:22px;position:relative;overflow:hidden}
+.sum-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.sum-card .sc-tag{font-size:11px;letter-spacing:.12em;color:var(--cyan);font-weight:700}
+.sum-card h3{font-size:17px;color:var(--navy);margin:8px 0 8px}
+.sum-card p{font-size:14px;color:var(--muted);line-height:1.75}
+.sum-card ul{margin:8px 0 0 18px;font-size:14px;color:var(--muted)}
+.sum-card li{margin:4px 0}
+.rule-index{padding:20px 22px;margin-top:16px}
+.rule-index h3{font-size:16px;color:var(--navy);margin-bottom:12px}
+.rule-row{display:flex;align-items:center;gap:14px;padding:9px 10px;border-radius:10px;color:var(--text);font-size:14px}
+.rule-row:hover{background:var(--navy-soft);text-decoration:none}
+.rr-num{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--navy);color:#fff;font-size:12px;font-weight:700}
+.rr-text{flex:1}
+.rr-arrow{color:var(--muted)}
+
+/* 90 分钟总览 + 控件（手机端与步骤同屏） */
+.session-box{padding:20px 22px;margin-top:16px}
+.session-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-bottom:14px}
+.session-top h3{font-size:16px;color:var(--navy)}
+.timer-bar{display:flex;align-items:center;gap:8px;background:var(--navy-soft);padding:6px 10px;border-radius:999px}
+.timer-bar button{border:0;background:var(--navy);color:#fff;border-radius:999px;padding:5px 13px;font-size:12px;cursor:pointer}
+.timer-bar button.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.timer-bar .time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy);font-size:15px;min-width:52px;text-align:center}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px}
+.ov-step{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--text);font-size:13px}
+.ov-step:hover{border-color:var(--cyan);text-decoration:none;background:var(--navy-soft)}
+.ov-idx{flex:0 0 24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--navy-soft);color:var(--navy);font-weight:700;font-size:12px}
+.ov-name{flex:1}
+.ov-time{color:var(--muted);font-size:11px;white-space:nowrap}
+.progress-line{margin-top:12px;font-size:13px;color:var(--muted)}
+
+/* 正文 */
+.article{margin-top:34px}
+.article p{margin:0 0 1.05em;color:#223349}
+.bullets{margin:0 0 1.15em;padding-left:0;list-style:none}
+.bullets li{position:relative;padding-left:22px;margin:7px 0;color:#223349}
+.bullets li::before{content:"";position:absolute;left:4px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--cyan);opacity:.8}
+.part-banner{margin:58px 0 28px;padding:30px 32px;border-radius:22px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(125deg,#17304f,#1e3a5f 55%,#0e7490)}
+.part-banner::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.16);box-shadow:0 0 0 40px rgba(255,255,255,.04)}
+.part-banner span{font-size:11px;letter-spacing:.24em;opacity:.75}
+.part-banner h2{font-size:clamp(23px,3.4vw,32px);margin:6px 0 8px;position:relative}
+.part-banner p{margin:0;font-size:14px;opacity:.85;position:relative}
+.chapter{padding:22px 0 18px;border-bottom:1px dashed var(--line)}
+.chapter-kicker,.step-kicker{font-size:12px;letter-spacing:.12em;color:var(--cyan);font-weight:700;margin-bottom:6px}
+.chapter h2{font-size:clamp(19px,2.6vw,24px);line-height:1.45;color:var(--navy);margin-bottom:16px}
+.rule{display:flex;gap:13px;align-items:flex-start;margin:20px 0 6px;padding:15px 18px;border-radius:14px;
+  background:linear-gradient(90deg,rgba(30,58,94,.08),rgba(255,255,255,.7));border:1px solid var(--line);border-left:4px solid var(--navy)}
+.rule-tag{flex:0 0 auto;font-size:11px;font-weight:700;color:#fff;background:var(--navy);padding:3px 9px;border-radius:6px;margin-top:3px}
+.rule p{margin:0;font-weight:600;color:var(--navy);font-size:15px}
+
+/* 中文图解 */
+.diagram{margin:24px 0 28px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden}
+.fig-scroll{overflow-x:auto;padding:12px 12px 2px}
+.diagram svg{display:block;width:100%;height:auto;min-width:520px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.diagram figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:11px 18px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--navy);background:rgba(233,239,249,.55);font-weight:600}
+.fig-tag{font-size:10px;letter-spacing:.1em;color:#fff;background:var(--cyan);padding:2px 7px;border-radius:5px}
+.fig-note{font-weight:400;color:var(--muted);margin-left:auto}
+
+/* 步骤 */
+.step{margin:26px 0;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.step-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.step-check{cursor:pointer;flex:0 0 auto;margin-top:4px}
+.step-check input{position:absolute;opacity:0;width:0;height:0}
+.step-check span{display:block;width:22px;height:22px;border:2px solid var(--navy);border-radius:6px;background:#fff;position:relative}
+.step-check input:checked + span{background:var(--navy)}
+.step-check input:checked + span::after{content:"✓";position:absolute;left:3px;top:-2px;color:#fff;font-weight:700;font-size:15px}
+.step-head h3{font-size:18px;color:var(--navy);line-height:1.5}
+.step-en{display:block;font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.01em}
+.step-cn{display:block;font-weight:700}
+.step.done{opacity:.72;border-color:rgba(14,116,144,.4)}
+.subhead{font-size:19px;color:var(--navy);margin:30px 0 12px}
+.subhead.big{font-size:22px}
+
+/* 一页纸 */
+.sheet{padding:24px 26px;margin:20px 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.sheet-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sheet-bar h3{font-size:18px;color:var(--navy)}
+.sheet-actions{display:flex;gap:8px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:7px 15px;font-size:13px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn:hover{opacity:.88}
+.ws-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.ws-field{display:flex;flex-direction:column;gap:6px}
+.ws-label{font-size:13px;font-weight:700;color:var(--navy)}
+.ws-field input,.ws-field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;font-size:14px;
+  color:var(--text);background:#fbfcff;resize:vertical;line-height:1.65}
+.ws-field input:focus,.ws-field textarea:focus{outline:2px solid rgba(14,116,144,.25);border-color:var(--cyan)}
+.saved-tip{font-size:12px;color:var(--muted)}
+
+/* 结尾 */
+.end-card{margin-top:44px;padding:26px 28px;text-align:center}
+.end-card h3{font-size:20px;color:var(--navy);margin-bottom:10px}
+.end-card p{font-size:15px;color:var(--muted);margin-bottom:16px}
+footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+@media (max-width:640px){
+  .wrap{padding:0 14px 70px}
+  .topbar{margin:0 -14px 20px;padding:8px 14px;gap:8px}
+  .brand span.txt{display:none}
+  .back{padding:5px 10px}
+  .diagram svg{min-width:500px}
+  .fig-note{margin-left:0;width:100%}
+  .session-box,.sheet,.step{padding:16px}
+  .timer-bar{width:100%;justify-content:space-between}
+  .ov-grid{grid-template-columns:1fr}
+  .rule{padding:12px 14px}
+}
+@media print{
+  body::before,body::after,.topbar,.session-box,.sheet-actions,.saved-tip,.diagram,.summary-grid,.rule-index{display:none!important}
+  body{background:#fff}
+  .sheet{box-shadow:none;border:1px solid #333;break-inside:avoid}
+  .ws-field input,.ws-field textarea{border:0;border-bottom:1px solid #999;border-radius:0;background:transparent}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="dot"></span><span class="txt">第一性原理 · 扩展版</span></div>
+  <nav class="topnav" aria-label="页面导航">
+    <a href="#summary">提炼总结</a>
+    <a href="#part1">九个理念</a>
+    <a href="#rules">规则速查</a>
+    <a href="#part2">九十分钟拆解</a>
+    <a href="#worksheet">一页纸</a>
+  </nav>
+  <a class="back" href="./index.html">← other</a>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="top">
+    <div class="kicker">FIRST PRINCIPLES THINKING · 全文整理</div>
+    <h1>如何用第一性原理思维解决任何问题（扩展版）</h1>
+    <p class="hero-lead">大多数人靠照搬来解决问题；而当你准备放弃一个目标时，标准解法里那些「价格、年限、资质」也许只是习俗，不是事实。</p>
+    <div class="meta">
+      <span>BookNote · X · @BookNoteApp · 2026-12-22 21:20</span>
+      <span>第一部分：九个理念</span>
+      <span>第二部分：九十分钟「拆解」练习</span>
+    </div>
+    <div class="source-link">🔗 原文链接：<a href="https://waytoagi.feishu.cn/wiki/W1mRwoFbuiOcmZkCdKpcIKwRnGe" target="_blank" rel="noopener">How to use First Principles Thinking to solve any problem (extended edition)</a></div>
+    <div class="reprint">📌 本文为转载，版权归原作者所有，全文以原文链接为准</div>
+    <figure class="diagram">
+  <div class="fig-scroll">
+    <svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同一组事实，可以重建出完全不同的方案">
+      <defs>
+        <pattern id="hatch1" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#cbd5e1" stroke-width="1.6"/>
+        </pattern>
+        <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+      
+  <g fill="none" stroke="#1e3a5f" stroke-width="2.2" stroke-linejoin="round">
+    <!-- 纸船 -->
+    <path d="M40 210 L95 118 L150 210 L205 118 L260 210 Z"/>
+    <path d="M40 210 L260 210 L225 265 L75 265 Z"/>
+    <path d="M95 118 L150 210 L205 118" stroke-dasharray="6 5"/>
+    <path d="M75 265 L150 162 L225 265" stroke-dasharray="6 5"/>
+    <path d="M150 210 L150 162"/>
+    <!-- 正方形折纸 -->
+    <rect x="320" y="118" width="160" height="147"/>
+    <path d="M320 118 L480 265 M480 118 L320 265 M320 191 L480 191 M400 118 L400 265" stroke-dasharray="6 5"/>
+    <circle cx="400" cy="191" r="4" fill="#1e3a5f"/>
+    <!-- 纸飞机 -->
+    <path d="M540 175 L760 115 L690 255 L640 215 L605 240 Z"/>
+    <path d="M540 175 L640 215 L760 115 M640 215 L690 255" stroke-dasharray="6 5"/>
+    <path d="M640 215 L605 240"/>
+  </g>
+  <text x="150" y="305" text-anchor="middle" font-size="19" fill="#1e3a5f">纸船</text>
+  <text x="400" y="305" text-anchor="middle" font-size="19" fill="#1e3a5f">方块</text>
+  <text x="650" y="305" text-anchor="middle" font-size="19" fill="#1e3a5f">纸飞机</text>
+  <text x="400" y="60" text-anchor="middle" font-size="20" fill="#64748b">同一张纸，不同的折法 → 不同的解法</text>
+
+    </svg>
+  </div>
+  <figcaption><span class="fig-tag">图解</span>同一组事实，可以重建出完全不同的方案<span class="fig-note">原文插图中文重绘</span></figcaption>
+</figure>
+    <div class="core-quote"><strong>一句话内核：</strong>把问题拆到「你亲自核实过为真」的少数事实上，再只用这些事实，重新搭出自己的解法。</div>
+  </section>
+
+  <div class="section-head" id="summary"><h2>提炼总结</h2><span class="en">Executive Summary</span></div>
+  <section class="summary-grid">
+    <div class="card sum-card">
+      <div class="sc-tag">核心区别</div>
+      <h3>照搬 vs 推演</h3>
+      <p><strong>类比推理</strong>：采用别人管用的解法，快、省事，但连同背后的理由和假设一起打包照抄。<br><strong>第一性原理推理</strong>：从自己处境中核实过的事实出发，一步步推导解法。</p>
+    </div>
+    <div class="card sum-card">
+      <div class="sc-tag">何时值得用</div>
+      <h3>只在三种情形投入</h3>
+      <ul>
+        <li>卡住了：标准解法试过仍不奏效</li>
+        <li>决策重大且难以撤销</li>
+        <li>所有人都在做，却没人说得清为什么</li>
+      </ul>
+    </div>
+    <div class="card sum-card">
+      <div class="sc-tag">三类真事实</div>
+      <h3>其余皆是习俗</h3>
+      <ul>
+        <li>自然固定的（如一天 24 小时）</li>
+        <li>成文规则写明的（读原文）</li>
+        <li>你自己真正想要的</li>
+      </ul>
+      <p style="margin-top:8px">价格、年限、资质、惯例都是<strong>可变的习俗</strong>，不是物理定律。</p>
+    </div>
+    <div class="card sum-card">
+      <div class="sc-tag">方法闭环</div>
+      <h3>拆解 → 核实 → 重建 → 测试</h3>
+      <p>列出全部信念并标记 F / R / H / G → 核实会改变计划的那三条 → 算标准解法与最小版本的差距 → 只依据事实写三条路径 → 对比差异 → 用小测试检验最依赖的信念。</p>
+    </div>
+  </section>
+
+  <div class="card rule-index" id="rules">
+    <h3>九条规则 · 速查表（点击跳转原文）</h3>
+    <a class="rule-row" href="#ch1"><span class="rr-num">01</span><span class="rr-text">日常小决策靠照搬；卡住或利害攸关时用第一性原理</span><span class="rr-arrow">→</span></a>
+<a class="rule-row" href="#ch2"><span class="rr-num">02</span><span class="rr-text">写下所有信念，标注「事实」或「假设」；只有亲自核实过才算事实</span><span class="rr-arrow">→</span></a>
+<a class="rule-row" href="#ch3"><span class="rr-num">03</span><span class="rr-text">先写想要达成什么，且不要提及任何解决方案</span><span class="rr-arrow">→</span></a>
+<a class="rule-row" href="#ch4"><span class="rr-num">04</span><span class="rr-text">听到「事情就是这么做的」，问谁最先决定、为什么</span><span class="rr-arrow">→</span></a>
+<a class="rule-row" href="#ch5"><span class="rr-num">05</span><span class="rr-text">反复追问为什么，直到找到一个你自己能改变的原因</span><span class="rr-arrow">→</span></a>
+<a class="rule-row" href="#ch6"><span class="rr-num">06</span><span class="rr-text">把问题拆成部分逐一审视；最贵的往往不是你预料的那个</span><span class="rr-arrow">→</span></a>
+<a class="rule-row" href="#ch7"><span class="rr-num">07</span><span class="rr-text">只依据已核实事实设计方案，完成后再与标准方案比较</span><span class="rr-arrow">→</span></a>
+<a class="rule-row" href="#ch8"><span class="rr-num">08</span><span class="rr-text">找出新计划最依赖的那一个信念，用小而便宜的方式先检验</span><span class="rr-arrow">→</span></a>
+<a class="rule-row" href="#ch9"><span class="rr-num">09</span><span class="rr-text">问「当初这样做是出于什么原因？」，即使尴尬；去问待得最久的人</span><span class="rr-arrow">→</span></a>
+  </div>
+
+  <div class="card session-box">
+    <div class="session-top">
+      <h3>九十分钟「拆解」流程一览</h3>
+      <div class="timer-bar" aria-label="会话计时器">
+        <span class="time" id="timer">90:00</span>
+        <button type="button" id="timerToggle">开始</button>
+        <button type="button" class="ghost" id="timerReset">重置</button>
+      </div>
+    </div>
+    <div class="ov-grid"><a class="ov-step" href="#step0"><span class="ov-idx">0</span><span class="ov-name">选定问题</span><span class="ov-time">5 分钟</span></a>
+<a class="ov-step" href="#step1"><span class="ov-idx">1</span><span class="ov-name">写下不含解决方案的目标</span><span class="ov-time">10 分钟</span></a>
+<a class="ov-step" href="#step2"><span class="ov-idx">2</span><span class="ov-name">列出关于这个问题的每一个信念</span><span class="ov-time">10 分钟</span></a>
+<a class="ov-step" href="#step3"><span class="ov-idx">3</span><span class="ov-name">标记每个信念（F / R / H / G）</span><span class="ov-time">15 分钟</span></a>
+<a class="ov-step" href="#step4"><span class="ov-idx">4</span><span class="ov-name">检验最重要的三个信念</span><span class="ov-time">15 分钟</span></a>
+<a class="ov-step" href="#step5"><span class="ov-idx">5</span><span class="ov-name">找出能起作用的最小版本</span><span class="ov-time">10 分钟</span></a>
+<a class="ov-step" href="#step6"><span class="ov-idx">6</span><span class="ov-name">从已核实的事实出发写出三条路径</span><span class="ov-time">10 分钟</span></a>
+<a class="ov-step" href="#step7"><span class="ov-idx">7</span><span class="ov-name">把你的路径与标准方案作比较</span><span class="ov-time">5 分钟</span></a>
+<a class="ov-step" href="#step8"><span class="ov-idx">8</span><span class="ov-name">设计一个小测试</span><span class="ov-time">5 分钟</span></a>
+<a class="ov-step" href="#step9"><span class="ov-idx">9</span><span class="ov-name">把它誊写成一页</span><span class="ov-time">5 分钟</span></a></div>
+    <div class="progress-line" id="stepProgress">步骤完成进度：0 / 10（勾选下方各步骤标题前的方框）</div>
+  </div>
+
+  <article class="article">
+<p>大多数人靠照搬来解决问题。他们看看其他人在面对同样问题时怎么做——本文称之为标准解法——然后大致照做。对大多数决策来说，这很管用。它很快，而且在你之前已经有很多人试过这个解法。</p>
+<p>照搬有一个弱点。每个解法都建立在关于这个问题的若干信念之上：它应该花多少钱、应该花多长时间、开始之前必须先具备什么条件、以及适用哪些规则。当你照搬解法时，你也照搬了这些信念，而且通常没有意识到它们的存在。如果其中某一条在你的情况下是错的，这个解法就可能失败，而解法本身不会告诉你失败的原因。</p>
+<p>当你即将放弃一个目标时，这一点最为重要。人们放弃，通常是因为标准解法要花的钱超出他们的承受能力、要耗的年头超出他们愿意投入的时间，或者需要他们没有的资质或许可。但那个价格、那些年头和那份资质，都属于标准解法。也许还有另一条路能达成同样的目标而无需这些，而大多数人在查看之前就放弃了。</p>
+<p>第一性原理思维就是一种查看的方法。你不从标准解法出发，而是从问题本身出发。你把它拆成各个部分，弄清你对每个部分的信念中哪些是真的，然后只用这些真实的信念构建你自己的解法。</p>
+<p>本文分两部分。第一部分有九章。每一章讲解第一性原理思维背后的一个理念，并以一条规则结尾。第二部分是「拆解」——一次九十分钟的练习，你在纸上针对自己的一个问题来做。做完之后，你会得到一页纸，上面写着你的问题、你核实过的事实，以及基于这些事实构建的计划。</p>
+<div class="part-banner" id="part1"><span>Part One: Nine Ideas</span><h2>第一部分：九个理念</h2><p>九个理念 · 每条理念以一条可执行规则收尾</p></div>
+</section><section class="chapter" id="ch1"><div class="chapter-kicker">第 1 章 · 九个理念</div><h2>1. Copying is the right answer most of the time.（大多数时候，照搬就是正确答案。）</h2>
+<p>做决策有两种方式。第一种是照搬：你采用别人用的解法，因为它对他们似乎管用。这叫作类比推理。第二种是从你自己处境中的事实出发，由这些事实推导出解法。这叫作从第一性原理推理。</p>
+<p>大多数决策应该用第一种方式来做。在你之前使用该解法的人已经犯过错并修正了它们，所以剩下的部分通常管用。而且大多数日常问题都是数百万其他人也有的同样问题，所以对他们管用的解法很可能对你也管用。</p>
+<p>照搬的麻烦在于，你得到了解法，却得不到它背后的理由。最初选择它的人是有理由的，而那些理由在他们的处境中是成立的。如果你的处境和他们相同，这个解法对你也管用。如果你的处境不同，它可能就不管用，而且你无法事先判断，因为没人告诉过你那些理由。</p>
+<p>你也很难察觉自己正在照搬，因为照搬来的解法感觉像是常识。有三个迹象可供留意。第一，这个解法你一下子就想到，没有任何推导过程。第二，你能说出有哪些人是这么做的，但你说不出他们中任何一个人为什么选择它。第三，你把它描述成一个人「理应」做的事。</p>
+<p>看到其中一个迹象并不意味着你就应该改变主意。第一性原理思维又慢又累，如果你对每个决策都用它，就没有时间做别的了。在三种情况下，它值得付出这番努力。</p>
+<p>第一种是你卡住了。你已经不止一次试过标准解法，但它没有奏效。再花更大力气试一次很可能还是失败，因为它所依赖的某个信念对你来说可能不成立。</p>
+<p>第二种是决策重大且难以撤销。如果一个小决策出了错，你下周就能改过来，代价很小。而一个你要与之共处多年的决策，值得花一两个小时去核实它所依赖的事实。</p>
+<p>第三种是你周围所有人都在做同样的事，却没人能告诉你为什么。如果理由已被遗忘，那很有可能很久都没人核实过它是否仍然成立。</p>
+<div class="rule"><span class="rule-tag">规则</span><p>日常小决策靠照搬。当你卡住或利害攸关时，使用第一性原理思维。</p></div>
+</section><section class="chapter" id="ch2"><div class="chapter-kicker">第 2 章 · 九个理念</div><h2>2. A fact is something you have checked. Everything else is a belief.（事实是你核实过的东西。其余一切都是信念。）</h2>
+<p>人们自以为了解的关于某个问题的大部分内容，从未被核实过。那是一个假设：一种信念，你之所以持有它，是因为你从别人那里听说过，或者因为你周围所有人都表现得好像它是真的。从内部来看，假设的感觉和事实一模一样，这正是假设如此难以察觉的原因。</p>
+<p>第一性原理是一个不依赖任何其他信念的事实。两千多年前，希腊哲学家亚里士多德将第一性原理描述为知识的起点：那些你无需从其他任何东西推导就能知道的东西。</p>
+<p>你持有的每一个信念都依赖于它下面的其他信念。如果你不断追问每个信念依赖于什么，最终会到达一个你无法再往下追究的事实。那就是第一性原理。它之上的一切都是可以改变的，即使人们已经相信了它很久。</p>
+<p>在物理学中，最底层的事实是自然定律。在关于工作、金钱或健康的日常问题中，你会发现三种事实。</p>
+<p>第一种是自然规定的东西。一天有二十四小时，任何计划都无法再增加一小时。</p>
+<p>第二种是书面规则所规定的东西，比如法律或合同。因为规则是写下来的，你可以读到确切的措辞，而措辞所要求的往往比人们说的要少。</p>
+<p>第三种是你想要的东西。这比听起来更难界定，第 3 章会讲解如何做到。</p>
+<p>人们关于一个问题所说的几乎其他一切，都是习俗，比如大多数人支付的价格，或大多数人先取得的资质。习俗往往是合理的，许多习俗值得遵循。但与这三种事实不同，习俗是可以改变的。</p>
+<figure class="diagram">
+  <div class="fig-scroll">
+    <svg viewBox="0 0 840 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三类事实与可变的习俗">
+      <defs>
+        <pattern id="hatch2" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#cbd5e1" stroke-width="1.6"/>
+        </pattern>
+        <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+      
+  <rect x="90" y="38" width="620" height="66" fill="url(#hatch2)" stroke="#1e3a5f" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="400" y="79" text-anchor="middle" font-size="24" fill="#1e3a5f">习俗（价格、资历、惯例）</text>
+  <rect x="90" y="126" width="620" height="58" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="400" y="163" text-anchor="middle" font-size="22" fill="#1e3a5f">你想要的东西</text>
+  <rect x="90" y="196" width="620" height="58" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="400" y="233" text-anchor="middle" font-size="22" fill="#1e3a5f">成文规则所说的（法律、合同）</text>
+  <rect x="90" y="266" width="620" height="58" fill="#1e3a5f"/>
+  <text x="400" y="303" text-anchor="middle" font-size="22" fill="#fff">自然所固定的（物理、时间）</text>
+  <line x1="60" y1="340" x2="740" y2="340" stroke="#1e3a5f" stroke-width="2"/>
+  <path d="M740 52 v-12 M740 52 v12" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="760" y="80" font-size="16" fill="#64748b">可改变</text>
+  <path d="M740 150 v-12 M740 150 v12 M740 290 v-12 M740 290 v12" stroke="#1e3a5f" stroke-width="2"/>
+  <line x1="740" y1="150" x2="740" y2="290" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="760" y="226" font-size="16" fill="#1e3a5f">事实</text>
+
+    </svg>
+  </div>
+  <figcaption><span class="fig-tag">图解</span>三类事实与可变的习俗<span class="fig-note">只有最下面三层是事实，习俗可以改变</span></figcaption>
+</figure>
+<p>最难察觉的假设，是一个被印出来并重复了许多年的数字，因为它看起来和事实一模一样。</p>
+<p>1901年，威尔伯·莱特和奥维尔·莱特兄弟正在制造滑翔机，为制造第一架飞机做准备。为了算出机翼能产生多少升力，他们使用了当时其他设计者用的同一个公式。公式中有一个数字表示流动的空气对平面施加的推力有多大。它出自英国工程师John Smeaton在1759年写的一篇论文。</p>
+<p>那年夏天，兄弟俩的新滑翔机产生的升力只有公式所说的大约三分之一。他们在飞行时进行了测量，测量结果显示 Smeaton 的数字偏高。真实值约为印刷值的三分之二。于是他们不再相信已发表的数字，决定自己算出数值。那年秋天，他们造了一个风洞——一个六英尺长的木箱，一端装有风扇——并在其中测试了约两百个小机翼模型。风洞证实 Smeaton 的数字确实偏高，并给了他们可用于设计的新数字。他们在 1902 年用这些数字造出的滑翔机，飞行表现与他们的计算一致；1903 年 12 月，他们完成了首次动力飞行。</p>
+<p>到那时，Smeaton 的数字已经被使用了约 140 年。每一本新书都从更早的书里照抄它，设计者们相信它，因为它是印在书上的。</p>
+<p>要核实一个信念，你必须回到它的源头，就像莱特兄弟那样。你自己去测量它，你自己去读那份文件，或者去问做决策的那个人。从十个人那里听到同样的说法不算核实，因为这十个人可能都是从同一个地方听来的。</p>
+<figure class="diagram">
+  <div class="fig-scroll">
+    <svg viewBox="0 0 800 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="十个人转述同一说法，不等于核实过">
+      <defs>
+        <pattern id="hatch3" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#cbd5e1" stroke-width="1.6"/>
+        </pattern>
+        <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+      
+  <circle cx="110" cy="175" r="34" fill="#1e3a5f"/>
+  <text x="110" y="240" text-anchor="middle" font-size="19" fill="#1e3a5f">一个源头</text>
+  <circle cx="690" cy="175" r="34" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="690" y="240" text-anchor="middle" font-size="19" fill="#1e3a5f">你</text>
+  <g fill="#fff" stroke="#1e3a5f" stroke-width="2">
+    <circle cx="400" cy="50" r="13"/><circle cx="400" cy="82" r="13"/>
+    <circle cx="400" cy="114" r="13"/><circle cx="400" cy="146" r="13"/>
+    <circle cx="400" cy="178" r="13"/><circle cx="400" cy="210" r="13"/>
+    <circle cx="400" cy="242" r="13"/><circle cx="400" cy="274" r="13"/>
+    <circle cx="400" cy="306" r="13"/>
+  </g>
+  <g fill="none" stroke="#1e3a5f" stroke-width="1.3">
+    <path d="M144 175 Q270 30 387 50 Q510 30 656 175"/>
+    <path d="M144 175 Q270 65 387 82 Q510 65 656 175"/>
+    <path d="M144 175 Q270 100 387 114 Q510 100 656 175"/>
+    <path d="M144 175 Q270 135 387 146 Q510 135 656 175"/>
+    <path d="M144 175 L387 178 L656 175"/>
+    <path d="M144 175 Q270 215 387 210 Q510 215 656 175"/>
+    <path d="M144 175 Q270 248 387 242 Q510 248 656 175"/>
+    <path d="M144 175 Q270 280 387 274 Q510 280 656 175"/>
+    <path d="M144 175 Q270 312 387 306 Q510 312 656 175"/>
+  </g>
+  <text x="400" y="345" text-anchor="middle" font-size="16" fill="#64748b">十个人（都是转述）</text>
+  <path d="M690 218 C690 320 500 345 210 320" fill="none" stroke="#1e3a5f" stroke-width="2.4" marker-end="url(#arr3)"/>
+  <text x="445" y="338" text-anchor="middle" font-size="16" fill="#1e3a5f">要核实的是源头，不是转述的人数</text>
+
+    </svg>
+  </div>
+  <figcaption><span class="fig-tag">图解</span>十个人转述同一说法，不等于核实过<span class="fig-note">回到源头亲自测量、读原文或问决策者</span></figcaption>
+</figure>
+<p>关于自己的信念也需要核实。像「我永远学不会这个」这样的信念通常感觉已成定论，但它往往源自多年前的一次糟糕经历，而且从那以后可能从未被检验过。</p>
+<div class="rule"><span class="rule-tag">规则</span><p>写下你对这个问题所相信的一切。在每个信念旁边写上「事实」或「假设」。只有你自己核实过的信念，才算作事实。</p></div>
+</section><section class="chapter" id="ch3"><div class="chapter-kicker">第 3 章 · 九个理念</div><h2>3. What you want and how you planned to get it are two different things.（你想要什么，和你最初打算如何得到它，是两回事。）</h2>
+<p>人们常常把自己想要的东西和最初设想获得它的方式混为一谈。一旦两者混淆，他们就只考虑看起来像最初想法的解法，而看不到其他解法。你的真正目标是你想要的结果，无论你最终用哪种方式达成它。</p>
+<p>20 世纪 50 年代，航运公司把自己的业务看作经营船只，于是他们寻找更便宜地经营船只的方法。Malcom McLean 在北卡罗来纳州拥有一家卡车运输公司，他着眼于货物从工厂到客户的整个运输过程。他发现大部分成本出在港口。当时，货物是一件一件装船的。工人把每个板条箱和麻袋从卡车上卸下，搬上船，堆进货舱。到了另一端，另一些工人又把每一件货物搬出来，装上另一辆卡车。在此期间，一艘船可能在码头停上好几天。</p>
+<p>McLean 的问题是：如何用更少的钱把货物从工厂送到客户手中。他的答案是：不再一件一件地搬运货物。他把卡车拖车的车厢从轮子上卸下来，当作大型金属箱使用。货物在工厂就被装进箱子。在港口，起重机把整个箱子从卡车上吊起放到船上，到了另一端，起重机再把它吊到另一辆卡车上。在到达客户手中之前，没有人需要打开箱子。</p>
+<p>1956 年 4 月，McLean 用一艘旧油轮把 58 个这样的箱子从纽瓦克运到休斯顿。当时手工装船的成本是每吨 5.83 美元。装载 McLean 的船成本约为每吨 16 美分。他的箱子就是集装箱，如今世界各地的港口都在使用。</p>
+<p>要找到你自己的真正目标，写下你认为自己想要的东西，然后问它是为了什么。接着问那个答案又是为了什么，一直问下去。经过三四轮之后，你通常会到达一个你为其本身而想要的目标。那个目标不提及任何达成它的方式，因此你可以自由地考虑所有方式。</p>
+<p>也可能问得过头。如果你一直追问每个答案是为了什么，最终会落到像「为了幸福」这样的答案上，它是对的，却给不了你任何可操作的东西。停在最后一个仍能告诉你成功是什么样子的答案上。对 McLean 来说，那就是用更少的钱把货物送到客户手中。他可以衡量自己是否做到了，而这个目标并没有规定货物应该如何运输。</p>
+<figure class="diagram">
+  <div class="fig-scroll">
+    <svg viewBox="0 0 800 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="追问「为了什么」：在真正目标处停下">
+      <defs>
+        <pattern id="hatch4" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#cbd5e1" stroke-width="1.6"/>
+        </pattern>
+        <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+      
+  <text x="60" y="55" font-size="21" fill="#1e3a5f">问：「这是为了什么？」</text>
+  <rect x="60" y="245" width="130" height="65" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="125" y="284" text-anchor="middle" font-size="18" fill="#1e3a5f">最初想法</text>
+  <rect x="190" y="205" width="130" height="105" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+  <rect x="320" y="165" width="130" height="145" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+  <rect x="450" y="120" width="130" height="190" fill="#1e3a5f"/>
+  <text x="515" y="220" text-anchor="middle" font-size="20" fill="#fff">真正目标</text>
+  <rect x="580" y="80" width="160" height="230" fill="url(#hatch4)" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="660" y="190" text-anchor="middle" font-size="19" fill="#1e3a5f">「为了幸福」</text>
+  <g font-size="16" fill="#1e3a5f" text-anchor="middle">
+    <circle cx="190" cy="245" r="15" fill="#fff" stroke="#1e3a5f" stroke-width="2"/><text x="190" y="251">?</text>
+    <circle cx="320" cy="205" r="15" fill="#fff" stroke="#1e3a5f" stroke-width="2"/><text x="320" y="211">?</text>
+    <circle cx="450" cy="165" r="15" fill="#fff" stroke="#1e3a5f" stroke-width="2"/><text x="450" y="171">?</text>
+    <circle cx="580" cy="120" r="15" fill="#fff" stroke="#1e3a5f" stroke-width="2"/><text x="580" y="126">?</text>
+  </g>
+  <line x1="60" y1="325" x2="740" y2="325" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="255" y="348" text-anchor="middle" font-size="16" fill="#64748b">太早：只是换种说法</text>
+  <text x="515" y="348" text-anchor="middle" font-size="16" fill="#1e3a5f">停在这里：可衡量、不含做法</text>
+  <text x="660" y="348" text-anchor="middle" font-size="16" fill="#64748b">太远：无法行动</text>
+
+    </svg>
+  </div>
+  <figcaption><span class="fig-tag">图解</span>追问「为了什么」：在真正目标处停下<span class="fig-note">目标不提及任何具体解决方案，且可判断是否达成</span></figcaption>
+</figure>
+<div class="rule"><span class="rule-tag">规则</span><p>在你寻找解决方案之前，先写下你想要达成什么，且不要提及任何解决方案。</p></div>
+</section><section class="chapter" id="ch4"><div class="chapter-kicker">第 4 章 · 九个理念</div><h2>4. Some limits are real. Others were set by someone, for a reason that is gone.（有些限制是真实的，另一些则是某人设定的，其理由早已消失。）</h2>
+<p>有些限制来自事实，你必须绕过它们。另一些则来自习惯：某人在很久以前出于一个如今已不存在的理由设定了它们，而人们自那以后一直遵循，却从不问为什么。</p>
+<p>习惯之所以能延续这么久，是因为它们的传承方式。人们能看到别人怎么做，于是照做。他们看不到为什么这么做，于是理由在传承中丢失了。当理由后来消失时，没人注意到，习惯便在没有理由的情况下继续延续。</p>
+<p>这在体育中很容易看出来，因为每项运动都有成文规则，任何人都可以拿它和运动员的做法作比较。在跳高的大部分历史中，跳高运动员都是脚先过杆或面朝下过杆。他们有一个好理由。他们落在沙坑或锯末坑里，而在沙里后背着地很疼。20 世纪 60 年代，沙坑被厚厚的泡沫垫取代。旧姿势的理由消失了，但几乎每位跳高运动员都还在用它们。</p>
+<p>规则从未要求这些姿势。规则只说跳高运动员必须单脚起跳，对运动员必须面朝哪个方向只字未提。一位名叫 Dick Fosbury 的美国学生开始背对横杆、头先过杆，用肩膀落在垫子上。在 1968 年墨西哥城奥运会上，他以这种方式夺得金牌。四年后，奥运会上的 40 名跳高运动员中有 28 人使用了他的姿势。</p>
+<p>第 2 章中的三类事实能帮你梳理这个故事里的限制。把跳高运动员往下拉的重力是自然固定的。单脚起跳是一条成文规则。面朝下过杆是一种习惯。你可以用同样的方式梳理你自己问题中的限制。如果一个限制既不是由自然设定的，也不是由成文规则设定的，也不是由你想要的设定的，那它就是习惯，无论它多么古老、多少人遵循它。</p>
+<p>不过，在放弃一个限制之前要小心。如果你找不到某个限制的理由，那并不意味着没有理由。设定它的人可能知道一些你不知道的事实。所以先弄清这个限制为何存在。如果理由已消失，你可以放弃这个限制。如果理由仍然适用，这个限制就是真实的，它要归入你的事实清单。</p>
+<figure class="diagram">
+  <div class="fig-scroll">
+    <svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="面对一条限制：先查理由，再决定是否放弃">
+      <defs>
+        <pattern id="hatch5" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#cbd5e1" stroke-width="1.6"/>
+        </pattern>
+        <marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+      
+  <rect x="225" y="25" width="350" height="62" fill="#1e3a5f"/>
+  <text x="400" y="64" text-anchor="middle" font-size="22" fill="#fff">这条限制为何存在？</text>
+  <path d="M400 87 v55 M175 142 h450 M175 142 v50 M400 142 v50 M625 142 v50" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="175" y="220" text-anchor="middle" font-size="16" fill="#64748b">理由已消失</text>
+  <text x="400" y="220" text-anchor="middle" font-size="16" fill="#64748b">理由仍适用</text>
+  <text x="625" y="220" text-anchor="middle" font-size="16" fill="#64748b">找不到理由</text>
+  <rect x="70" y="238" width="210" height="72" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="175" y="282" text-anchor="middle" font-size="20" fill="#1e3a5f">放下这条限制</text>
+  <rect x="295" y="238" width="210" height="72" fill="url(#hatch5)" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="400" y="282" text-anchor="middle" font-size="20" fill="#1e3a5f">当作事实保留</text>
+  <rect x="520" y="238" width="210" height="72" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="625" y="282" text-anchor="middle" font-size="20" fill="#1e3a5f">先问，再测试</text>
+
+    </svg>
+  </div>
+  <figcaption><span class="fig-tag">图解</span>面对一条限制：先查理由，再决定是否放弃</figcaption>
+</figure>
+<div class="rule"><span class="rule-tag">规则</span><p>当有人告诉你 "事情就是这么做的" 时，问是谁最先决定的、为什么。如果那个理由已不再适用，你就不必遵循这条规则。</p></div>
+</section><section class="chapter" id="ch5"><div class="chapter-kicker">第 5 章 · 九个理念</div><h2>5. The first answer to "why" is almost never the cause.（对 "为什么" 的第一个回答几乎从来不是原因。）</h2>
+<p>当问题发生时，人们通常归咎于它之前的最后一个事件。那个事件确实发生了，修复它可以让问题暂时消失。但真正的原因依然存在，所以问题还会回来。</p>
+<p>找到真正原因的最快方法是问问题为什么发生，再对答案问为什么，如此持续下去。丰田在其汽车工厂中把这变成了一种标准方法，称之为五个为什么，因为大约五轮通常就够了。</p>
+<p>设计丰田工厂运营方式的工程师大野耐一在其书中用一台停止运转的机器解释了这种方法。机器为什么停了？它过载了，保险丝烧断了。为什么过载？一个轴承没有得到足够的油。为什么没得到足够的油？油泵泵油不正常。为什么油泵泵油不正常？它的轴磨损了，发出咔嗒声。为什么轴磨损了？油泵没有滤网，所以细小的金属碎屑进去了。</p>
+<p>止步于第一个回答的人会更换保险丝，而几个月内机器又会停下。追到第五个回答的人会给油泵装上滤网，机器便持续运转。</p>
+<p>用这种方法有两种常见的出错方式。第一种是止步于某个人。"有人粗心了" 感觉像是一个答案，但它只告诉你故障时谁离机器最近。要问是什么让这个错误成为可能。这个问题的答案通常涉及工作是如何组织的，而你可以改变工作的组织方式。</p>
+<p>第二种是止步于一个大到无法改变的原因，比如经济状况或时间不足。当你的答案停在那里时，退后一步，对同一个问题寻找不同的答案。大多数问题不止一个原因，你只需要找到一个你能改变的。</p>
+<figure class="diagram">
+  <div class="fig-scroll">
+    <svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="连续追问「为什么」，停在你能动手改的那一环">
+      <defs>
+        <pattern id="hatch6" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#cbd5e1" stroke-width="1.6"/>
+        </pattern>
+        <marker id="arr6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+      
+  <circle cx="90" cy="175" r="24" fill="#1e3a5f"/>
+  <text x="42" y="230" font-size="19" fill="#1e3a5f">问题</text>
+  <circle cx="260" cy="115" r="14" fill="#1e3a5f"/>
+  <circle cx="430" cy="175" r="14" fill="#1e3a5f"/>
+  <circle cx="610" cy="115" r="24" fill="#1e3a5f"/>
+  <text x="650" y="122" font-size="21" fill="#1e3a5f">你能改变它</text>
+  <path d="M114 175 Q185 115 246 115" fill="none" stroke="#1e3a5f" stroke-width="4"/>
+  <path d="M274 115 Q350 115 416 175" fill="none" stroke="#1e3a5f" stroke-width="4"/>
+  <path d="M444 175 Q530 115 586 115" fill="none" stroke="#1e3a5f" stroke-width="4"/>
+  <path d="M114 175 Q185 250 246 265" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+  <path d="M274 115 Q320 40 340 40" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+  <path d="M444 175 Q510 250 530 265" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+  <g stroke="#1e3a5f" stroke-width="3">
+    <line x1="340" y1="24" x2="340" y2="55"/><line x1="530" y1="250" x2="530" y2="280"/>
+    <line x1="246" y1="250" x2="246" y2="280"/>
+  </g>
+  <text x="352" y="42" font-size="17" fill="#64748b">止步于「某个人」</text>
+  <text x="542" y="272" font-size="17" fill="#64748b">大到无法改变</text>
+  <text x="258" y="300" font-size="17" fill="#64748b">大到无法改变</text>
+  <text x="200" y="82" font-size="18" fill="#1e3a5f">为什么？</text>
+  <text x="345" y="140" font-size="18" fill="#1e3a5f">为什么？</text>
+  <text x="525" y="82" font-size="18" fill="#1e3a5f">为什么？</text>
+
+    </svg>
+  </div>
+  <figcaption><span class="fig-tag">图解</span>连续追问「为什么」，停在你能动手改的那一环<span class="fig-note">倒着用「因此」复述一遍，检查逻辑是否成立</span></figcaption>
+</figure>
+<p>完成之后，倒着读你的答案来检查，从最后一个读到第一个，在它们之间加上 "因此"。油泵没有滤网，因此金属碎屑进去了，因此轴磨损了，依此类推，直到停机的机器。如果某一步不能从前一步推出，那你有一个答案是错的，那就是需要重新审视的地方。</p>
+<div class="rule"><span class="rule-tag">规则</span><p>当问题反复出现时，问它为什么发生，再对你的答案问为什么。当你找到一个你自己能改变的原因时，就停下来。</p></div>
+</section><section class="chapter" id="ch6"><div class="chapter-kicker">第 6 章 · 九个理念</div><h2>6. Most of the cost is not where you think it is.（大部分成本并不在你以为的地方。）</h2>
+<p>价格是一个数字，而面对一个数字，你除了付钱或走开之外做不了太多。当你把价格拆成各个部分，你就得到了一份可以处理的清单。你能看出哪些部分大、哪些部分小，以及哪些部分的存在原因没人能解释。</p>
+<p>2001 年，Elon Musk 想把一个小温室送上火星，他发现买一枚足够大的火箭要花费数千万美元。他没有接受这个价格，而是问火箭是由什么制成的：铝、钛、铜和碳纤维。然后他问这些材料在公开市场上值多少钱。答案是约为成品火箭价格的 2%。另外 98% 来自火箭一贯的建造和销售方式，而不是来自它们的材料。</p>
+<p>你可以用一张纸对你自己问题做同样的事。把成本的每一部分写在单独一行，旁边写上它花费多少，用金钱或小时计。每个数字都要来自你能指出的来源，比如书面报价、收据，或对自己计时一周。然后从最大的数字开始，问它为的是什么付费。</p>
+<p>算出第二个数字也值得：如果从零开始，仍能达到目标的最小解决方案要花多少。这个数字和你现在所付之间的差距，显示出有多少成本可能来自习惯而非必要。</p>
+<figure class="diagram">
+  <div class="fig-scroll">
+    <svg viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="对照最小版本，找出标准解法中可能只是习惯的成本">
+      <defs>
+        <pattern id="hatch7" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#cbd5e1" stroke-width="1.6"/>
+        </pattern>
+        <marker id="arr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+      
+  <text x="190" y="45" text-anchor="middle" font-size="20" fill="#1e3a5f">标准解法</text>
+  <text x="610" y="45" text-anchor="middle" font-size="20" fill="#1e3a5f">最小版本</text>
+  <rect x="90" y="65" width="200" height="42" fill="url(#hatch7)" stroke="#1e3a5f" stroke-width="2"/>
+  <rect x="90" y="115" width="200" height="42" fill="#1e3a5f"/>
+  <rect x="90" y="165" width="200" height="42" fill="url(#hatch7)" stroke="#1e3a5f" stroke-width="2"/>
+  <rect x="90" y="215" width="200" height="42" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+  <rect x="90" y="265" width="200" height="42" fill="#1e3a5f"/>
+  <rect x="520" y="215" width="180" height="42" fill="#1e3a5f"/>
+  <rect x="520" y="265" width="180" height="42" fill="#1e3a5f"/>
+  <path d="M290 86 L520 215 M290 186 L520 215 M290 236 L520 236 M290 286 L520 286" fill="none" stroke="#cbd5e1" stroke-width="26" opacity=".5"/>
+  <path d="M290 86 L520 215 M290 186 L520 215 M290 236 L520 236 M290 286 L520 286" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <rect x="520" y="65" width="180" height="135" fill="url(#hatch7)" stroke="#1e3a5f" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="610" y="130" text-anchor="middle" font-size="18" fill="#1e3a5f">差距：可能是习惯</text>
+  <line x1="60" y1="325" x2="740" y2="325" stroke="#1e3a5f" stroke-width="2"/>
+
+    </svg>
+  </div>
+  <figcaption><span class="fig-tag">图解</span>对照最小版本，找出标准解法中可能只是习惯的成本<span class="fig-note">深蓝＝必要部分；斜线／空白＝待追问的部分</span></figcaption>
+</figure>
+<p>对火箭而言，第二个数字就是材料的成本。没人能只用这么多钱造出火箭，因为总得有人加工金属并把火箭组装起来。但成品火箭的成本约为其材料的五十倍，这个差距足够大，值得深入探究。</p>
+<div class="rule"><span class="rule-tag">规则</span><p>把问题拆成各个部分，逐一审视每个部分。花费最多的部分往往不是你所预料的那个。</p></div>
+</section><section class="chapter" id="ch7"><div class="chapter-kicker">第 7 章 · 九个理念</div><h2>7. Taking a problem apart is only half the work.（拆解问题只是工作的一半。）</h2>
+<p>把问题拆开，你会得到一份事实清单。工作的另一半是重建，也就是把这些事实组合成一个新的解决方案，而不是照搬标准方案。</p>
+<p>许多人止步于前半部分。拆解问题感觉像是进展，因为你发现自己的某些信念是错的。但问题依然存在，直到你有了新的解决方案，它才会消失。</p>
+<p>后半部分也比看起来更难。一旦你见过标准方案，就很难想到一个不像它的方案。人们可以质疑清单上的每一个信念，然后再次造出同样的方案，只是稍微便宜一点。</p>
+<p>Musk 发现材料成本如此之低后，他不再试图购买成品火箭。2002 年他创办了自己的公司 SpaceX，自己购买原材料并制造大部分部件。在随后的几年里，它学会了让火箭在发射后着陆并再次飞行，这是老牌火箭制造商从未做到的。</p>
+<p>要想好好重建，工作时就把标准方案放在视野之外。只把两样东西放在面前：你的目标和你已核实的事实。然后找出不止一种从这些事实到达目标的方法，因为你想到的第一个主意往往又是标准方案。</p>
+<p>当你的新方案完成时，把它和标准方案放在一起比较。凡是它们不同的地方，都有两种可能的解释。要么标准方案那样做是出于习惯，要么它那样做有一个你还没发现的好理由。在投入任何金钱或时间之前，你要弄清是哪一种。</p>
+<div class="rule"><span class="rule-tag">规则</span><p>一旦你有了事实，就只依据这些事实来设计你的方案。等方案完成后再把它与标准方案比较。</p></div>
+</section><section class="chapter" id="ch8"><div class="chapter-kicker">第 8 章 · 九个理念</div><h2>8. A plan is only as strong as the one fact you did not check.（一个计划有多牢固，取决于你唯一没有核实的那条事实。）</h2>
+<p>一个从第一性原理构建的解决方案，其可靠性取决于它底下的事实。如果其中一条事实其实是假设，那么建立在它之上的一切都可能是错的，无论你其余的思考多么审慎。</p>
+<p>还有第二个弱点，它来自步骤的数量。一个新计划是一连串步骤，你永远无法对其中任何一步完全确定。概率会相乘。如果一个计划有十个步骤，你对每一步有 90% 的把握，那么你对整个计划能奏效的把握只有约 35%。对每一步想得更深入对此几乎无济于事，因为问题来自步骤的数量。</p>
+<figure class="diagram">
+  <div class="fig-scroll">
+    <svg viewBox="0 0 800 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="步骤越多，整体越脆弱：减少步骤比纠结每一步更有效">
+      <defs>
+        <pattern id="hatch8" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#cbd5e1" stroke-width="1.6"/>
+        </pattern>
+        <marker id="arr8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+      
+  <line x1="95" y1="300" x2="740" y2="300" stroke="#1e3a5f" stroke-width="2"/>
+  <line x1="95" y1="40" x2="740" y2="40" stroke="#e2e8f0" stroke-width="1.4"/>
+  <line x1="95" y1="105" x2="740" y2="105" stroke="#e2e8f0" stroke-width="1.4"/>
+  <line x1="95" y1="170" x2="740" y2="170" stroke="#e2e8f0" stroke-width="1.4"/>
+  <line x1="95" y1="235" x2="740" y2="235" stroke="#e2e8f0" stroke-width="1.4"/>
+  <g font-size="15" fill="#64748b" text-anchor="end">
+    <text x="82" y="46">100%</text><text x="82" y="111">75%</text>
+    <text x="82" y="176">50%</text><text x="82" y="241">25%</text><text x="82" y="305">0</text>
+  </g>
+  <path d="M135 72 L201 94 L267 116 L333 138 L399 160 L465 182 L531 204 L597 226 L663 248 L720 268 L720 300 L135 300 Z" fill="url(#hatch8)" opacity=".7"/>
+  <polyline points="135,72 201,94 267,116 333,138 399,160 465,182 531,204 597,226 663,248 720,268" fill="none" stroke="#1e3a5f" stroke-width="2.6"/>
+  <g fill="#fff" stroke="#1e3a5f" stroke-width="2">
+    <circle cx="135" cy="72" r="6"/><circle cx="201" cy="94" r="6"/><circle cx="267" cy="116" r="6"/>
+    <circle cx="333" cy="138" r="6"/><circle cx="399" cy="160" r="6"/><circle cx="465" cy="182" r="6"/>
+    <circle cx="531" cy="204" r="6"/><circle cx="597" cy="226" r="6"/><circle cx="663" cy="248" r="6"/>
+  </g>
+  <circle cx="720" cy="268" r="9" fill="#1e3a5f"/>
+  <text x="140" y="58" font-size="26" fill="#1e3a5f">90%</text>
+  <text x="742" y="275" font-size="26" fill="#1e3a5f">35%</text>
+  <g font-size="15" fill="#64748b" text-anchor="middle">
+    <text x="135" y="322">1</text><text x="201" y="322">2</text><text x="267" y="322">3</text>
+    <text x="333" y="322">4</text><text x="399" y="322">5</text><text x="465" y="322">6</text>
+    <text x="531" y="322">7</text><text x="597" y="322">8</text><text x="663" y="322">9</text><text x="720" y="322">10</text>
+  </g>
+  <text x="420" y="350" text-anchor="middle" font-size="16" fill="#64748b">计划中的步骤数（每步把握 90% 时，整体把握 0.9ⁿ）</text>
+
+    </svg>
+  </div>
+  <figcaption><span class="fig-tag">图解</span>步骤越多，整体越脆弱：减少步骤比纠结每一步更有效<span class="fig-note">10 步 × 90% ≈ 35%</span></figcaption>
+</figure>
+<p>你可以选择计划有多少步骤，所以让它更稳妥的最简单方法就是减少步骤。当两个计划达成同一目标时，较短的那个通常是更好的选择，即使较长的那个在纸面上看起来更好。</p>
+<p>标准方案受这两个弱点的影响较小，这也是照搬常常奏效的原因之一。当成千上万的人用过某个方案，他们就已经把它测试了成千上万次。没人测试过你昨天构建的计划，所以你得自己来测。找出计划最依赖的那个信念，针对这一个信念安排一次小型测试。</p>
+<p>1986 年 1 月，航天飞机 "挑战者" 号在发射 73 秒后解体，机上七人全部遇难。其助推器各段之间的接缝用橡胶圈密封。发射当天早晨比此前任何一次航天飞机发射都冷，而在低温下橡胶变硬。一个接缝没有密封住，助推器内部的高温气体从中逸出。</p>
+<p>物理学家 Richard Feynman 是调查这场灾难的委员会成员。在一次公开听证会上，他把一块同样的橡胶夹在一个小夹具里，然后放进一杯冰水。当他取下夹具时，橡胶保持被挤压的状态好几秒，而没有弹回。那次发射依赖的信念是密封圈在低温下能起作用，而像 Feynman 这样简单的测试本可以事先检验这个信念。</p>
+<p>好的测试有三个特征。第一，它检验的是这个计划最依赖的那个信念，即使另一个信念更容易检验。第二，它规模小，所以一个坏结果只会让你损失几天，而不是你的积蓄。第三，在测试之前你就决定好哪个结果会让你改变主意。</p>
+<p>第三个特征很容易被跳过，而它在结果糟糕时最为重要。在一个计划上投入数周之后，你会想找出各种理由来说明一次失败的测试不算数。如果你事先写下了失败是什么样子，就很难说服自己摆脱它。</p>
+<div class="rule"><span class="rule-tag">规则</span><p>找出你的新计划最依赖的那一个信念，在投入这个计划之前，用一种小而便宜的方式检验它。</p></div>
+</section><section class="chapter" id="ch9"><div class="chapter-kicker">第 9 章 · 九个理念</div><h2>9. The basic question feels stupid to ask.（问出那个基本问题让人觉得很傻。）</h2>
+<p>检验一个信念往往意味着向别人问一个基本的问题，而这可能让人不舒服。在会议上，问 “我们为什么要这样做？” 听起来可能很天真，好像你漏掉了其他人都明白的一个要点。</p>
+<p>通常你周围的人也不知道答案。他们只是在重复前人的做法。但每个不知道原因的人都以为其他人都知道，所以没人去问。这个问题就这样可能多年无人问起，而整个群体都在遵循一个其中没人能解释的做法。</p>
+<p>你怎么问会影响你得到的答案。“当初这样做是出于什么原因？” 是在索取信息，人们通常乐意提供。“我们为什么还在这样做？” 听起来像是指责，人们就会开始为自己辩护。向最可能知道答案的人提问也有帮助，而这往往是待得最久的那个人。</p>
+<p>你会得到三种答案之一。可能有一个仍然适用的好理由，那你就学到了关于这个问题的一个真实事实。可能有一个已经不再适用的理由，那你就发现了一个习惯。也可能没人知道，这说明这个做法一直在无人检查的情况下延续着。</p>
+<p>当你独自一人时，也会出现同样的尴尬感。在一个你持有十年的信念旁边打上一个问号，会觉得有点傻。这也是你要独自、在纸上做拆解的原因之一——在你提问时没有人看着。</p>
+<div class="rule"><span class="rule-tag">规则</span><p>当你不知道某个做法为何存在时，问 “当初这样做是出于什么原因？”，即使这让人尴尬。去问待得最久的那个人。</p></div>
+</section><div class="part-banner" id="part2"><span>Part Two: The Breakdown</span><h2>第二部分：拆解</h2><p>九十分钟纸上练习 · 十步产出一页可行动的纸</p></div>
+<p>在拆解中，你在纸上把一个属于自己的问题走完十个步骤。这大约需要九十分钟，结束时你会得到一页可以据以行动的内容。</p>
+<figure class="diagram">
+  <div class="fig-scroll">
+    <svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="九十分钟拆解的收束路径：从 1 个问题到 1 次小测试">
+      <defs>
+        <pattern id="hatch9" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#cbd5e1" stroke-width="1.6"/>
+        </pattern>
+        <marker id="arr9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+      
+  <path d="M85 150 C140 150 150 75 215 75 C245 75 260 95 275 130 C290 165 315 185 370 185 L420 185 C460 185 470 165 495 165 L620 165 C660 165 665 175 700 175 L735 175 L735 205 L700 205 C665 205 660 215 620 215 L495 215 C470 215 460 195 420 195 L370 195 C315 195 290 215 275 250 C260 285 245 305 215 305 C150 305 140 230 85 230 Z" fill="url(#hatch9)" stroke="#1e3a5f" stroke-width="2.2"/>
+  <g fill="#1e3a5f">
+    <rect x="92" y="181" width="16" height="18"/><rect x="92" y="201" width="16" height="18"/>
+    <rect x="232" y="92" width="16" height="18"/><rect x="232" y="120" width="16" height="18"/>
+    <rect x="232" y="148" width="16" height="18"/><rect x="232" y="176" width="16" height="18"/>
+    <rect x="232" y="204" width="16" height="18"/><rect x="232" y="232" width="16" height="18"/>
+    <rect x="232" y="260" width="16" height="18"/><rect x="232" y="288" width="16" height="18"/>
+    <rect x="345" y="178" width="16" height="18"/><rect x="345" y="202" width="16" height="18"/>
+    <rect x="345" y="226" width="16" height="18"/>
+    <rect x="460" y="178" width="16" height="18"/><rect x="460" y="202" width="16" height="18"/>
+    <rect x="460" y="226" width="16" height="18"/>
+    <rect x="575" y="190" width="16" height="18"/>
+    <rect x="690" y="190" width="16" height="18"/>
+  </g>
+  <g text-anchor="middle" fill="#1e3a5f">
+    <text x="100" y="275" font-size="30">1</text><text x="100" y="305" font-size="17">问题</text><text x="100" y="330" font-size="13" fill="#64748b">步骤 0</text>
+    <text x="240" y="350" font-size="30">15+</text><text x="240" y="378" font-size="17">信念</text><text x="240" y="400" font-size="13" fill="#64748b">步骤 2</text>
+    <text x="353" y="275" font-size="30">3</text><text x="353" y="305" font-size="17">核实</text><text x="353" y="330" font-size="13" fill="#64748b">步骤 4</text>
+    <text x="468" y="275" font-size="30">3</text><text x="468" y="305" font-size="17">路径</text><text x="468" y="330" font-size="13" fill="#64748b">步骤 6</text>
+    <text x="583" y="275" font-size="30">1</text><text x="583" y="305" font-size="17">选择</text><text x="583" y="330" font-size="13" fill="#64748b">步骤 6</text>
+    <text x="698" y="275" font-size="30">1</text><text x="698" y="305" font-size="17">测试</text><text x="698" y="330" font-size="13" fill="#64748b">步骤 8</text>
+  </g>
+
+    </svg>
+  </div>
+  <figcaption><span class="fig-tag">图解</span>九十分钟拆解的收束路径：从 1 个问题到 1 次小测试</figcaption>
+</figure>
+<p>你在纸上做，是因为在纸上你能同时看到关于你的问题的每一个信念。在脑子里你一次只能容纳三四个，而且你不会质疑那些你没想到的。</p>
+<p>你需要一支笔、几张纸，以及一个没人会打断你的地方。屏幕上的文档也可以，只要所有内容都写进那一个文档里。</p>
+<p>这次会话有三条规则。</p>
+<ul class="bullets"><li>只处理一个问题。如果想到第二个问题，把它写下来，改天单独为它安排一次会话。</li><li>把所有东西都写下来，包括那些看起来太明显、不值得费心的信念。那些通常正是没人检验过的。</li><li>今天不要根据结果采取行动。最后几步会设置一个小测试，你的新计划要等那个测试完成之后再说。</li></ul>
+<h3 class="subhead big">The session at a glance（会话一览）</h3>
+<ul class="bullets"><li>步骤 0。选定问题（5 分钟）</li><li>步骤 1。写下不含任何解决方案的目标（10 分钟）</li><li>步骤 2。列出关于这个问题的每一个信念（10 分钟）</li><li>步骤 3。标记每个信念（15 分钟）</li><li>步骤 4。检验最重要的三个信念（15 分钟）</li><li>步骤 5。找出能起作用的最小版本（10 分钟）</li><li>步骤 6。从已核实的事实出发写出三条路径（10 分钟）</li><li>步骤 7。把你的路径与标准方案作比较（5 分钟）</li><li>步骤 8。设计一个小测试（5 分钟）</li><li>步骤 9。把它誊写成一页（5 分钟）</li></ul>
+<section class="step" id="step0">
+<div class="step-head"><label class="step-check"><input type="checkbox" class="progress-cb" data-step="0" aria-label="标记步骤 0 完成"><span></span></label><div><div class="step-kicker">步骤 0</div><h3><span class="step-en">Step 0: Pick the problem (5 minutes)</span><span class="step-cn">步骤 0：选定问题（5 分钟）</span></h3></div></div>
+<p>第 1 章列出了三种值得花时间做第一性原理思考的情形。你卡住了，而标准方案没有奏效；或者这个决定很大且难以撤回；或者每个人都做同样的事，却没人能说出为什么。选择一个至少符合其中一种情形的的问题。如果几个问题都符合，选那个错误决定会让你损失最大的。如果你的问题三种都不符合，那就照抄标准方案，省下这九十分钟。</p>
+<p>在页面顶部用一句话写下这个问题，就像你会对朋友说的那样。不要润色它。如果这句话里已经包含了你心里的解决方案，就留着它，因为下一步正是针对它来做的。</p>
+<p>避免一个太大的问题，比如 “你的事业” 或 “你的整个生意”。它会给你远超一次会话所能检验的信念。如果你的句子描述的是一个需要一年才能完成的改变，找出其中这个月正卡住你的那部分，改成写那一部分。</p>
+<p>当页面上有了一句话，并且你能说出它符合三种情形中的哪一种时，这一步就完成了。</p>
+</section>
+<section class="step" id="step1">
+<div class="step-head"><label class="step-check"><input type="checkbox" class="progress-cb" data-step="1" aria-label="标记步骤 1 完成"><span></span></label><div><div class="step-kicker">步骤 1</div><h3><span class="step-en">Step 1: Write the goal with no solution in it (10 minutes)</span><span class="step-cn">步骤 1：写下不含任何解决方案的目标（10 分钟）</span></h3></div></div>
+<p>看看你在步骤 0 写下的那句话，问它是为了什么。把答案写在下面。然后问那个答案又是为了什么，也写下来。一直问下去，直到你得到一个你为其本身而想要的目标。通常三四轮就够了。</p>
+<p>然后写一行以 “目标” 一词开头的话。它应该说明你想达成什么，而完全不涉及你将如何去做。要检查它，看看其中的名词。如果这一行提到了一个产品、一种方法、一个地点、一项资质或某个特定的人，那里面仍然藏着一个解决方案。在第 3 章的航运故事里，“更便宜地运营船只” 指明了一种方法，而 “以更低的成本把货物从工厂送到客户手中” 则没有。</p>
+<p>注意不要早停一轮，停在一个只是把你的最初想法换了种说法的目标上。要发现这种情况，问自己：如果你的最初想法被证明不可能，你还会想要这个目标吗？如果答案是否定的，就再来一轮。</p>
+<p>当你的目标那一行通过这两项检查时，这一步就完成了。</p>
+</section>
+<section class="step" id="step2">
+<div class="step-head"><label class="step-check"><input type="checkbox" class="progress-cb" data-step="2" aria-label="标记步骤 2 完成"><span></span></label><div><div class="step-kicker">步骤 2</div><h3><span class="step-en">Step 2: List every belief about the problem (10 minutes)</span><span class="step-cn">步骤 2：列出关于这个问题的每一个信念（10 分钟）</span></h3></div></div>
+<p>在目标线下，写下你对这个问题所相信的一切，每条信念一行。先不要对这些信念排序或评判。写快一点，因为那些你难以辩护的信念，往往只在你不停下来逐一思考时才会冒出来。</p>
+<p>写不出来时，逐个过一遍下面这些问题。</p>
+<ul class="bullets"><li>它的成本是多少，你怎么知道的？</li><li>它需要多长时间？</li><li>必须先发生什么？</li><li>需要谁点头同意？</li><li>有哪些事是你不能做的？</li><li>如果出了差错会怎样？</li><li>处于你这个位置的人通常会怎么做？</li><li>你对自己有什么信念会影响这件事？</li></ul>
+<p>目标至少写满十五行。</p>
+<p>写作时，留意那些属于结论的行。"这做不到" 和 "没时间做" 都是结论，而每个结论都建立在若干条信念之上。那些信念才是你需要列出来的东西。当你发现自己写下了一个结论，就问是什么让它成立，并给每个答案单独一行。</p>
+<p>当你想不出关于这个问题还有任何别的信念时，这一步就完成了。</p>
+</section>
+<section class="step" id="step3">
+<div class="step-head"><label class="step-check"><input type="checkbox" class="progress-cb" data-step="3" aria-label="标记步骤 3 完成"><span></span></label><div><div class="step-kicker">步骤 3</div><h3><span class="step-en">Step 3: Mark each belief</span><span class="step-cn">第 3 步：标记每条信念，15 分钟</span></h3></div></div>
+<p>现在回到清单顶部，在每一行旁边写上四个字母之一。</p>
+<ul class="bullets"><li>F 表示你自己核实过的事实。你亲眼看到了数字、读了文件，或亲自做了测量。</li><li>R 表示一条成文的规则，比如法律、合同或已发布的要求，而且你读过它的实际文本。</li><li>H 表示习惯。人们通常就是这么做的，而这是你相信它的唯一理由。</li><li>G 表示猜测。你认为它是真的，但没有核实过。</li></ul>
+<p>当你拿不准某一行该标哪个字母时，问自己是怎么知道它是真的。如果答案是 "大家都是这么做的"，那就是 H。如果答案是 "我觉得是这样"，那就是 G。你只是从别人那里听说过的规则，在你亲自读过之前，也算 G。</p>
+<p>对字母 F 要严格，因为对一条信念感到确信，并不等于核实过它。在每个 F 旁边，写下你是怎么核实的。如果写不出任何东西，就改掉这个字母。</p>
+<p>预计只有少数几行能保住 F。标为 H 和 G 的行，才是你下一步要处理的。</p>
+<p>当每一行都有了字母，这一步就完成了。</p>
+</section>
+<section class="step" id="step4">
+<div class="step-head"><label class="step-check"><input type="checkbox" class="progress-cb" data-step="4" aria-label="标记步骤 4 完成"><span></span></label><div><div class="step-kicker">步骤 4</div><h3><span class="step-en">Step 4: Check the three beliefs that matter most</span><span class="step-cn">第 4 步：核实最重要的三条信念，15 分钟</span></h3></div></div>
+<p>你没法在一次会话里核实二十条信念，也不需要这么做。大多数信念即使被证明是错的，也不会改变什么。往下浏览清单，找出那三条会改变你行动方向的信念。它们通常标为 G 或 H，往往与方案的成本、需要谁批准，或另一个人会接受什么有关。</p>
+<figure class="diagram">
+  <div class="fig-scroll">
+    <svg viewBox="0 0 800 385" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="先核实那些「会改变计划、却还没核实」的信念">
+      <defs>
+        <pattern id="hatch10" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#cbd5e1" stroke-width="1.6"/>
+        </pattern>
+        <marker id="arr10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1e3a5f"/>
+        </marker>
+      </defs>
+      
+  <line x1="100" y1="300" x2="740" y2="300" stroke="#1e3a5f" stroke-width="2" marker-end="url(#arr10)"/>
+  <line x1="100" y1="300" x2="100" y2="35" stroke="#1e3a5f" stroke-width="2" marker-end="url(#arr10)"/>
+  <rect x="100" y="42" width="380" height="143" fill="url(#hatch10)" opacity=".8"/>
+  <line x1="480" y1="42" x2="480" y2="300" stroke="#1e3a5f" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <line x1="100" y1="185" x2="740" y2="185" stroke="#1e3a5f" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="100" y="332" font-size="17" fill="#1e3a5f">未核实</text>
+  <text x="610" y="332" font-size="17" fill="#1e3a5f">已核实</text>
+  <text x="110" y="28" font-size="16" fill="#1e3a5f">会改变你的计划 ↑</text>
+  <g font-size="18" font-weight="600" text-anchor="middle">
+    <circle cx="180" cy="100" r="22" fill="#1e3a5f"/><text x="180" y="107" fill="#fff">G</text>
+    <circle cx="310" cy="132" r="22" fill="#1e3a5f"/><text x="310" y="139" fill="#fff">H</text>
+    <circle cx="425" cy="85" r="22" fill="#1e3a5f"/><text x="425" y="92" fill="#fff">G</text>
+    <circle cx="545" cy="110" r="20" fill="#fff" stroke="#1e3a5f" stroke-width="2"/><text x="545" y="117" fill="#1e3a5f">R</text>
+    <circle cx="155" cy="225" r="19" fill="#fff" stroke="#1e3a5f" stroke-width="2"/><text x="155" y="232" fill="#1e3a5f">G</text>
+    <circle cx="250" cy="210" r="19" fill="#fff" stroke="#1e3a5f" stroke-width="2"/><text x="250" y="217" fill="#1e3a5f">H</text>
+    <circle cx="360" cy="235" r="19" fill="#fff" stroke="#1e3a5f" stroke-width="2"/><text x="360" y="242" fill="#1e3a5f">G</text>
+    <circle cx="430" cy="265" r="19" fill="#fff" stroke="#1e3a5f" stroke-width="2"/><text x="430" y="272" fill="#1e3a5f">H</text>
+    <circle cx="555" cy="265" r="19" fill="#fff" stroke="#1e3a5f" stroke-width="2"/><text x="555" y="272" fill="#1e3a5f">F</text>
+    <circle cx="675" cy="235" r="19" fill="#fff" stroke="#1e3a5f" stroke-width="2"/><text x="675" y="242" fill="#1e3a5f">F</text>
+    <circle cx="685" cy="205" r="19" fill="#fff" stroke="#1e3a5f" stroke-width="2"/><text x="685" y="212" fill="#1e3a5f">R</text>
+  </g>
+  <text x="290" y="365" text-anchor="middle" font-size="16" fill="#1e3a5f">优先核实左上角的 G（猜测）与 H（习惯）</text>
+
+    </svg>
+  </div>
+  <figcaption><span class="fig-tag">图解</span>先核实那些「会改变计划、却还没核实」的信念<span class="fig-note">F＝核实过的事实 · R＝读过的成文规则 · H＝习惯 · G＝猜测</span></figcaption>
+</figure>
+<p>怎么核实一条信念，取决于它是哪种信念。</p>
+<ul class="bullets"><li>对于价格或任何其他数字，回到数字的来源：价格表、书面报价、你自己的银行对账单，或你亲自做的测量。</li><li>对于规则，去读规则的文本。人们说一条规则要求什么，和规则实际写的往往不一样。</li><li>对于关于别人会接受什么的信念，直接去问那个人。问那些只能替对方猜测的人不算数。</li><li>对于关于自己能力的信念，试着做其中一小部分，并给自己计时。</li></ul>
+<p>如果你那三条信念中有一条是关于某个问题为何反复出现的，用第 5 章的方法。问它为什么会发生，再对你的答案继续问为什么，直到你找到一个自己能改变的根源为止。</p>
+<p>在这三条信念各自旁边，写下你是怎么核实的、发现了什么。有些核实没法在书桌前用十五分钟完成。对于这些，写下你打算做什么、去问谁、在什么日期之前完成。把这条信念标为 "未决"，继续本次会话。</p>
+<p>你的一些信念会被证明是真的，这些核实并不白费。那一行就变成了 F，而你现在知道它是一个真实存在的限制，任何计划都必须绕开它。</p>
+<p>不要通过问那些同样没核实过的人来核实一条信念。他们只会把同样的信念还给你，让你对它更加确信，却什么新东西也没学到。</p>
+<p>当三条信念中的每一条旁边，要么有一个核实结果，要么有一个注明日期的核实计划时，这一步就完成了。</p>
+</section>
+<section class="step" id="step5">
+<div class="step-head"><label class="step-check"><input type="checkbox" class="progress-cb" data-step="5" aria-label="标记步骤 5 完成"><span></span></label><div><div class="step-kicker">步骤 5</div><h3><span class="step-en">Step 5: Find the smallest version that works</span><span class="step-cn">第 5 步：找出能起作用的最小版本，10 分钟</span></h3></div></div>
+<p>拿一张新纸。把针对你问题的标准方案拆成若干部分写下来，每部分一行。在每部分旁边，写下它在金钱、小时数或两者上的成本。有第 4 步核实过的数字就用那些数字，对于你在猜的，打个问号。把这一列加起来。</p>
+<p>接下来，算出仍然能达到你在第 1 步写下的目标的最小版本。逐个过一遍各个部分，问自己：没有这一部分，或者少用一些，还能不能达到目标。把剩下的写下来，也加起来。</p>
+<p>现在你有两个数字，它们之间的差距显示了标准方案里有多少可能是习惯。如果两个数字相差很大，说明有大量成本也许可以砍掉。如果相差不大，说明标准方案已经差不多是它能达到的最便宜的程度了，成本并不是阻碍你的东西。这种情况下，改去看清单上的其他信念。</p>
+<p>还不要把最小版本当作你的计划。你删掉的一些部分可能会被证明很重要，第 7 步才是弄清这一点的地方。</p>
+<p>两个数字都写下来后，这一步就完成了。</p>
+</section>
+<section class="step" id="step6">
+<div class="step-head"><label class="step-check"><input type="checkbox" class="progress-cb" data-step="6" aria-label="标记步骤 6 完成"><span></span></label><div><div class="step-kicker">步骤 6</div><h3><span class="step-en">第 6 步：从已核实的事实出发写出三条路径</span><span class="step-cn">10 分钟</span></h3></div></div>
+<p>把第 5 步的那张纸翻面朝下，让标准解法不在视线内。你面前只应剩下你的目标栏以及标有 F 和 R 的那些行。</p>
+<p>不借助任何其他东西，写下三种不同的达成目标的方式。其中之一可以是第 5 步中的最小版本。书写时不要评判任何一种。前两个往往是你坐下来之前就已经有的想法，而通常正是第三个才会迫使你从纸上的事实出发去思考。</p>
+<p>然后大声地用平实的语言解释每条路径，就像在对一个对你的问题一无所知的人讲。凡是卡住的地方，或者用到花哨词语的地方，都是你还没完全理解的部分。把那部分标记为尚未理清。</p>
+<p>现在检验你的路径是否是新路径。对每一条都问：一个从未见过标准解法的人，能否仅凭你纸上的事实想出它？如果不能，这条路径就仍是标准解法加几处改动，你需要再写一条。</p>
+<p>选择一条路径，用两三句平实的话把它写出来。</p>
+<p>选定一条路径并把它写下来后，这一步就完成了。</p>
+</section>
+<section class="step" id="step7">
+<div class="step-head"><label class="step-check"><input type="checkbox" class="progress-cb" data-step="7" aria-label="标记步骤 7 完成"><span></span></label><div><div class="step-kicker">步骤 7</div><h3><span class="step-en">第 7 步：将你的路径与标准解法对比</span><span class="step-cn">5 分钟</span></h3></div></div>
+<p>把第 5 步的纸翻回来，列出你的路径与标准解法不同的每一处。对每处差异，问标准解法在防范什么。这就是第 4 章中的检查：在放弃某个限制之前，先弄清它为何存在。多次解决过这个问题的人可能知道一些你纸上没有的事实。</p>
+<p>对每处差异，你会得到以下三种结果之一。</p>
+<ul class="bullets"><li>你找到了一个理由，且它仍然适用。把它写成一个新事实，并修改你的路径以顾及它。</li><li>你找到了一个理由，且它已不再适用。保持你的路径不变。</li><li>你找不到理由。不要假设没有理由。去问一个多年按标准方式做过这件事的人。如果他也说不出来，就把这处差异写成一个风险，在第 8 步中检验。</li></ul>
+<p>这里要避免两个错误。一个是在第一处差异就放弃你的路径，因为标准解法让人感觉更安全。另一个是把每处差异都一概否定，因为新路径是你自己的想法，你喜欢它。</p>
+<p>每一处差异旁边都写上了三种结果之一后，这一步就完成了。</p>
+</section>
+<section class="step" id="step8">
+<div class="step-head"><label class="step-check"><input type="checkbox" class="progress-cb" data-step="8" aria-label="标记步骤 8 完成"><span></span></label><div><div class="step-kicker">步骤 8</div><h3><span class="step-en">第 8 步：设计一个小测试</span><span class="step-cn">5 分钟</span></h3></div></div>
+<p>审视你的路径，找出它最依赖的那一个信念。通常它也是你最不希望出错的那一个。</p>
+<p>为这个信念设计一个测试，代价是几天时间和少量金钱。测试必须直接检验这个信念。如果你的路径依赖于人们为你提供的东西付费，测试就是请他们付费。问他们是否愿意付费要弱得多，因为说愿意并不需要付出任何代价。</p>
+<p>在运行测试之前，写下两种结果。第一种是意味着你继续推进的结果，第二种是意味着你放弃这条路径的结果。现在就写下两者，因为测试一旦结束，你会希望它成功，而把不明确的结果读成好结果很容易。</p>
+<p>有些信念无法在小规模上测试，因为检验它们的唯一方式就是执行整个计划。如果你路径最依赖的信念属于这一类，不要改用一个更容易的信念来代替测试。这条路径比看起来风险更大。回到第 6 步的另外两条路径，看看其中是否有一条依赖于你能测试的信念。</p>
+<p>测试、测试日期和两种结果都写下来后，这一步就完成了。</p>
+</section>
+<section class="step" id="step9">
+<div class="step-head"><label class="step-check"><input type="checkbox" class="progress-cb" data-step="9" aria-label="标记步骤 9 完成"><span></span></label><div><div class="step-kicker">步骤 9</div><h3><span class="step-en">第 9 步：把它抄到一页纸上</span><span class="step-cn">5 分钟</span></h3></div></div>
+<p>拿一张干净的纸，按本文末尾空白页上所示的标题，把这次过程的成果抄到上面。在顶部写上今天的日期。</p>
+<p>把这张纸放在你能看到的地方。第 8 步的测试完成后，把结果写在纸上。如果结果说你继续推进，你就有了一个建立在已核实事实之上的计划。如果结果说放弃这条路径，你只损失了测试的成本。你的另外两条路径已经写下来了，你的事实也仍然经过核实，因此你关于这个问题的下一次过程可以从第 6 步开始。</p>
+</section>
+<h3 class="subhead">过程结束之后</h3>
+<p>问题解决之后，这张纸仍然有用。下次同一个问题或类似问题出现时，你可以从已经核实过的事实出发。</p>
+<p>不过，事实确实会过时。价格会变，规则会被改写，人们会改变自己对可接受之事的看法。这就是纸的顶部有日期的原因。在你用它做新决策之前，再次核对该决策所依赖的事实。</p>
+<h3 class="subhead">填写好的页面</h3>
+<p>这里是第 6 章和第 7 章中火箭故事在这张纸上的版本。它是事后根据公开记录整理而成的，所以只有两条路径，而本流程要求三条。</p>
+<p>最初看起来的问题。 一枚能把有效载荷送到火星的火箭，购买价格高达数千万美元。</p>
+<p>目标。 以远低于一枚成品火箭的价格把有效载荷送到火星。</p>
+<p>已核实的事实。 火箭由铝、钛、铜和碳纤维制成。在公开市场上，这些材料的价格约为成品火箭价格的 2%。</p>
+<p>曾被当作限制的习惯。 火箭要从少数几家制造公司那里购买成品。火箭飞一次就被丢弃。</p>
+<p>标准解法与最小版本。 标准解法耗资数千万美元。材料成本约为其 2%。</p>
+<p>路径。 从俄罗斯购买旧导弹，报价为每枚 800 万美元。或者购买材料，在一家新公司里制造火箭。第二条路径被选中。</p>
+<p>标准解法做对的地方。 火箭很难制造，而既有制造商有数十年的实践经验。</p>
+<p>路径最依赖的信念。 一家新公司能造出到达轨道的火箭。</p>
+<p>测试。 先造一枚小火箭，再造大的。它在 2006 年、2007 年和 2008 年 8 月失败了。它在 2008 年 9 月的第四次飞行中到达了轨道。</p>
+<h3 class="subhead">空白页</h3>
+<h3 class="subhead">Where to start（从哪里开始）</h3>
+<p>本文的起点是那些人们放弃的目标：放弃的原因是标准方案花费太多钱、耗费太多年，或者需要他们并不具备的资质或许可。如果你曾因上述某个原因放弃了一个目标，而它对你仍然重要，那么它就是 Breakdown 的一个很好的第一个问题。</p>
+<p>这次会话并不总会给你一条更便宜或更快的路径。有时你的核查会表明，标准方案恰恰适合你。这依然值得了解，因为你会明白它为什么适合、它依赖哪些事实，以及在什么情况改变之后你才会重新考虑它。</p>
+<p>另一些时候，你清单上的若干信念会被证明只是习惯，而其中某一个可能正是你当初放弃的原因。</p>
+<p>选一个问题，用一句话写下来，然后从 Step 0 开始。</p>
+</section>
+  </article>
+
+  <section class="sheet" id="worksheet">
+    <div class="sheet-bar">
+      <div><h3>我的「一页纸」拆解表</h3><span class="saved-tip">参照上文「填写好的页面」与空白页标题；内容自动保存在本机浏览器</span></div>
+      <div class="sheet-actions">
+        <button type="button" class="btn" id="wsClear">清空</button>
+        <button type="button" class="btn primary" id="wsPrint">打印 / 存为 PDF</button>
+      </div>
+    </div>
+    <div class="ws-grid"><label class="ws-field"><span class="ws-label">日期</span><input type="text" id="ws-date" placeholder="今天日期"></label>
+<label class="ws-field"><span class="ws-label">最初看起来的问题</span><textarea id="ws-problem" rows="2" placeholder="用一句话写下，就像对朋友说"></textarea></label>
+<label class="ws-field"><span class="ws-label">目标</span><textarea id="ws-goal" rows="2" placeholder="不含任何具体做法，且可衡量"></textarea></label>
+<label class="ws-field"><span class="ws-label">已核实的事实</span><textarea id="ws-facts" rows="3" placeholder="只写 F / R；注明如何核实"></textarea></label>
+<label class="ws-field"><span class="ws-label">曾被当作限制的习惯</span><textarea id="ws-habits" rows="2" placeholder="理由已消失的 H"></textarea></label>
+<label class="ws-field"><span class="ws-label">标准解法与最小版本</span><textarea id="ws-compare" rows="2" placeholder="两个数字：成本 / 小时"></textarea></label>
+<label class="ws-field"><span class="ws-label">路径</span><textarea id="ws-routes" rows="3" placeholder="只依据事实写出的三条路径，划选一条"></textarea></label>
+<label class="ws-field"><span class="ws-label">标准解法做对的地方</span><textarea id="ws-right" rows="2" placeholder="仍适用的理由，写作新事实"></textarea></label>
+<label class="ws-field"><span class="ws-label">路径最依赖的信念</span><textarea id="ws-belief" rows="2" placeholder="通常也是最不希望你出错的那个"></textarea></label>
+<label class="ws-field"><span class="ws-label">测试</span><textarea id="ws-test" rows="3" placeholder="测试内容、日期、继续与放弃的两种结果"></textarea></label></div>
+  </section>
+
+  <section class="card end-card">
+    <h3>从哪里开始</h3>
+    <p>挑一件你曾因「太贵、太久、没资质」而放弃、却仍然重要的事，用一句话写下来，然后从步骤 0 开始。</p>
+    <a class="btn primary" href="#step0">跳到步骤 0 · 选定问题</a>
+  </section>
+
+  <footer>
+    <span>原文：BookNote（@BookNoteApp）《How to use First Principles Thinking to solve any problem (extended edition)》 · 中文转载整理</span>
+    <a href="./index.html">← 返回 other 导览</a>
+  </footer>
+</main>
+
+<script>
+(function(){
+  // 阅读进度
+  var bar=document.getElementById('progress');
+  function updProgress(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',updProgress,{passive:true}); updProgress();
+
+  // 90 分钟计时器
+  var left=90*60,tid=null,el=document.getElementById('timer'),btn=document.getElementById('timerToggle');
+  function renderTimer(){
+    var m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');
+    el.textContent=m+':'+s;
+  }
+  btn.addEventListener('click',function(){
+    if(tid){clearInterval(tid);tid=null;btn.textContent='继续';}
+    else{btn.textContent='暂停';tid=setInterval(function(){if(left>0){left--;renderTimer();}else{clearInterval(tid);tid=null;btn.textContent='时间到';}},1000);}
+  });
+  document.getElementById('timerReset').addEventListener('click',function(){
+    if(tid)clearInterval(tid);tid=null;left=90*60;btn.textContent='开始';renderTimer();
+  });
+
+  // 步骤勾选
+  var cbs=[].slice.call(document.querySelectorAll('.progress-cb'));
+  function loadSteps(){
+    try{var done=JSON.parse(localStorage.getItem('fp_steps')||'[]');
+      cbs.forEach(function(cb){cb.checked=done.indexOf(cb.dataset.step)>=0;cb.closest('.step').classList.toggle('done',cb.checked);});}catch(e){}
+    syncSteps();
+  }
+  function syncSteps(){
+    var n=cbs.filter(function(c){return c.checked;}).length;
+    document.getElementById('stepProgress').textContent='步骤完成进度：'+n+' / 10（勾选下方各步骤标题前的方框）';
+  }
+  cbs.forEach(function(cb){cb.addEventListener('change',function(){
+    cb.closest('.step').classList.toggle('done',cb.checked);
+    try{localStorage.setItem('fp_steps',JSON.stringify(cbs.filter(function(c){return c.checked;}).map(function(c){return c.dataset.step;})));}catch(e){}
+    syncSteps();
+  });});
+  loadSteps();
+
+  // 一页纸工作表
+  var fields=[].slice.call(document.querySelectorAll('[id^="ws-"]'));
+  fields.forEach(function(f){
+    try{f.value=localStorage.getItem('fp_ws_'+f.id)||'';}catch(e){}
+    f.addEventListener('input',function(){try{localStorage.setItem('fp_ws_'+f.id,f.value);}catch(e){}});
+  });
+  document.getElementById('wsClear').addEventListener('click',function(){
+    if(!confirm('确定清空这一页的全部内容吗？'))return;
+    fields.forEach(function(f){f.value='';try{localStorage.removeItem('fp_ws_'+f.id);}catch(e){}});
+  });
+  document.getElementById('wsPrint').addEventListener('click',function(){window.print();});
+})();
+</script>
+</body>
+</html>
