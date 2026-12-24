@@ -107,6 +107,7 @@
   var queue=[],idx=0,ok=0,err=0,answered=false,wrongNow=[],wrongPool=null;
   function entry(w){return D.filter(function(x){return x.word===w;})[0];}
   function keyOf(it){return [it.sem,it.src,it.s,it.sense,it.occ||1].join('|');}
+  function cir(n){return '①②③④⑤⑥⑦⑧⑨⑩'[n-1]||n;}
   function allItems(){return D.reduce(function(a,d){return a.concat(d.items.map(function(it){return Object.assign({word:d.word},it);}));},[]);}
   function markWord(s,w,occ){
     occ=occ||1;var from=0,p=-1;
@@ -147,10 +148,10 @@
   function renderList(){
     var d=entry(word);if(!d)return;
     $('senseTitle').textContent='「'+word+'」义项梳理（'+d.kind+'）';
-    $('listSense').innerHTML='<option value="all">全部义项</option>'+d.senses.map(function(s){return '<option value="'+s.n+'">'+s.n+' · '+CH.esc(s.text)+'</option>';}).join('');
+    $('listSense').innerHTML='<option value="all">全部义项</option>'+d.senses.map(function(s){return '<option value="'+s.n+'">'+cir(s.n)+' · '+CH.esc(s.text)+'</option>';}).join('');
     $('listSense').value=listSense;
     $('senseBody').innerHTML=d.senses.map(function(s){
-      return '<tr><td><b>'+s.n+'</b></td><td>'+CH.esc(s.text)+'</td><td class="muted">'+CH.esc(s.note)+'</td></tr>';
+      return '<tr><td><b>'+cir(s.n)+'</b></td><td>'+CH.esc(s.text)+'</td><td class="muted">'+CH.esc(s.note)+'</td></tr>';
     }).join('');
     var list=d.items.filter(function(it){
       if(listSem!=='all'&&it.sem!==listSem)return false;
@@ -159,7 +160,7 @@
     });
     $('listCount').textContent='当前筛选 '+list.length+' / '+d.items.length+' 条例句';
     $('itemBody').innerHTML=list.length?list.map(function(it){
-      return '<tr><td><b>'+it.sense+'</b></td><td>'+markWord(it.s,word,it.occ)+'</td><td class="muted">'+CH.esc(it.src)+'</td><td class="muted">'+CH.esc(it.tip)+'</td></tr>';
+      return '<tr><td><b>'+cir(it.sense)+'</b></td><td>'+markWord(it.s,word,it.occ)+'</td><td class="muted">'+CH.esc(it.src)+'</td><td class="muted">'+CH.esc(it.tip)+'</td></tr>';
     }).join(''):'<tr><td colspan="4" class="muted">该筛选下暂无例句，请切换义项或学期。</td></tr>';
   }
   function filterPool(){
@@ -217,7 +218,7 @@
       $('scoreLine').textContent='正确 '+ok+' · 待改进 '+err;
       var rs=d.senses.filter(function(s){return s.n===it.sense;})[0];
       $('qFb').className='fb '+(right?'ok':'no');
-      $('qFb').innerHTML=(right?'<b>回答正确</b>':'<b>回答有误</b>')+' · 正确答案 <b>'+it.sense+'</b>：'+CH.esc(rs?rs.text:'')+'<br><span class="muted">'+CH.esc(it.tip)+'</span>';
+      $('qFb').innerHTML=(right?'<b>回答正确</b>':'<b>回答有误</b>')+' · 正确答案 <b>'+cir(it.sense)+'</b>：'+CH.esc(rs?rs.text:'')+'<br><span class="muted">'+CH.esc(it.tip)+'</span>';
       $('nextBtn').disabled=false;$('nextBtn').textContent=(idx+1>=queue.length)?'查看结果 →':'下一题 →';
       refreshWrong();
     };
@@ -227,7 +228,7 @@
     $('quizRun').classList.add('hidden');$('quizResult').classList.remove('hidden');
     $('resSummary').textContent='共 '+queue.length+' 题，正确 '+ok+' 题，待改进 '+err+' 题。';
     $('resWrong').innerHTML=wrongNow.length?'<div class="table-wrap"><table><thead><tr><th>原句</th><th>出处</th><th>正确答案</th></tr></thead><tbody>'+wrongNow.map(function(it){
-      return '<tr><td>'+markWord(it.s,it.word,it.occ)+'</td><td class="muted">'+CH.esc(it.src)+'</td><td><b>'+it.sense+'</b></td></tr>';
+      return '<tr><td>'+markWord(it.s,it.word,it.occ)+'</td><td class="muted">'+CH.esc(it.src)+'</td><td><b>'+cir(it.sense)+'</b></td></tr>';
     }).join('')+'</tbody></table></div>':'<div class="note">全部答对，太棒了！</div>';
   }
   $('nextBtn').addEventListener('click',function(){idx++;if(idx>=queue.length)finish();else render();});
@@ -240,7 +241,7 @@
     $('wrongList').innerHTML=w.length?'<div class="table-wrap"><table><thead><tr><th>原句</th><th>出处</th><th>正确义项</th></tr></thead><tbody>'+w.map(function(x){
       var it=allItems().filter(function(a){return keyOf(a)===x.key;})[0];
       var d=entry(x.word),rs=d&&d.senses.filter(function(s){return s.n===(it?it.sense:0);})[0];
-      return '<tr><td>'+markWord(x.s,x.word,it?it.occ:1)+'</td><td class="muted">'+CH.esc(x.src)+'</td><td><b>'+(it?it.sense:'?')+'</b> '+(rs?CH.esc(rs.text):'')+'</td></tr>';
+      return '<tr><td>'+markWord(x.s,x.word,it?it.occ:1)+'</td><td class="muted">'+CH.esc(x.src)+'</td><td><b>'+(it?cir(it.sense):'?')+'</b> '+(rs?CH.esc(rs.text):'')+'</td></tr>';
     }).join('')+'</tbody></table></div>':'<div class="note">目前没有错题，继续加油。</div>';
   }
   $('wordChips').querySelector('[data-w="之"]').classList.add('on');
