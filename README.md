@@ -65,6 +65,12 @@ mysite/
 5. **自定义域名（可选）**
    如需使用自有域名，在仓库根目录添加 `CNAME` 文件（内容为域名，如 `example.com`），并在 DNS 添加 CNAME 记录指向 `zhangmianhongni.github.io`，随后在仓库 `Settings → Pages` 中勾选 `Enforce HTTPS`。
 
+6. **回到顶部按钮（后续所有新页面必须有）**
+   所有新 HTML 页面必须包含全站统一的「回到顶部」按钮：滚动超过 320px 后显示，样式与行为直接复制 `other/index.html` 末尾的 `<!-- back-to-top (non-invasive) -->` 片段（`.wb-backtop-btn` / `#wbBackTop`：右下角 26px、44px 圆形毛玻璃、青色箭头 `#0891b2`、悬停反色；手机端 `right:14px;bottom:76px`、40px；点击平滑滚回顶部）。不要另造样式或遗漏该组件。
+
+7. **顶部导航条与正文同宽**
+   顶部导航条必须与 `.wrap` 正文区同宽并保留左右边距与胶囊圆角（`border-radius:999px`），不要做成通栏贴边。可以放在 `.wrap` 内，或采用与 `.wrap` 一致的外部盒模型：`max-width:980px;width:calc(100% - 48px);margin:18px auto 30px`（手机端 `width:calc(100% - 28px)`）；参考 `other/index.html` 与 `other/第一性原理思维.html`。
+
 ## 视觉风格约定
 
 - **优先浅色主题**：后续新增的 HTML 页面默认采用浅色背景 + 深色文字，与站点总导航、`other/` 导览页、`study/` 讲义页及「生产力与AI关系」专题页保持一致（该专题页已支持深浅色切换，默认浅色）。
