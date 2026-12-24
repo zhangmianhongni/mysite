@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第3课 “开元盛世” · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+
+.chapter-nav span{color:#8aa79a;border:1px solid #ffffff1c;border-radius:7px;padding:5px 10px;font-size:12px;opacity:.55}
+.source-card{background:#fffaf0;border:1px solid #efd7a5;border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;margin:14px 0;color:#5b432a}
+.source-card b{display:block;color:var(--orange);font-size:13px;margin-bottom:6px}
+.source-card p{margin:0;font-size:14px;line-height:1.8}
+.hist-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.hist-link{display:block;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none;transition:.2s}
+.hist-link:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+.hist-link b{display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.hist-link span{font-size:12px;color:var(--muted)}
+.qtype{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--mint);color:var(--green);margin-right:6px;font-weight:600}
+.qtype.subj{background:#fff0ce;color:#a15a1c}
+.score{font-size:11px;color:var(--muted);margin-left:6px}
+.zoom-btn{display:none}
+@media(max-width:640px){
+  .source-card{padding:12px}
+  .hist-links{grid-template-columns:1fr}
+  .visual{overflow:visible}
+  .visual svg{min-width:0!important;width:100%!important;height:auto!important}
+  .zoom-btn{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--green)}
+  .zoomed .visual{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .zoomed .visual svg{min-width:460px!important;width:460px!important}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html">← 栏目导览</a><a href="../../index.html#/2025初一下/历史">返回2025初一下 · 历史课程</a><a href="../../../history/index.html">全局历史库</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">HISTORY LAB / 动画讲义 3</div>
+<h1><small>统编人教版（2024）· 七年级下册 · 第一单元 隋唐时期：繁荣与开放的时代 · 第3课</small>“开元盛世”</h1>
+<p>从唐玄宗前期整顿吏治、发展经济到曲辕犁筒车、长安坊市与唐三彩，看盛唐气象的繁华与潜藏的危机。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道混合分层题</span><span>28 个分步演示</span><span>8 个全局库入口</span></div>
+<div class="chapter-nav" aria-label="本册课程切换（仅试点课可打开）"><span title="待制作">第1课 隋朝统一与灭亡</span><span title="待制作">第2课 唐朝建立与“贞观之治”</span><a href="历史-第3课-“开元盛世”.html" aria-current="page">第3课 “开元盛世”</a><span title="待制作">第4课 安史之乱与唐朝衰亡</span><span title="待制作">第5课 隋唐时期的民族交往与交融</span><span title="待制作">第6课 隋唐时期的中外文化交流</span><span title="待制作">第7课 隋唐时期的科技与文化</span><span title="待制作">第8课 北宋的政治</span><span title="待制作">第9课 辽、西夏与北宋并立</span><span title="待制作">第10课 金与南宋对峙</span><span title="待制作">第11课 元朝的建立与统一</span><span title="待制作">第12课 辽宋夏金元时期经济的繁荣</span><span title="待制作">第13课 辽宋夏金元时期的对外交流</span><span title="待制作">第14课 辽宋夏金元时期的科技与文化</span><span title="待制作">第15课 明朝的统治</span><span title="待制作">第16课 明朝的对外关系</span><span title="待制作">第17课 明朝的灭亡和清朝的建立</span><span title="待制作">第18课 清朝的边疆治理</span><span title="待制作">第19课 清朝君主专制的强化</span><span title="待制作">第20课 明清时期社会经济的发展</span><span title="待制作">第21课 明清时期的科技与文化</span><span title="待制作">第22课 活动课 我国传统节日的起源与传承</span></div>
+</div></header>
+<nav class="nav" aria-label="本课导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道分层例题</a><a href="#global">全局历史库</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>第一单元 隋唐时期：繁荣与开放的时代 · 第3课</strong><p>先定时空，再看因果与史料，最后用采分点规范作答；地图与形势图均为历史结构示意，非现代行政区划或国界。</p></div><div class="route">① 定时空 → ② 读史料 → ③ 分层练 → ④ 全局查</div></div>
+<div class="source-card"><b>史料一 · 开元新政</b><p>唐玄宗李隆基即位后整顿吏治、裁减冗员、发展经济、改革税制、注重文教，任用姚崇、宋璟等贤相，政治稳定、经济繁荣，史称「开元盛世」。<br><small>设问提示：「开元盛世」与「贞观之治」在治国举措上有何继承？</small></p></div>
+<div class="source-card"><b>史料二 · 农业与手工业</b><p>农业：垦田扩大、兴修水利，发明并推广曲辕犁与筒车，粮食产量提高；手工业：蜀锦、越窑青瓷、邢窑白瓷、唐三彩闻名世界。<br><small>设问提示：曲辕犁与筒车分别解决了什么生产问题？</small></p></div>
+<div class="source-card"><b>史料三 · 长安与商业</b><p>长安城规模宏大、布局对称，坊市分明，街道宽阔，汇聚各国商旅与使节，是当时世界上著名的大都市；商业繁荣，柜坊与飞钱雏形出现。<br><small>设问提示：长安的「坊」与「市」分别是什么功能区？</small></p></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把这一课看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一课</h2><p>必须背★ · 先说时间与主体，再说因果与影响</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 开元新政</b><p>唐玄宗李隆基前期（713—741年，年号开元）励精图治：整顿吏治、裁减冗员、任用姚崇宋璟等贤能；发展经济、改革税制、注重文教、编修经籍，使唐朝进入鼎盛，史称「开元盛世」。</p></div>
+<div class="cheat"><b>必须背★ / 农业进步</b><p>垦田面积扩大、兴修水利；发明并推广曲辕犁（耕作更灵活省力，可调节深浅）与筒车（利用水力自动提水灌溉）；粮食产量提高，人口增长，长安、洛阳粮仓充盈。</p></div>
+<div class="cheat"><b>必须背★ / 手工业</b><p>丝织业：蜀锦色彩艳丽、工艺精湛；陶瓷业：越窑青瓷「类玉类冰」、邢窑白瓷「类银类雪」、唐三彩（黄绿白为主）造型生动，享誉中外。</p></div>
+<div class="cheat"><b>必须背★ / 商业与长安</b><p>长安城坊市制度严整：「坊」为居民区、「市」为商业区（东市西市），街道宽阔、规模宏大，是国际性大都会；水陆商路畅通，出现柜坊（寄存钱币）与飞钱（汇兑雏形）。</p></div>
+<div class="cheat"><b>必须背★ / 盛唐气象</b><p>人口众多、物资丰盈、文化灿烂、对外往来频繁，长安聚集各国使节、商人、留学生，呈现繁荣开放、兼容并蓄的盛唐气象。</p></div>
+<div class="cheat"><b>必须背★ / 由盛转衰的隐患</b><p>开元后期玄宗怠政、宠信李林甫杨国忠，土地兼并加剧、均田制与府兵制瓦解，边镇节度使权力过重（兼军政财权）、外重内轻，为安史之乱埋下隐患。</p></div>
+<div class="cheat"><b>必须背★ / 易错辨析</b><p>「开元盛世」是唐玄宗前期（非唐太宗「贞观之治」）；曲辕犁是耕犁、筒车是灌溉工具；「坊」是住宅区、「市」是商业区；唐三彩是陶器而非瓷器。</p></div>
+<div class="cheat"><b>必须背★ / 主观题答题法</b><p>「盛世表现」按农业、手工业、商业、城市与对外分点；评价盛世须同时指出隐患，避免单向歌颂。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道混合分层题·一步一步推</h2><p>基础8（选择6+简答2）/ 中档8（材料4+简答4）/ 综合4（探究·论述）</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">选择题按「审设问→提信息→辨干扰→定结论」推进；主观题按「审设问→读材料/定范围→分点列采分点→规范自检」推进，开放题不设唯一答案。</p></section>
+<section id="global"><div class="section-head"><span class="no">04</span><h2>联动顶层全局历史库</h2><p>从这一课直达通史年表、条约速查、人物档案与易错辨析</p></div>
+<div class="hist-links"><a class="hist-link" href="../../../history/dynasties.html#tang"><b>唐朝总览</b><span>开元盛世与盛唐气象</span></a>
+<a class="hist-link" href="../../../history/dynasties.html#libai"><b>李白 · 人物档案</b><span>盛唐诗歌与浪漫气象</span></a>
+<a class="hist-link" href="../../../history/dynasties.html#dufu"><b>杜甫 · 人物档案</b><span>由盛转衰的诗史</span></a>
+<a class="hist-link" href="../../../history/dynasties.html#exam-hub"><b>通史中考考点速查</b><span>71 政权、461 君主、294 节点的中考高频线索</span></a>
+<a class="hist-link" href="../../../history/themes.html"><b>历代制度专题</b><span>政治、经济、军事、思想文化跨朝代对照</span></a>
+<a class="hist-link" href="../../../history/era-lookup.html"><b>年号与纪年互查</b><span>公元前用负数，并立政权当年并存，统一纪年口径</span></a>
+<a class="hist-link" href="../../../history/xia-shang-chronology.html"><b>夏商周纪年考据</b><span>早期王朝年代与考古证据的对照与争议</span></a></div>
+<p class="note">顶层 <a href="../../../history/index.html">history/ 全局历史栏目</a> 是跨年级通史资料库；本讲义为教材同步课内训练，二者口径一致、互为补充。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>七年级下册 · 第一单元 隋唐时期：繁荣与开放的时代 · 第3课《“开元盛世”》<br>统编人教版（2024）· 2025初一下</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="../../index.html#/2025初一下/历史">返回本学期历史课程</a><a href="../../../history/index.html">全局历史库</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=3;
+const lessons=[{"id": "3·时空-timeline-17", "sec": "3·时空", "title": "时空定位：盛唐的顶点与转折", "core": "把713、开元、755年连起来。", "memory": "713年唐玄宗改元开元→整顿吏治、发展经济→开元盛世（鼎盛）→天宝年间怠政、节度使坐大→755年安史之乱。", "note": "「开元」（713—741）为盛世，「天宝」后期转向危机，755年安史之乱爆发。", "pitfall": "把「安史之乱」误记入开元年间。", "steps": [{"title": "开元start", "eq": "713年李隆基改元开元", "text": "任用姚崇宋璟、励精图治。", "scene": {"title": "开元盛世时间轴", "evs": [["713年", "开元新政"], ["开元年间", "盛世鼎峰"], ["天宝年间", "隐患积累"], ["755年", "安史之乱"], ["此后", "由盛转衰"]], "sum": "励精图治登顶，怠政失制转衰", "k": "timeline", "note": "「开元」（713—741）为盛世，「天宝」后期转向危机，755年安史之乱爆发。", "stage": 0}}, {"title": "鼎盛", "eq": "农业工具革新、手工业商业繁荣", "text": "开元盛世、长安国际都会。", "scene": {"title": "开元盛世时间轴", "evs": [["713年", "开元新政"], ["开元年间", "盛世鼎峰"], ["天宝年间", "隐患积累"], ["755年", "安史之乱"], ["此后", "由盛转衰"]], "sum": "励精图治登顶，怠政失制转衰", "k": "timeline", "note": "「开元」（713—741）为盛世，「天宝」后期转向危机，755年安史之乱爆发。", "stage": 1}}, {"title": "隐患", "eq": "均田府兵瓦解、节度使权重", "text": "外重内轻、土地兼并。", "scene": {"title": "开元盛世时间轴", "evs": [["713年", "开元新政"], ["开元年间", "盛世鼎峰"], ["天宝年间", "隐患积累"], ["755年", "安史之乱"], ["此后", "由盛转衰"]], "sum": "励精图治登顶，怠政失制转衰", "k": "timeline", "note": "「开元」（713—741）为盛世，「天宝」后期转向危机，755年安史之乱爆发。", "stage": 2}}, {"title": "转折", "eq": "755年安史之乱", "text": "盛唐终结、由盛转衰。", "scene": {"title": "开元盛世时间轴", "evs": [["713年", "开元新政"], ["开元年间", "盛世鼎峰"], ["天宝年间", "隐患积累"], ["755年", "安史之乱"], ["此后", "由盛转衰"]], "sum": "励精图治登顶，怠政失制转衰", "k": "timeline", "note": "「开元」（713—741）为盛世，「天宝」后期转向危机，755年安史之乱爆发。", "stage": 3}}]}, {"id": "3·生产-flow-18", "sec": "3·生产", "title": "农业工具革新链", "core": "从曲辕犁、筒车到产量与人口增长。", "memory": "曲辕犁（耕作省力灵活）＋筒车（水力提水灌溉）＋兴修水利→垦田扩大→粮食增产→人口与仓廪充盈。", "note": "生产工具改进是农业生产力提高的直接标志。", "pitfall": "把「筒车」说成「播种工具」或把「曲辕犁」说成「灌溉工具」。", "steps": [{"title": "曲辕犁", "eq": "改直辕为曲辕，可调节犁耕深浅、转弯灵活", "text": "适应水田与小块田，省力高效。", "scene": {"title": "盛唐农业生产力链", "items": [["曲辕犁", "耕地|调节深浅|灵活省力"], ["筒车", "水力提水|自动灌溉", "不耗人力。"], ["水利垦田", "面积扩大|抗灾增强"], ["成效", "粮足|人盛|国库实"]], "sum": "工具革新＋水利兴修，托起盛唐物质繁荣", "k": "flow", "note": "生产工具改进是农业生产力提高的直接标志。", "stage": 0}}, {"title": "筒车", "eq": "利用水流冲击轮转，自动提水灌田", "text": "节省人力、保证灌溉。", "scene": {"title": "盛唐农业生产力链", "items": [["曲辕犁", "耕地|调节深浅|灵活省力"], ["筒车", "水力提水|自动灌溉", "不耗人力。"], ["水利垦田", "面积扩大|抗灾增强"], ["成效", "粮足|人盛|国库实"]], "sum": "工具革新＋水利兴修，托起盛唐物质繁荣", "k": "flow", "note": "生产工具改进是农业生产力提高的直接标志。", "stage": 1}}, {"title": "水利与垦田", "eq": "兴修水利工程、开垦荒地", "text": "耕地面积扩大。", "scene": {"title": "盛唐农业生产力链", "items": [["曲辕犁", "耕地|调节深浅|灵活省力"], ["筒车", "水力提水|自动灌溉", "不耗人力。"], ["水利垦田", "面积扩大|抗灾增强"], ["成效", "粮足|人盛|国库实"]], "sum": "工具革新＋水利兴修，托起盛唐物质繁荣", "k": "flow", "note": "生产工具改进是农业生产力提高的直接标志。", "stage": 2}}, {"title": "成效", "eq": "粮食增产、人口增长、粮仓充实", "text": "开元盛世物质基础。", "scene": {"title": "盛唐农业生产力链", "items": [["曲辕犁", "耕地|调节深浅|灵活省力"], ["筒车", "水力提水|自动灌溉", "不耗人力。"], ["水利垦田", "面积扩大|抗灾增强"], ["成效", "粮足|人盛|国库实"]], "sum": "工具革新＋水利兴修，托起盛唐物质繁荣", "k": "flow", "note": "生产工具改进是农业生产力提高的直接标志。", "stage": 3}}]}, {"id": "3·对照-compare-19", "sec": "3·对照", "title": "曲辕犁与筒车对照", "core": "一耕作、一灌溉，勿混功能。", "memory": "曲辕犁：耕地工具，改进犁辕结构、可调深浅；筒车：灌溉工具，借水力自动提水。", "note": "比较农具按「用途—动力—效率」三维度。", "pitfall": "把筒车误作「纺织工具」或把曲辕犁误作「播种机」。", "steps": [{"title": "用途", "eq": "曲辕犁：耕地翻土 vs 筒车：提水灌溉", "text": "一耕一灌。", "scene": {"title": "曲辕犁 vs 筒车", "cols": ["比较项", "曲辕犁", "筒车"], "rows": [["用途", "耕地翻土", "提水灌溉"], ["动力", "畜力", "水力"], ["创新", "调深浅·转弯灵", "自动连续提水"]], "sum": "耕作与灌溉配套革新，生产力跃升", "k": "compare", "note": "比较农具按「用途—动力—效率」三维度。", "stage": 0}}, {"title": "动力", "eq": "曲辕犁：畜力牵引 vs 筒车：水流自然力", "text": "筒车更省人力。", "scene": {"title": "曲辕犁 vs 筒车", "cols": ["比较项", "曲辕犁", "筒车"], "rows": [["用途", "耕地翻土", "提水灌溉"], ["动力", "畜力", "水力"], ["创新", "调深浅·转弯灵", "自动连续提水"]], "sum": "耕作与灌溉配套革新，生产力跃升", "k": "compare", "note": "比较农具按「用途—动力—效率」三维度。", "stage": 1}}, {"title": "创新", "eq": "曲辕可调节深浅、回转灵活 vs 轮转戽水连续灌溉", "text": "各解决不同环节瓶颈。", "scene": {"title": "曲辕犁 vs 筒车", "cols": ["比较项", "曲辕犁", "筒车"], "rows": [["用途", "耕地翻土", "提水灌溉"], ["动力", "畜力", "水力"], ["创新", "调深浅·转弯灵", "自动连续提水"]], "sum": "耕作与灌溉配套革新，生产力跃升", "k": "compare", "note": "比较农具按「用途—动力—效率」三维度。", "stage": 2}}, {"title": "共同", "eq": "都是唐代农业生产力提高的重要标志", "text": "共同促成粮食增产。", "scene": {"title": "曲辕犁 vs 筒车", "cols": ["比较项", "曲辕犁", "筒车"], "rows": [["用途", "耕地翻土", "提水灌溉"], ["动力", "畜力", "水力"], ["创新", "调深浅·转弯灵", "自动连续提水"]], "sum": "耕作与灌溉配套革新，生产力跃升", "k": "compare", "note": "比较农具按「用途—动力—效率」三维度。", "stage": 3}}]}, {"id": "3·地图-map-20", "sec": "3·地图", "title": "长安城坊市布局示意", "core": "宫城皇城居北、坊市对称、东市西市分列。", "memory": "宫城与皇城在北部中轴，朱雀大街南北贯通，坊（住宅区）与市（东市、西市商业区）棋盘式分布，各国商旅云集。", "note": "历史结构示意，仅示相对布局，非现代行政区划或国界。", "pitfall": "把「坊」与「市」功能颠倒，或把宫城画在城南。", "steps": [{"title": "北部", "eq": "宫城（皇帝居住）、皇城（官署）居北居中", "text": "中轴对称、皇权至上。", "scene": {"title": "唐长安城坊市布局示意", "pts": [[300, 95, 0, "宫城·皇城"], [300, 165, 0, "朱雀大街"], [200, 170, 1, "西市"], [400, 170, 1, "东市"], [180, 225, 2, "居民坊"], [420, 225, 2, "居民坊"]], "routes": [[300, 105, 300, 240, "中轴朱雀大街"], [300, 165, 202, 170, "通西市"], [300, 165, 398, 170, "通东市"], [420, 225, 500, 240, "各国商旅"]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "历史结构示意，仅示相对布局，非现代行政区划或国界。", "stage": 0}}, {"title": "中轴", "eq": "朱雀大街贯通南北，坊列两侧", "text": "坊为居民住宅区。", "scene": {"title": "唐长安城坊市布局示意", "pts": [[300, 95, 0, "宫城·皇城"], [300, 165, 0, "朱雀大街"], [200, 170, 1, "西市"], [400, 170, 1, "东市"], [180, 225, 2, "居民坊"], [420, 225, 2, "居民坊"]], "routes": [[300, 105, 300, 240, "中轴朱雀大街"], [300, 165, 202, 170, "通西市"], [300, 165, 398, 170, "通东市"], [420, 225, 500, 240, "各国商旅"]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "历史结构示意，仅示相对布局，非现代行政区划或国界。", "stage": 1}}, {"title": "商业", "eq": "东市、西市分列中轴两侧", "text": "市为商业交易区，胡商聚集。", "scene": {"title": "唐长安城坊市布局示意", "pts": [[300, 95, 0, "宫城·皇城"], [300, 165, 0, "朱雀大街"], [200, 170, 1, "西市"], [400, 170, 1, "东市"], [180, 225, 2, "居民坊"], [420, 225, 2, "居民坊"]], "routes": [[300, 105, 300, 240, "中轴朱雀大街"], [300, 165, 202, 170, "通西市"], [300, 165, 398, 170, "通东市"], [420, 225, 500, 240, "各国商旅"]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "历史结构示意，仅示相对布局，非现代行政区划或国界。", "stage": 2}}, {"title": "国际性", "eq": "长安接待各国使节、僧侣、留学生", "text": "盛唐开放气象的窗口。", "scene": {"title": "唐长安城坊市布局示意", "pts": [[300, 95, 0, "宫城·皇城"], [300, 165, 0, "朱雀大街"], [200, 170, 1, "西市"], [400, 170, 1, "东市"], [180, 225, 2, "居民坊"], [420, 225, 2, "居民坊"]], "routes": [[300, 105, 300, 240, "中轴朱雀大街"], [300, 165, 202, 170, "通西市"], [300, 165, 398, 170, "通东市"], [420, 225, 500, 240, "各国商旅"]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "历史结构示意，仅示相对布局，非现代行政区划或国界。", "stage": 3}}]}, {"id": "3·史料-source-21", "sec": "3·史料", "title": "史料研读：长安的繁华与开放", "core": "从坊市、胡商与人口看盛唐气象。", "memory": "「百千家似围棋局，十二街如种菜畦」＋东市西市胡商云集→规划严整、商业繁盛、对外开放。", "note": "城市布局与商业活动是观察盛世的重要实物与文献窗口。", "pitfall": "把「坊」误释为「商业区」，或说「唐代已打破坊市界限」（打破在宋代）。", "steps": [{"title": "读史料", "eq": "白居易诗「百千家似围棋局，十二街如种菜畦」；《唐六典》载长安「坊有百余，东市西市，百货云集」，胡商、僧侣、使节往来不绝", "text": "注意坊与市的区分。", "scene": {"title": "史料 ↔ 推论：长安与盛唐", "quote": ["白居易：「百千家似围棋局，十二街如种菜畦」；", "长安城坊百余，东市、西市百货骈阗，", "西域胡商、日本遣唐使、天竺僧侣云集。"], "yes": "规划严整·商业繁盛·对外开放", "no": "坊市界限已打破", "sum": "坊市分离下的高度繁荣，开放包容的盛唐气象", "k": "source", "note": "城市布局与商业活动是观察盛世的重要实物与文献窗口。", "stage": 0}}, {"title": "能推出", "eq": "长安规划整齐、人口众多、商业繁荣、中外交流频繁", "text": "盛唐开放与繁荣的缩影。", "scene": {"title": "史料 ↔ 推论：长安与盛唐", "quote": ["白居易：「百千家似围棋局，十二街如种菜畦」；", "长安城坊百余，东市、西市百货骈阗，", "西域胡商、日本遣唐使、天竺僧侣云集。"], "yes": "规划严整·商业繁盛·对外开放", "no": "坊市界限已打破", "sum": "坊市分离下的高度繁荣，开放包容的盛唐气象", "k": "source", "note": "城市布局与商业活动是观察盛世的重要实物与文献窗口。", "stage": 1}}, {"title": "不能推出", "eq": "不能推出「唐代坊市界限已被打破」或「夜市普遍」", "text": "坊市分离、定时启闭，打破在北宋。", "scene": {"title": "史料 ↔ 推论：长安与盛唐", "quote": ["白居易：「百千家似围棋局，十二街如种菜畦」；", "长安城坊百余，东市、西市百货骈阗，", "西域胡商、日本遣唐使、天竺僧侣云集。"], "yes": "规划严整·商业繁盛·对外开放", "no": "坊市界限已打破", "sum": "坊市分离下的高度繁荣，开放包容的盛唐气象", "k": "source", "note": "城市布局与商业活动是观察盛世的重要实物与文献窗口。", "stage": 2}}, {"title": "规范表述", "eq": "「坊为居住区、市为商业区」，仍受时空限制", "text": "与宋代商业对比。", "scene": {"title": "史料 ↔ 推论：长安与盛唐", "quote": ["白居易：「百千家似围棋局，十二街如种菜畦」；", "长安城坊百余，东市、西市百货骈阗，", "西域胡商、日本遣唐使、天竺僧侣云集。"], "yes": "规划严整·商业繁盛·对外开放", "no": "坊市界限已打破", "sum": "坊市分离下的高度繁荣，开放包容的盛唐气象", "k": "source", "note": "城市布局与商业活动是观察盛世的重要实物与文献窗口。", "stage": 3}}]}, {"id": "3·对照-compare-22", "sec": "3·对照", "title": "唐三彩与青瓷白瓷对照", "core": "一陶一瓷，辨明工艺与釉色。", "memory": "越窑青瓷（类玉）、邢窑白瓷（类银）为瓷器；唐三彩为低温釉陶器，以黄绿白为主，多用于随葬与陈设。", "note": "「唐三彩」名字有「三」但色彩不限于三种，且属陶器非瓷器。", "pitfall": "把唐三彩说成「瓷器」或把邢窑说成「青瓷」。", "steps": [{"title": "越窑青瓷", "eq": "釉色青翠，类玉类冰", "text": "南方名窑。", "scene": {"title": "唐代陶瓷业对照", "cols": ["品类", "特点", "地位"], "rows": [["越窑青瓷", "类玉类冰", "南方青瓷代表"], ["邢窑白瓷", "类银类雪", "北方白瓷代表"], ["唐三彩", "低温釉陶·多彩", "陶器精品·中外闻名"]], "sum": "南青北白＋三彩陶，工艺冠绝一时", "k": "compare", "note": "「唐三彩」名字有「三」但色彩不限于三种，且属陶器非瓷器。", "stage": 0}}, {"title": "邢窑白瓷", "eq": "釉色洁白，类银类雪", "text": "北方名窑。", "scene": {"title": "唐代陶瓷业对照", "cols": ["品类", "特点", "地位"], "rows": [["越窑青瓷", "类玉类冰", "南方青瓷代表"], ["邢窑白瓷", "类银类雪", "北方白瓷代表"], ["唐三彩", "低温釉陶·多彩", "陶器精品·中外闻名"]], "sum": "南青北白＋三彩陶，工艺冠绝一时", "k": "compare", "note": "「唐三彩」名字有「三」但色彩不限于三种，且属陶器非瓷器。", "stage": 1}}, {"title": "唐三彩", "eq": "低温彩釉陶器，黄绿白为主、色彩斑斓", "text": "造型生动，享誉中外，多用于随葬陈设。", "scene": {"title": "唐代陶瓷业对照", "cols": ["品类", "特点", "地位"], "rows": [["越窑青瓷", "类玉类冰", "南方青瓷代表"], ["邢窑白瓷", "类银类雪", "北方白瓷代表"], ["唐三彩", "低温釉陶·多彩", "陶器精品·中外闻名"]], "sum": "南青北白＋三彩陶，工艺冠绝一时", "k": "compare", "note": "「唐三彩」名字有「三」但色彩不限于三种，且属陶器非瓷器。", "stage": 2}}, {"title": "共同", "eq": "均反映唐代手工业高超水平", "text": "是盛唐物质文化的代表。", "scene": {"title": "唐代陶瓷业对照", "cols": ["品类", "特点", "地位"], "rows": [["越窑青瓷", "类玉类冰", "南方青瓷代表"], ["邢窑白瓷", "类银类雪", "北方白瓷代表"], ["唐三彩", "低温釉陶·多彩", "陶器精品·中外闻名"]], "sum": "南青北白＋三彩陶，工艺冠绝一时", "k": "compare", "note": "「唐三彩」名字有「三」但色彩不限于三种，且属陶器非瓷器。", "stage": 3}}]}, {"id": "3·认识-matrix-23", "sec": "3·认识", "title": "开元盛世与隐患", "core": "从政治、经济、文化、对外与隐患五面综合评价。", "memory": "政治清明、农业手工业商业繁荣、文化灿烂、对外开放；但土地兼并、节度使权重、玄宗后期怠政埋下安史之乱祸根。", "note": "评价「盛世」须既写繁荣表现，也指出由盛转衰的内在隐患。", "pitfall": "把开元盛世写成「毫无矛盾的完美时代」。", "steps": [{"title": "政治", "eq": "整顿吏治、任用姚崇宋璟", "text": "前期政治清明。", "scene": {"title": "开元盛世评价", "center": "盛唐", "items": [["政治", "吏治清明·贤相"], ["经济", "农具革新·商业繁荣"], ["文化", "唐诗·开放交流"], ["隐患", "兼并·节度使"]], "sum": "繁荣登顶之时，制度隐患已在积累", "k": "matrix", "note": "评价「盛世」须既写繁荣表现，也指出由盛转衰的内在隐患。", "stage": 0}}, {"title": "经济", "eq": "曲辕犁筒车、南青北白、长安商业", "text": "国富民殷、仓廪充实。", "scene": {"title": "开元盛世评价", "center": "盛唐", "items": [["政治", "吏治清明·贤相"], ["经济", "农具革新·商业繁荣"], ["文化", "唐诗·开放交流"], ["隐患", "兼并·节度使"]], "sum": "繁荣登顶之时，制度隐患已在积累", "k": "matrix", "note": "评价「盛世」须既写繁荣表现，也指出由盛转衰的内在隐患。", "stage": 1}}, {"title": "文化对外", "eq": "唐诗鼎盛、遣唐使与胡商云集", "text": "开放包容的盛唐气象。", "scene": {"title": "开元盛世评价", "center": "盛唐", "items": [["政治", "吏治清明·贤相"], ["经济", "农具革新·商业繁荣"], ["文化", "唐诗·开放交流"], ["隐患", "兼并·节度使"]], "sum": "繁荣登顶之时，制度隐患已在积累", "k": "matrix", "note": "评价「盛世」须既写繁荣表现，也指出由盛转衰的内在隐患。", "stage": 2}}, {"title": "隐患", "eq": "土地兼并、府兵均田瓦解、节度使权重", "text": "外重内轻，755年安史之乱爆发。", "scene": {"title": "开元盛世评价", "center": "盛唐", "items": [["政治", "吏治清明·贤相"], ["经济", "农具革新·商业繁荣"], ["文化", "唐诗·开放交流"], ["隐患", "兼并·节度使"]], "sum": "繁荣登顶之时，制度隐患已在积累", "k": "matrix", "note": "评价「盛世」须既写繁荣表现，也指出由盛转衰的内在隐患。", "stage": 3}}]}, {"id": "3·考点-matrix-24", "sec": "3·考点", "title": "盛唐物质文化速记", "core": "四组一一对应，避免张冠李戴。", "memory": "曲辕犁耕作／筒车灌溉；越窑青瓷／邢窑白瓷／唐三彩陶；坊为住宅区／市为商业区；开元盛世属唐玄宗前期。", "note": "长安坊市与陶瓷分类是材料题与选择题高频点。", "pitfall": "把唐三彩当瓷器、把坊当商业区。", "steps": [{"title": "农具", "eq": "曲辕犁耕地·筒车灌溉", "text": "一耕一灌。", "scene": {"title": "盛唐物质文化四对应", "center": "盛唐", "items": [["农具", "曲辕犁·筒车"], ["陶瓷", "青·白·三彩陶"], ["城市", "坊·市"], ["时代", "开元盛世"]], "sum": "分类对应、性质分清，避免高频错配", "k": "matrix", "note": "长安坊市与陶瓷分类是材料题与选择题高频点。", "stage": 0}}, {"title": "陶瓷", "eq": "越窑青·邢窑白·唐三彩陶", "text": "三彩属陶非瓷。", "scene": {"title": "盛唐物质文化四对应", "center": "盛唐", "items": [["农具", "曲辕犁·筒车"], ["陶瓷", "青·白·三彩陶"], ["城市", "坊·市"], ["时代", "开元盛世"]], "sum": "分类对应、性质分清，避免高频错配", "k": "matrix", "note": "长安坊市与陶瓷分类是材料题与选择题高频点。", "stage": 1}}, {"title": "城市", "eq": "坊住宅·市商业", "text": "坊市分离。", "scene": {"title": "盛唐物质文化四对应", "center": "盛唐", "items": [["农具", "曲辕犁·筒车"], ["陶瓷", "青·白·三彩陶"], ["城市", "坊·市"], ["时代", "开元盛世"]], "sum": "分类对应、性质分清，避免高频错配", "k": "matrix", "note": "长安坊市与陶瓷分类是材料题与选择题高频点。", "stage": 2}}, {"title": "时代", "eq": "开元·唐玄宗前期", "text": "非贞观、非天宝后期。", "scene": {"title": "盛唐物质文化四对应", "center": "盛唐", "items": [["农具", "曲辕犁·筒车"], ["陶瓷", "青·白·三彩陶"], ["城市", "坊·市"], ["时代", "开元盛世"]], "sum": "分类对应、性质分清，避免高频错配", "k": "matrix", "note": "长安坊市与陶瓷分类是材料题与选择题高频点。", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "1·基础", "title": "「开元盛世」皇帝", "q": "「开元盛世」出现在哪位皇帝统治前期？（　）\nA. 唐太宗　B. 武则天　C. 唐玄宗　D. 唐高祖", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「唐玄宗」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：唐玄宗"}, {"title": "提信息", "eq": "唐玄宗李隆基开元年间（713—741）励精图治，唐朝进入鼎盛。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：唐玄宗李隆基开元年间"}, {"title": "辨干扰", "eq": "贞观之治属唐太宗|政启开元属武则天", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：贞观之治属唐太宗|政"}, {"title": "定结论", "eq": "选 C（唐玄宗）。唐玄宗李隆基开元年间（713—741）励精图治，唐朝进入鼎盛。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 C"}], "type": "选择题", "score": 2, "subj": false}, {"n": 2, "s": "1·基础", "title": "曲辕犁用途", "q": "唐代发明并推广的曲辕犁主要用于（　）\nA. 灌溉提水　B. 耕地翻土　C. 纺织　D. 冶炼", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「曲辕犁耕地」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：曲辕犁耕地"}, {"title": "提信息", "eq": "曲辕犁改进犁辕结构、可调节深浅，是耕作工具；筒车才是灌溉工具。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：曲辕犁改进犁辕结构、"}, {"title": "辨干扰", "eq": "筒车是灌溉工具|勿混用途", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：筒车是灌溉工具|勿混"}, {"title": "定结论", "eq": "选 B（耕地翻土）。曲辕犁改进犁辕结构、可调节深浅，是耕作工具；筒车才是灌溉工具。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 3, "s": "1·基础", "title": "筒车动力", "q": "唐朝筒车提水灌溉主要依靠（　）\nA. 人力　B. 畜力　C. 水力　D. 风力", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「水力灌溉」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：水力灌溉"}, {"title": "提信息", "eq": "筒车利用水流冲击转轮自动提水，节省人力。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：筒车利用水流冲击转轮"}, {"title": "辨干扰", "eq": "曲辕犁靠畜力|筒车靠水力", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：曲辕犁靠畜力|筒车靠"}, {"title": "定结论", "eq": "选 C（水力）。筒车利用水流冲击转轮自动提水，节省人力。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 C"}], "type": "选择题", "score": 2, "subj": false}, {"n": 4, "s": "1·基础", "title": "长安「坊」与「市」", "q": "唐长安城中「坊」与「市」的功能分别是（　）\nA. 坊为住宅区、市为商业区　B. 坊为商业区、市为住宅区　C. 都为官署区　D. 都为手工业区", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「坊市分明」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：坊市分明"}, {"title": "提信息", "eq": "长安坊市分离，坊是居民区，东市西市是商业交易区。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：长安坊市分离，坊是居"}, {"title": "辨干扰", "eq": "坊市功能勿颠倒|打破坊市在宋代", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：坊市功能勿颠倒|打破"}, {"title": "定结论", "eq": "选 A（坊为住宅区、市为商业区）。长安坊市分离，坊是居民区，东市西市是商业交易区。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 A"}], "type": "选择题", "score": 2, "subj": false}, {"n": 5, "s": "1·基础", "title": "唐三彩性质", "q": "关于唐三彩，正确的说法是（　）\nA. 青花瓷器　B. 低温彩釉陶器，以黄绿白为主　C. 丝织品　D. 青铜铸造器", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「低温釉陶」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：低温釉陶"}, {"title": "提信息", "eq": "唐三彩是唐代低温彩釉陶器，色彩斑斓，多用于随葬陈设，非瓷器。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：唐三彩是唐代低温彩釉"}, {"title": "辨干扰", "eq": "唐三彩属陶非瓷|青花瓷成熟于元明", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：唐三彩属陶非瓷|青花"}, {"title": "定结论", "eq": "选 B（低温彩釉陶器，以黄绿白为主）。唐三彩是唐代低温彩釉陶器，色彩斑斓，多用于随葬陈设，非瓷器。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 6, "s": "1·基础", "title": "开元盛世隐患", "q": "为后来「安史之乱」埋下隐患的制度性问题是（　）\nA. 科举制完善　B. 节度使兼掌军政财权、外重内轻　C. 三省六部制　D. 大运河开通", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「节度使权重」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：节度使权重"}, {"title": "提信息", "eq": "开元天宝之际边镇节度使权力过重、中央军备削弱，形成外重内轻格局。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：开元天宝之际边镇节度"}, {"title": "辨干扰", "eq": "科举与三省六部利于集权|大运河属隋", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：科举与三省六部利于集"}, {"title": "定结论", "eq": "选 B（节度使兼掌军政财权、外重内轻）。开元天宝之际边镇节度使权力过重、中央军备削弱，形成外重内轻格局。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 7, "s": "1·基础", "title": "开元盛世的主要表现", "q": "开元盛世在农业、手工业与商业上有哪些表现？", "d": 1, "steps": [{"title": "审设问：三方面", "eq": "分项列举具体成就。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：三方面"}, {"title": "据所学：农业", "eq": "垦田扩大、兴修水利，推广曲辕犁与筒车，粮食增产、人口增长。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：农业"}, {"title": "据所学：手工业商业", "eq": "蜀锦、越窑青瓷、邢窑白瓷、唐三彩；长安坊市繁荣、商旅云集，出现柜坊与飞钱雏形。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：手工业商业"}, {"title": "规范自检", "eq": "唐三彩属陶器，坊为住宅区、市为商业区。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "简答题", "score": 4, "subj": true}, {"n": 8, "s": "1·基础", "title": "曲辕犁与筒车的意义", "q": "曲辕犁与筒车的推广说明了什么？", "d": 1, "steps": [{"title": "审设问：说明什么", "eq": "从生产力与盛世基础作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：说明什么"}, {"title": "据所学：工具", "eq": "曲辕犁使耕作更灵活省力、可调节深浅；筒车借水力自动提水灌溉，节省人力。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：工具"}, {"title": "据所学：意义", "eq": "反映唐代农业生产工具的革新与生产力提高，为粮食增产和开元盛世奠定物质基础。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：意义"}, {"title": "规范自检", "eq": "二者一耕一灌，功能不可混写。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "简答题", "score": 4, "subj": true}, {"n": 9, "s": "2·材料", "title": "开元新政材料", "q": "史料：唐玄宗即位后「励精图治，任用姚崇、宋璟为相，整顿吏治，裁减冗员，发展经济，改革税制，注重文教」。据此分析开元盛世出现的原因。", "d": 2, "steps": [{"title": "审设问：原因", "eq": "从用人、吏治、经济、文教分点。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：原因"}, {"title": "据材料：政治", "eq": "任用贤相、整顿吏治、裁减冗员，政治清明高效。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：政治"}, {"title": "据材料：经济文教", "eq": "发展经济、改革税制、注重文教，推动生产与文化繁荣。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：经济文教"}, {"title": "规范自检", "eq": "与贞观纳谏任贤对照，体现政策延续。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 10, "s": "2·材料", "title": "长安材料", "q": "史料：长安「东西两市，坊市棋布，胡商云集，昼夜喧呼」；「百千家似围棋局，十二街如种菜畦」。据材料概括长安城的特点。", "d": 2, "steps": [{"title": "审设问：特点", "eq": "从布局、功能与国际性作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：特点"}, {"title": "据材料：布局", "eq": "中轴对称、坊市整齐如棋盘，规划严整。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：布局"}, {"title": "据材料：商业", "eq": "东市西市商业繁盛、胡商云集，体现国际大都会与开放气象。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：商业"}, {"title": "规范自检", "eq": "不写「坊市界限已打破」，唐代仍坊市分离、按时启闭。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 11, "s": "2·材料", "title": "陶瓷材料", "q": "史料：唐「越窑青瓷类玉类冰，邢窑白瓷类银类雪」，唐三彩以黄、绿、白釉色交融，造型生动，远销海外。据材料说明唐代手工业的特点。", "d": 2, "steps": [{"title": "审设问：特点", "eq": "从品类、工艺与外销作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：特点"}, {"title": "据材料：品类工艺", "eq": "南青北白各有特色，唐三彩色彩绚丽、造型生动，制瓷与制陶工艺均高超。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：品类工艺"}, {"title": "据所学：影响", "eq": "产品远销海外，成为中外文化交流的重要载体，反映盛唐手工业领先。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：影响"}, {"title": "规范自检", "eq": "唐三彩为低温釉陶，非瓷器。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 12, "s": "2·材料", "title": "隐患材料", "q": "史料：开元天宝之际，「均田制、府兵制渐坏，边镇节度使兼领军、政、财三权，兵甲财赋尽归藩镇，京师禁军单弱」。据此分析盛唐潜伏的危机。", "d": 2, "steps": [{"title": "审设问：危机", "eq": "从制度瓦解与内外兵力作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：危机"}, {"title": "据材料：制度", "eq": "均田与府兵瓦解，国家赋税与兵源基础动摇。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：制度"}, {"title": "据材料：军政", "eq": "节度使集权边镇、内轻外重，中央缺乏制衡能力，终致755年安史之乱。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：军政"}, {"title": "规范自检", "eq": "盛世与危机并存，不单向歌颂。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 13, "s": "2·比较", "title": "开元盛世与贞观之治比较", "q": "比较「开元盛世」与「贞观之治」在治国措施与历史阶段上的异同。", "d": 2, "steps": [{"title": "审设问：同+异", "eq": "先同后异。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：同+异"}, {"title": "据所学：相同", "eq": "都任用贤能、整顿吏治、发展农业与轻徭薄赋、重视文教，政治清明。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：相同"}, {"title": "据所学：不同", "eq": "贞观是唐初恢复国力、吸取隋亡教训；开元是承武周积累后达到鼎盛，农业工具革新、长安国际繁华更甚，但后期隐患更深。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：不同"}, {"title": "规范自检", "eq": "阶段定位准确：贞观「治世」、开元「盛世鼎峰」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 14, "s": "2·比较", "title": "曲辕犁与筒车比较", "q": "比较曲辕犁与筒车的用途、动力与各自解决的农业生产问题。", "d": 2, "steps": [{"title": "审设问：用途+动力+问题", "eq": "逐项对应。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：用途+动力+问题"}, {"title": "据所学：曲辕犁", "eq": "畜力耕作，可调节深浅、转弯灵活，解决耕田费力与适应不同田块", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：曲辕犁"}, {"title": "据所学：筒车", "eq": "水力自动提水，解决灌溉提水耗费人力问题。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：筒车"}, {"title": "规范自检", "eq": "一耕一灌，配套推动农业增产。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 15, "s": "2·比较", "title": "唐三彩与青瓷白瓷比较", "q": "比较唐三彩与越窑青瓷、邢窑白瓷在品类、釉色与用途上的不同。", "d": 2, "steps": [{"title": "审设问：品类+釉色+用途", "eq": "逐项对照。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：品类+釉色+用途"}, {"title": "据所学：青白瓷", "eq": "越窑青瓷、邢窑白瓷均为瓷器，釉色分别青翠与洁白，日用与陈设兼备。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：青白瓷"}, {"title": "据所学：唐三彩", "eq": "低温彩釉陶器，黄绿白交融，多用于随葬与陈设，非瓷器。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：唐三彩"}, {"title": "规范自检", "eq": "「唐三彩属陶」是高频易错点。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 16, "s": "2·比较", "title": "长安坊市与宋代商业比较", "q": "比较唐代长安坊市制度与宋代打破坊市界限的变化，说明商业发展的趋势。", "d": 2, "steps": [{"title": "审设问：变化+趋势", "eq": "从空间与时间限制作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：变化+趋势"}, {"title": "据所学：唐", "eq": "坊（住宅）与市（商业）严格分离，市有固定位置与开放时间。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：唐"}, {"title": "据所学：宋", "eq": "坊市界限被打破，街巷设店、夜市草市兴盛，商业更自由繁荣。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：宋"}, {"title": "规范自检", "eq": "由「严格管理」走向「开放活跃」，是商品经济发展的趋势。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 17, "s": "3·综合", "title": "盛唐气象与隐患探究", "q": "综合开元新政、农具革新、长安繁华与节度使权重，探究如何理解「开元盛世是鼎盛也是转折起点」。", "d": 3, "steps": [{"title": "审设问：鼎盛+转折", "eq": "繁荣表现与隐患并答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：鼎盛+转折"}, {"title": "据所学：鼎盛", "eq": "政治清明、曲辕犁筒车促农业增产、南青北白与三彩工艺精湛、长安国际都会、文化开放。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：鼎盛"}, {"title": "据所学：转折", "eq": "均田府兵瓦解、土地兼并、节度使军政财权独揽、玄宗后期怠政，755年安史之乱。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：转折"}, {"title": "规范自检：认识", "eq": "盛世并非静止终点，制度失衡会由盛转衰。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检：认识"}], "type": "探究题", "score": 8, "subj": true}, {"n": 18, "s": "3·综合", "title": "生产工具与盛世论述", "q": "围绕「生产工具革新是开元盛世的重要物质基础」，结合至少两则史实论述。", "d": 3, "steps": [{"title": "审设问：观点+史实≥2", "eq": "观点—史实—论证—结论。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：观点+史实≥2"}, {"title": "示例一：曲辕犁", "eq": "改进犁辕、可调节深浅、转弯灵活，提高耕作效率，适应水田与小块田。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "示例一：曲辕犁"}, {"title": "示例二：筒车", "eq": "利用水力自动提水灌溉，节省人力、保障水源，与曲辕犁配套促粮食增产。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "示例二：筒车"}, {"title": "结论与量表", "eq": "史实准确、两则以上、结论回扣观点；合理表述均可给分。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论与量表"}], "type": "论述题", "score": 8, "subj": true}, {"n": 19, "s": "3·综合", "title": "长安材料探究", "q": "材料：长安中轴对称、坊市棋布、东市西市胡商云集，各国使节与留学生居住。探究长安城所反映的盛唐特征。", "d": 3, "steps": [{"title": "审设问：特征", "eq": "从规划、商业、开放作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：特征"}, {"title": "据材料：规划商业", "eq": "宫城皇城居中、朱雀大街贯通，坊市分明且商业繁盛，体现国力强盛与城市治理能力。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：规划商业"}, {"title": "据材料：开放", "eq": "胡商、使节、留学生云集，体现海陆丝绸之路畅通与兼容并蓄的对外政策。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：开放"}, {"title": "规范自检", "eq": "不写「坊市界限打破」；与国际性大都会定位结合。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "综合材料", "score": 8, "subj": true}, {"n": 20, "s": "3·综合", "title": "盛世隐患材料探究", "q": "材料：开元时仓廪丰实、长安繁华；天宝时节度使兼军政财权、均田府兵瓦解，禁军单弱。探究为什么「盛世之中已孕育危机」。", "d": 3, "steps": [{"title": "审设问：为什么", "eq": "从经济基础与军事制度失衡作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：为什么"}, {"title": "据所学：经济", "eq": "均田制瓦解使赋税与兵源基础动摇，土地兼并加剧、流民增多。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：经济"}, {"title": "据所学：军事", "eq": "节度使权重、外重内轻，中央无力制衡边镇，终爆发安史之乱。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：军事"}, {"title": "规范自检", "eq": "繁荣表象不能掩盖制度结构性矛盾。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "探究题", "score": 8, "subj": true}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><button class="zoom-btn" data-act="zoom">放大看图</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="历史知识动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'历史题引导 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st,unlocked=i<=st;
+  if(unlocked){
+   out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+tc(70,y+23,String(i+1),11,'#fff')+
+    TX(90,y+24,p.steps[i].hint||p.steps[i].eq,12,C.ink);
+  }else{
+   out+=BX(50,y,500,38,'#f8faf8',C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="#dce4df"/>'+tc(70,y+23,String(i+1),11,C.muted)+
+    TX(90,y+24,'点击「下一步」获取第 '+(i+1)+' 步引导',11,C.muted);
+  }
+ }
+ return frame(out,a.note||'先审设问，再据材料与所学分点作答');
+}
+function sceneTimeline(a){
+ const st=a.stage,evs=a.evs||[],title=a.title||'时间轴定位';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=evs.length,step=Math.min(110,480/Math.max(1,n-1));
+ const x0=300-(n-1)*step/2;
+ out+='<line x1="'+(x0-24)+'" y1="158" x2="'+(x0+(n-1)*step+24)+'" y2="158" stroke="'+C.line+'" stroke-width="4"/>';
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=x0+i*step,up=i%2===0;
+  out+='<circle cx="'+x+'" cy="158" r="'+(on?8:5)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(x,up?128:196,evs[i][0],11,on?C.orange:C.muted)+
+   tc(x,up?108:216,evs[i][1].length>11?evs[i][1].slice(0,10)+'…':evs[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,244,480,32,C.mint,C.green,7)+tc(300,265,a.sum||'按时间先后定位，约数与确切年份要区分',11,C.green);
+ return out;
+}
+function sceneChain(a){
+ const st=a.stage,items=a.items||[],title=a.title||'因果链推演';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length);
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=50+i*128,col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=BX(x,110,116,120,on?'#fff':'#f6f8f5',on?col:C.line,9)+
+   BX(x,110,116,28,on?col:'#e5ebe6',null,9)+tc(x+58,130,items[i][0],12,on?'#fff':C.muted);
+  const lines=String(items[i][1]).split('|');
+  for(let j=0;j<Math.min(3,lines.length);j++)out+=tc(x+58,158+j*22,lines[j].length>9?lines[j].slice(0,8)+'…':lines[j],10,on?C.ink:C.muted);
+  if(i<n-1)out+=ARROW(x+118,170,x+126,170,on?C.orange:C.line,2);
+ }
+ if(st>=3)out+=BX(60,244,480,32,'#fff0ce',C.orange,7)+tc(300,265,a.sum||'因果有序：背景→原因→经过→结果→影响',11,C.orange);
+ return out;
+}
+function sceneCompare(a){
+ const st=a.stage,rows=a.rows||[],cols=a.cols||['比较项','甲','乙'],title=a.title||'多维对照';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const cw=480/cols.length,y0=98,rh=Math.min(42,168/Math.max(1,rows.length));
+ for(let j=0;j<cols.length;j++)out+=BX(60+j*cw,y0,cw-4,30,C.green,null,6)+tc(60+j*cw+(cw-4)/2,y0+20,cols[j],11,'#fff');
+ for(let i=0;i<rows.length;i++){
+  const on=st>=i,y=y0+38+i*rh;
+  for(let j=0;j<cols.length;j++){
+   const v=String(rows[i][j]||'');
+   out+=BX(60+j*cw,y,cw-4,rh-4,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?C.line:null,5)+
+    tc(60+j*cw+(cw-4)/2,y+(rh-4)/2+4,v.length>Math.floor(cw/11)?v.slice(0,Math.floor(cw/11)-1)+'…':v,10,on?C.ink:C.muted);
+  }
+ }
+ if(st>=3)out+=BX(60,252,480,28,'#fff0ce',C.orange,7)+tc(300,271,a.sum||'横看异同，纵看变化，术语对应准确',11,C.orange);
+ return out;
+}
+function sceneMap(a){
+ const st=a.stage,pts=a.pts||[],routes=a.routes||[],title=a.title||'历史形势示意';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(55,90,490,166,'#fbfaf4',C.line,10);
+ for(const p of pts){
+  const on=st>=Math.min(2,p[2]||0);
+  out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?6:4)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(p[0],p[1]-11,p[3]||'',10,on?C.ink:C.muted);
+ }
+ for(let i=0;i<Math.min(st,routes.length);i++){
+  const r=routes[i];
+  out+=ARROW(r[0],r[1],r[2],r[3],[C.blue,C.orange,C.purple][i%3],3)+
+   tc((r[0]+r[2])/2,(r[1]+r[3])/2-10,r[4]||'',10,[C.blue,C.orange,C.purple][i%3]);
+ }
+ if(st>=3)out+=BX(60,262,480,26,'#fff0ce',C.orange,6)+tc(300,280,a.sum||'历史结构示意：地点仅示相对位置，非现代行政区划或国界',10,C.orange);
+ return out;
+}
+function sceneLayers(a){
+ const st=a.stage,items=a.items||[],title=a.title||'结构分层';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),h=34,y0=98;
+ for(let i=0;i<n;i++){
+  const on=st>=i,y=y0+i*(h+6),col=[C.green,C.blue,C.orange,C.purple][i];
+  out+=BX(60,y,480,h,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?col:C.line,8)+
+   BX(60,y,8,h,on?col:C.line,null,3)+
+   TX(82,y+h/2+4,items[i][0],12,on?col:C.muted)+
+   TX(210,y+h/2+4,items[i][1].length>30?items[i][1].slice(0,29)+'…':items[i][1],11,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,258,480,28,C.mint,C.green,7)+tc(300,277,a.sum||'由上到下逐层辨识各自职责与关系',11,C.green);
+ return out;
+}
+function sceneSource(a){
+ const st=a.stage,title=a.title||'史料 ↔ 推论';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(50,96,285,150,'#fffaf0',C.gold,9)+TX(64,120,'史料原文',12,C.orange);
+ const lines=a.quote||[];
+ for(let i=0;i<Math.min(4,lines.length);i++)out+=TX(64,146+i*24,lines[i].length>22?lines[i].slice(0,21)+'…':lines[i],10,C.ink);
+ if(st>=1)out+=BX(348,96,202,68,C.mint,C.green,9)+TX(360,118,'能推出',12,C.green)+
+   TX(360,140,(a.yes||'').length>17?(a.yes||'').slice(0,16)+'…':(a.yes||''),10,C.ink);
+ if(st>=2)out+=BX(348,178,202,68,'#fff0ce',C.orange,9)+TX(360,200,'不能推出',12,C.orange)+
+   TX(360,222,(a.no||'').length>17?(a.no||'').slice(0,16)+'…':(a.no||''),10,C.ink);
+ if(st>=3)out+=BX(50,258,500,28,'#fff',C.line,7)+tc(300,277,a.sum||'论从史出：区分材料直接证据与过度推论',11,C.green);
+ return out;
+}
+function sceneFlow(a){
+ const st=a.stage,items=a.items||[],title=a.title||'制度与流程';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),w=480/n;
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=60+i*w;
+  out+=BX(x,104,w-10,58,on?(i===st?'#fff0ce':C.mint):'#f8faf8',on?(i===st?C.orange:C.green):C.line,9)+
+   tc(x+(w-10)/2,128,items[i][0],12,on?C.ink:C.muted)+
+   tc(x+(w-10)/2,150,items[i][1],10,on?C.green:C.muted);
+  if(i<n-1)out+=ARROW(x+w-8,133,x+w+2,133,on?C.orange:C.line,2);
+ }
+ if(st>=1)out+=BX(60,186,480,76,'#fff',C.line,9)+TX(76,212,'当前要点：'+items[Math.min(st,n-1)][0],12,C.orange)+
+  TX(76,238,String(items[Math.min(st,n-1)][2]||'').length>36?String(items[Math.min(st,n-1)][2]||'').slice(0,35)+'…':String(items[Math.min(st,n-1)][2]||''),11,C.ink);
+ if(st>=3)out+=BX(60,268,480,22,C.mint,C.green,6)+tc(300,283,a.sum||'按顺序记忆各环节及其相互作用',10,C.green);
+ return out;
+}
+function sceneMatrix(a){
+ const st=a.stage,items=a.items||[],title=a.title||'核心要素';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=AT(300,172,44,a.center||'核心',C.green);
+ const pos=[[70,104],[350,104],[70,206],[350,206]];
+ for(let i=0;i<Math.min(4,items.length);i++){
+  const on=st>=i,x=pos[i][0],y=pos[i][1],col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=ARROW(x+100,y+28,300+(x<300?-44:44),172,on?col:C.line,2)+
+   BX(x,y,180,56,on?'#fff':'#f8faf8',on?col:C.line,8)+
+   TX(x+12,y+22,items[i][0],12,on?col:C.muted)+
+   TX(x+12,y+44,items[i][1].length>17?items[i][1].slice(0,16)+'…':items[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,272,480,20,C.mint,C.green,5)+tc(300,286,a.sum||'四个要素相互联系，不可孤立记忆',10,C.green);
+ return out;
+}
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'timeline': return frame(sceneTimeline(a),a.note);
+  case 'chain': return frame(sceneChain(a),a.note);
+  case 'compare': return frame(sceneCompare(a),a.note);
+  case 'map': return frame(sceneMap(a),a.note);
+  case 'layers': return frame(sceneLayers(a),a.note);
+  case 'source': return frame(sceneSource(a),a.note);
+  case 'flow': return frame(sceneFlow(a),a.note);
+  case 'matrix': return frame(sceneMatrix(a),a.note);
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步答案">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='zoom'){const z=p.root.classList.toggle('zoomed');b.textContent=z?'适应宽度':'放大看图';return}stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtype'+(q.subj?' subj':'')+'">'+esc(q.type)+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="score">'+q.score+'分</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='hist-2026-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>
