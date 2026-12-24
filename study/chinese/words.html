@@ -6,30 +6,180 @@
 <meta name="color-scheme" content="light">
 <title>易错字 · 易错词 · 初中语文专题</title>
 <link rel="stylesheet" href="assets/style.css">
+<style>
+.w-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;transition:.16s}
+.w-row:hover{border-color:var(--green);background:var(--mint)}
+.w-row .w1{font-size:16px;font-weight:700;min-width:92px}
+.w-row .w2{font-size:12px;color:var(--orange);min-width:110px}
+.w-row .w3{flex:1;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w-row .w4{font-size:11px;color:var(--green);white-space:nowrap}
+.w-list{display:grid;gap:8px;max-height:620px;overflow-y:auto;padding:2px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.opt{padding:14px 10px;border:1px solid var(--line);border-radius:11px;background:#fff;text-align:center;cursor:pointer;transition:.16s;font-size:18px;font-weight:600}
+.opt:hover{border-color:var(--green);background:var(--mint)}
+.opt.picked{border-color:var(--green);background:var(--mint);box-shadow:0 0 0 2px rgba(18,106,92,.16)}
+.opt.right{border-color:#3d9970;background:#e9f6ee;color:#145c34}
+.opt.wrong{border-color:#d97742;background:#fdf0e7;color:#a34b1c}
+.q-word{font-size:30px;letter-spacing:.08em;line-height:1.7;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center}
+.q-word .under{color:var(--orange);border-bottom:3px solid var(--orange);font-weight:700;padding:0 4px}
+.q-word .py{display:inline-block;font-size:15px;color:var(--orange);font-weight:600;margin-left:4px}
+@media(max-width:640px){.w-row{flex-wrap:wrap;gap:5px 10px}.w-row .w3{flex-basis:100%;white-space:normal}.w-row .w1{min-width:70px}.opts{gap:7px}.opt{font-size:15px;padding:11px 6px}.q-word{font-size:24px;padding:14px}}
+</style>
 </head>
 <body data-page="words">
 <div class="topbar">
   <span class="brand"><span class="dot"></span>初中语文专题 · 跨学期</span>
   <a href="../index.html">← 栏目导览</a>
-  <a href="index.html">← 专题导览</a><a href="classical.html" data-nav="classical">文言多义</a><a href="poems.html" data-nav="poems">诗歌背诵</a><a href="words.html" data-nav="words">易错字词</a><a href="idioms.html" data-nav="idioms">四字词语</a>
+  <a href="index.html">← 专题导览</a>
+  <a href="classical.html" data-nav="classical">文言多义</a>
+  <a href="poems.html" data-nav="poems">诗歌背诵</a>
+  <a href="words.html" data-nav="words">易错字词</a>
+  <a href="idioms.html" data-nav="idioms">四字词语</a>
 </div>
 <main class="wrap">
   <header class="hero">
     <div class="eyebrow">WORDS · 2024 EDITION</div>
     <h1><small>广州 2025—2027 · 统编人教版（2024 修订版）</small>易错字 · 易错词</h1>
-    <p class="lead">按 2024 修订版六册课文与常见中考易错字表整理，覆盖形近字、同音字与多音字；列表查义项与出处，默写即时判分。</p>
-    <div class="badges" id="statBadges"><span>规划中 · 题库按批次扩充</span><span>仅限 2024 修订版教材</span><span>离线可用</span></div>
+    <p class="lead">按六册课文与中考高频易错整理，列表查义项、出处与形近字；默写支持「看拼音填字」与「看词语选拼音」两种考法，拼音全带声调。</p>
+    <div class="badges" id="statBadges"></div>
   </header>
-  <div class="section-head"><h2>已定规格</h2><p>交互与题型按此实现，后续扩充不影响既有功能</p></div>
-  <div class="card"><div class="table-wrap"><table><thead><tr><th style="width:180px">功能</th><th>规则</th></tr></thead><tbody><tr><td><b>列表模式</b></td><td>查看该字/词的多种义项、教材出处、常见词组与相似字对比，说明易错原因。</td></tr><tr><td><b>默写模式 · 范围</b></td><td>可选学期范围与题量，默认 30 个；从范围内随机抽题，错题本地保存。</td></tr><tr><td><b>题型一 · 用词语考字</b></td><td>例：_（jiū）结，只给要填字的带声调拼音，附 2—3 个形近或同音字作选项。</td></tr><tr><td><b>题型二 · 用词语考拼音</b></td><td>给完整词语，从 3 个易错拼音中选正确答案，全部标注声调（如 jiū jié / jiāo jié / dōu jiǎo）。</td></tr></tbody></table></div></div>
-  <div class="section-head"><h2>题库进度</h2><p>数据与页面分离，逐批核对教材后入库</p></div>
-  <div class="card">
-    <p style="margin:0;font-size:13.5px;color:var(--muted)">本模块题库尚未入库。所有条目将依据<strong>统编人教版（2024 修订版）</strong>六册教材逐条核对原文、出处、拼音与释义后分批加入，不收录旧版或其他版本独有篇目。</p>
-    <div class="controls"><a class="btn ghost" href="index.html">← 返回专题导览</a><a class="btn" href="classical.html">先看已开放的「文言多义」样板 →</a></div>
+  <div class="pill-row" id="modeTabs">
+    <button type="button" class="pill on" data-mode="list">列表模式</button>
+    <button type="button" class="pill" data-mode="quiz">默写模式</button>
+    <button type="button" class="pill" id="wrongTab" style="margin-left:auto">错题本 <span id="wrongCount"></span></button>
   </div>
+
+  <section id="listView" style="margin-top:16px">
+    <div class="card">
+      <div class="setup-grid">
+        <div class="field"><label>学期</label><select id="lSem"></select></div>
+        <div class="field"><label>搜索词语 / 易错字 / 释义</label><input id="lSearch" type="search" placeholder="如：纠结、贮蓄、jiū" autocomplete="off"></div>
+      </div>
+      <div class="controls"><span class="mini muted" id="lCount"></span></div>
+    </div>
+    <div id="wList" class="w-list" style="margin-top:14px"></div>
+    <div id="wDetail" class="hidden" style="margin-top:14px"></div>
+  </section>
+
+  <section id="quizView" class="hidden" style="margin-top:16px">
+    <div class="card" id="qSetup">
+      <div class="setup-grid">
+        <div class="field"><label>学期范围</label><select id="qSem"></select></div>
+        <div class="field"><label>题量（默认 30）</label><input id="qNum" type="number" min="1" max="120" value="30"></div>
+        <div class="field"><label>默写模式</label><select id="qType"><option value="char">用词语考字（看拼音填字）</option><option value="pinyin">用词语考拼音（选正确读音）</option><option value="mix">两种模式随机混合</option></select></div>
+      </div>
+      <div class="controls"><button type="button" class="btn" id="startBtn">开始默写</button><button type="button" class="btn ghost" id="startWrongBtn" disabled>重练错题</button><span class="mini muted" id="poolInfo"></span></div>
+      <div class="note">拼音全部标注声调；考字题给出易错字拼音与 2—3 个相似字选项，考拼音题给出 3 个易错读音选项。</div>
+    </div>
+    <div id="qRun" class="hidden">
+      <div class="card">
+        <div class="quiz-head"><strong id="qCount"></strong><span class="mini muted" id="qScore"></span></div>
+        <div class="progress"><div id="qBar"></div></div>
+        <div class="mini muted" id="qMeta"></div>
+        <div class="q-word" id="qPrompt" style="margin-top:10px"></div>
+        <div class="opts" id="qOpts"></div>
+        <div class="fb hidden" id="qFb"></div>
+        <div class="controls"><button type="button" class="btn" id="nextBtn" disabled>下一题 →</button><button type="button" class="btn ghost" id="quitBtn">返回设置</button></div>
+      </div>
+    </div>
+    <div id="qResult" class="hidden"><div class="card"><div class="section-head" style="margin-top:0"><h2>练习结果</h2><p id="resSummary"></p></div><div id="resWrong"></div><div class="controls"><button type="button" class="btn" id="againBtn">再练一组</button><button type="button" class="btn ghost" id="backBtn">返回设置</button></div></div></div>
+  </section>
+
+  <section id="wrongView" class="hidden" style="margin-top:16px"><div class="card"><div class="section-head" style="margin-top:0"><h2>本地错题本</h2><p id="wrongHint"></p></div><div id="wrongList"></div><div class="controls"><button type="button" class="btn" id="wrongQuizBtn">重练全部错题</button><button type="button" class="btn ghost" id="clearWrongBtn">清空错题本</button></div></div></section>
 </main>
-<footer><div class="wrap footer-inner"><span>初中语文专题 · 统编人教版（2024 修订版）</span><span><a href="../index.html">← 返回动画讲义总入口</a></span></div></footer>
+<footer><div class="wrap footer-inner"><span>初中语文专题 · 统编人教版（2024 修订版）</span><span><a href="index.html">← 返回专题导览</a> · <a href="../index.html">← 动画讲义总入口</a></span></div></footer>
 <script src="assets/engine.js"></script>
+<script src="assets/data-words.js"></script>
+<script>
+(function(){
+  var W=(window.CH_WORDS||[]).map(function(a){return {w:a[0],ch:a[1],cp:a[2],p:a[3],mean:a[4],src:a[5],chOpts:a[6].split(''),pyOpts:a[7].split('|'),sem:a[8]};});
+  var S=window.CH_SEMESTERS||[],$=function(id){return document.getElementById(id);};
+  var q='',mode='list',queue=[],idx=0,ok=0,err=0,answered=false,wrongNow=[],wrongPool=null;
+  var optSem='<option value="all">全部学期</option>'+S.map(function(s){return '<option value="'+s+'">'+s+'</option>';}).join('');
+  $('lSem').innerHTML=optSem;$('qSem').innerHTML=optSem;
+  function refreshWrong(){var w=CH.getWrong('words');$('wrongCount').textContent=w.length?'('+w.length+')':'';$('startWrongBtn').disabled=!w.length;$('wrongQuizBtn').disabled=!w.length;}
+  function filterList(){var sem=$('lSem').value,kw=q.trim().toLowerCase();
+    return W.filter(function(x){return (sem==='all'||x.sem===sem)&&(!kw||[x.w,x.ch,x.p,x.mean,x.src].join(' ').toLowerCase().indexOf(kw)>=0);});}
+  function renderList(){
+    var list=filterList();$('lCount').textContent='共 '+list.length+' 条 · 点击任意词条查看释义、出处与相似字';
+    $('wList').innerHTML=list.length?list.map(function(x,i){return '<div class="w-row" data-i="'+W.indexOf(x)+'"><span class="w1">'+CH.esc(x.w)+'</span><span class="w2">'+CH.esc(x.p)+'</span><span class="w3">'+CH.esc(x.mean)+'</span><span class="w4">'+CH.esc(x.src)+'</span></div>';}).join(''):'<div class="muted">没有匹配的词条，请调整筛选。</div>';
+  }
+  function renderDetail(x){
+    $('wDetail').classList.remove('hidden');
+    var sim=x.chOpts.filter(function(c){return c!==x.ch;});
+    $('wDetail').innerHTML='<div class="card"><div class="controls" style="margin-top:0;justify-content:space-between"><div><h2 style="font-size:22px;margin:0">'+CH.esc(x.w)+' <span class="mini muted">'+CH.esc(x.p)+'</span></h2><div class="mini muted">'+CH.esc(x.sem)+' · '+CH.esc(x.src)+'</div></div><button type="button" class="btn ghost" id="closeDetail">收起</button></div>'+
+      '<div class="ig-h"><b>易错字</b><span>'+CH.esc(x.ch)+'（'+CH.esc(x.cp)+'）· 正确词语读音：'+CH.esc(x.p)+'</span></div>'+
+      '<div class="ig-h"><b>释义与辨析</b><span>'+CH.esc(x.mean)+'</span></div>'+
+      '<div class="ig-h"><b>相似字 / 易混字</b><span>'+sim.map(CH.esc).join(' · ')+'（注意与「'+CH.esc(x.ch)+'」在字形、读音和意义上的区别）</span></div>'+
+      '</div>';
+    $('closeDetail').onclick=function(){$('wDetail').classList.add('hidden');};
+  }
+  $('wList').onclick=function(e){var r=e.target.closest('[data-i]');if(!r)return;renderDetail(W[+r.getAttribute('data-i')]);$('wDetail').scrollIntoView({block:'nearest'});};
+  $('lSem').addEventListener('change',function(){$('wDetail').classList.add('hidden');renderList();});
+  $('lSearch').addEventListener('input',function(e){q=e.target.value;renderList();});
+  function switchMode(m){mode=m;
+    $('listView').classList.toggle('hidden',m!=='list');$('quizView').classList.toggle('hidden',m!=='quiz');$('wrongView').classList.toggle('hidden',m!=='wrong');
+    Array.prototype.forEach.call($('modeTabs').querySelectorAll('[data-mode]'),function(b){b.classList.toggle('on',b.getAttribute('data-mode')===m);});
+    $('wrongTab').classList.toggle('on',m==='wrong');if(m==='wrong')renderWrong();}
+  $('modeTabs').addEventListener('click',function(e){var b=e.target.closest('[data-mode]');if(b)switchMode(b.getAttribute('data-mode'));});
+  $('wrongTab').addEventListener('click',function(){switchMode('wrong');});
+  function pool(){var sem=$('qSem').value;return W.filter(function(x){return sem==='all'||x.sem===sem;});}
+  function updInfo(){var n=pool().length;$('poolInfo').textContent='范围内 '+n+' 条，将随机抽 '+Math.min(n,Math.max(1,+$('qNum').value||30))+' 题';}
+  $('qSem').addEventListener('change',function(){wrongPool=null;updInfo();});$('qNum').addEventListener('input',updInfo);
+  function makeQ(x,t){var kind=t==='mix'?(Math.random()<.5?'char':'pinyin'):t;
+    var opts=kind==='char'?CH.shuffle(x.chOpts):CH.shuffle(x.pyOpts);
+    return {x:x,kind:kind,opts:opts,key:x.w+'|'+kind};}
+  function start(list){wrongPool=null;var t=$('qType').value;
+    queue=CH.shuffle(list).slice(0,Math.min(list.length,Math.max(1,+$('qNum').value||30))).map(function(x){return makeQ(x,t);});
+    if(!queue.length)return;idx=0;ok=0;err=0;wrongNow=[];
+    $('qSetup').classList.add('hidden');$('qResult').classList.add('hidden');$('qRun').classList.remove('hidden');renderQ();}
+  $('startBtn').addEventListener('click',function(){start(pool());});
+  function startWrong(){var w=CH.getWrong('words');var recover=w.map(function(x){return W.filter(function(a){return a.w===x.w;})[0];}).filter(Boolean);
+    if(!recover.length){alert('暂无可重练的错题');return;}wrongPool=recover;start(recover);}
+  $('startWrongBtn').addEventListener('click',startWrong);
+  $('wrongQuizBtn').addEventListener('click',function(){switchMode('quiz');startWrong();});
+  $('clearWrongBtn').addEventListener('click',function(){if(!confirm('确定清空易错字词错题本？'))return;CH.save('wrong_words',[]);refreshWrong();renderWrong();});
+  function renderQ(){
+    var it=queue[idx],x=it.x;answered=false;
+    $('qCount').textContent='第 '+(idx+1)+' / '+queue.length+' 题';
+    $('qScore').textContent='正确 '+ok+' · 待改进 '+err;
+    $('qBar').style.width=(idx/queue.length*100)+'%';
+    $('qMeta').textContent=x.sem+' · '+x.src+' · '+(it.kind==='char'?'看拼音填字':'选出正确读音');
+    $('qPrompt').innerHTML=it.kind==='char'
+      ?CH.esc(x.w.slice(0,x.w.indexOf(x.ch)))+'<span class="under">_</span><span class="py">（'+CH.esc(x.cp)+'）</span>'+CH.esc(x.w.slice(x.w.indexOf(x.ch)+x.ch.length))
+      :CH.esc(x.w);
+    $('qOpts').innerHTML=it.opts.map(function(o,i){return '<div class="opt" data-i="'+i+'">'+CH.esc(o)+'</div>';}).join('');
+    $('qFb').className='fb hidden';$('nextBtn').disabled=true;$('nextBtn').textContent=(idx+1>=queue.length)?'查看结果 →':'下一题 →';
+  }
+  $('qOpts').onclick=function(e){
+    var el=e.target.closest('[data-i]');if(!el||answered)return;answered=true;
+    var it=queue[idx],x=it.x,pick=it.opts[+el.getAttribute('data-i')];
+    var right=pick===(it.kind==='char'?x.ch:x.p);
+    Array.prototype.forEach.call($('qOpts').querySelectorAll('.opt'),function(o){
+      var v=it.opts[+o.getAttribute('data-i')],correct=(it.kind==='char'?x.ch:x.p);
+      if(v===correct)o.classList.add('right');else if(o===el)o.classList.add('wrong');
+    });
+    if(right)ok++;else{err++;wrongNow.push(it);CH.addWrong('words',{key:it.key,w:x.w,p:x.p,ch:x.ch,kind:it.kind});}
+    $('qScore').textContent='正确 '+ok+' · 待改进 '+err;
+    $('qFb').className='fb '+(right?'ok':'no');
+    $('qFb').innerHTML=(right?'<b>回答正确</b>':'<b>回答有误</b>')+' · '+CH.esc(x.w)+'（'+CH.esc(x.p)+'）· 易错字「'+CH.esc(x.ch)+'」<br><span class="muted">'+CH.esc(x.mean)+'</span>';
+    $('nextBtn').disabled=false;try{$('qFb').scrollIntoView({block:'nearest'});}catch(e){}
+    refreshWrong();
+  };
+  function next(){idx++;if(idx>=queue.length)finish();else renderQ();}
+  function finish(){wrongPool=null;$('qRun').classList.add('hidden');$('qResult').classList.remove('hidden');
+    $('resSummary').textContent='共 '+queue.length+' 题，正确 '+ok+' 题，待改进 '+err+' 题。';
+    $('resWrong').innerHTML=wrongNow.length?'<div class="table-wrap"><table><thead><tr><th>词语</th><th>正确读音</th><th>易错字</th></tr></thead><tbody>'+wrongNow.map(function(it){return '<tr><td>'+CH.esc(it.x.w)+'</td><td>'+CH.esc(it.x.p)+'</td><td><b>'+CH.esc(it.x.ch)+'</b></td></tr>';}).join('')+'</tbody></table></div>':'<div class="note">全部正确，太棒了！</div>';}
+  $('nextBtn').addEventListener('click',next);
+  $('quitBtn').addEventListener('click',function(){$('qRun').classList.add('hidden');$('qSetup').classList.remove('hidden');updInfo();});
+  $('againBtn').addEventListener('click',function(){start(pool());});
+  $('backBtn').addEventListener('click',function(){$('qResult').classList.add('hidden');$('qSetup').classList.remove('hidden');updInfo();});
+  function renderWrong(){var w=CH.getWrong('words');$('wrongHint').textContent=w.length?'共 '+w.length+' 题':'暂无错题';
+    $('wrongList').innerHTML=w.length?'<div class="table-wrap"><table><thead><tr><th>词语</th><th>正确读音</th><th>易错字</th><th>题型</th></tr></thead><tbody>'+w.map(function(x){return '<tr><td>'+CH.esc(x.w)+'</td><td>'+CH.esc(x.p)+'</td><td><b>'+CH.esc(x.ch)+'</b></td><td class="muted">'+(x.kind==='char'?'看拼音填字':'选正确读音')+'</td></tr>';}).join('')+'</tbody></table></div>':'<div class="note">目前没有错题，继续加油。</div>';}
+  $('statBadges').innerHTML='<span>'+W.length+' 条易错字词</span><span>六册全覆盖</span><span>拼音全带声调</span><span>离线可用</span>';
+  renderList();updInfo();refreshWrong();
+})();
+</script>
 <!-- back-to-top (non-invasive) -->
 <style id="wbBackTopStyle">
 .wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
