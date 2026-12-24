@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>常考四字词语 · 初中语文专题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="idioms">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>初中语文专题 · 跨学期</span>
+  <a href="../index.html">← 栏目导览</a>
+  <a href="index.html">← 专题导览</a><a href="classical.html" data-nav="classical">文言多义</a><a href="poems.html" data-nav="poems">诗歌背诵</a><a href="words.html" data-nav="words">易错字词</a><a href="idioms.html" data-nav="idioms">四字词语</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">IDIOMS · 2024 EDITION</div>
+    <h1><small>广州 2025—2027 · 统编人教版（2024 修订版）</small>常考四字词语</h1>
+    <p class="lead">收录教材课文与中考高频四字词语、成语，按语境运用设计题目，重点辨析易混选项。</p>
+    <div class="badges" id="statBadges"><span>规划中 · 题库按批次扩充</span><span>仅限 2024 修订版教材</span><span>离线可用</span></div>
+  </header>
+  <div class="section-head"><h2>已定规格</h2><p>交互与题型按此实现，后续扩充不影响既有功能</p></div>
+  <div class="card"><div class="table-wrap"><table><thead><tr><th style="width:180px">功能</th><th>规则</th></tr></thead><tbody><tr><td><b>列表模式</b></td><td>查看释义、出处、四个字中常考字/词的具体意思，以及相似的其他四字词语。</td></tr><tr><td><b>默写模式 · 语境选填</b></td><td>随机出题：给一个带填空的真实语境句，从 3—4 个相似四字词语中选填到指定位置。</td></tr><tr><td><b>答案与辨析</b></td><td>每题给出正确答案解释，并逐一说明其余选项的含义与不适用之处。</td></tr><tr><td><b>范围与错题</b></td><td>支持按学期或全初中抽题，答错自动记入本地错题本，可集中重练。</td></tr></tbody></table></div></div>
+  <div class="section-head"><h2>题库进度</h2><p>数据与页面分离，逐批核对教材后入库</p></div>
+  <div class="card">
+    <p style="margin:0;font-size:13.5px;color:var(--muted)">本模块题库尚未入库。所有条目将依据<strong>统编人教版（2024 修订版）</strong>六册教材逐条核对原文、出处、拼音与释义后分批加入，不收录旧版或其他版本独有篇目。</p>
+    <div class="controls"><a class="btn ghost" href="index.html">← 返回专题导览</a><a class="btn" href="classical.html">先看已开放的「文言多义」样板 →</a></div>
+  </div>
+</main>
+<footer><div class="wrap footer-inner"><span>初中语文专题 · 统编人教版（2024 修订版）</span><span><a href="../index.html">← 返回动画讲义总入口</a></span></div></footer>
+<script src="assets/engine.js"></script>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){
+    try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

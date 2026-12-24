@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>文言一字多义 · 初中语文专题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="classical">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>初中语文专题 · 跨学期</span>
+  <a href="../index.html">← 栏目导览</a>
+  <a href="index.html">← 专题导览</a>
+  <a href="classical.html" data-nav="classical">文言多义</a>
+  <a href="poems.html" data-nav="poems">诗歌背诵</a>
+  <a href="words.html" data-nav="words">易错字词</a>
+  <a href="idioms.html" data-nav="idioms">四字词语</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">CLASSICAL CHINESE · 2024 EDITION</div>
+    <h1><small>广州 2025—2027 · 统编人教版（2024 修订版）</small>文言一字多义 · 一词多义</h1>
+    <p class="lead">上方列出该字/词所有义项并编号，下方给出教材出处原句，选择对应义项序号。每条例句均标明 2024 修订版册次与篇目，不使用旧版独有篇目。</p>
+    <div class="badges" id="statBadges"></div>
+  </header>
+
+  <div class="pill-row" id="modeTabs">
+    <button type="button" class="pill on" data-mode="list">列表模式</button>
+    <button type="button" class="pill" data-mode="quiz">默写模式</button>
+    <button type="button" class="pill" id="wrongTab" style="margin-left:auto">错题本 <span id="wrongCount"></span></button>
+  </div>
+
+  <section id="listView" style="margin-top:16px">
+    <div class="card">
+      <div class="controls" style="margin-top:0">
+        <span class="mini muted">选择字：</span>
+        <div class="pill-row" id="wordChips" style="margin:0"></div>
+      </div>
+      <div class="controls" style="margin-bottom:0">
+        <span class="mini muted">出处学期：</span>
+        <select id="listSem" style="padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff"></select>
+        <span class="mini muted">义项筛选：</span>
+        <select id="listSense" style="padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff"></select>
+        <span class="mini muted" id="listCount" style="margin-left:auto"></span>
+      </div>
+    </div>
+    <div class="section-head"><h2 id="senseTitle">义项梳理</h2><p>按序号记忆，默写时直接点选序号</p></div>
+    <div class="card"><div class="table-wrap"><table><thead><tr><th style="width:56px">序号</th><th style="width:270px">义项</th><th>辨析说明</th></tr></thead><tbody id="senseBody"></tbody></table></div></div>
+    <div class="section-head"><h2>教材出处例句</h2><p>同一字在不同篇目中的不同义项</p></div>
+    <div class="card"><div class="table-wrap"><table><thead><tr><th style="width:56px">义项</th><th>原句（高亮所考字）</th><th style="width:230px">出处</th><th>用法提示</th></tr></thead><tbody id="itemBody"></tbody></table></div></div>
+  </section>
+
+  <section id="quizView" class="hidden" style="margin-top:16px">
+    <div class="card" id="quizSetup">
+      <div class="setup-grid">
+        <div class="field"><label>考查字</label><select id="qWord"></select></div>
+        <div class="field"><label>出处学期</label><select id="qSem"></select></div>
+        <div class="field"><label>题量</label><input id="qNum" type="number" min="1" max="60" value="10"></div>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn" id="startBtn">开始默写</button>
+        <button type="button" class="btn ghost" id="startWrongBtn" disabled>重练错题</button>
+        <span class="mini muted" id="poolInfo"></span>
+      </div>
+      <div class="note">默写规则：上方列出该字全部义项（带序号），下方展示教材原句并高亮所考字，点击对应义项序号即作答；答错自动加入错题本。</div>
+    </div>
+
+    <div id="quizRun" class="hidden">
+      <div class="card">
+        <div class="quiz-head"><strong id="qCount"></strong><span class="mini muted" id="scoreLine"></span></div>
+        <div class="progress"><div id="qBar"></div></div>
+        <div class="mini muted" id="qTarget" style="margin-bottom:8px"></div>
+        <div class="sense-list" id="senseChoices"></div>
+        <div class="src-line" id="qSentence" style="margin-top:16px"></div>
+        <div class="fb hidden" id="qFb"></div>
+        <div class="controls"><button type="button" class="btn" id="nextBtn" disabled>下一题 →</button><button type="button" class="btn ghost" id="quitBtn">返回设置</button></div>
+      </div>
+    </div>
+
+    <div id="quizResult" class="hidden">
+      <div class="card">
+        <div class="section-head" style="margin-top:0"><h2>练习结果</h2><p id="resSummary"></p></div>
+        <div id="resWrong"></div>
+        <div class="controls"><button type="button" class="btn" id="againBtn">再练一组</button><button type="button" class="btn ghost" id="backBtn">返回设置</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="wrongView" class="hidden" style="margin-top:16px">
+    <div class="card">
+      <div class="section-head" style="margin-top:0"><h2>本地错题本</h2><p id="wrongHint"></p></div>
+      <div id="wrongList"></div>
+      <div class="controls"><button type="button" class="btn" id="wrongQuizBtn">重练全部错题</button><button type="button" class="btn ghost" id="clearWrongBtn">清空错题本</button></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><span>初中语文专题 · 统编人教版（2024 修订版）</span><span><a href="index.html">← 返回专题导览</a> · <a href="../index.html">← 动画讲义总入口</a></span></div></footer>
+<script src="assets/catalog.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/data-classical.js"></script>
+<script>
+(function(){
+  var D=window.CH_CLASSICAL||[],S=window.CH_SEMESTERS||[];
+  var $=function(id){return document.getElementById(id);};
+  var word='之',listSem='all',listSense='all',mode='list';
+  var queue=[],idx=0,ok=0,err=0,answered=false,wrongNow=[],wrongPool=null;
+  function entry(w){return D.filter(function(x){return x.word===w;})[0];}
+  function keyOf(it){return [it.sem,it.src,it.s,it.sense,it.occ||1].join('|');}
+  function allItems(){return D.reduce(function(a,d){return a.concat(d.items.map(function(it){return Object.assign({word:d.word},it);}));},[]);}
+  function markWord(s,w,occ){
+    occ=occ||1;var from=0,p=-1;
+    for(var i=0;i<occ;i++){p=s.indexOf(w,from);if(p<0)break;from=p+w.length;}
+    if(p<0)return CH.esc(s);
+    return CH.esc(s.slice(0,p))+'<span class="mark">'+CH.esc(w)+'</span>'+CH.esc(s.slice(p+w.length));
+  }
+  function semOptions(sel,withAll){
+    sel.innerHTML=(withAll?'<option value="all">全部学期</option>':'')+S.map(function(s){return '<option value="'+s+'">'+CH.esc(s)+'</option>';}).join('');
+  }
+  semOptions($('listSem'),true);semOptions($('qSem'),true);
+  $('qWord').innerHTML='<option value="all">全部字（之 / 其 / 而 / 以）</option>'+D.map(function(d){return '<option value="'+d.word+'">'+d.word+'（'+d.kind+'）</option>';}).join('');
+  $('statBadges').innerHTML='<span>'+D.length+' 个高频虚词</span><span>'+D.reduce(function(n,d){return n+d.senses.length;},0)+' 条义项</span><span>'+allItems().length+' 条例句</span><span>2024 修订版六册</span>';
+  function refreshWrong(){
+    var w=CH.getWrong('classical');$('wrongCount').textContent=w.length?'('+w.length+')':'';$('startWrongBtn').disabled=!w.length;$('wrongQuizBtn').disabled=!w.length;
+  }
+  function switchMode(m){
+    mode=m;
+    $('listView').classList.toggle('hidden',m!=='list');
+    $('quizView').classList.toggle('hidden',m!=='quiz');
+    $('wrongView').classList.toggle('hidden',m!=='wrong');
+    Array.prototype.forEach.call($('modeTabs').querySelectorAll('[data-mode]'),function(b){b.classList.toggle('on',b.getAttribute('data-mode')===m);});
+    $('wrongTab').classList.toggle('on',m==='wrong');
+    if(m==='wrong')renderWrong();
+  }
+  $('modeTabs').addEventListener('click',function(e){
+    var b=e.target.closest('[data-mode]');if(b)switchMode(b.getAttribute('data-mode'));
+  });
+  $('wrongTab').addEventListener('click',function(){switchMode('wrong');});
+  $('wordChips').innerHTML=D.map(function(d){return '<button type="button" class="pill" data-w="'+d.word+'">'+d.word+'</button>';}).join('');
+  $('wordChips').addEventListener('click',function(e){
+    var b=e.target.closest('[data-w]');if(!b)return;word=b.getAttribute('data-w');
+    Array.prototype.forEach.call($('wordChips').querySelectorAll('.pill'),function(x){x.classList.toggle('on',x===b);});
+    listSense='all';renderList();
+  });
+  $('listSem').addEventListener('change',function(){listSem=this.value;renderList();});
+  $('listSense').addEventListener('change',function(){listSense=this.value;renderList();});
+  function renderList(){
+    var d=entry(word);if(!d)return;
+    $('senseTitle').textContent='「'+word+'」义项梳理（'+d.kind+'）';
+    $('listSense').innerHTML='<option value="all">全部义项</option>'+d.senses.map(function(s){return '<option value="'+s.n+'">'+s.n+' · '+CH.esc(s.text)+'</option>';}).join('');
+    $('listSense').value=listSense;
+    $('senseBody').innerHTML=d.senses.map(function(s){
+      return '<tr><td><b>'+s.n+'</b></td><td>'+CH.esc(s.text)+'</td><td class="muted">'+CH.esc(s.note)+'</td></tr>';
+    }).join('');
+    var list=d.items.filter(function(it){
+      if(listSem!=='all'&&it.sem!==listSem)return false;
+      if(listSense!=='all'&&String(it.sense)!==String(listSense))return false;
+      return true;
+    });
+    $('listCount').textContent='当前筛选 '+list.length+' / '+d.items.length+' 条例句';
+    $('itemBody').innerHTML=list.length?list.map(function(it){
+      return '<tr><td><b>'+it.sense+'</b></td><td>'+markWord(it.s,word,it.occ)+'</td><td class="muted">'+CH.esc(it.src)+'</td><td class="muted">'+CH.esc(it.tip)+'</td></tr>';
+    }).join(''):'<tr><td colspan="4" class="muted">该筛选下暂无例句，请切换义项或学期。</td></tr>';
+  }
+  function filterPool(){
+    var w=$('qWord').value,sem=$('qSem').value;
+    if(wrongPool)return wrongPool;
+    return allItems().filter(function(it){return (w==='all'||it.word===w)&&(sem==='all'||it.sem===sem);});
+  }
+  function updatePoolInfo(){
+    var n=filterPool().length;$('poolInfo').textContent='当前范围共 '+n+' 题，将随机抽 '+Math.min(n,Math.max(1,+$('qNum').value||10))+' 题';
+  }
+  $('qWord').addEventListener('change',function(){wrongPool=null;updatePoolInfo();});
+  $('qSem').addEventListener('change',function(){wrongPool=null;updatePoolInfo();});
+  $('qNum').addEventListener('input',updatePoolInfo);
+  function startQuiz(list){
+    wrongPool=null;queue=CH.shuffle(list);if(!queue.length)return;
+    idx=0;ok=0;err=0;wrongNow=[];
+    $('quizSetup').classList.add('hidden');$('quizResult').classList.add('hidden');$('quizRun').classList.remove('hidden');
+    render();
+  }
+  $('startBtn').addEventListener('click',function(){
+    var p=filterPool(),n=Math.min(p.length,Math.max(1,+$('qNum').value||10));
+    startQuiz(p.slice(0,n));
+  });
+  function startWrong(){
+    var w=CH.getWrong('classical');
+    var recover=w.map(function(x){var it=allItems().filter(function(a){return keyOf(a)===x.key;})[0];return it;}).filter(Boolean);
+    if(!recover.length){alert('错题本为空或已全部从题库移除');return;}
+    wrongPool=recover;startQuiz(recover);
+  }
+  $('startWrongBtn').addEventListener('click',startWrong);
+  $('wrongQuizBtn').addEventListener('click',function(){switchMode('quiz');startWrong();});
+  $('clearWrongBtn').addEventListener('click',function(){
+    if(!confirm('确定清空文言多义错题本？'))return;
+    CH.save('wrong_classical',[]);refreshWrong();renderWrong();
+  });
+  function render(){
+    var it=queue[idx];answered=false;
+    var d=entry(it.word);
+    $('qCount').textContent='第 '+(idx+1)+' / '+queue.length+' 题';
+    $('scoreLine').textContent='正确 '+ok+' · 待改进 '+err;
+    $('qBar').style.width=(idx/queue.length*100)+'%';
+    $('qTarget').innerHTML='考查字：<b>'+CH.esc(it.word)+'</b> · 请点击下方对应义项序号';
+    $('senseChoices').innerHTML=d.senses.map(function(s){
+      return '<div class="sense" data-n="'+s.n+'"><span class="sn">'+s.n+'</span><span class="st">'+CH.esc(s.text)+'</span></div>';
+    }).join('');
+    $('qSentence').innerHTML=markWord(it.s,it.word,it.occ)+'<span class="from">出处：'+CH.esc(it.src)+'（'+CH.esc(it.sem)+'）</span>';
+    $('qFb').className='fb hidden';$('nextBtn').disabled=true;
+    $('senseChoices').onclick=function(e){
+      var el=e.target.closest('[data-n]');if(!el||answered)return;
+      answered=true;var pick=+el.getAttribute('data-n'),right=pick===it.sense;
+      Array.prototype.forEach.call($('senseChoices').querySelectorAll('.sense'),function(x){
+        if(+x.getAttribute('data-n')===it.sense)x.classList.add('picked');
+      });
+      if(right){ok++;}else{err++;wrongNow.push(it);CH.addWrong('classical',{key:keyOf(it),word:it.word,s:it.s,src:it.src});}
+      $('scoreLine').textContent='正确 '+ok+' · 待改进 '+err;
+      var rs=d.senses.filter(function(s){return s.n===it.sense;})[0];
+      $('qFb').className='fb '+(right?'ok':'no');
+      $('qFb').innerHTML=(right?'<b>回答正确</b>':'<b>回答有误</b>')+' · 正确答案 <b>'+it.sense+'</b>：'+CH.esc(rs?rs.text:'')+'<br><span class="muted">'+CH.esc(it.tip)+'</span>';
+      $('nextBtn').disabled=false;$('nextBtn').textContent=(idx+1>=queue.length)?'查看结果 →':'下一题 →';
+      refreshWrong();
+    };
+  }
+  function finish(){
+    wrongPool=null;
+    $('quizRun').classList.add('hidden');$('quizResult').classList.remove('hidden');
+    $('resSummary').textContent='共 '+queue.length+' 题，正确 '+ok+' 题，待改进 '+err+' 题。';
+    $('resWrong').innerHTML=wrongNow.length?'<div class="table-wrap"><table><thead><tr><th>原句</th><th>出处</th><th>正确答案</th></tr></thead><tbody>'+wrongNow.map(function(it){
+      return '<tr><td>'+markWord(it.s,it.word,it.occ)+'</td><td class="muted">'+CH.esc(it.src)+'</td><td><b>'+it.sense+'</b></td></tr>';
+    }).join('')+'</tbody></table></div>':'<div class="note">全部答对，太棒了！</div>';
+  }
+  $('nextBtn').addEventListener('click',function(){idx++;if(idx>=queue.length)finish();else render();});
+  $('quitBtn').addEventListener('click',function(){$('quizRun').classList.add('hidden');$('quizSetup').classList.remove('hidden');updatePoolInfo();});
+  $('againBtn').addEventListener('click',function(){var p=filterPool();startQuiz(CH.shuffle(p).slice(0,Math.min(p.length,Math.max(1,+$('qNum').value||10))));});
+  $('backBtn').addEventListener('click',function(){$('quizResult').classList.add('hidden');$('quizSetup').classList.remove('hidden');updatePoolInfo();});
+  function renderWrong(){
+    var w=CH.getWrong('classical');
+    $('wrongHint').textContent=w.length?'共 '+w.length+' 题，可集中重练':'暂无错题';
+    $('wrongList').innerHTML=w.length?'<div class="table-wrap"><table><thead><tr><th>原句</th><th>出处</th><th>正确义项</th></tr></thead><tbody>'+w.map(function(x){
+      var it=allItems().filter(function(a){return keyOf(a)===x.key;})[0];
+      var d=entry(x.word),rs=d&&d.senses.filter(function(s){return s.n===(it?it.sense:0);})[0];
+      return '<tr><td>'+markWord(x.s,x.word,it?it.occ:1)+'</td><td class="muted">'+CH.esc(x.src)+'</td><td><b>'+(it?it.sense:'?')+'</b> '+(rs?CH.esc(rs.text):'')+'</td></tr>';
+    }).join('')+'</tbody></table></div>':'<div class="note">目前没有错题，继续加油。</div>';
+  }
+  $('wordChips').querySelector('[data-w="之"]').classList.add('on');
+  renderList();updatePoolInfo();refreshWrong();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){
+    try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

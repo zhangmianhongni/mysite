@@ -17,6 +17,21 @@
 .subject-card.is-complete{border-top:3px solid var(--green)}.status.complete{background:var(--mint);border-radius:20px;padding:3px 10px;color:var(--green);font-weight:600}.completion-banner{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:16px 20px;margin:0 0 22px;background:var(--mint);border:1px solid #c9dfd0;border-radius:12px}.completion-banner strong{display:block;color:var(--green);font-size:17px}.completion-banner p{margin:3px 0 0;color:var(--muted);font-size:14px}.completion-banner .completion-count{flex:none;font-size:23px;color:var(--green);font-weight:600}@media(max-width:560px){.completion-banner{padding:14px;gap:10px}.completion-banner .completion-count{font-size:20px}}
 .site-back{display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;padding:6px 14px;border:1px solid #ffffff38;border-radius:999px;color:#e8f5ee;font-size:13px;text-decoration:none;background:#ffffff12;transition:.2s}
 .site-back:hover{background:#ffffff26;border-color:#ffffff70;color:#fff}
+.chinese-hub{padding:34px 0 10px;border-top:1px dashed #c8d5cb;margin-top:10px}
+.ch-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.ch-eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:700}
+.ch-head h2{font-size:24px;margin:5px 0 6px;font-weight:600}
+.ch-head p{font-size:13px;color:var(--muted);margin:0;max-width:680px}
+.ch-enter{padding:8px 16px;border-radius:8px;background:var(--green);color:#fff;font-size:13px;white-space:nowrap}
+.ch-enter:hover{background:#0d554a;color:#fff;text-decoration:none}
+.ch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.ch-card{display:flex;flex-direction:column;gap:5px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);color:var(--ink);transition:transform .18s,border-color .18s}
+.ch-card:hover{transform:translateY(-3px);border-color:#98b8a6;text-decoration:none}
+.ch-card>span{font-size:11px;color:var(--green);font-weight:700;letter-spacing:1px}
+.ch-card h3{font-size:17px;margin:4px 0 2px}
+.ch-card p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6}
+@media(max-width:960px){.ch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ch-grid{grid-template-columns:1fr}.ch-head h2{font-size:21px}.ch-enter{width:100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -26,6 +41,20 @@
 <noscript><div class="wrap"><p>请启用 JavaScript 以使用学期与科目导航。本入口所有数据均已内嵌，无需联网。可从文件夹中直接打开已有章节。</p></div></noscript>
 <main id="main" class="wrap" tabindex="-1"></main>
 <p id="route-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+<section id="chinese-hub" class="chinese-hub" aria-label="初中语文专题">
+ <div class="wrap">
+  <div class="ch-head">
+   <div><span class="ch-eyebrow">CROSS-SEMESTER · 2024 修订版</span><h2>初中语文专题（跨学期）</h2><p>按知识点横贯六册，不按学期切割；依据广州 2026 统编人教版（2024 修订版）教材，课内与课外可过滤。</p></div>
+   <a class="ch-enter" href="chinese/index.html">进入专题导览 →</a>
+  </div>
+  <div class="ch-grid">
+   <a class="ch-card" href="chinese/classical.html"><span>01 · 已开放样板</span><h3>文言一字多义</h3><p>义项编号表 + 教材出处原句匹配，支持列表查阅与默写练习。</p></a>
+   <a class="ch-card" href="chinese/poems.html"><span>02 · 规划中</span><h3>全诗歌背诵</h3><p>背诵讲解与填空默写，按学期/全初中随机抽篇，课内课外可过滤。</p></a>
+   <a class="ch-card" href="chinese/words.html"><span>03 · 规划中</span><h3>易错字 · 易错词</h3><p>列表查义项出处与形近字，默写支持考字与考拼音，全带声调。</p></a>
+   <a class="ch-card" href="chinese/idioms.html"><span>04 · 规划中</span><h3>常考四字词语</h3><p>语境选填与选项辨析，附释义、出处与常考字义。</p></a>
+  </div>
+ </div>
+</section>
 <footer><div class="wrap footer-inner"><div>广州 2025—2027 人教版动画讲义<br>同一届学生 · 初一至初三学习目录</div><div class="footer-links" id="footer-links"><a href="总体制作要求.md">总体制作要求 ↗</a></div></div></footer>
 <script type="application/json" id="catalog-data">
 {
