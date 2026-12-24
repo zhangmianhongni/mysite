@@ -20,7 +20,8 @@
 .poem-line:last-child{border-bottom:0}
 .poem-line .pl{font-size:15px;line-height:1.9}
 .poem-line .pr{font-size:13px;color:var(--muted);line-height:1.8}
-.kw{color:var(--orange);font-weight:700;border-bottom:2px solid var(--orange);cursor:pointer;padding:0 1px}
+.kw{color:var(--orange);font-weight:700;border-bottom:2px solid var(--orange);cursor:pointer;padding:0 2px;border-radius:3px;transition:background .15s}
+.kw:hover,.kw.on{background:rgba(205,102,55,.14)}
 .word-chip{display:inline-flex;flex-direction:column;gap:1px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;min-width:110px}
 .word-chip:hover,.word-chip.on{border-color:var(--green);background:var(--mint)}
 .word-chip b{font-size:14px}
@@ -122,8 +123,11 @@
   }
   function highlight(line,words){
     var out=CH.esc(line);
-    (words||[]).forEach(function(w){if(!w[0])return;out=out.split(CH.esc(w[0])).join('<span class="kw" data-w="'+CH.esc(w[0])+'">'+CH.esc(w[0])+'</span>');});
-    return out;
+    var ws=(words||[]).filter(function(w){return w&&w[0];}).slice().sort(function(a,b){return b[0].length-a[0].length;});
+    if(!ws.length)return out;
+    var map={};ws.forEach(function(w){map[CH.esc(w[0])]=w[0];});
+    var re=new RegExp(ws.map(function(w){return CH.esc(w[0]).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|'),'g');
+    return out.replace(re,function(m){return '<span class="kw" data-w="'+CH.esc(map[m]||m)+'" title="点击查看释义">'+m+'</span>';});
   }
   function renderDetail(p){
     $('poemDetail').classList.remove('hidden');
@@ -138,11 +142,15 @@
       '<div class="pill-row" id="wordChips">'+p.ws.map(function(w){return '<button type="button" class="word-chip" data-w="'+CH.esc(w[0])+'"><b>'+CH.esc(w[0])+'</b><i>'+CH.esc(w[1])+'</i></button>';}).join('')+'</div>'+
       '<div class="word-def hidden" id="wordDef"></div></div>';
     $('closeDetail').onclick=function(){$('poemDetail').classList.add('hidden');selTitle='';renderList();};
-    $('wordChips').onclick=function(e){
-      var b=e.target.closest('[data-w]');if(!b)return;
-      var w=p.ws.filter(function(x){return x[0]===b.getAttribute('data-w');})[0];if(!w)return;
-      Array.prototype.forEach.call($('wordChips').querySelectorAll('.word-chip'),function(x){x.classList.toggle('on',x===b);});
+    function showWord(word,fromLine){
+      var w=p.ws.filter(function(x){return x[0]===word;})[0];if(!w)return;
+      Array.prototype.forEach.call($('poemDetail').querySelectorAll('[data-w]'),function(x){x.classList.toggle('on',x.getAttribute('data-w')===word);});
       $('wordDef').classList.remove('hidden');$('wordDef').innerHTML='<b>'+CH.esc(w[0])+'</b>（'+CH.esc(w[1])+'）：'+CH.esc(w[2]);
+      if(fromLine){try{$('wordDef').scrollIntoView({block:'nearest'});}catch(e){}}
+    }
+    $('poemDetail').onclick=function(e){
+      var t=e.target.closest('[data-w]');if(!t)return;
+      showWord(t.getAttribute('data-w'),t.classList.contains('kw'));
     };
   }
   $('poemList').onclick=function(e){var c=e.target.closest('[data-t]');if(!c)return;selTitle=c.getAttribute('data-t');renderList();$('poemDetail').scrollIntoView({block:'nearest'});};
