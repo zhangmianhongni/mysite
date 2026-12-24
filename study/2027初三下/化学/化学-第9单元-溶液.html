@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第9单元 溶液 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html#/2027初三下/化学">← 返回2027初三下 · 化学单元</a><a href="../../index.html">全部学期</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">CHEMISTRY LAB / 动画讲义 9</div>
+<h1><small>人教版（2024）· 九年级下册 · 化学</small>第9单元<br>溶液</h1>
+<p>从溶液形成、溶解度曲线到溶质质量分数与实验配制，建立定量溶液观。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道分层例题</span><span>28 个分步演示</span><span>离线可用</span></div>
+<div class="chapter-nav" aria-label="化学单元切换"><a href="化学-第8单元-金属和金属材料.html">第8单元 金属和金属材料</a><a href="化学-第9单元-溶液.html" aria-current="page">第9单元 溶液</a><a href="化学-第10单元-常见的酸、碱、盐.html">第10单元 常见的酸、碱、盐</a><a href="化学-第11单元-化学与社会.html">第11单元 化学与社会</a></div>
+</div></header>
+<nav class="nav" aria-label="本单元导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道例题</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>3 个课题 + 实验活动6、7 + 实践8 · 8 个知识模块 · 20 道分层例题</strong><p>先观察条件与过程，再逐步分析、书写与检验；动画均为结构示意，不按真实比例。</p></div><div class="route">① 看演示 → ② 背结论 → ③ 分步解题</div></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把知识看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一单元</h2><p>必须背★ · 先说条件，再说结论</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 溶液特征</b><p>溶液是均一、稳定的混合物；由溶质和溶剂组成。水是最常用溶剂，汽油、酒精也可作溶剂。溶液不一定无色（如 CuSO₄ 溶液蓝色），但一定是混合物。</p></div>
+<div class="cheat"><b>必须背★ / 溶解与乳化</b><p>溶解包含扩散（吸热）与水合（放热）：NaOH 溶解放热，NH₄NO₃ 溶解吸热，NaCl 温度变化不大。洗洁精去油污是乳化作用，汽油去油污是溶解作用。</p></div>
+<div class="cheat"><b>必须背★ / 饱和与不饱和</b><p>在一定温度下、一定量溶剂里，不能继续溶解某溶质的溶液叫该溶质的饱和溶液。饱和≠浓溶液；加溶质、蒸发溶剂或降温（多数）可变为饱和，加溶剂或升温可变为不饱和。</p></div>
+<div class="cheat"><b>必须背★ / 溶解度四要素</b><p>一定温度、100 g 溶剂、达到饱和状态、单位克（g）。气体溶解度随温度升高而减小、随压强增大而增大。</p></div>
+<div class="cheat"><b>必须背★ / 溶解度曲线</b><p>多数固体溶解度随温度升高而增大（KNO₃ 显著、NaCl 变化小），Ca(OH)₂ 随温度升高而减小；交点表示该温度下两物质溶解度相等。陡增用降温结晶，平缓用蒸发结晶。</p></div>
+<div class="cheat"><b>必须背★ / 溶质质量分数</b><p>w = 溶质质量 / 溶液质量 × 100%；溶液质量 = 溶质 + 溶剂。稀释前后溶质质量不变：m浓 × w浓 = m稀 × w稀。</p></div>
+<div class="cheat"><b>必须背★ / 配制溶液</b><p>配制 50 g 5% NaCl 溶液：计算（NaCl 2.5 g、水 47.5 g≈47.5 mL）→ 称量 → 量取 → 溶解 → 装瓶贴标签。</p></div>
+<div class="cheat"><b>必须背★ / 粗盐提纯</b><p>溶解 → 过滤 → 蒸发 → 计算产率。玻璃棒作用依次为搅拌加速溶解、引流、搅拌防局部过热液滴飞溅；产率 = 精盐质量 / 粗盐质量 × 100%。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道例题·一步一步推</h2><p>基础8道 / 中档8道 / 综合4道</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">先独立尝试，再点「播放解题动画」。第1步先显示依据，后续逐步展示推理、代入与检验。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>第9单元《溶液》· 动画讲义<br>人教版（2024）九年级下册 · 2027初三下</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="化学-第8单元-金属和金属材料.html">← 第8单元 金属和金属材料</a><a href="../../index.html#/2027初三下/化学">返回本学期化学单元</a><a href="化学-第10单元-常见的酸、碱、盐.html">第10单元 常见的酸、碱、盐 →</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=9;
+const lessons=[{"id": "solution", "sec": "9.1", "title": "溶液的形成", "core": "一种或几种物质分散到另一种物质中，形成均一、稳定的混合物。", "memory": "溶液 = 溶质 + 溶剂；特征是均一性、稳定性，且一定是混合物。", "note": "水是常用溶剂但非唯一；溶液不一定无色（CuSO₄ 蓝色、FeCl₂ 浅绿色）。", "pitfall": "泥水是悬浊液、油水是乳浊液，静置会分层，都不是溶液；「均一稳定的液体就是溶液」错（如纯水均一稳定但是纯净物）。", "steps": [{"title": "定义特征", "eq": "均一、稳定的混合物", "text": "各部分组成与性质相同，静置不分层。", "scene": {"k": "solution", "stage": 0}}, {"title": "溶质与溶剂", "eq": "被溶解的是溶质，起溶解作用的是溶剂；水最常用", "text": "碘酒中碘是溶质、酒精是溶剂。", "scene": {"k": "solution", "stage": 1}}, {"title": "溶液颜色", "eq": "溶液不一定无色：CuSO₄ 蓝色、FeCl₃ 黄色、KMnO₄ 紫红", "text": "无色液体不一定是溶液。", "scene": {"k": "solution", "stage": 2}}, {"title": "非溶液对比", "eq": "泥水（悬浊液）、油水（乳浊液）静置分层", "text": "判断看是否均一、稳定、混合。", "scene": {"k": "solution", "stage": 3}}]}, {"id": "dissolve", "sec": "9.1", "title": "溶解过程、吸放热与乳化", "core": "溶解伴随扩散吸热与水合放热，去油污有溶解与乳化两种机理。", "memory": "NaOH 溶解放热、NH₄NO₃ 溶解吸热、NaCl 温度变化不大；洗洁精乳化油污，汽油溶解油污。", "note": "乳化是把大油滴分散成细小液滴随水冲走，并没有生成新物质。", "pitfall": "「洗洁精溶解油污」错，是乳化；「所有物质溶解都放热」错，吸放热因物质而异。", "steps": [{"title": "两个过程", "eq": "扩散（吸热）+ 水合（放热），总效应决定温度变化", "text": "不同物质两条过程的相对强弱不同。", "scene": {"k": "dissolve", "stage": 0}}, {"title": "温度变化", "eq": "NaOH 放热升温、NH₄NO₃ 吸热降温、NaCl 基本不变", "text": "可用温度计直接测量。", "scene": {"k": "dissolve", "stage": 1}}, {"title": "乳化作用", "eq": "洗洁精把大油滴分散成细小液滴形成乳浊液，随水冲走", "text": "乳化不等于溶解。", "scene": {"k": "dissolve", "stage": 2}}, {"title": "溶解去污", "eq": "汽油、酒精能把油污溶解形成溶液", "text": "与乳化去污机理不同。", "scene": {"k": "dissolve", "stage": 3}}]}, {"id": "saturated", "sec": "9.2", "title": "饱和溶液与不饱和溶液", "core": "饱和与否必须限定「一定温度、一定量溶剂、针对某溶质」。", "memory": "不能继续溶解该溶质即饱和；加溶质、蒸发溶剂、降温（多数固体）可转饱和；加溶剂、升温可转不饱和。", "note": "饱和溶液不一定是浓溶液，不饱和溶液也不一定是稀溶液。", "pitfall": "说「某溶液是饱和溶液」必须带温度与溶质对象；Ca(OH)₂ 升温反而溶解度减小，转化方向要特别判断。", "steps": [{"title": "判定标准", "eq": "一定温度下，再加少量该溶质不再溶解 → 饱和", "text": "还能继续溶解 → 不饱和。", "scene": {"k": "saturated", "stage": 0}}, {"title": "转饱和", "eq": "加溶质、恒温蒸发溶剂、降低温度（多数固体）", "text": "三种方法对应不同条件。", "scene": {"k": "saturated", "stage": 1}}, {"title": "转不饱和", "eq": "增加溶剂、升高温度（多数固体）", "text": "已溶质量不变，只是溶解能力提高。", "scene": {"k": "saturated", "stage": 2}}, {"title": "浓稀辨析", "eq": "饱和与浓稀是两个维度：Ca(OH)₂ 饱和溶液仍很稀", "text": "「饱和＝浓」是典型错误。", "scene": {"k": "saturated", "stage": 3}}]}, {"id": "solubility", "sec": "9.2", "title": "溶解度的概念", "core": "溶解度定量表示物质溶解能力，必须同时满足四个要素。", "memory": "四要素：一定温度、100 g 溶剂、达到饱和、单位克；气体溶解度随温度升高而减小、随压强增大而增大。", "note": "20 ℃ 时 NaCl 溶解度约 36 g，表示 100 g 水最多溶解 36 g NaCl 达饱和。", "pitfall": "漏掉「100 g 溶剂」或「饱和」都不能叫溶解度；气体与固体受温度影响规律通常相反。", "steps": [{"title": "四要素", "eq": "温度一定、100 g 溶剂、饱和状态、克（g）", "text": "四者缺一不可。", "scene": {"k": "solubility", "stage": 0}}, {"title": "实例解读", "eq": "20 ℃ NaCl 溶解度 36 g → 100 g 水最多溶 36 g", "text": "饱和溶液总质量 136 g。", "scene": {"k": "solubility", "stage": 1}}, {"title": "同比换算", "eq": "200 g 水同温最多溶 72 g NaCl", "text": "溶剂翻倍，可溶溶质同步翻倍。", "scene": {"k": "solubility", "stage": 2}}, {"title": "气体溶解度", "eq": "温度升高气体逸出（汽水变走气）；压强增大气体溶得更多", "text": "与多数固体趋势不同。", "scene": {"k": "solubility", "stage": 3}}]}, {"id": "curve", "sec": "9.2", "title": "溶解度曲线", "core": "曲线直观呈现溶解度随温度变化，可查值、比较大小与判断结晶方法。", "memory": "KNO₃ 陡升、NaCl 平缓、Ca(OH)₂ 下降；交点表示该温度下两者溶解度相等；陡升物质用降温结晶，平缓物质用蒸发结晶。", "note": "曲线上点表示饱和；曲线下方为不饱和；曲线上方为过饱和（有晶体析出）。", "pitfall": "比较溶解度大小必须指明温度，不指明温度无法比较；Ca(OH)₂ 升温析出晶体而非溶解更多。", "steps": [{"title": "读坐标", "eq": "横轴温度、纵轴溶解度（g/100 g 水）", "text": "先定温度再读纵坐标。", "scene": {"k": "curve", "stage": 0}}, {"title": "三种趋势", "eq": "KNO₃ 陡升；NaCl 变化小；Ca(OH)₂ 随温度升高而减小", "text": "形状反映受温度影响程度。", "scene": {"k": "curve", "stage": 1}}, {"title": "交点意义", "eq": "两曲线交点处温度，两物质溶解度相等", "text": "比较大小必须指明温度。", "scene": {"k": "curve", "stage": 2}}, {"title": "结晶选择", "eq": "KNO₃ 用降温结晶（冷却热饱和溶液）；NaCl 用蒸发结晶", "text": "陡升降温、平缓蒸发。", "scene": {"k": "curve", "stage": 3}}]}, {"id": "massfrac", "sec": "9.3", "title": "溶质质量分数", "core": "溶质质量分数表示溶质在溶液中所占比例。", "memory": "w = 溶质质量 / 溶液质量 × 100%；溶液质量 = 溶质 + 溶剂；稀释前后溶质质量不变。", "note": "50 g 5% NaCl 溶液含 NaCl 2.5 g、水 47.5 g；100 g 10% 稀释为 5% 需加水 100 g。", "pitfall": "分母是「溶液质量」不是「溶剂质量」；稀释加水只改变溶液总质量，溶质质量不变。", "steps": [{"title": "公式", "eq": "w = m(溶质) / [m(溶质)+m(溶剂)] × 100%", "text": "分母是溶液总质量。", "scene": {"k": "massfrac", "stage": 0}}, {"title": "实例计算", "eq": "50 g × 5% = 2.5 g NaCl；水 = 50 − 2.5 = 47.5 g", "text": "47.5 g 水约 47.5 mL。", "scene": {"k": "massfrac", "stage": 1}}, {"title": "稀释守恒", "eq": "m浓 × w浓 = m稀 × w稀；m加水 = m稀 − m浓", "text": "只加水，溶质不增不减。", "scene": {"k": "massfrac", "stage": 2}}, {"title": "检验", "eq": "100 g×10% = 200 g×5% = 10 g ✓；加水 100 g", "text": "配好后摇匀、装瓶贴标签。", "scene": {"k": "massfrac", "stage": 3}}]}, {"id": "experiment", "sec": "9·实验", "title": "配制溶液与粗盐提纯", "core": "掌握一定溶质质量分数溶液的配制与粗盐提纯的完整操作。", "memory": "配制：计算→称量→量取→溶解→装瓶；粗盐提纯：溶解→过滤→蒸发→计算产率；产率 = 精盐质量 / 粗盐质量 × 100%。", "note": "量筒读数视线与凹液面最低处水平；蒸发时用玻璃棒搅拌防局部过热液滴飞溅，出现较多固体时停止加热利用余热蒸干。", "pitfall": "称量 NaCl 时左物右码；量取水不能仰视或俯视；蒸发不能蒸干至无水分再停火。", "steps": [{"title": "配制步骤", "eq": "计算 → 称量（2.5 g NaCl）→ 量取（47.5 mL 水）→ 溶解 → 装瓶", "text": "仪器：托盘天平、量筒、烧杯、玻璃棒。", "scene": {"k": "experiment", "stage": 0}}, {"title": "量取注意", "eq": "量筒放平，视线与凹液面最低处水平", "text": "仰视量多、俯视量少。", "scene": {"k": "experiment", "stage": 1}}, {"title": "粗盐提纯", "eq": "溶解 → 过滤（除不溶杂质）→ 蒸发 → 计算产率", "text": "玻璃棒作用依次：搅拌、引流、搅拌防飞溅。", "scene": {"k": "experiment", "stage": 2}}, {"title": "产率分析", "eq": "产率 = 精盐质量 / 粗盐质量 × 100%；偏低可能因过滤/蒸发损失", "text": "精盐仍含可溶性杂质，不是纯 NaCl。", "scene": {"k": "experiment", "stage": 3}}]}, {"id": "ocean", "sec": "9·实践", "title": "海洋资源与海水制盐", "core": "海水是巨大的资源宝库，晒盐利用蒸发结晶，淡化可用蒸馏或膜法。", "memory": "NaCl 溶解度随温度变化小，适合蒸发结晶（海水晒盐）；苦卤可提取镁、溴等；海水淡化常用多级闪蒸、反渗透膜法。", "note": "海水晒盐流程：引入蒸发池浓缩 → 结晶池析出粗盐 → 母液（苦卤）综合利用。", "pitfall": "「海水晒盐是降温结晶」错：NaCl 溶解度受温度影响小，靠蒸发水分结晶。", "steps": [{"title": "海水成分", "eq": "含水及 NaCl、MgCl₂、CaCl₂ 等多种盐类", "text": "是复杂混合物。", "scene": {"k": "ocean", "stage": 0}}, {"title": "蒸发结晶", "eq": "NaCl 溶解度随温度变化小 → 蒸发水分使溶液过饱和析晶", "text": "蒸发池浓缩、结晶池析盐。", "scene": {"k": "ocean", "stage": 1}}, {"title": "苦卤利用", "eq": "析出粗盐后的母液富含 Mg²⁺、Br⁻，可提取镁、溴", "text": "实现资源综合利用。", "scene": {"k": "ocean", "stage": 2}}, {"title": "海水淡化", "eq": "蒸馏法（加热蒸发再冷凝）、反渗透膜法（加压过半透膜）", "text": "缓解淡水资源短缺。", "scene": {"k": "ocean", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "9.1", "title": "溶液判断", "q": "下列液体哪些是溶液：①蔗糖水 ②泥水 ③碘酒 ④食用油与水振荡后的混合物 ⑤硫酸铜溶液？", "d": 1, "steps": [{"title": "依据", "eq": "溶液是均一、稳定的混合物", "text": "看是否均一、稳定及是否混合。", "scene": {"k": "explain"}}, {"title": "属于溶液", "eq": "①蔗糖水（蔗糖溶于水）、③碘酒（碘溶于酒精）、⑤硫酸铜溶液", "text": "均一稳定，久置不分层。", "scene": {"k": "explain"}}, {"title": "不属于", "eq": "②泥水是悬浊液，④油水是乳浊液，静置均分层", "text": "不均一、不稳定。", "scene": {"k": "explain"}}, {"title": "补充", "eq": "溶液不一定无色：⑤硫酸铜溶液呈蓝色", "text": "纯水均一稳定但属纯净物，不是溶液。", "scene": {"k": "explain"}}]}, {"n": 2, "s": "9.1", "title": "溶质与溶剂", "q": "指出下列溶液的溶质和溶剂：①蔗糖水 ②碘酒 ③稀硫酸；并说明水是不是唯一溶剂。", "d": 1, "steps": [{"title": "依据", "eq": "被溶解的是溶质，起溶解作用的是溶剂", "text": "有水时通常把水看作溶剂。", "scene": {"k": "explain"}}, {"title": "①蔗糖水", "eq": "溶质蔗糖，溶剂水", "text": "固体溶于液体。", "scene": {"k": "explain"}}, {"title": "②碘酒与③稀硫酸", "eq": "碘酒：溶质碘、溶剂酒精；稀硫酸：溶质 H₂SO₄、溶剂水", "text": "酒精、汽油等也可作溶剂。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "水是最常用溶剂但不是唯一溶剂", "text": "两种液体互溶时量多者常作溶剂（有水时仍以水为溶剂）。", "scene": {"k": "explain"}}]}, {"n": 3, "s": "9.1", "title": "溶解吸放热", "q": "将 NaOH 固体、NH₄NO₃ 固体、NaCl 固体分别溶于水，溶液温度如何变化？", "d": 1, "steps": [{"title": "依据", "eq": "扩散吸热与水合放热的相对强弱决定总热效应", "text": "用温度计测量验证。", "scene": {"k": "explain"}}, {"title": "NaOH", "eq": "水合放热强于扩散吸热，溶液温度升高", "text": "溶解时放热。", "scene": {"k": "explain"}}, {"title": "NH₄NO₃", "eq": "扩散吸热强于水合放热，溶液温度降低", "text": "溶解时吸热。", "scene": {"k": "explain"}}, {"title": "NaCl", "eq": "两者接近，温度基本不变", "text": "不是所有溶解都放热或吸热明显。", "scene": {"k": "explain"}}]}, {"n": 4, "s": "9.1", "title": "乳化与溶解", "q": "洗洁精洗油污与汽油洗油污的原理有何不同？", "d": 1, "steps": [{"title": "依据", "eq": "乳化把大油滴分散为细小液滴；溶解形成均一溶液", "text": "看是否形成溶液。", "scene": {"k": "explain"}}, {"title": "洗洁精", "eq": "乳化作用：把油污分散成细小液滴随水冲走，形成乳浊液", "text": "没有把油变成溶液。", "scene": {"k": "explain"}}, {"title": "汽油", "eq": "溶解作用：油污溶解在汽油中形成溶液", "text": "利用油污易溶于有机溶剂。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "前者乳化、后者溶解，机理不同", "text": "洗洁精去油污并未生成新物质。", "scene": {"k": "explain"}}]}, {"n": 5, "s": "9.2", "title": "饱和判断", "q": "20 ℃ 时向 100 g 水中加入 36 g NaCl 恰好饱和。若再加入 5 g NaCl，溶液质量变为多少？若改为加入 5 g 水呢？", "d": 1, "steps": [{"title": "依据", "eq": "20 ℃ NaCl 溶解度 36 g/100 g 水；饱和后多余固体不溶解", "text": "未溶固体不属于溶液质量。", "scene": {"k": "explain"}}, {"title": "再加 5 g NaCl", "eq": "已达饱和，5 g 不溶解；溶液质量仍为 100 + 36 = 136 g", "text": "烧杯底部有 5 g 固体。", "scene": {"k": "explain"}}, {"title": "改加 5 g 水", "eq": "5 g 水可再溶 5×36/100 = 1.8 g NaCl，原多余固体部分溶解", "text": "溶液质量 = 136 + 5 + 1.8 = 142.8 g。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "142.8 g = 105 g 水 × 1.36 ✓", "text": "同温下饱和溶液中溶质与溶剂比恒为 36:100。", "scene": {"k": "explain"}}]}, {"n": 6, "s": "9.2", "title": "溶解度解读", "q": "20 ℃ 时硝酸钾溶解度为 31.6 g，这句话的含义是什么？200 g 水最多能溶解多少克 KNO₃？", "d": 1, "steps": [{"title": "依据", "eq": "溶解度四要素：一定温度、100 g 溶剂、饱和、单位 g", "text": "20 ℃、100 g 水、饱和、31.6 g。", "scene": {"k": "explain"}}, {"title": "含义", "eq": "20 ℃ 时，100 g 水中最多溶解 31.6 g KNO₃ 达到饱和", "text": "饱和溶液质量 131.6 g。", "scene": {"k": "explain"}}, {"title": "放大到 200 g 水", "eq": "200 g 水最多溶 31.6 × 2 = 63.2 g", "text": "同温溶解度不变，溶剂翻倍可溶质量翻倍。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "200 + 63.2 = 263.2 g 饱和溶液 ✓", "text": "不能说「100 g 饱和溶液含 31.6 g」。", "scene": {"k": "explain"}}]}, {"n": 7, "s": "9.3", "title": "质量分数", "q": "配制 50 g 溶质质量分数为 5% 的氯化钠溶液，需要 NaCl 和水各多少？", "d": 1, "steps": [{"title": "依据", "eq": "m(溶质) = m(溶液) × w；m(溶剂) = m(溶液) − m(溶质)", "text": "先算溶质，再算溶剂。", "scene": {"k": "explain"}}, {"title": "算 NaCl", "eq": "50 × 5% = 2.5 g", "text": "托盘天平称取 2.5 g。", "scene": {"k": "explain"}}, {"title": "算水", "eq": "50 − 2.5 = 47.5 g，水密度约 1 g/mL → 量取 47.5 mL", "text": "量筒量取。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "2.5 / 50 × 100% = 5% ✓", "text": "步骤：计算→称量→量取→溶解→装瓶。", "scene": {"k": "explain"}}]}, {"n": 8, "s": "9·实践", "title": "粗盐提纯步骤", "q": "粗盐中难溶性杂质的去除分哪四步？玻璃棒在每步中的作用是什么？", "d": 1, "steps": [{"title": "依据", "eq": "按操作顺序依次分离不溶杂质并回收精盐", "text": "玻璃棒作用随步骤变化。", "scene": {"k": "explain"}}, {"title": "溶解与过滤", "eq": "溶解：搅拌加速溶解；过滤：引流，防液体飞溅与冲破滤纸", "text": "过滤除去泥沙等难溶杂质。", "scene": {"k": "explain"}}, {"title": "蒸发", "eq": "搅拌，防止局部温度过高造成液滴飞溅；出现较多固体时停止加热", "text": "用余热蒸干。", "scene": {"k": "explain"}}, {"title": "计算产率", "eq": "产率 = 精盐质量 / 粗盐质量 × 100%", "text": "精盐仍含可溶性杂质，非纯 NaCl。", "scene": {"k": "explain"}}]}, {"n": 9, "s": "9.2", "title": "饱和与浓稀", "q": "有人说「饱和溶液一定是浓溶液，不饱和溶液一定是稀溶液」。请举反例反驳。", "d": 2, "steps": [{"title": "依据", "eq": "饱和描述「能否继续溶解」，浓稀描述「溶质质量分数大小」", "text": "两个维度没有必然对应。", "scene": {"k": "explain"}}, {"title": "反例一", "eq": "20 ℃ Ca(OH)₂ 溶解度约 0.165 g，饱和溶液极稀", "text": "饱和但很稀。", "scene": {"k": "explain"}}, {"title": "反例二", "eq": "20 ℃ KNO₃ 溶解度 31.6 g，接近饱和的 KNO₃ 溶液仍较浓", "text": "不饱和但可较浓。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "饱和与浓稀无必然关系；且谈饱和必须指明温度与溶质", "text": "不能混用概念。", "scene": {"k": "explain"}}]}, {"n": 10, "s": "9.2", "title": "饱和状态转化", "q": "如何把一瓶接近饱和的 KNO₃ 溶液变成饱和溶液？如何把饱和 KNO₃ 溶液变成不饱和溶液？各举两法。", "d": 2, "steps": [{"title": "依据", "eq": "KNO₃ 溶解度随温度升高明显增大", "text": "改变溶质、溶剂或温度均可。", "scene": {"k": "explain"}}, {"title": "变饱和", "eq": "① 加入少量 KNO₃ 固体至不再溶解；② 恒温蒸发少量水；③ 降低温度", "text": "前两种不改变温度，第三种利用溶解度下降。", "scene": {"k": "explain"}}, {"title": "变不饱和", "eq": "① 加入适量水；② 升高温度", "text": "提高溶解能力，已溶溶质质量不变。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "若升温同时蒸发水则不能确定，须控制单一变量", "text": "Ca(OH)₂ 的温度影响方向相反。", "scene": {"k": "explain"}}]}, {"n": 11, "s": "9.2", "title": "曲线交点", "q": "甲、乙两种固体溶解度曲线在 t ℃ 相交。说明交点的含义，并比较低于 t ℃ 与高于 t ℃ 时的溶解度大小（设甲曲线较陡、上升）。", "d": 2, "steps": [{"title": "依据", "eq": "交点表示该温度下两物质溶解度相等", "text": "比较大小必须指明温度区间。", "scene": {"k": "explain"}}, {"title": "交点含义", "eq": "t ℃ 时甲、乙溶解度相等（设为 S g/100 g 水）", "text": "同温同量水中达到饱和时溶解质量相同。", "scene": {"k": "explain"}}, {"title": "低于 t ℃", "eq": "甲曲线在乙下方 → 溶解度甲 < 乙", "text": "看曲线上下位置。", "scene": {"k": "explain"}}, {"title": "高于 t ℃", "eq": "甲曲线在乙上方 → 溶解度甲 > 乙", "text": "不指明温度直接说谁大是错误的。", "scene": {"k": "explain"}}]}, {"n": 12, "s": "9.2", "title": "结晶方法选择", "q": "KNO₃ 中混有少量 NaCl，提纯 KNO₃ 宜用降温结晶还是蒸发结晶？若 NaCl 中混有少量 KNO₃ 呢？", "d": 2, "steps": [{"title": "依据", "eq": "溶解度受温度影响大的物质适合降温结晶，影响小的适合蒸发结晶", "text": "看主要物质曲线陡缓。", "scene": {"k": "explain"}}, {"title": "提纯 KNO₃", "eq": "配成热饱和溶液后降温，KNO₃ 大量析出而 NaCl 大多留在母液", "text": "降温结晶（冷却热饱和溶液）。", "scene": {"k": "explain"}}, {"title": "提纯 NaCl", "eq": "NaCl 溶解度受温度影响小，蒸发水分使 NaCl 析出，少量 KNO₃ 留在母液", "text": "蒸发结晶。", "scene": {"k": "explain"}}, {"title": "规律", "eq": "陡升用降温、平缓用蒸发", "text": "结晶后均需过滤、洗涤、干燥。", "scene": {"k": "explain"}}]}, {"n": 13, "s": "9.2", "title": "气体溶解度", "q": "打开汽水瓶盖有大量气泡冒出，喝下汽水后常打嗝。分别用气体溶解度规律解释。", "d": 2, "steps": [{"title": "依据", "eq": "气体溶解度随压强增大而增大、随温度升高而减小", "text": "两个现象对应压强与温度。", "scene": {"k": "explain"}}, {"title": "开盖冒泡", "eq": "瓶内压强骤降，CO₂ 溶解度减小，过饱和气体逸出", "text": "压强减小 → 溶解度减小。", "scene": {"k": "explain"}}, {"title": "喝后打嗝", "eq": "进入人体后温度升高，CO₂ 溶解度进一步减小而逸出", "text": "温度升高 → 溶解度减小。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "与多数固体「升温溶解度增大」的规律相反", "text": "气体溶解度还受压强显著影响。", "scene": {"k": "explain"}}]}, {"n": 14, "s": "9.3", "title": "稀释计算", "q": "把 100 g 溶质质量分数为 10% 的 NaCl 溶液稀释成 5%，需要加水多少克？", "d": 2, "steps": [{"title": "依据", "eq": "稀释前后溶质质量不变：m浓×w浓 = m稀×w稀", "text": "只加水，NaCl 质量不变。", "scene": {"k": "explain"}}, {"title": "求溶质", "eq": "m(NaCl) = 100 × 10% = 10 g", "text": "稀释后仍为 10 g。", "scene": {"k": "explain"}}, {"title": "求稀溶液质量", "eq": "m稀 = 10 / 5% = 200 g", "text": "溶液质量翻倍。", "scene": {"k": "explain"}}, {"title": "求加水", "eq": "m加水 = 200 − 100 = 100 g", "text": "检验：10/200 = 5% ✓。", "scene": {"k": "explain"}}]}, {"n": 15, "s": "9.3", "title": "饱和溶液质量分数", "q": "20 ℃ 时 NaCl 溶解度为 36 g，求该温度下 NaCl 饱和溶液的溶质质量分数（保留一位小数）。", "d": 2, "steps": [{"title": "依据", "eq": "w = 溶质 / (溶质 + 溶剂) × 100%", "text": "饱和时 100 g 水配 36 g NaCl。", "scene": {"k": "explain"}}, {"title": "代入", "eq": "w = 36 / (100 + 36) × 100% = 36/136 × 100%", "text": "分母是 136 g 溶液，不是 100 g 水。", "scene": {"k": "explain"}}, {"title": "计算", "eq": "≈ 26.5%", "text": "不能算成 36%。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "溶解度 S 与饱和质量分数 w 关系：w = S/(100+S)×100%", "text": "S 越大，w 越大但始终小于 100%。", "scene": {"k": "explain"}}]}, {"n": 16, "s": "9.3", "title": "误差分析", "q": "配制 50 g 5% NaCl 溶液时，若量取水时仰视读数，所得溶液溶质质量分数偏大还是偏小？", "d": 2, "steps": [{"title": "依据", "eq": "仰视读数偏小、实际量取水的体积偏大", "text": "溶质 2.5 g 不变，溶剂偏多。", "scene": {"k": "explain"}}, {"title": "分析水的实际量", "eq": "仰视读到 47.5 mL 时，实际水体积 > 47.5 mL", "text": "实际水量偏多。", "scene": {"k": "explain"}}, {"title": "分析质量分数", "eq": "w = 2.5 / (2.5 + 水质量) × 100%，分母变大 → w 偏小", "text": "所得溶液比 5% 稀。", "scene": {"k": "explain"}}, {"title": "对比", "eq": "若称量 NaCl 时砝码放反（左码右物，用游码），溶质偏少，w 也偏小", "text": "两类误差都需能分析方向。", "scene": {"k": "explain"}}]}, {"n": 17, "s": "9.3", "title": "混合溶液计算", "q": "将 50 g 10% 的 NaCl 溶液与 50 g 20% 的 NaCl 溶液混合，求混合后溶质质量分数。", "d": 3, "steps": [{"title": "依据", "eq": "混合前后溶质总质量、溶液总质量分别守恒", "text": "w混 = m溶质总 / m溶液总 × 100%。", "scene": {"k": "explain"}}, {"title": "算溶质总量", "eq": "50×10% + 50×20% = 5 + 10 = 15 g", "text": "两份溶质相加。", "scene": {"k": "explain"}}, {"title": "算溶液总量", "eq": "50 + 50 = 100 g（无沉淀、无气体）", "text": "溶液质量相加。", "scene": {"k": "explain"}}, {"title": "求分数", "eq": "15 / 100 × 100% = 15%", "text": "介于 10% 与 20% 之间，合理 ✓。", "scene": {"k": "explain"}}]}, {"n": 18, "s": "9.2", "title": "结晶与质量变化", "q": "20 ℃ 时把 50 g KNO₃ 加入 100 g 水中（20 ℃ 溶解度 31.6 g），充分搅拌后得到多少克溶液？升温至 60 ℃（溶解度 110 g）后再加入 50 g KNO₃，是否全部溶解？", "d": 3, "steps": [{"title": "依据", "eq": "最多溶解量由该温度溶解度与溶剂质量决定", "text": "未溶固体不计入溶液质量。", "scene": {"k": "explain"}}, {"title": "20 ℃ 状态", "eq": "100 g 水最多溶 31.6 g，加入 50 g 有 18.4 g 未溶", "text": "溶液质量 = 100 + 31.6 = 131.6 g。", "scene": {"k": "explain"}}, {"title": "升温至 60 ℃", "eq": "共加入 100 g KNO₃；60 ℃ 溶解度 110 g > 100 g", "text": "全部溶解，形成不饱和溶液。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "此时溶液质量 = 100 + 100 = 200 g，w = 50%", "text": "100/200×100% = 50% ✓。", "scene": {"k": "explain"}}]}, {"n": 19, "s": "9·实践", "title": "粗盐提纯产率", "q": "某同学取 5.0 g 粗盐提纯后得到 3.8 g 精盐。计算产率，并分析产率偏低的可能原因（两条）。", "d": 3, "steps": [{"title": "依据", "eq": "产率 = 精盐质量 / 粗盐质量 × 100%", "text": "精盐中含可溶性杂质，产率常小于 100%。", "scene": {"k": "explain"}}, {"title": "计算产率", "eq": "3.8 / 5.0 × 100% = 76%", "text": "记录到小数点后一位或整数。", "scene": {"k": "explain"}}, {"title": "偏低原因一", "eq": "溶解时水不足或搅拌不充分，部分 NaCl 未溶即被过滤掉", "text": "应加足量水并充分搅拌。", "scene": {"k": "explain"}}, {"title": "偏低原因二", "eq": "过滤或蒸发时液滴飞溅、转移时器皿残留造成损失", "text": "蒸发出现较多固体时停火，用余热蒸干。", "scene": {"k": "explain"}}]}, {"n": 20, "s": "9·实践", "title": "海水制盐综合", "q": "海水晒盐为什么采用蒸发结晶而不是降温结晶？晒盐后得到的苦卤还能利用吗？", "d": 3, "steps": [{"title": "依据", "eq": "结晶方法取决于溶解度受温度影响的程度", "text": "NaCl 溶解度随温度变化小。", "scene": {"k": "explain"}}, {"title": "分析 NaCl", "eq": "温度从 20 ℃ 升到 100 ℃，NaCl 溶解度仅从约 36 g 增至 39 g", "text": "降温几乎析不出多少盐，必须蒸发水分。", "scene": {"k": "explain"}}, {"title": "晒盐流程", "eq": "蒸发池浓缩 → 结晶池析出粗盐 → 分离母液（苦卤）", "text": "利用阳光和风力，能耗低。", "scene": {"k": "explain"}}, {"title": "苦卤利用", "eq": "苦卤富含 MgCl₂、MgBr₂ 等，可提取镁、溴等化工原料", "text": "实现海水资源综合利用；淡化还可用蒸馏或反渗透。", "scene": {"k": "explain"}}]}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="化学原理动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'solution':{
+   const st=a.stage;
+   let out=BEAKER(105,95,170,150,0.6,'#9fd3ea',st>=1?'蔗糖溶液':'水 + 蔗糖');
+   if(st>=0)for(let i=0;i<10;i++){const bx=120+pseed(i*5+1)*140,by=150+pseed(i*5+2)*85;out+=AT(bx,by,t>0.4?6:9,'',C.orange);}
+   if(st>=1)out+=CARD(310,65,240,90,'溶质与溶剂',['被溶解：蔗糖（溶质）','起溶解作用：水（溶剂）'],C.green);
+   if(st>=2)out+=CARD(310,165,240,90,'溶液不一定无色',['CuSO₄ 溶液：蓝色','FeCl₂ 溶液：浅绿色'],C.blue);
+   if(st>=3)out+=BX(45,265,510,28,'#fff0ce',C.orange,6)+tc(300,283,'均一、稳定的混合物；泥水/油水会分层，不是溶液',11,C.orange);
+   return frame(out,a.note||'溶液 = 溶质 + 溶剂，一定有均一性、稳定性');
+  }
+  case 'dissolve':{
+   const st=a.stage;
+   let out=BX(45,45,510,40,C.mint,C.green,10)+tc(300,70,'溶解的热效应与乳化',14,C.green);
+   const items=[['NaOH','放热 ↑','#cd6637'],['NH₄NO₃','吸热 ↓','#3577ad'],['NaCl','基本不变 →','#60717a']];
+   for(let i=0;i<3;i++){
+    const x=55+i*170,on=st>=i;
+    out+=BEAKER(x+35,110,90,110,0.6,on?'#d9ecf5':'#f4f5ef',items[i][0]);
+    const tv=on?(i===0?38:i===1?8:20):20,ty=230-Math.max(0,Math.min(100,tv));
+    out+='<rect x="'+(x+73)+'" y="105" width="14" height="130" rx="7" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>'+
+      '<rect x="'+(x+76)+'" y="'+ty+'" width="8" height="'+(230-ty)+'" rx="4" fill="'+(tv>20?C.orange:C.blue)+'"/>'+
+      '<circle cx="'+(x+80)+'" cy="236" r="10" fill="'+(tv>20?C.orange:C.blue)+'"/>';
+    out+=tc(x+80,262,on?items[i][1]:'',12,on?items[i][2]:C.muted);
+   }
+   if(st>=2){out+=BX(45,275,240,22,'#fff0ce',C.orange,6)+tc(165,290,'扩散吸热 + 水合放热决定温度',10,C.orange);
+    const n=st===2?3:12,rad=st===2?14:5;out+=BX(305,272,250,25,'#fff',C.green,6)+tc(430,289,st===2?'洗洁精：乳化分散大油滴':'汽油：溶解油污形成溶液',10,C.green);
+    for(let i=0;i<n;i++)out+='<circle cx="'+(315+i*(220/n))+'" cy="'+(284+(i%2?3:-3))+'" r="'+rad+'" fill="'+C.gold+'" opacity=".55"/>';}
+   return frame(out,a.note||'NaOH 放热，NH₄NO₃ 吸热，NaCl 变化不大');
+  }
+  case 'saturated':{
+   const st=a.stage;
+   let out=BEAKER(70,105,160,140,0.55,'#9fd3ea','一定温度·100 g 水');
+   if(st>=1){out+=BUBBLES(85,125,130,100,8,t);}
+   if(st>=2){out+='<rect x="75" y="215" width="150" height="28" fill="'+C.orange+'" opacity=".75"/>';}
+   if(st>=1)out+=TX(70,265,st>=2?'不再溶解 → 饱和':'继续加溶质：能溶 → 不饱和',11,st>=2?C.orange:C.blue);
+   if(st>=3)out+=CARD(260,70,295,195,'相互转化（多数固体）',['加溶质 / 蒸发水 / 降温 → 饱和','加溶剂 / 升温 → 不饱和','饱和 ≠ 浓溶液','谈饱和须指明温度与溶质'],C.green);
+   return frame(out,a.note||'饱和是针对某溶质、某温度而言');
+  }
+  case 'solubility':{
+   const st=a.stage;
+   let out=BX(45,45,510,42,C.mint,C.green,10)+tc(300,72,'溶解度四要素',14,C.green);
+   const els=[['一定温度','20 ℃'],['100 g 溶剂','不是 100 g 溶液'],['达到饱和','不能再溶'],['单位：克（g）','最多溶解的质量']];
+   for(let i=0;i<4;i++){
+    const x=50+i*128,on=st>=i;
+    out+=BX(x,105,118,105,on?'#fff':'#f4f5ef',on?C.green:C.line,10)+
+      tc(x+59,140,els[i][0],12,on?C.green:C.muted)+TX(x+10,175,on?els[i][1]:'',10,C.ink);
+   }
+   if(st>=2)out+=BX(45,228,510,48,'#fff',C.line,8)+tc(180,258,'20 ℃ NaCl：36 g / 100 g 水',12,C.green)+tc(430,258,'200 g 水最多 72 g',12,C.orange);
+   if(st>=3)out+=BX(45,282,510,18,C.mint,C.green,6)+tc(300,295,'气体：升温溶解度减小，加压溶解度增大',10,C.green);
+   return frame(out,a.note||'四要素缺一不可，气体规律与多数固体相反');
+  }
+  case 'curve':{
+   const st=a.stage;
+   let out='<line x1="80" y1="270" x2="540" y2="270" stroke="'+C.ink+'" stroke-width="2"/>'+
+     '<line x1="80" y1="270" x2="80" y2="55" stroke="'+C.ink+'" stroke-width="2"/>'+
+     TX(460,298,'温度/℃',11,C.muted)+TX(30,45,'S/g',11,C.muted);
+   for(let v=20;v<=100;v+=20){const x=80+v*4.6;out+='<line x1="'+x+'" y1="270" x2="'+x+'" y2="265" stroke="'+C.muted+'"/>'+tc(x,284,String(v),9,C.muted);}
+   for(let v=20;v<=100;v+=20){const y=270-v*2.05;out+='<line x1="75" y1="'+y.toFixed(1)+'" x2="80" y2="'+y.toFixed(1)+'" stroke="'+C.muted+'"/>'+TX(48,y+3,String(v),9,C.muted);}
+   const py=(v)=>270-v*2.05,px=(T)=>80+T*4.6;
+   const kno3=[[0,13],[20,31.6],[40,64],[60,110]];
+   const nacl=[[0,35.7],[20,36],[40,36.6],[60,37.3],[100,39.8]];
+   const caoh2=[[0,0.19],[20,0.165],[60,0.116],[100,0.077]];
+   const path=(pts,col)=>'<polyline points="'+pts.map(q=>px(q[0]).toFixed(1)+','+py(Math.min(100,q[1])).toFixed(1)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="3"/>';
+   if(st>=1){out+=path(kno3,C.green)+path(nacl,C.blue)+path(caoh2,C.orange)+
+     TX(340,95,'KNO₃ 陡升',10,C.green)+TX(340,130,'NaCl 平缓',10,C.blue)+TX(340,240,'Ca(OH)₂ 下降',10,C.orange);}
+   if(st>=2){out+='<circle cx="'+px(24).toFixed(1)+'" cy="'+py(36).toFixed(1)+'" r="6" fill="'+C.orange+'"/>'+TX(px(24)+10,py(36)-10,'交点：该温度溶解度相等',10,C.orange);}
+   if(st>=3)out+=BX(100,52,300,24,C.mint,C.green,6)+tc(250,69,'陡升降温结晶 · 平缓蒸发结晶',10,C.green);
+   return frame(out,a.note||'比较溶解度必须指明温度');
+  }
+  case 'massfrac':{
+   const st=a.stage;
+   let out=BX(55,60,230,175,'#fff',C.line,10)+tc(170,88,'50 g 5% NaCl 溶液',13,C.green);
+   out+='<rect x="75" y="120" width="190" height="44" rx="6" fill="#9fd3ea"/>'+
+     '<rect x="75" y="120" width="10" height="44" rx="3" fill="'+C.orange+'"/>'+
+     tc(170,147,'溶质 2.5 g + 水 47.5 g',11,C.ink)+tc(170,200,'w = 2.5/50 × 100% = 5%',11,C.green);
+   out+=CARD(310,60,245,175,st>=2?'稀释守恒':(st>=1?'实例计算':'公式与分母'),
+    st>=2?['m浓 × w浓 = m稀 × w稀','100×10% = 10 g 溶质','稀释到 5% → 200 g','加水 100 g']:
+    st>=1?['50 g × 5% = 2.5 g NaCl','水 = 50 − 2.5 = 47.5 g','w = 2.5/50 ×100% = 5%']:
+    ['w = m溶质 / m溶液 ×100%','m溶液 = m溶质 + m溶剂','分母不是溶剂质量'],C.orange);
+   if(st>=3)out+=BX(45,250,510,34,C.mint,C.green,7)+tc(300,272,'检验：10 / (100+100) × 100% = 5% ✓；只加水，溶质不变',11,C.green);
+   return frame(out,a.note||'溶质质量分数分母是溶液总质量');
+  }
+  case 'experiment':{
+   const st=a.stage;
+   let out=STEP_BAR(45,45,['计算称量','量取溶解','过滤蒸发','计算产率'],Math.min(3,st),C.green);
+   if(st===0){
+    out+=BAL('2.5 g NaCl','砝码',0)+CARD(390,110,170,120,'左物右码',['称取 NaCl 2.5 g','砝码 2 g + 游码 0.5 g'],C.green);
+   }else if(st===1){
+    out+=BEAKER(380,115,120,120,0.6,'#9fd3ea','47.5 mL 水')+CARD(55,110,285,125,'量取与溶解',['量筒平视 47.5 mL','倒入烧杯，玻璃棒搅拌溶解'],C.blue);
+   }else{
+    out+=BX(60,110,150,120,'#fff',C.line,8)+'<path d="M90 130 L180 130 L145 200 L125 200 Z" fill="#f4f5ef" stroke="'+C.muted+'"/>'+tc(135,245,'过滤：引流',11,C.blue);
+    out+=BEAKER(250,150,120,80,0.4,'#d9e7f5','蒸发皿（示意）')+FLAME(310,255,true)+tc(310,245,'搅拌防飞溅',11,C.orange);
+    out+=CARD(395,105,170,135,'产率',['产率 = 精盐 / 粗盐','× 100%','损失会使产率偏低'],C.green);
+   }
+   return frame(out,a.note||'配制与提纯都要规范操作、减小损失');
+  }
+  case 'ocean':{
+   const st=a.stage;
+   let out=STEP_BAR(45,45,['海水引入','蒸发浓缩','结晶析盐','苦卤利用'],Math.min(3,st),C.green);
+   out+=BEAKER(65,115,140,105,0.8,'#9fd3ea','海水')+ARROW(215,165,255,165,C.orange,3)+
+     BEAKER(265,115,140,105,0.9,'#b6dcea','蒸发池')+ARROW(415,165,455,165,C.orange,3)+
+     BX(460,135,95,85,'#fff',C.green,8)+tc(507,170,'粗盐',13,C.green)+tc(507,195,'+ 苦卤',11,C.orange);
+   if(st>=3)out+=BX(45,250,510,36,C.mint,C.green,7)+tc(300,273,'NaCl 溶解度随温度变化小 → 蒸发结晶；苦卤提镁/溴，海水可蒸馏或膜法淡化',11,C.green);
+   return frame(out,a.note||'海水晒盐靠蒸发水分，不是降温结晶');
+  }
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步推导">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='chem-2027-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>

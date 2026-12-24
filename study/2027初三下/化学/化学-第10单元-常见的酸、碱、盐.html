@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第10单元 常见的酸、碱、盐 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html#/2027初三下/化学">← 返回2027初三下 · 化学单元</a><a href="../../index.html">全部学期</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">CHEMISTRY LAB / 动画讲义 10</div>
+<h1><small>人教版（2024）· 九年级下册 · 化学</small>第10单元<br>常见的酸、碱、盐</h1>
+<p>系统掌握酸碱盐的性质、中和反应、复分解条件与离子检验。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道分层例题</span><span>28 个分步演示</span><span>离线可用</span></div>
+<div class="chapter-nav" aria-label="化学单元切换"><a href="化学-第8单元-金属和金属材料.html">第8单元 金属和金属材料</a><a href="化学-第9单元-溶液.html">第9单元 溶液</a><a href="化学-第10单元-常见的酸、碱、盐.html" aria-current="page">第10单元 常见的酸、碱、盐</a><a href="化学-第11单元-化学与社会.html">第11单元 化学与社会</a></div>
+</div></header>
+<nav class="nav" aria-label="本单元导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道例题</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>3 个课题 + 实验活动8 + 实践9 · 8 个知识模块 · 20 道分层例题</strong><p>先观察条件与过程，再逐步分析、书写与检验；动画均为结构示意，不按真实比例。</p></div><div class="route">① 看演示 → ② 背结论 → ③ 分步解题</div></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把知识看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一单元</h2><p>必须背★ · 先说条件，再说结论</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 指示剂与 pH</b><p>紫色石蕊遇酸变红、遇碱变蓝；无色酚酞遇酸不变色、遇碱变红。pH < 7 酸性，= 7 中性，> 7 碱性。测 pH：玻璃棒蘸取滴在 pH 试纸上，与标准比色卡对照，试纸不能先润湿、不能直接浸入溶液。</p></div>
+<div class="cheat"><b>必须背★ / 浓硫酸与稀释</b><p>浓硫酸有吸水性（作干燥剂）、脱水性和强腐蚀性。稀释必须「酸入水、沿器壁、缓缓倒、不断搅」，绝不能把水倒入浓硫酸，否则水沸腾飞溅。</p></div>
+<div class="cheat"><b>必须背★ / 酸的通性（H⁺）</b><p>与指示剂、活泼金属（放 H₂）、金属氧化物（生成盐和水）、碱（中和）、某些盐反应；酸的通性由 H⁺ 决定。</p></div>
+<div class="cheat"><b>必须背★ / 常见碱与通性</b><p>NaOH（火碱/烧碱/苛性钠）易潮解、溶解放热、强腐蚀，称量须放玻璃器皿；Ca(OH)₂（熟石灰）微溶，用于改良酸性土壤。碱的通性由 OH⁻ 决定：指示剂、非金属氧化物、酸、某些盐。</p></div>
+<div class="cheat"><b>必须背★ / 中和反应</b><p>酸 + 碱 → 盐 + 水，放热；实质 H⁺ + OH⁻ = H₂O。应用：改良酸性土壤、处理工业废水、中和胃酸、缓解蚊虫叮咬（蚊虫分泌酸性物质）。</p></div>
+<div class="cheat"><b>必须背★ / 常见盐</b><p>NaCl 食盐；Na₂CO₃ 纯碱/苏打（水溶液显碱性）；NaHCO₃ 小苏打；CaCO₃ 大理石/石灰石；CuSO₄ 蓝色溶液，胆矾 CuSO₄·5H₂O 蓝色晶体。</p></div>
+<div class="cheat"><b>必须背★ / 复分解反应条件</b><p>两种化合物互相交换成分，生成物中必须有沉淀、气体或水（至少满足其一）才能发生。</p></div>
+<div class="cheat"><b>必须背★ / 离子检验与化肥</b><p>CO₃²⁻：加稀盐酸产生能使石灰水变浑浊的气体；Cl⁻：AgNO₃ + 稀硝酸生成白色沉淀；SO₄²⁻：BaCl₂ + 稀盐酸生成白色沉淀；NH₄⁺：加碱加热产生使湿润红色石蕊试纸变蓝的气体。铵态氮肥不能与碱性物质混用。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道例题·一步一步推</h2><p>基础8道 / 中档8道 / 综合4道</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">先独立尝试，再点「播放解题动画」。第1步先显示依据，后续逐步展示推理、代入与检验。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>第10单元《常见的酸、碱、盐》· 动画讲义<br>人教版（2024）九年级下册 · 2027初三下</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="化学-第9单元-溶液.html">← 第9单元 溶液</a><a href="../../index.html#/2027初三下/化学">返回本学期化学单元</a><a href="化学-第11单元-化学与社会.html">第11单元 化学与社会 →</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=10;
+const lessons=[{"id": "indicator", "sec": "10.1", "title": "酸碱指示剂与 pH", "core": "用指示剂定性判断酸碱性，用 pH 定量表示酸碱度。", "memory": "石蕊：酸红碱蓝；酚酞：酸无碱红；pH < 7 酸性、= 7 中性、> 7 碱性；pH 越小酸性越强，越大碱性越强。", "note": "测 pH 用玻璃棒蘸取待测液滴在干燥 pH 试纸上，再与标准比色卡对照。", "pitfall": "pH 试纸不能先用水润湿（会稀释溶液造成误差），也不能直接伸入试剂瓶；「使酚酞变红的一定是碱溶液」错，如 Na₂CO₃ 盐溶液也显碱性。", "steps": [{"title": "石蕊与酚酞", "eq": "紫色石蕊遇酸红、遇碱蓝；无色酚酞遇酸不变色、遇碱红", "text": "指示剂本身发生颜色变化。", "scene": {"k": "indicator", "stage": 0}}, {"title": "pH 范围", "eq": "0～14：<7 酸性，=7 中性，>7 碱性", "text": "酸碱性 ≠ 酸碱度。", "scene": {"k": "indicator", "stage": 1}}, {"title": "正确测定", "eq": "玻璃棒蘸取 → 滴在干燥 pH 试纸 → 对照标准比色卡", "text": "取整数，不能润湿或浸入。", "scene": {"k": "indicator", "stage": 2}}, {"title": "酸雨边界", "eq": "正常雨水因溶有 CO₂ 约 pH 5.6；pH < 5.6 才是酸雨", "text": "显酸性不等于酸雨。", "scene": {"k": "indicator", "stage": 3}}]}, {"id": "acidcommon", "sec": "10.2", "title": "常见酸与浓硫酸特性", "core": "盐酸是 HCl 的水溶液，硫酸是 H₂SO₄；浓硫酸还有吸水性与脱水性。", "memory": "浓硫酸吸水性可作干燥剂（不能干燥 NH₃）；脱水性使蔗糖等炭化变黑；稀释「酸入水、沿器壁、缓缓倒、不断搅」。", "note": "浓硫酸稀释放出大量热，因水密度小浮在酸上会沸腾飞溅，所以必须把酸慢慢加入水中。", "pitfall": "「吸水性」是吸收现存水分（物理为主），「脱水性」是把氢氧元素按 2:1 从物质中脱去（化学变化），二者不同。", "steps": [{"title": "两种常见酸", "eq": "盐酸 HCl（挥发性，打开瓶盖有白雾）；硫酸 H₂SO₄（不挥发）", "text": "白雾是 HCl 气体遇水蒸气形成的盐酸小液滴。", "scene": {"k": "acidcommon", "stage": 0}}, {"title": "吸水性", "eq": "浓硫酸吸收气体中的水蒸气，可作干燥剂", "text": "不能干燥碱性气体 NH₃。", "scene": {"k": "acidcommon", "stage": 1}}, {"title": "脱水性", "eq": "按 H:O = 2:1 脱去蔗糖中的氢氧元素，留下黑色炭", "text": "属于化学变化，与吸水性不同。", "scene": {"k": "acidcommon", "stage": 2}}, {"title": "安全稀释", "eq": "将浓硫酸沿烧杯壁缓缓倒入水中，并用玻璃棒不断搅拌", "text": "绝不可把水倒入浓硫酸！", "scene": {"k": "acidcommon", "stage": 3}}]}, {"id": "acidprop", "sec": "10.2", "title": "酸的化学性质", "core": "酸溶液中都含 H⁺，因此具有相似的化学性质。", "memory": "与指示剂；与活泼金属放 H₂；与金属氧化物生成盐和水；与碱中和；与某些盐反应。", "note": "Fe₂O₃ + 6HCl = 2FeCl₃ + 3H₂O（黄色溶液，用于除铁锈）；CuO + H₂SO₄ = CuSO₄ + H₂O（蓝色溶液）。", "pitfall": "铁锈与盐酸反应生成 FeCl₃（黄色），铁与盐酸反应生成 FeCl₂（浅绿色），别混淆；酸除锈时间不能过长，否则会腐蚀铁本身。", "steps": [{"title": "通性来源", "eq": "酸 = H⁺ + 酸根离子，通性由 H⁺ 决定", "text": "不同酸性质相似又有差异。", "scene": {"k": "acidprop", "stage": 0}}, {"title": "与金属/氧化物", "eq": "Zn + H₂SO₄ = ZnSO₄ + H₂↑；Fe₂O₃ + 6HCl = 2FeCl₃ + 3H₂O", "text": "除铁锈时溶液变黄。", "scene": {"k": "acidprop", "stage": 1}}, {"title": "与碱中和", "eq": "HCl + NaOH = NaCl + H₂O", "text": "酸 + 碱 → 盐 + 水。", "scene": {"k": "acidprop", "stage": 2}}, {"title": "与某些盐", "eq": "CaCO₃ + 2HCl = CaCl₂ + H₂O + CO₂↑；AgNO₃ + HCl = AgCl↓ + HNO₃", "text": "有气体或沉淀生成才反应。", "scene": {"k": "acidprop", "stage": 3}}]}, {"id": "basecommon", "sec": "10.2", "title": "常见碱及特性", "core": "NaOH 与 Ca(OH)₂ 是实验室与生产中最常用的碱。", "memory": "NaOH：火碱/烧碱/苛性钠，易潮解、溶解放热、强腐蚀，称量须放在玻璃器皿中；Ca(OH)₂：熟石灰/消石灰，微溶，用于改良酸性土壤、砌墙抹灰。", "note": "NaOH 固体须密封保存（吸水性潮解 + 与 CO₂ 反应变质）；石灰水敞口久置表面出现白膜（CaCO₃）。", "pitfall": "「NaOH 易潮解所以可作食品干燥剂」错：NaOH 强腐蚀，不能用于食品；干燥剂常用生石灰或硅胶。", "steps": [{"title": "氢氧化钠", "eq": "火碱/烧碱/苛性钠，易潮解、溶解放热、强腐蚀性", "text": "称量放烧杯或表面皿，不能放纸上。", "scene": {"k": "basecommon", "stage": 0}}, {"title": "氢氧化钙", "eq": "熟石灰/消石灰，微溶于水，石灰水呈碱性", "text": "改良酸性土壤、配制波尔多液。", "scene": {"k": "basecommon", "stage": 1}}, {"title": "保存原因", "eq": "NaOH 密封：防潮解、防与 CO₂ 反应变质", "text": "2NaOH + CO₂ = Na₂CO₃ + H₂O。", "scene": {"k": "basecommon", "stage": 2}}, {"title": "变质检验", "eq": "取样加稀盐酸有气泡，或加 CaCl₂ 溶液有白色沉淀 → 含 Na₂CO₃", "text": "已变质，不再是纯 NaOH。", "scene": {"k": "basecommon", "stage": 3}}]}, {"id": "baseprop", "sec": "10.2", "title": "碱的化学性质", "core": "碱溶液中都含 OH⁻，因此具有相似通性。", "memory": "与指示剂；与非金属氧化物（CO₂ + 2NaOH = Na₂CO₃ + H₂O）；与酸中和；与某些盐（Ca(OH)₂ + Na₂CO₃ = CaCO₃↓ + 2NaOH）。", "note": "NaOH 与 CO₂ 反应无明显现象，可通过密闭容器压强变化或检验生成 CO₃²⁻ 证明反应发生。", "pitfall": "「NaOH 与 CO₂ 不反应因为没现象」错；不是所有非金属氧化物都与碱反应（如 CO 在常温下不反应）。", "steps": [{"title": "通性来源", "eq": "碱 = 金属离子（或 NH₄⁺）+ OH⁻，通性由 OH⁻ 决定", "text": "与酸的通性形成对照。", "scene": {"k": "baseprop", "stage": 0}}, {"title": "与非金属氧化物", "eq": "CO₂ + 2NaOH = Na₂CO₃ + H₂O；CO₂ + Ca(OH)₂ = CaCO₃↓ + H₂O", "text": "后者用于检验 CO₂。", "scene": {"k": "baseprop", "stage": 1}}, {"title": "与酸", "eq": "Ca(OH)₂ + 2HCl = CaCl₂ + 2H₂O", "text": "中和反应，放热。", "scene": {"k": "baseprop", "stage": 2}}, {"title": "与某些盐", "eq": "Ca(OH)₂ + Na₂CO₃ = CaCO₃↓ + 2NaOH；CuSO₄ + 2NaOH = Cu(OH)₂↓ + Na₂SO₄", "text": "生成沉淀才发生复分解。", "scene": {"k": "baseprop", "stage": 3}}]}, {"id": "neutral", "sec": "10.2", "title": "中和反应", "core": "酸与碱作用生成盐和水的反应，实质是 H⁺ 与 OH⁻ 结合成水。", "memory": "H⁺ + OH⁻ = H₂O，反应放热；应用：改良酸性土壤（熟石灰）、处理酸性废水、中和胃酸、缓解蚊虫叮咬。", "note": "判断中和反应要看「酸 + 碱 → 盐 + 水」，金属氧化物与酸反应虽生成盐和水但不属于中和反应。", "pitfall": "「生成盐和水的反应都是中和反应」错（如 CO₂ + Ca(OH)₂ 生成盐和水，但反应物不是酸与碱）。", "steps": [{"title": "反应实质", "eq": "酸提供 H⁺，碱提供 OH⁻，结合生成 H₂O", "text": "H⁺ + OH⁻ = H₂O。", "scene": {"k": "neutral", "stage": 0}}, {"title": "放热现象", "eq": "滴加稀盐酸到 NaOH 溶液，温度计示数升高", "text": "恰好完全反应时温度最高。", "scene": {"k": "neutral", "stage": 1}}, {"title": "判断标准", "eq": "反应物必须是酸和碱，生成盐和水", "text": "金属氧化物+酸不是中和反应。", "scene": {"k": "neutral", "stage": 2}}, {"title": "实际应用", "eq": "改良酸性土壤用熟石灰；胃酸过多用 Al(OH)₃ 或 Mg(OH)₂", "text": "蚊虫叮咬分泌酸性物质，可涂碱性肥皂水。", "scene": {"k": "neutral", "stage": 3}}]}, {"id": "salt", "sec": "10.3", "title": "常见盐与复分解反应", "core": "盐是由金属离子（或 NH₄⁺）与酸根离子构成的化合物。", "memory": "复分解发生条件：生成物中有沉淀、气体或水（至少一种）。Na₂CO₃ 水溶液显碱性，NaHCO₃ 受热分解，CaCO₃ 是大理石主要成分。", "note": "2NaHCO₃ 加热 Na₂CO₃ + H₂O + CO₂↑（蒸馒头、灭火器原理）；Na₂CO₃ + 2HCl = 2NaCl + H₂O + CO₂↑。", "pitfall": "「盐溶液一定显中性」错：Na₂CO₃ 显碱性、CuSO₄ 显酸性、NH₄Cl 显酸性；纯碱是盐不是碱。", "steps": [{"title": "常见盐", "eq": "NaCl 食盐；Na₂CO₃ 纯碱/苏打；NaHCO₃ 小苏打；CaCO₃；CuSO₄", "text": "纯碱是盐，水溶液显碱性。", "scene": {"k": "salt", "stage": 0}}, {"title": "复分解条件", "eq": "交换成分后须有沉淀、气体或水生成", "text": "三者满足其一即可发生。", "scene": {"k": "salt", "stage": 1}}, {"title": "碳酸盐反应", "eq": "Na₂CO₃ + 2HCl = 2NaCl + H₂O + CO₂↑；NaHCO₃ + HCl = NaCl + H₂O + CO₂↑", "text": "均放出 CO₂。", "scene": {"k": "salt", "stage": 2}}, {"title": "盐与盐/碱", "eq": "NaCl + AgNO₃ = AgCl↓ + NaNO₃；CuSO₄ + 2NaOH = Cu(OH)₂↓ + Na₂SO₄", "text": "有沉淀生成，反应可发生。", "scene": {"k": "salt", "stage": 3}}]}, {"id": "saltpractice", "sec": "10·实验/实践", "title": "离子检验、化肥与土壤改良", "core": "掌握常见离子特征检验，合理施用化肥并探究土壤酸碱性。", "memory": "CO₃²⁻：稀盐酸 + 澄清石灰水；Cl⁻：AgNO₃ 和稀硝酸；SO₄²⁻：BaCl₂ 和稀盐酸；NH₄⁺：加碱加热 + 湿润红色石蕊试纸。", "note": "化肥分氮肥、磷肥、钾肥、复合肥；铵态氮肥与碱性物质混合会放出 NH₃ 降低肥效。", "pitfall": "检验 SO₄²⁻ 先加稀盐酸排除 CO₃²⁻ 干扰；检验 Cl⁻ 加稀硝酸排除 CO₃²⁻ 干扰；加碱与铵态氮肥不能混施。", "steps": [{"title": "CO₃²⁻ 检验", "eq": "加稀盐酸有气泡，气体通入澄清石灰水变浑浊", "text": "排除亚硫酸盐等干扰需结合气味。", "scene": {"k": "saltpractice", "stage": 0}}, {"title": "Cl⁻ 与 SO₄²⁻", "eq": "Cl⁻：AgNO₃ + 稀硝酸 → 白色 AgCl↓；SO₄²⁻：BaCl₂ + 稀盐酸 → 白色 BaSO₄↓", "text": "加酸是为了排除 CO₃²⁻ 等干扰。", "scene": {"k": "saltpractice", "stage": 1}}, {"title": "NH₄⁺ 与化肥", "eq": "加 NaOH 加热，产生使湿润红色石蕊试纸变蓝的 NH₃", "text": "氮肥促枝叶、磷肥促花果根系、钾肥抗倒伏。", "scene": {"k": "saltpractice", "stage": 2}}, {"title": "土壤改良", "eq": "测土壤 pH：酸性土壤施熟石灰，碱性土壤施石膏/硫磺等", "text": "实践9 设计对照试验探究酸碱性对植物生长影响。", "scene": {"k": "saltpractice", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "10.1", "title": "指示剂变色", "q": "紫色石蕊和无色酚酞分别遇到盐酸、氢氧化钠溶液时显什么颜色？", "d": 1, "steps": [{"title": "依据", "eq": "石蕊：酸红碱蓝；酚酞：酸无色碱红", "text": "先分清两种指示剂。", "scene": {"k": "explain"}}, {"title": "遇盐酸（酸性）", "eq": "石蕊变红；酚酞不变色（仍为无色）", "text": "不能说酚酞变白。", "scene": {"k": "explain"}}, {"title": "遇 NaOH（碱性）", "eq": "石蕊变蓝；酚酞变红", "text": "两者颜色变化不同。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "指示剂只能判断酸碱性，不能测具体 pH", "text": "使酚酞变红不一定是碱，如 Na₂CO₃ 溶液。", "scene": {"k": "explain"}}]}, {"n": 2, "s": "10.1", "title": "pH 测定规范", "q": "简述用 pH 试纸测定某溶液 pH 的正确操作，并说明为什么不能先用水润湿试纸。", "d": 1, "steps": [{"title": "依据", "eq": "pH 试纸测定需保持待测液浓度不变", "text": "稀释会改变 H⁺ 或 OH⁻ 浓度。", "scene": {"k": "explain"}}, {"title": "正确操作", "eq": "用洁净干燥玻璃棒蘸取待测液，滴在干燥 pH 试纸上，与标准比色卡对照读数", "text": "不能直接把试纸浸入试剂瓶，也不能用手拿试纸伸入。", "scene": {"k": "explain"}}, {"title": "润湿的误差", "eq": "酸性溶液被稀释 → pH 偏大；碱性溶液被稀释 → pH 偏小；中性不变", "text": "向 7 靠近。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "试纸须干燥，读数取整数", "text": "pH 只反映酸碱度，不直接反映酸碱性强弱的绝对浓度。", "scene": {"k": "explain"}}]}, {"n": 3, "s": "10.2", "title": "浓硫酸稀释", "q": "简述稀释浓硫酸的正确操作，并解释为什么不能把水倒入浓硫酸。", "d": 1, "steps": [{"title": "依据", "eq": "浓硫酸溶于水放出大量热，且密度比水大", "text": "水密度小，浮在浓硫酸上层。", "scene": {"k": "explain"}}, {"title": "正确操作", "eq": "将浓硫酸沿烧杯内壁缓缓注入水中，同时用玻璃棒不断搅拌散热", "text": "酸入水、沿器壁、缓缓倒、不断搅。", "scene": {"k": "explain"}}, {"title": "错误后果", "eq": "把水倒入浓硫酸，水浮在表面瞬间沸腾，带着酸液四处飞溅", "text": "可能造成严重灼伤。", "scene": {"k": "explain"}}, {"title": "对比", "eq": "浓硫酸吸水性可作干燥剂，脱水性使蔗糖炭化，二者不同", "text": "稀释是物理过程为主并强烈放热。", "scene": {"k": "explain"}}]}, {"n": 4, "s": "10.2", "title": "酸除铁锈", "q": "写出盐酸除铁锈的化学方程式，描述现象，并说明为什么不能长时间浸泡。", "d": 1, "steps": [{"title": "依据", "eq": "铁锈主要成分 Fe₂O₃，与盐酸生成 FeCl₃ 和水", "text": "Fe₂O₃ + 6HCl = 2FeCl₃ + 3H₂O。", "scene": {"k": "explain"}}, {"title": "配平与现象", "eq": "红棕色铁锈逐渐溶解，溶液由无色变黄色", "text": "Fe³⁺ 显黄色。", "scene": {"k": "explain"}}, {"title": "不能久泡", "eq": "铁锈除尽后，铁与盐酸继续反应：Fe + 2HCl = FeCl₂ + H₂↑", "text": "会腐蚀铁制品本身。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "第一个方程式 Fe 2=2、Cl 6=6、O 3=3 ✓", "text": "FeCl₃ 黄色与 FeCl₂ 浅绿色要区分。", "scene": {"k": "explain"}}]}, {"n": 5, "s": "10.2", "title": "NaOH 保存", "q": "氢氧化钠固体为什么要密封保存？如何检验一瓶 NaOH 溶液是否已变质？", "d": 1, "steps": [{"title": "依据", "eq": "NaOH 易吸收水分潮解，且能与空气中 CO₂ 反应生成 Na₂CO₃", "text": "2NaOH + CO₂ = Na₂CO₃ + H₂O。", "scene": {"k": "explain"}}, {"title": "密封原因", "eq": "防潮解、防吸收 CO₂ 变质", "text": "称量时还须放在玻璃器皿中，因强腐蚀且易潮解。", "scene": {"k": "explain"}}, {"title": "检验变质", "eq": "取少量样品滴加稀盐酸，有气泡且气体使澄清石灰水变浑浊 → 含 CO₃²⁻", "text": "或加 CaCl₂/BaCl₂ 溶液出现白色沉淀。", "scene": {"k": "explain"}}, {"title": "注意", "eq": "加酚酞不能判断是否变质（Na₂CO₃ 溶液也显碱性）", "text": "需检验 CO₃²⁻ 特征。", "scene": {"k": "explain"}}]}, {"n": 6, "s": "10.2", "title": "中和反应", "q": "写出 NaOH 与盐酸、Al(OH)₃ 与盐酸反应的方程式，并说明中和反应的实质与应用。", "d": 1, "steps": [{"title": "依据", "eq": "酸 + 碱 → 盐 + 水，放热；实质 H⁺ + OH⁻ = H₂O", "text": "应用看具体酸碱对象。", "scene": {"k": "explain"}}, {"title": "两个方程式", "eq": "NaOH + HCl = NaCl + H₂O；Al(OH)₃ + 3HCl = AlCl₃ + 3H₂O", "text": "后者用于中和过多胃酸。", "scene": {"k": "explain"}}, {"title": "实质与条件", "eq": "H⁺ 与 OH⁻ 结合成水分子；反应物必须是酸和碱", "text": "金属氧化物与酸反应不属中和反应。", "scene": {"k": "explain"}}, {"title": "应用", "eq": "熟石灰改良酸性土壤、石灰乳处理酸性废水、肥皂水缓解蚊虫叮咬", "text": "蚊虫分泌物呈酸性。", "scene": {"k": "explain"}}]}, {"n": 7, "s": "10.3", "title": "复分解条件", "q": "判断下列反应能否发生并说明依据：①NaCl + KNO₃ ②Na₂CO₃ + 2HCl ③CuSO₄ + 2NaOH", "d": 1, "steps": [{"title": "依据", "eq": "复分解反应需生成物中有沉淀、气体或水至少一种", "text": "两盐反应还要求反应物均可溶。", "scene": {"k": "explain"}}, {"title": "① NaCl + KNO₃", "eq": "交换后为 NaNO₃ 与 KCl，均可溶，无沉淀、气体或水", "text": "不能发生。", "scene": {"k": "explain"}}, {"title": "② Na₂CO₃ + HCl", "eq": "生成 CO₂ 气体和水", "text": "能发生：2NaCl + H₂O + CO₂↑。", "scene": {"k": "explain"}}, {"title": "③ CuSO₄ + NaOH", "eq": "生成 Cu(OH)₂ 蓝色沉淀", "text": "能发生：Cu(OH)₂↓ + Na₂SO₄。", "scene": {"k": "explain"}}]}, {"n": 8, "s": "10·实践", "title": "离子检验", "q": "简述检验 Cl⁻ 与 SO₄²⁻ 的试剂、现象及加酸的目的。", "d": 1, "steps": [{"title": "依据", "eq": "特征沉淀反应；加酸排除 CO₃²⁻ 等干扰", "text": "CO₃²⁻ 也能与 Ag⁺、Ba²⁺ 生成白色沉淀。", "scene": {"k": "explain"}}, {"title": "检验 Cl⁻", "eq": "滴加 AgNO₃ 溶液和稀硝酸，生成不溶于稀硝酸的白色 AgCl↓", "text": "NaCl + AgNO₃ = AgCl↓ + NaNO₃。", "scene": {"k": "explain"}}, {"title": "检验 SO₄²⁻", "eq": "滴加 BaCl₂ 溶液和稀盐酸，生成不溶于稀盐酸的白色 BaSO₄↓", "text": "Na₂SO₄ + BaCl₂ = BaSO₄↓ + 2NaCl。", "scene": {"k": "explain"}}, {"title": "加酸目的", "eq": "排除 CO₃²⁻（其钡盐、银盐也白但溶于酸并放 CO₂）", "text": "先酸化可避免假阳性。", "scene": {"k": "explain"}}]}, {"n": 9, "s": "10.1", "title": "酸碱度判断", "q": "某溶液 pH = 3，另一溶液 pH = 11。各呈什么性？若将 pH=3 的溶液加水稀释，pH 如何变化？能否超过 7？", "d": 2, "steps": [{"title": "依据", "eq": "pH<7 酸性，=7 中性，>7 碱性；稀释使 pH 向 7 靠近", "text": "酸性溶液稀释酸性减弱。", "scene": {"k": "explain"}}, {"title": "判断酸碱性", "eq": "pH=3 呈酸性，pH=11 呈碱性", "text": "pH 越小酸性越强。", "scene": {"k": "explain"}}, {"title": "稀释变化", "eq": "pH=3 加水稀释，H⁺ 浓度减小，pH 逐渐增大", "text": "趋近于 7。", "scene": {"k": "explain"}}, {"title": "能否超过 7", "eq": "不能：只加水稀释酸性溶液不会变成碱性，pH < 7", "text": "碱溶液稀释则 pH 减小但仍 > 7。", "scene": {"k": "explain"}}]}, {"n": 10, "s": "10.2", "title": "浓硫酸吸水和脱水", "q": "解释「浓硫酸使蔗糖变黑」与「浓硫酸干燥氧气」分别体现什么性质，两者有何区别？", "d": 2, "steps": [{"title": "依据", "eq": "吸水性吸收游离水；脱水性从物质中按 2:1 脱去 H、O 元素", "text": "前者以物理过程为主，后者是化学变化。", "scene": {"k": "explain"}}, {"title": "蔗糖变黑", "eq": "浓硫酸按 H:O=2:1 脱去蔗糖中的氢氧，留下炭黑，体现脱水性", "text": "属化学变化，并伴随放热。", "scene": {"k": "explain"}}, {"title": "干燥氧气", "eq": "浓硫酸吸收氧气中混有的水蒸气，体现吸水性", "text": "氧气不与浓硫酸反应，可作干燥剂。", "scene": {"k": "explain"}}, {"title": "注意", "eq": "浓硫酸不能干燥 NH₃（会与碱反应）", "text": "吸水性 ≠ 脱水性。", "scene": {"k": "explain"}}]}, {"n": 11, "s": "10.2", "title": "碱与非金属氧化物", "q": "写出 CO₂ 与足量 NaOH、CO₂ 与澄清石灰水反应的方程式，并说明为什么 NaOH 与 CO₂ 反应无明显现象却确实发生了。", "d": 2, "steps": [{"title": "依据", "eq": "CO₂ + 2NaOH = Na₂CO₃ + H₂O；CO₂ + Ca(OH)₂ = CaCO₃↓ + H₂O", "text": "前者产物可溶，后者生成沉淀。", "scene": {"k": "explain"}}, {"title": "两个方程式", "eq": "NaOH 吸收 CO₂ 生成可溶 Na₂CO₃；石灰水生成白色 CaCO₃↓", "text": "石灰水变浑浊常用于检验 CO₂。", "scene": {"k": "explain"}}, {"title": "证明反应发生", "eq": "用软塑料瓶装 CO₂ 加 NaOH 振荡，瓶子变瘪（压强减小）；或取反应后溶液加稀盐酸有 CO₂ 气泡", "text": "需设计对照排除 CO₂ 溶于水的影响。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "无明显现象不等于不反应，可用压强差或检验产物证明", "text": "NaOH 常用于吸收大量 CO₂。", "scene": {"k": "explain"}}]}, {"n": 12, "s": "10.2", "title": "中和反应图像", "q": "向一定量稀盐酸中逐滴加入 NaOH 溶液，溶液 pH 与温度如何变化？恰好完全反应时 pH 与温度各有什么特征？", "d": 2, "steps": [{"title": "依据", "eq": "HCl + NaOH = NaCl + H₂O 放热；恰好中和时溶液呈中性", "text": "继续加 NaOH 则过量呈碱性。", "scene": {"k": "explain"}}, {"title": "pH 变化", "eq": "从小于 7 逐渐增大；恰好中和时 pH = 7；继续滴加后 pH > 7", "text": "曲线呈上升趋势。", "scene": {"k": "explain"}}, {"title": "温度变化", "eq": "随反应放热温度升高，恰好完全反应时温度达到最高", "text": "再继续加 NaOH 不再反应，且溶液被稀释降温。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "最高温点对应恰好中和点（理想绝热条件）", "text": "生成 NaCl 溶液显中性。", "scene": {"k": "explain"}}]}, {"n": 13, "s": "10.3", "title": "盐溶液酸碱性", "q": "「盐溶液都显中性」对吗？举例说明，并解释纯碱属于哪类物质。", "d": 2, "steps": [{"title": "依据", "eq": "盐溶液的酸碱性由构成离子与水的作用决定，不一定中性", "text": "不能凭名称带「碱」判断类别。", "scene": {"k": "explain"}}, {"title": "举反例", "eq": "Na₂CO₃ 溶液显碱性（能使酚酞变红）；CuSO₄、NH₄Cl 溶液显酸性", "text": "NaCl 溶液才近中性。", "scene": {"k": "explain"}}, {"title": "纯碱分类", "eq": "Na₂CO₃ 由 Na⁺ 与 CO₃²⁻ 构成，属于盐，俗称纯碱/苏打", "text": "因水溶液显碱性得名，不是碱。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "盐与碱是按组成分类，酸碱性是溶液性质，两个概念不同", "text": "小苏打 NaHCO₃ 也是盐。", "scene": {"k": "explain"}}]}, {"n": 14, "s": "10.3", "title": "小苏打性质", "q": "写出小苏打 NaHCO₃ 与盐酸反应的方程式，并说明它可用于焙制糕点和灭火器的原理。", "d": 2, "steps": [{"title": "依据", "eq": "NaHCO₃ + HCl = NaCl + H₂O + CO₂↑；受热也分解放 CO₂", "text": "2NaHCO₃ 加热 Na₂CO₃ + H₂O + CO₂↑。", "scene": {"k": "explain"}}, {"title": "与酸反应", "eq": "生成 CO₂ 气体，气体使面团疏松多孔", "text": "焙制糕点利用受热或遇酸放气。", "scene": {"k": "explain"}}, {"title": "灭火原理", "eq": "CO₂ 不燃烧也不支持燃烧、密度比空气大，可覆盖隔绝空气", "text": "泡沫灭火器利用 Na₂CO₃ 与酸反应产 CO₂。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "NaHCO₃ + HCl：Na 1=1、H 2=2、C 1=1、O 3=3、Cl 1=1 ✓", "text": "小苏打水溶液也显弱碱性。", "scene": {"k": "explain"}}]}, {"n": 15, "s": "10·实践", "title": "化肥鉴别", "q": "某袋化肥可能是 NH₄Cl 或 KCl，设计实验鉴别并写出操作、现象与结论；说明铵态氮肥为何不能与熟石灰混用。", "d": 2, "steps": [{"title": "依据", "eq": "NH₄⁺ 与碱加热放出 NH₃，KCl 无此现象", "text": "NH₃ 使湿润红色石蕊试纸变蓝。", "scene": {"k": "explain"}}, {"title": "鉴别操作", "eq": "各取少量样品于试管，加 NaOH 溶液并加热，把湿润红色石蕊试纸放在管口", "text": "有刺激性气味气体且试纸变蓝的是 NH₄Cl。", "scene": {"k": "explain"}}, {"title": "方程式", "eq": "NH₄Cl + NaOH 加热 NaCl + H₂O + NH₃↑", "text": "KCl 与 NaOH 不反应。", "scene": {"k": "explain"}}, {"title": "混用后果", "eq": "铵态氮肥与熟石灰反应生成 NH₃ 逸出，造成氮元素损失、肥效降低", "text": "故不能与碱性物质混合施用或存放。", "scene": {"k": "explain"}}]}, {"n": 16, "s": "10.3", "title": "复分解方程式书写", "q": "完成并配平：①Na₂CO₃ + Ca(OH)₂ ②Fe₂O₃ + H₂SO₄ ③BaCl₂ + Na₂SO₄，并注明沉淀符号。", "d": 2, "steps": [{"title": "依据", "eq": "先交换成分，再配平，检查是否有沉淀/气体/水", "text": "沉淀标 ↓。", "scene": {"k": "explain"}}, {"title": "①", "eq": "Na₂CO₃ + Ca(OH)₂ = CaCO₃↓ + 2NaOH", "text": "生成 CaCO₃ 白色沉淀，反应可发生。", "scene": {"k": "explain"}}, {"title": "②", "eq": "Fe₂O₃ + 3H₂SO₄ = Fe₂(SO₄)₃ + 3H₂O", "text": "Fe 2=2、S 3=3、H 6=6、O 15=15 ✓，黄色溶液。", "scene": {"k": "explain"}}, {"title": "③", "eq": "BaCl₂ + Na₂SO₄ = BaSO₄↓ + 2NaCl", "text": "生成不溶于稀盐酸的白色 BaSO₄↓。", "scene": {"k": "explain"}}]}, {"n": 17, "s": "10.2", "title": "变质程度探究", "q": "一瓶 NaOH 溶液可能部分变质为 Na₂CO₃。设计实验检验「是否变质」与「是否仍含 NaOH」，说明试剂顺序与原因。", "d": 3, "steps": [{"title": "依据", "eq": "检验 CO₃²⁻ 后需先除尽 CO₃²⁻ 再检验 OH⁻，避免 Na₂CO₃ 碱性干扰", "text": "不能用酸除碳酸根（会同时中和 NaOH）。", "scene": {"k": "explain"}}, {"title": "检验变质", "eq": "取样滴加足量 CaCl₂ 溶液，出现白色沉淀 CaCO₃ → 已变质", "text": "CaCl₂ 溶液显中性，不会引入 OH⁻。", "scene": {"k": "explain"}}, {"title": "除尽并检验 OH⁻", "eq": "过滤取滤液，滴加无色酚酞；若变红 → 仍含 NaOH（部分变质），不变色 → 全部变质", "text": "必须加「足量」CaCl₂ 把 CO₃²⁻ 除尽。", "scene": {"k": "explain"}}, {"title": "不能用的试剂", "eq": "不能用 Ba(OH)₂ 除 CO₃²⁻（会引入 OH⁻）；不能直接用酚酞（Na₂CO₃ 也使其变红）", "text": "试剂选择要避免干扰。", "scene": {"k": "explain"}}]}, {"n": 18, "s": "10.3", "title": "离子共存", "q": "下列各组离子在水溶液中能否大量共存？①Na⁺、Cl⁻、K⁺、NO₃⁻ ②H⁺、CO₃²⁻、Na⁺ ③Ba²⁺、SO₄²⁻、Cl⁻、Na⁺", "d": 3, "steps": [{"title": "依据", "eq": "离子间若能结合生成沉淀、气体或水，则不能大量共存", "text": "逐对检查反应。", "scene": {"k": "explain"}}, {"title": "① 可共存", "eq": "四种离子两两组合均不生成沉淀、气体或水", "text": "可以大量共存。", "scene": {"k": "explain"}}, {"title": "② 不共存", "eq": "2H⁺ + CO₃²⁻ = H₂O + CO₂↑", "text": "生成气体和水，不能共存。", "scene": {"k": "explain"}}, {"title": "③ 不共存", "eq": "Ba²⁺ + SO₄²⁻ = BaSO₄↓", "text": "生成白色沉淀，不能共存。", "scene": {"k": "explain"}}]}, {"n": 19, "s": "10·实践", "title": "土壤酸碱性改良", "q": "某兴趣小组测得校园花圃土壤 pH = 5，拟施熟石灰改良。说明原理、注意事项及如何验证改良效果。", "d": 3, "steps": [{"title": "依据", "eq": "熟石灰 Ca(OH)₂ 显碱性，与土壤酸性物质中和", "text": "Ca(OH)₂ + 2H⁺ → Ca²⁺ + 2H₂O（示意）。", "scene": {"k": "explain"}}, {"title": "改良原理", "eq": "适量熟石灰中和酸性，提高土壤 pH", "text": "且补充钙元素，价格低、来源广。", "scene": {"k": "explain"}}, {"title": "注意事项", "eq": "不能过量（否则土壤过碱危害植物）；不能与铵态氮肥同时施用（放 NH₃ 损失肥效）", "text": "撒施后翻土并适量浇水。", "scene": {"k": "explain"}}, {"title": "验证效果", "eq": "改良后取土样按 1:5 加水搅拌静置，用 pH 试纸测清液 pH，与改良前对照", "text": "取样点位、时间一致，重复多次取平均。", "scene": {"k": "explain"}}]}, {"n": 20, "s": "10·实践", "title": "物质鉴别综合", "q": "用稀盐酸、澄清石灰水和氯化钙溶液，如何鉴别四包白色粉末：NaCl、Na₂CO₃、CaCO₃、NaHCO₃？", "d": 3, "steps": [{"title": "依据", "eq": "CaCO₃ 难溶于水；碳酸盐/碳酸氢盐遇酸放 CO₂；Na₂CO₃ 与 CaCl₂ 生成沉淀", "text": "按溶解性、沉淀、气体逐步缩小范围。", "scene": {"k": "explain"}}, {"title": "第一步加水", "eq": "不溶解的是 CaCO₃；溶解的是 NaCl、Na₂CO₃、NaHCO₃", "text": "先确认难溶的 CaCO₃。", "scene": {"k": "explain"}}, {"title": "第二步滴加 CaCl₂", "eq": "取三种溶液滴加 CaCl₂：有白色沉淀的是 Na₂CO₃，无沉淀的是 NaCl 与 NaHCO₃", "text": "Na₂CO₃ + CaCl₂ = CaCO₃↓ + 2NaCl；NaHCO₃ 不沉淀。", "scene": {"k": "explain"}}, {"title": "第三步加稀盐酸", "eq": "对剩余两种加稀盐酸：有气泡且使石灰水变浑浊的是 NaHCO₃，无现象的是 NaCl", "text": "NaHCO₃ + HCl = NaCl + H₂O + CO₂↑；每步现象唯一。", "scene": {"k": "explain"}}]}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="化学原理动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'indicator':{
+   const st=a.stage;
+   let out=BX(45,45,510,40,C.mint,C.green,10)+tc(300,70,'酸碱指示剂与 pH（0～14）',14,C.green);
+   const cols=['#bf4c46','#e07a4a','#e8ad57','#d8d36b','#8ec27a','#4aa98c','#3577ad','#7c4d9c'];
+   for(let i=0;i<14;i++)out+='<rect x="'+(55+i*35)+'" y="110" width="35" height="34" fill="'+cols[Math.min(7,Math.floor(i/2))]+'"/>';
+   for(let i=0;i<=14;i+=2)out+=tc(55+i*35+17,162,String(i),10,C.muted);
+   out+=tc(120,188,'酸性 <7',12,C.orange)+tc(300,188,'中性 =7',12,C.green)+tc(480,188,'碱性 >7',12,C.blue);
+   if(st>=1)out+=CARD(55,205,235,60,'紫色石蕊',['遇酸变红 · 遇碱变蓝'],C.orange)+CARD(310,205,235,60,'无色酚酞',['遇酸不变 · 遇碱变红'],C.blue);
+   if(st>=2)out+=BX(45,270,510,20,st>=3?'#fff0ce':C.mint,st>=3?C.orange:C.green,5)+tc(300,284,st>=3?'正常雨水约 pH 5.6；pH < 5.6 才是酸雨':'玻璃棒蘸取滴在干燥 pH 试纸上，对照比色卡（不润湿、不浸入）',10,st>=3?C.orange:C.green);
+   return frame(out,a.note||'测 pH 前试纸必须干燥，避免稀释误差');
+  }
+  case 'acidcommon':{
+   const st=a.stage;
+   let out=BEAKER(90,110,150,130,0.55,'#9fd3ea','水')+
+     '<path d="M165 55 L165 120" stroke="'+C.orange+'" stroke-width="8" stroke-linecap="round"/>'+
+     '<path d="M165 120 Q185 130 195 150" stroke="'+C.orange+'" stroke-width="2" stroke-dasharray="4 3" fill="none"/>'+
+     ARROW(165,65,165,110,C.orange,3)+TX(65,72,'浓硫酸缓缓倒入',11,C.orange);
+   if(st>=1)out+=CARD(275,60,280,90,'吸水性（干燥剂）',['吸收水蒸气，物理为主','可干燥 O₂、CO₂，不能干燥 NH₃'],C.blue);
+   if(st>=2)out+=CARD(275,160,280,90,'脱水性（化学变化）',['按 H:O=2:1 脱去蔗糖氢氧','留下黑色炭，放热'],C.orange);
+   if(st>=3)out+=BX(45,258,510,34,'#fff0ce',C.orange,7)+tc(300,279,'酸入水 · 沿器壁 · 缓缓倒 · 不断搅；绝不可把水倒入浓硫酸',11,C.orange);
+   return frame(out,a.note||'吸水性≠脱水性，稀释顺序关乎安全');
+  }
+  case 'acidprop':{
+   const st=a.stage;
+   let out=AT(300,160,36,'H⁺',C.orange)+tc(300,28,'酸的通性由 H⁺ 决定',14,C.green);
+   const props=[['指示剂','石蕊变红'],['活泼金属','放出 H₂'],['金属氧化物','盐 + 水'],['碱','中和成盐和水'],['某些盐','气体或沉淀']];
+   for(let i=0;i<5;i++){
+    const ang=-Math.PI/2+i*2*Math.PI/5,cx=300+165*Math.cos(ang),cy=165+100*Math.sin(ang),on=st>=i;
+    out+=BX(cx-72,cy-22,144,44,on?'#fff':'#f4f5ef',on?C.green:C.line,8)+
+      tc(cx,cy-2,props[i][0],12,on?C.green:C.muted)+tc(cx,cy+15,on?props[i][1]:'',10,C.ink);
+   }
+   return frame(out,a.note||'酸 + 金属氧化物：Fe₂O₃ + 6HCl = 2FeCl₃ + 3H₂O');
+  }
+  case 'basecommon':{
+   const st=a.stage;
+   let out=CARD(45,55,240,200,'NaOH · 火碱/烧碱/苛性钠',['易潮解（吸水）','溶解放热、强腐蚀','称量须放玻璃器皿','密封防 CO₂ 变质'],C.orange)+
+     CARD(315,55,240,200,'Ca(OH)₂ · 熟石灰/消石灰',['微溶于水','石灰水显碱性','改良酸性土壤','配制波尔多液'],C.green);
+   if(st>=1)out+=BX(45,262,510,26,st>=2?'#fff0ce':C.mint,st>=2?C.orange:C.green,6)+tc(300,280,st>=3?'检验变质：加稀盐酸有 CO₂ 气泡，或加 CaCl₂ 有白色沉淀':st>=2?'2NaOH + CO₂ = Na₂CO₃ + H₂O；敞口久置会变质':'NaOH 易潮解、强腐蚀，称量须放玻璃器皿',10,st>=3?C.green:st>=2?C.orange:C.green);
+   return frame(out,a.note||'NaOH 强腐蚀且易潮解，不能作食品干燥剂');
+  }
+  case 'baseprop':{
+   const st=a.stage;
+   let out=AT(300,160,36,'OH⁻',C.green)+tc(300,28,'碱的通性由 OH⁻ 决定',14,C.green);
+   const props=[['指示剂','酚酞变红'],['非金属氧化物','CO₂ + 碱'],['酸','中和盐和水'],['某些盐','生成沉淀']];
+   for(let i=0;i<4;i++){
+    const ang=-Math.PI/2+i*Math.PI/2,cx=300+170*Math.cos(ang),cy=165+90*Math.sin(ang),on=st>=i;
+    out+=BX(cx-80,cy-22,160,44,on?'#fff':'#f4f5ef',on?C.green:C.line,8)+
+      tc(cx,cy-2,props[i][0],12,on?C.green:C.muted)+tc(cx,cy+15,on?props[i][1]:'',10,C.ink);
+   }
+   if(st>=3)out+=BX(45,280,510,20,C.mint,C.green,5)+tc(300,294,'CuSO₄ + 2NaOH = Cu(OH)₂↓ + Na₂SO₄（蓝色沉淀）',10,C.green);
+   return frame(out,a.note||'CO₂ + 2NaOH = Na₂CO₃ + H₂O 无明显现象');
+  }
+  case 'neutral':{
+   const st=a.stage;
+   let out=BX(60,55,210,175,'#fff',C.orange,10)+tc(165,85,'酸溶液',14,C.orange);
+   let out2=BX(330,55,210,175,'#fff',C.blue,10)+tc(435,85,'碱溶液',14,C.blue);
+   for(let i=0;i<3;i++)out+=AT(105+i*55,145,15,'H⁺',C.orange);
+   for(let i=0;i<3;i++)out2+=AT(375+i*55,145,15,'OH⁻',C.blue);
+   if(st>=1){out+=ARROW(275,140,325,140,C.green,3)+tc(300,125,'结合',10,C.green);}
+   if(st>=2){out+=BX(240,235,120,42,C.mint,C.green,10)+tc(300,262,'H₂O + 盐',13,C.green)+tc(300,225,'放热 ↑',11,C.orange);}
+   if(st>=3)out+=BX(45,280,510,20,C.mint,C.green,5)+tc(300,294,'熟石灰改酸性土 · Al(OH)₃ 中和胃酸 · 肥皂水缓蚊虫叮咬',10,C.green);
+   return frame(out+out2,a.note||'中和实质：H⁺ + OH⁻ = H₂O');
+  }
+  case 'salt':{
+   const st=a.stage;
+   let out=BX(45,45,510,40,C.mint,C.green,10)+tc(300,70,'复分解反应发生条件（三选一）',14,C.green);
+   const cs=[['沉淀 ↓','AgCl、BaSO₄、CaCO₃、Cu(OH)₂'],['气体 ↑','碳酸盐 + 酸 → CO₂'],['水 H₂O','酸 + 碱 / 酸 + 金属氧化物']];
+   for(let i=0;i<3;i++){
+    const x=50+i*172,on=st>=i;
+    out+=BX(x,105,160,110,on?'#fff':'#f4f5ef',on?C.green:C.line,10)+
+      tc(x+80,140,cs[i][0],14,on?C.green:C.muted)+TX(x+12,175,on?cs[i][1]:'',10,C.ink);
+   }
+   if(st>=3)out+=BX(45,235,510,45,'#fff',C.line,8)+tc(300,257,'NaCl 食盐 · Na₂CO₃ 纯碱(碱性) · NaHCO₃ 小苏打 · CaCO₃ 大理石 · CuSO₄ 胆矾',10,C.ink)+
+     TX(60,275,'纯碱是盐不是碱；盐溶液不一定显中性',10,C.orange);
+   return frame(out,a.note||'生成物有沉淀、气体或水之一，复分解才能发生');
+  }
+  case 'saltpractice':{
+   const st=a.stage;
+   let out=STEP_BAR(45,45,['CO₃²⁻','Cl⁻ / SO₄²⁻','NH₄⁺ / 化肥','土壤改良'],Math.min(3,st),C.green);
+   const tests=[['CO₃²⁻','稀盐酸 + 石灰水','气泡且变浑浊'],['Cl⁻','AgNO₃ + 稀硝酸','白色 AgCl↓'],['SO₄²⁻','BaCl₂ + 稀盐酸','白色 BaSO₄↓'],['NH₄⁺','加碱加热 + 湿红石蕊','放出 NH₃ 变蓝']];
+   for(let i=0;i<4;i++){
+    const y=100+i*45,on=st>=i;
+    out+=BX(50,y,500,38,on?'#fff':'#f4f5ef',on?C.green:C.line,8)+
+      tc(95,y+25,tests[i][0],12,on?C.green:C.muted)+TX(160,y+25,on?tests[i][1]:'',11,C.ink)+TX(360,y+25,on?tests[i][2]:'',11,C.orange);
+   }
+   if(st>=3)out+=BX(45,278,510,18,C.mint,C.green,5)+tc(300,291,'酸性土施熟石灰；铵态氮肥勿与碱性物质混用',10,C.green);
+   return frame(out,a.note||'加酸排除干扰，检验离子要专一');
+  }
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步推导">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='chem-2027-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>

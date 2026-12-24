@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第4单元 自然界的水 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html#/2027初三上/化学">← 返回2027初三上 · 化学单元</a><a href="../../index.html">全部学期</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">CHEMISTRY LAB / 动画讲义 4</div>
+<h1><small>人教版（2024）· 九年级上册 · 化学</small>第4单元<br>自然界的水</h1>
+<p>从水资源保护、净水方法到电解水与化学式计算，建立物质组成与定量表达的联系。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道分层例题</span><span>28 个分步演示</span><span>离线可用</span></div>
+<div class="chapter-nav" aria-label="化学单元切换"><a href="化学-第1单元-走进化学世界.html">第1单元 走进化学世界</a><a href="化学-第2单元-空气和氧气.html">第2单元 空气和氧气</a><a href="化学-第3单元-物质构成的奥秘.html">第3单元 物质构成的奥秘</a><a href="化学-第4单元-自然界的水.html" aria-current="page">第4单元 自然界的水</a><a href="化学-第5单元-化学反应的定量关系.html">第5单元 化学反应的定量关系</a><a href="化学-第6单元-碳和碳的氧化物.html">第6单元 碳和碳的氧化物</a><a href="化学-第7单元-能源的合理利用与开发.html">第7单元 能源的合理利用与开发</a></div>
+</div></header>
+<nav class="nav" aria-label="本单元导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道例题</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>3 个课题 + 实验活动2 + 实践3 · 8 个知识模块 · 20 道分层例题</strong><p>先观察条件与过程，再逐步分析、书写与检验；动画均为结构示意，不按真实比例。</p></div><div class="route">① 看演示 → ② 背结论 → ③ 分步解题</div></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把知识看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一单元</h2><p>必须背★ · 先说条件，再说结论</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 水资源</b><p>地球总水量丰富但淡水少，可利用淡水不足总水量的 1%；节约用水、防治水体污染是保护水资源两条主线。</p></div>
+<div class="cheat"><b>必须背★ / 净水顺序</b><p>静置沉淀 → 吸附沉淀（明矾）→ 过滤 → 活性炭吸附 → 消毒 → 蒸馏；净化程度最高的是蒸馏，蒸馏得到蒸馏水（纯净物）。</p></div>
+<div class="cheat"><b>必须背★ / 过滤操作</b><p>一贴：滤纸紧贴漏斗内壁；二低：滤纸边缘低于漏斗边缘、液面低于滤纸边缘；三靠：烧杯口靠玻璃棒、玻璃棒靠三层滤纸、漏斗下端靠烧杯内壁。</p></div>
+<div class="cheat"><b>必须背★ / 硬水与软水</b><p>加肥皂水振荡：泡沫多浮渣少为软水，泡沫少浮渣多为硬水；生活中煮沸、实验室蒸馏可降低水的硬度。</p></div>
+<div class="cheat"><b>必须背★ / 电解水结论</b><p>2H₂O 通电 2H₂↑ + O₂↑；「正氧负氢、氢二氧一」（体积比 2:1，质量比 1:8）；水由氢、氧两种元素组成，不是氢气与氧气的混合物。</p></div>
+<div class="cheat"><b>必须背★ / 氢气验纯</b><p>用向下排空气法或排水法收集一试管氢气，管口向下移近火焰点燃：尖锐爆鸣声说明不纯，轻微「噗」声说明较纯。</p></div>
+<div class="cheat"><b>必须背★ / 化合价规则</b><p>化合物中各元素正负化合价代数和为 0；单质中元素化合价为 0。常见：H +1、O −2、Na +1、Mg +2、Al +3、Cl −1、SO₄²⁻ −2、CO₃²⁻ −2、OH⁻ −1、NH₄⁺ +1。</p></div>
+<div class="cheat"><b>必须背★ / 化学计算</b><p>Mr = Σ(相对原子质量 × 原子个数)；元素质量比 = (Ar×个数) 之比；元素质量分数 = (Ar×个数)/Mr × 100%。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道例题·一步一步推</h2><p>基础8道 / 中档8道 / 综合4道</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">先独立尝试，再点「播放解题动画」。第1步先显示依据，后续逐步展示推理、代入与检验。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>第4单元《自然界的水》· 动画讲义<br>人教版（2024）九年级上册 · 2027初三上</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="化学-第3单元-物质构成的奥秘.html">← 第3单元 物质构成的奥秘</a><a href="../../index.html#/2027初三上/化学">返回本学期化学单元</a><a href="化学-第5单元-化学反应的定量关系.html">第5单元 化学反应的定量关系 →</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=4;
+const lessons=[{"id": "waterres", "sec": "4.1", "title": "水资源及其利用", "core": "地球总水量大，但可供人类直接利用的淡水资源十分有限。", "memory": "海水约占全球水量 96.5%，陆地淡水约 2.5%，其中可利用淡水不足总水量的 1%。", "note": "节约用水与防治水体污染并重；工业循环用水、农业滴灌喷灌、生活一水多用。", "pitfall": "「地球上水很多所以不缺水」错：可供直接使用的淡水极少且分布不均。", "steps": [{"title": "水量分布", "eq": "海水约 96.5%，淡水约 2.5%，多数以冰川形式存在", "text": "可利用淡水不足 1%。", "scene": {"k": "waterres", "stage": 0}}, {"title": "缺水原因", "eq": "淡水资源少、分布不均、人口增长与污染加重", "text": "水资源危机是真实的。", "scene": {"k": "waterres", "stage": 1}}, {"title": "节约用水", "eq": "工业循环用水、农业改漫灌为喷灌滴灌、生活一水多用", "text": "从三方面各举一例。", "scene": {"k": "waterres", "stage": 2}}, {"title": "防治污染", "eq": "工业废水处理达标排放、农业合理用肥用药、生活污水集中处理", "text": "节水与防污同时抓。", "scene": {"k": "waterres", "stage": 3}}]}, {"id": "waterclean", "sec": "4.1", "title": "水的净化与过滤", "core": "按杂质类型依次采用沉淀、过滤、吸附、消毒、蒸馏等方法。", "memory": "过滤「一贴二低三靠」；明矾吸附悬浮杂质沉降，活性炭吸附色素异味，消毒杀菌，蒸馏净化程度最高。", "note": "过滤只能除去难溶性杂质，不能除去可溶性杂质和微生物；蒸馏可得到蒸馏水（纯净物）。", "pitfall": "明矾只作絮凝剂，不能消毒；过滤后所得水通常仍是混合物，不是纯净水。", "steps": [{"title": "净化流程", "eq": "静置沉淀 → 明矾吸附沉淀 → 过滤 → 活性炭吸附 → 消毒 → 蒸馏", "text": "净化程度依次提高，蒸馏最高。", "scene": {"k": "waterclean", "stage": 0}}, {"title": "过滤装置", "eq": "一贴：滤纸紧贴漏斗；二低：滤纸低于漏斗、液面低于滤纸；三靠", "text": "玻璃棒引流，漏斗下端靠烧杯内壁。", "scene": {"k": "waterclean", "stage": 1}}, {"title": "吸附与消毒", "eq": "活性炭吸附色素和异味（物理为主）；消毒杀灭微生物（化学变化）", "text": "明矾形成胶状物吸附悬浮杂质。", "scene": {"k": "waterclean", "stage": 2}}, {"title": "硬水软水", "eq": "肥皂水检验：泡沫多软水、浮渣多硬水；煮沸或蒸馏降低硬度", "text": "硬水含较多可溶性钙、镁化合物。", "scene": {"k": "waterclean", "stage": 3}}]}, {"id": "waterelec", "sec": "4.2", "title": "水的组成：电解水实验", "core": "通电使水分解，根据产物元素与体积比推断水的组成。", "memory": "2H₂O 通电 2H₂↑ + O₂↑；正极产生 O₂、负极产生 H₂，体积比 1:2、质量比 8:1；水由氢、氧元素组成。", "note": "为增强导电性常加入少量硫酸钠或氢氧化钠；气体体积比约为 2:1（H₂:O₂）。", "pitfall": "「水由氢气和氧气组成」错：水是纯净物、化合物，由氢元素和氧元素组成。", "steps": [{"title": "实验装置", "eq": "水槽中两电极分别收集气体，常加少量 Na₂SO₄ 增强导电性", "text": "直流电，注意电极正负。", "scene": {"k": "waterelec", "stage": 0}}, {"title": "气体检验", "eq": "负极气体可燃烧（H₂），正极气体使带火星木条复燃（O₂）", "text": "正氧负氢。", "scene": {"k": "waterelec", "stage": 1}}, {"title": "体积与质量", "eq": "V(H₂):V(O₂) = 2:1；m(H₂):m(O₂) = 4:32 = 1:8", "text": "体积比不等于质量比。", "scene": {"k": "waterelec", "stage": 2}}, {"title": "得出结论", "eq": "水由氢、氧两种元素组成，属化合物（氧化物）", "text": "化学反应前后元素种类不变。", "scene": {"k": "waterelec", "stage": 3}}]}, {"id": "h2", "sec": "4.2", "title": "氢气的性质与验纯", "core": "氢气密度最小、难溶于水，燃烧产物只有水，是清洁能源。", "memory": "2H₂ + O₂ 点燃 2H₂O；点燃前必须验纯，尖锐爆鸣声说明不纯，轻微「噗」声说明较纯。", "note": "可用向下排空气法或排水法收集；氢气验纯时用拇指堵住管口，管口向下移近火焰。", "pitfall": "氢气不纯时点燃可能爆炸；「氢气有刺激性气味」错，氢气无色无味。", "steps": [{"title": "物理性质", "eq": "无色无味、难溶于水、密度最小的气体", "text": "收集可用排水法或向下排空气法。", "scene": {"k": "h2", "stage": 0}}, {"title": "可燃性", "eq": "2H₂ + O₂ 点燃 2H₂O，发出淡蓝色火焰，放热", "text": "产物只有水，无污染。", "scene": {"k": "h2", "stage": 1}}, {"title": "验纯操作", "eq": "收集一试管气体，管口向下移近火焰，松开拇指点火", "text": "必须先验纯再点燃。", "scene": {"k": "h2", "stage": 2}}, {"title": "现象判断", "eq": "尖锐爆鸣声＝不纯需重验；轻微「噗」声＝较纯可点燃", "text": "混有空气达到爆炸极限有危险。", "scene": {"k": "h2", "stage": 3}}]}, {"id": "formula", "sec": "4.3", "title": "化学式与化合价", "core": "化学式用元素符号和数字表示物质组成，化合价是元素形成化合物时的结合能力。", "memory": "化合物中正负化合价代数和为 0，单质中元素化合价为 0；化合价标在元素符号正上方，先正负后数字。", "note": "元素符号右下角数字表示原子个数；H₂O 中「2」表示一个水分子含 2 个氢原子。", "pitfall": "化合价与离子电荷写法不同：Mg⁺² 表示化合价，Mg²⁺ 表示离子所带电荷。", "steps": [{"title": "化学式意义", "eq": "H₂O：水这种物质；水由氢氧元素组成；一个水分子；一个水分子含 2H 和 1O", "text": "宏观与微观四层含义。", "scene": {"k": "formula", "stage": 0}}, {"title": "化合价规则", "eq": "化合物中各元素化合价代数和为 0；单质为 0", "text": "据此求未知元素化合价。", "scene": {"k": "formula", "stage": 1}}, {"title": "常见价态", "eq": "H +1、O −2、Na +1、Mg +2、Al +3、Cl −1；原子团整体有价", "text": "CO₃ −2、SO₄ −2、OH −1、NH₄ +1。", "scene": {"k": "formula", "stage": 2}}, {"title": "书写与区分", "eq": "正价在前负价在后，交叉约简；+2 标正上方，2+ 标右上角", "text": "不要把化合价与离子符号混写。", "scene": {"k": "formula", "stage": 3}}]}, {"id": "calcmr", "sec": "4.3", "title": "相对分子质量与元素质量比", "core": "依据化学式计算相对分子质量与组成元素的质量比。", "memory": "Mr = Σ(Ar × 原子个数)；元素质量比 = (Ar × 原子个数) 之比，要化到最简整数比。", "note": "相对分子质量是比值，单位为「1」，不写 g。", "pitfall": "H₂O 中氢、氧元素质量比是 (1×2):16 = 1:8，不是原子个数比 2:1。", "steps": [{"title": "读化学式", "eq": "H₂O：2 个 H 原子、1 个 O 原子，Ar(H)=1、Ar(O)=16", "text": "先列原子个数与相对原子质量。", "scene": {"k": "calcmr", "stage": 0}}, {"title": "算 Mr", "eq": "Mr(H₂O) = 1×2 + 16×1 = 18", "text": "无单位，不是 18 g。", "scene": {"k": "calcmr", "stage": 1}}, {"title": "算质量比", "eq": "m(H):m(O) = (1×2):(16×1) = 2:16 = 1:8", "text": "质量比要化到最简。", "scene": {"k": "calcmr", "stage": 2}}, {"title": "对比检验", "eq": "原子个数比 2:1 ≠ 质量比 1:8", "text": "分母同乘各自 Ar 才是质量比。", "scene": {"k": "calcmr", "stage": 3}}]}, {"id": "calcw", "sec": "4.3", "title": "元素质量分数与纯度", "core": "元素质量分数是该元素在物质总质量中所占比例，可用于求纯物质与实际样品质量。", "memory": "w(元素) = (Ar×原子个数)/Mr × 100%；纯物质质量 = 混合物质量 × 纯度。", "note": "水中氧元素质量分数 = 16/18 ≈ 88.9%，氢约 11.1%。", "pitfall": "求样品中某元素质量时须乘样品纯度，不能直接把样品当纯物质。", "steps": [{"title": "公式", "eq": "w(O) = 16 / Mr(H₂O) × 100%", "text": "先算分母 Mr = 18。", "scene": {"k": "calcw", "stage": 0}}, {"title": "代入", "eq": "16 / 18 × 100% ≈ 88.9%", "text": "w(H) = 2/18 ≈ 11.1%，两者之和 100% ✓。", "scene": {"k": "calcw", "stage": 1}}, {"title": "纯度关系", "eq": "样品中纯物质质量 = 样品质量 × 纯度", "text": "纯度 = 纯物质质量 / 样品质量 × 100%。", "scene": {"k": "calcw", "stage": 2}}, {"title": "元素质量", "eq": "样品中氧元素质量 = 样品质量 × 纯度 × 88.9%", "text": "注意两步乘法顺序与单位。", "scene": {"k": "calcw", "stage": 3}}]}, {"id": "waterpractice", "sec": "4·实验/实践", "title": "水的探究与自制净水器", "core": "通过实验活动2验证水组成，用分层材料自制净水器并检测水质。", "memory": "净水器从上到下依次铺小卵石、石英砂、活性炭、蓬松棉，先粗滤后细滤再吸附；检测 pH、TDS、浊度等。", "note": "水电解与氢气燃烧两实验从不同方向共同证明水由氢、氧元素组成。", "pitfall": "自制净水器不能消毒杀菌，净化后仍不可直接饮用；活性炭层放最上会被泥沙堵塞。", "steps": [{"title": "两条证据链", "eq": "电解水生成 H₂ 与 O₂；氢气在 O₂ 中燃烧生成水", "text": "分解与合成互证水的组成。", "scene": {"k": "waterpractice", "stage": 0}}, {"title": "分层装填", "eq": "由上到下：小卵石 → 石英砂 → 活性炭 → 蓬松棉", "text": "先除大颗粒，再细滤、吸附，蓬松棉防漏。", "scene": {"k": "waterpractice", "stage": 1}}, {"title": "水质检测", "eq": "测 pH、浊度、TDS（溶解性固体总量）等", "text": "对比前后的指标评价净化效果。", "scene": {"k": "waterpractice", "stage": 2}}, {"title": "安全边界", "eq": "自制净水器不能杀灭微生物，须煮沸或消毒后饮用", "text": "不要误认为「过滤后即直饮水」。", "scene": {"k": "waterpractice", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "4.1", "title": "水资源现状", "q": "地球水量丰富却仍面临淡水危机，主要原因是什么？举出工业、农业、生活各一条节水措施。", "d": 1, "steps": [{"title": "依据", "eq": "可利用淡水不足总水量 1%，且分布不均、污染与需求增加", "text": "「总量多」不等于「可用多」。", "scene": {"k": "explain"}}, {"title": "原因分析", "eq": "淡水大多以冰川形式存在，难以直接利用；污染使可用水减少", "text": "时空分布也不均衡。", "scene": {"k": "explain"}}, {"title": "节水措施", "eq": "工业循环用水；农业喷灌滴灌替代漫灌；生活一水多用、随手关龙头", "text": "三领域各举一例。", "scene": {"k": "explain"}}, {"title": "补充", "eq": "防治水体污染与节约用水同等重要", "text": "工业废水须处理达标后排放。", "scene": {"k": "explain"}}]}, {"n": 2, "s": "4.1", "title": "净水方法", "q": "在静置沉淀、过滤、吸附、消毒、蒸馏中，能除去难溶性杂质的是哪些？净化程度最高的是哪种？", "d": 1, "steps": [{"title": "依据", "eq": "不同方法针对的杂质类型不同", "text": "先看除「难溶」还是「可溶/微生物」。", "scene": {"k": "explain"}}, {"title": "除难溶杂质", "eq": "静置沉淀、吸附沉淀、过滤主要除去难溶性固体", "text": "过滤是分离固液混合物的操作。", "scene": {"k": "explain"}}, {"title": "其他作用", "eq": "活性炭吸附色素异味，消毒杀菌，蒸馏除去可溶性杂质", "text": "蒸馏得到蒸馏水，近似纯净物。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "除难溶性杂质：静置沉淀、吸附沉淀、过滤；净化程度最高：蒸馏", "text": "过滤后仍是混合物。", "scene": {"k": "explain"}}]}, {"n": 3, "s": "4.1", "title": "过滤操作要点", "q": "过滤操作中的「一贴二低三靠」分别指什么？", "d": 1, "steps": [{"title": "依据", "eq": "一贴防气泡影响速度，二低防液体从滤纸与漏斗间绕流，三靠防飞溅与破损", "text": "逐条对应具体操作。", "scene": {"k": "explain"}}, {"title": "一贴二低", "eq": "滤纸紧贴漏斗内壁；滤纸边缘低于漏斗边缘、液面低于滤纸边缘", "text": "液面过高会从缝隙流下。", "scene": {"k": "explain"}}, {"title": "三靠", "eq": "盛液烧杯口靠玻璃棒；玻璃棒下端靠三层滤纸一侧；漏斗下端管口靠烧杯内壁", "text": "玻璃棒引流，防冲破滤纸与飞溅。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "过滤后仍浑浊应检查滤纸破损、液面过高或仪器不洁并重新过滤", "text": "不能直接倒掉重来而不找原因。", "scene": {"k": "explain"}}]}, {"n": 4, "s": "4.1", "title": "硬水软水", "q": "如何用肥皂水区分硬水和软水？生活中与实验室各用什么方法降低水的硬度？", "d": 1, "steps": [{"title": "依据", "eq": "硬水含较多可溶性钙、镁化合物，与肥皂水反应产生浮渣", "text": "看泡沫与浮渣多少。", "scene": {"k": "explain"}}, {"title": "检验现象", "eq": "加肥皂水振荡：泡沫多、浮渣少是软水；泡沫少、浮渣多是硬水", "text": "浮渣是钙镁皂沉淀。", "scene": {"k": "explain"}}, {"title": "生活中", "eq": "煮沸使部分可溶性钙镁化合物转化为沉淀（水垢）", "text": "既杀菌又降低硬度。", "scene": {"k": "explain"}}, {"title": "实验室", "eq": "蒸馏得到蒸馏水，硬度最低", "text": "蒸馏净化程度最高。", "scene": {"k": "explain"}}]}, {"n": 5, "s": "4.2", "title": "电解水结论", "q": "电解水实验中两极分别产生什么气体？体积比和质量比各是多少？由此得出什么结论？", "d": 1, "steps": [{"title": "依据", "eq": "2H₂O 通电 2H₂↑ + O₂↑；正氧负氢", "text": "先分清电极与气体。", "scene": {"k": "explain"}}, {"title": "两极气体", "eq": "负极 H₂（可燃烧，淡蓝色火焰）；正极 O₂（使带火星木条复燃）", "text": "体积 V(H₂):V(O₂) = 2:1。", "scene": {"k": "explain"}}, {"title": "质量比", "eq": "m(H₂):m(O₂) = (2×2):32 = 4:32 = 1:8", "text": "注意体积比与质量比不同。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "水由氢元素和氧元素组成，属于化合物", "text": "不能说「水由氢气和氧气组成」。", "scene": {"k": "explain"}}]}, {"n": 6, "s": "4.2", "title": "氢气验纯", "q": "点燃氢气前为什么要验纯？描述验纯操作及两种现象对应的判断。", "d": 1, "steps": [{"title": "依据", "eq": "不纯氢气混有空气，点燃可能在爆炸极限内发生爆炸", "text": "安全操作必须先验纯。", "scene": {"k": "explain"}}, {"title": "操作", "eq": "用排水法或向下排空气法收集一试管氢气，管口向下移近火焰，松开拇指点火", "text": "管口向下利用氢气密度小。", "scene": {"k": "explain"}}, {"title": "现象判断", "eq": "尖锐爆鸣声 → 不纯，需重新收集再验；轻微「噗」声 → 较纯，可安全点燃", "text": "声音越尖锐说明混合越剧烈。", "scene": {"k": "explain"}}, {"title": "反应", "eq": "2H₂ + O₂ 点燃 2H₂O，产物只有水", "text": "氢能是清洁燃料。", "scene": {"k": "explain"}}]}, {"n": 7, "s": "4.3", "title": "化合价求算", "q": "求 KMnO₄ 中锰元素的化合价，并说明依据（K +1，O −2）。", "d": 1, "steps": [{"title": "依据", "eq": "化合物中各元素正负化合价代数和为 0", "text": "设未知元素化合价为 x。", "scene": {"k": "explain"}}, {"title": "列式", "eq": "(+1) + x + 4×(−2) = 0", "text": "K 为 +1，4 个 O 共 −8。", "scene": {"k": "explain"}}, {"title": "求解", "eq": "x = +7", "text": "Mn 为 +7 价，写作 KMnO₄ 中 Mn 上方 +7。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "+1 + 7 − 8 = 0 ✓", "text": "单质中元素化合价才为 0。", "scene": {"k": "explain"}}]}, {"n": 8, "s": "4.3", "title": "Mr 与元素质量比", "q": "计算 CO₂ 的相对分子质量以及碳、氧元素的质量比（Ar: C=12, O=16）。", "d": 1, "steps": [{"title": "依据", "eq": "Mr = Σ(Ar × 原子个数)；元素质量比 = (Ar×个数) 之比", "text": "CO₂ 含 1 个 C、2 个 O。", "scene": {"k": "explain"}}, {"title": "算 Mr", "eq": "Mr(CO₂) = 12 + 16×2 = 44", "text": "相对分子质量无单位。", "scene": {"k": "explain"}}, {"title": "算质量比", "eq": "m(C):m(O) = 12 : (16×2) = 12:32 = 3:8", "text": "化到最简整数比。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "3 + 8 = 11 份，与 44 成比例（每份 4）✓", "text": "原子个数比 1:2 ≠ 质量比 3:8。", "scene": {"k": "explain"}}]}, {"n": 9, "s": "4.1", "title": "净水剂辨析", "q": "明矾、活性炭、氯气在净水中的作用分别是什么？能否用明矾代替消毒？", "d": 2, "steps": [{"title": "依据", "eq": "净水剂分工：絮凝沉降、吸附、杀菌消毒", "text": "按杂质对象区分作用。", "scene": {"k": "explain"}}, {"title": "明矾", "eq": "溶于水形成胶状物，吸附悬浮杂质使其沉降（吸附沉淀）", "text": "只能除悬浮固体，不能杀菌。", "scene": {"k": "explain"}}, {"title": "活性炭", "eq": "疏松多孔，吸附色素和异味，也可过滤部分不溶物", "text": "物理吸附为主，不能消毒。", "scene": {"k": "explain"}}, {"title": "氯气/二氧化氯", "eq": "与水反应生成的强氧化性物质杀灭微生物，属消毒（化学变化）", "text": "不能用明矾或活性炭代替消毒。", "scene": {"k": "explain"}}]}, {"n": 10, "s": "4.1", "title": "过滤后仍浑浊", "q": "过滤后滤液仍然浑浊，可能的三条原因是什么？应如何处理？", "d": 2, "steps": [{"title": "依据", "eq": "浑浊说明有不溶物穿过滤纸或绕过滤纸进入滤液", "text": "从滤纸、液面、仪器三方面排查。", "scene": {"k": "explain"}}, {"title": "原因一", "eq": "滤纸破损，固体直接漏下", "text": "更换完整滤纸。", "scene": {"k": "explain"}}, {"title": "原因二", "eq": "液面高于滤纸边缘，液体从滤纸与漏斗缝隙流下", "text": "重新过滤并控制液面低于滤纸边缘。", "scene": {"k": "explain"}}, {"title": "原因三", "eq": "承接滤液的烧杯不干净；处理为洗净仪器后重新过滤", "text": "不能只重复一次而不改进操作。", "scene": {"k": "explain"}}]}, {"n": 11, "s": "4.2", "title": "电解水误差分析", "q": "电解水实验中测得负极与正极气体体积比明显大于 2:1，可能的原因是什么？", "d": 2, "steps": [{"title": "依据", "eq": "理论体积比 V(H₂):V(O₂)=2:1；氧气比氢气更易溶于水，且可能与电极反应", "text": "比值偏大说明分母 O₂ 偏少或分子 H₂ 偏多。", "scene": {"k": "explain"}}, {"title": "溶解性差异", "eq": "O₂ 在水中的溶解度比 H₂ 大，溶解损失的氧气更多", "text": "正极收集到的 O₂ 偏少，比值偏大。", "scene": {"k": "explain"}}, {"title": "电极反应", "eq": "若用活泼金属电极，正极 O₂ 可能氧化电极被消耗", "text": "应选惰性电极（如铂、石墨）。", "scene": {"k": "explain"}}, {"title": "装置与读数", "eq": "装置漏气、未排尽空气或读数时间不同也会带来偏差", "text": "须待气体稳定、同温同压下读数。", "scene": {"k": "explain"}}]}, {"n": 12, "s": "4.2", "title": "氢气与氧气性质对比", "q": "比较氢气和氧气的密度（相对空气）、溶解性、检验方法与主要性质。", "d": 2, "steps": [{"title": "依据", "eq": "H₂ 密度最小，O₂ 密度略大于空气；两者均难溶于水", "text": "从物理到化学性质逐项对比。", "scene": {"k": "explain"}}, {"title": "物理性质", "eq": "H₂ 密度远小于空气，可用向下排空气法；O₂ 略大于空气，用向上排空气法", "text": "两者都可用排水法收集。", "scene": {"k": "explain"}}, {"title": "检验方法", "eq": "H₂ 点燃有淡蓝色火焰（先验纯）；O₂ 使带火星木条复燃", "text": "现象不同。", "scene": {"k": "explain"}}, {"title": "性质角色", "eq": "H₂ 可燃（燃料），O₂ 助燃（本身不可燃）", "text": "可燃性与助燃性不可混淆。", "scene": {"k": "explain"}}]}, {"n": 13, "s": "4.3", "title": "化合价书写辨析", "q": "指出「氧化镁中镁元素显 +2 价」与「镁离子带 2 个单位正电荷」在符号写法上的区别。", "d": 2, "steps": [{"title": "依据", "eq": "化合价标在元素符号正上方，先符号后数字；离子电荷标在右上角，先数字后符号", "text": "位置与顺序均不同。", "scene": {"k": "explain"}}, {"title": "化合价写法", "eq": "MgO 中镁显 +2 价，写作 Mg 上方 +2（+2）", "text": "先正负、后数字，1 不能省略。", "scene": {"k": "explain"}}, {"title": "离子写法", "eq": "镁离子写作 Mg²⁺，右上角先 2 后 +", "text": "电荷为 1 时省略数字，如 Na⁺。", "scene": {"k": "explain"}}, {"title": "易错", "eq": "Mg⁺² 是错误写法；+2 与 2+ 含义和位置不同", "text": "书写规范是考试常考点。", "scene": {"k": "explain"}}]}, {"n": 14, "s": "4.3", "title": "化学式书写", "q": "已知 Al 为 +3 价、SO₄ 为 −2 价，写出硫酸铝的化学式，并说明原子团个数超过 1 时的写法。", "d": 2, "steps": [{"title": "依据", "eq": "化合物中正负化合价代数和为 0；原子团多于 1 个须加括号", "text": "先求最小公倍数。", "scene": {"k": "explain"}}, {"title": "交叉约简", "eq": "+3 与 −2 的最小公倍数为 6，故 Al 为 2 个、SO₄ 为 3 个", "text": "(+3)×2 + (−2)×3 = 0 ✓。", "scene": {"k": "explain"}}, {"title": "写化学式", "eq": "Al₂(SO₄)₃", "text": "SO₄ 有 3 个，必须加括号，不能写成 Al₂SO₄₃。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "Al 2 个、S 3 个、O 12 个，化合价总和 0 ✓", "text": "原子团括号规则要牢记。", "scene": {"k": "explain"}}]}, {"n": 15, "s": "4.3", "title": "元素质量分数", "q": "计算尿素 CO(NH₂)₂ 中氮元素的质量分数（Ar: C=12, O=16, N=14, H=1）。", "d": 2, "steps": [{"title": "依据", "eq": "w(N) = (Ar(N)×N 原子个数) / Mr × 100%", "text": "先算 Mr，再数氮原子个数。", "scene": {"k": "explain"}}, {"title": "算 Mr", "eq": "Mr = 12 + 16 + (14 + 1×2)×2 = 12+16+32 = 60", "text": "括号外 2 表示两个 NH₂。", "scene": {"k": "explain"}}, {"title": "算氮质量", "eq": "氮原子共 2 个，14×2 = 28", "text": "不要漏掉括号内的 N 也要乘 2。", "scene": {"k": "explain"}}, {"title": "求分数", "eq": "w(N) = 28/60 × 100% ≈ 46.7%", "text": "约 46.7%，考试中常保留一位小数。", "scene": {"k": "explain"}}]}, {"n": 16, "s": "4.3", "title": "样品纯度计算", "q": "某不纯的硝酸铵 NH₄NO₃ 样品（杂质不含氮）中氮元素质量分数为 28%，求样品中 NH₄NO₃ 的纯度。（Ar: N=14, H=1, O=16）", "d": 2, "steps": [{"title": "依据", "eq": "纯 NH₄NO₃ 的 w(N) ÷ 样品 w(N) 求纯度；或列方程 m样品×纯度×w纯(N)=m样品×28%", "text": "杂质不含氮是关键。", "scene": {"k": "explain"}}, {"title": "算纯物质含氮率", "eq": "Mr(NH₄NO₃) = 14×2 + 1×4 + 16×3 = 80；w(N) = 28/80 = 35%", "text": "一个化学式中有 2 个 N 原子。", "scene": {"k": "explain"}}, {"title": "列纯度式", "eq": "纯度 × 35% = 28% → 纯度 = 28% / 35% = 80%", "text": "样品质量约去，纯度与取样量无关。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "80% × 35% = 28% ✓；纯度 < 100% 合理", "text": "若杂质也含氮则不能这样算。", "scene": {"k": "explain"}}]}, {"n": 17, "s": "4.2", "title": "水的组成定量验证", "q": "电解 18 g 水完全分解，理论上生成氢气和氧气各多少克？标准状况下体积比是多少？", "d": 3, "steps": [{"title": "依据", "eq": "2H₂O 通电 2H₂↑ + O₂↑；36 份水生成 4 份 H₂ 与 32 份 O₂", "text": "先按质量比列比例。", "scene": {"k": "explain"}}, {"title": "求 H₂ 质量", "eq": "m(H₂) = 18 × 4/36 = 2 g", "text": "H₂O 中氢元素质量分数 2/18，18×2/18=2 g。", "scene": {"k": "explain"}}, {"title": "求 O₂ 质量", "eq": "m(O₂) = 18 × 32/36 = 16 g", "text": "2 + 16 = 18 g 质量守恒 ✓。", "scene": {"k": "explain"}}, {"title": "体积比", "eq": "同温同压下气体体积比 = 物质的量比 = 2:1（H₂:O₂）", "text": "质量比 1:8 与体积比 2:1 不矛盾。", "scene": {"k": "explain"}}]}, {"n": 18, "s": "4.1", "title": "净水方案设计", "q": "某水样含泥沙、色素、异味和微生物，请依次选择合适净水步骤并说明每步作用，判断最终是否为纯净物。", "d": 3, "steps": [{"title": "依据", "eq": "按杂质从大到小、从悬浮到可溶、最后消毒排序", "text": "过滤须在吸附之前，蒸馏可最后。", "scene": {"k": "explain"}}, {"title": "前处理", "eq": "静置沉淀 + 明矾吸附沉淀 → 过滤除去泥沙等难溶固体", "text": "先大颗粒后细滤。", "scene": {"k": "explain"}}, {"title": "后处理", "eq": "活性炭吸附色素异味 → 消毒杀灭微生物（需要纯水再蒸馏）", "text": "活性炭不能代替消毒。", "scene": {"k": "explain"}}, {"title": "判断", "eq": "若只到消毒，仍含可溶性矿物质，是混合物；只有蒸馏后才近似纯净物", "text": "不要误称「过滤消毒后是纯水」。", "scene": {"k": "explain"}}]}, {"n": 19, "s": "4·实践", "title": "自制净水器评价", "q": "自制净水器由上到下依次装小卵石、石英砂、活性炭、蓬松棉。说明为何按此顺序，以及净化后能否直接饮用。", "d": 3, "steps": [{"title": "依据", "eq": "水流自上而下，先粗后细防堵塞，再吸附、最后支撑防漏", "text": "顺序颠倒会使滤层很快淤堵。", "scene": {"k": "explain"}}, {"title": "粗滤层", "eq": "小卵石截留大颗粒，石英砂截留细小悬浮物", "text": "先粗后细，逐级过滤。", "scene": {"k": "explain"}}, {"title": "吸附与支撑", "eq": "活性炭吸附色素异味，蓬松棉在最下防止活性炭颗粒漏出", "text": "活性炭放在泥沙前会被堵塞失效。", "scene": {"k": "explain"}}, {"title": "饮用安全", "eq": "该装置不能消毒杀菌，出水仍可能含微生物，须煮沸或消毒后饮用", "text": "净化 ≠ 直饮。", "scene": {"k": "explain"}}]}, {"n": 20, "s": "4.3", "title": "化学式综合推断", "q": "某化合物由铁、氧两种元素组成，铁元素质量分数为 70%，求该化合物的化学式（Ar: Fe=56, O=16）。", "d": 3, "steps": [{"title": "依据", "eq": "设化学式为 FeₓOᵧ，由质量分数列方程求原子个数比", "text": "先求氧的质量分数 30%。", "scene": {"k": "explain"}}, {"title": "列质量比", "eq": "m(Fe):m(O) = 70:30 = 7:3", "text": "即 56x : 16y = 7 : 3。", "scene": {"k": "explain"}}, {"title": "求个数比", "eq": "x/y = (7/56) / (3/16) = 0.125 / 0.1875 = 2/3", "text": "x:y = 2:3。", "scene": {"k": "explain"}}, {"title": "结论与检验", "eq": "化学式 Fe₂O₃；Mr=160，w(Fe)=112/160=70% ✓", "text": "氧化铁（三氧化二铁）符合。", "scene": {"k": "explain"}}]}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="化学原理动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'waterres':{
+   const st=a.stage;
+   let out=BX(45,45,510,85,'#fff',C.line,10)+tc(300,70,'地球水储量构成（示意）',14,C.green);
+   out+=BX(60,90,350,24,'#3577ad',null,4)+tc(235,107,'海水约 96.5%',12,'#fff')+
+     BX(410,90,95,24,'#68b7a0',null,4)+tc(457,107,'淡水 2.5%',11,'#fff')+
+     BX(505,90,38,24,C.orange,null,4)+tc(524,107,'<1%',10,'#fff');
+   if(st>=1)out+=CARD(45,145,240,110,'为何仍缺水',['可利用淡水不足 1%','分布不均','污染与需求增长'],C.orange);
+   if(st>=2)out+=CARD(310,145,245,110,'节约用水',['工业：循环用水','农业：喷灌、滴灌','生活：一水多用'],C.blue);
+   if(st>=3)out+=STEP_BAR(55,265,['查分布','析原因','抓节水','防污染'],3,C.green);
+   return frame(out,a.note||'淡水有限，节水与防污并重');
+  }
+  case 'waterclean':{
+   const st=a.stage;
+   let out=STEP_BAR(45,45,['静置沉淀','吸附沉淀','过滤','活性炭吸附','消毒','蒸馏'],Math.min(5,st),C.green);
+   if(st>=1){
+    out+=BX(100,105,150,150,'#fff',C.muted,4)+'<path d="M130 130 L220 130 L185 215 L165 215 Z" fill="#f4f5ef" stroke="'+C.muted+'" stroke-width="2"/>'+
+     '<path d="M140 148 L210 148 L184 205 L166 205 Z" fill="#fff" stroke="'+C.orange+'" stroke-width="2" stroke-dasharray="4 2"/>'+
+     '<line x1="195" y1="95" x2="175" y2="160" stroke="'+C.green+'" stroke-width="3"/>'+
+     '<rect x="120" y="185" width="110" height="30" fill="#cfe7f5" opacity=".6"/>'+
+     BEAKER(130,215,90,42,0.45,'#9fd3ea','滤液')+
+     TX(50,252,'液面低于滤纸边缘',11,C.orange);
+   }
+   if(st>=2)out+=CARD(275,105,285,150,'过滤「一贴二低三靠」',['一贴：滤纸紧贴漏斗内壁','二低：滤纸低于漏斗、液面低于滤纸','三靠：烧杯靠玻璃棒、玻璃棒靠三层滤纸、漏斗下端靠烧杯内壁'],C.green);
+   if(st>=3)out+=BX(45,262,510,26,C.mint,C.green,6)+tc(300,280,'明矾絮凝 · 活性炭吸附 · 消毒杀菌 · 蒸馏得到蒸馏水',11,C.green);
+   return frame(out,a.note||'过滤只除难溶性杂质，蒸馏净化程度最高');
+  }
+  case 'waterelec':{
+   const st=a.stage;
+   let out=BEAKER(140,95,320,170,0.78,'#9fd3ea','电解水槽（含少量 Na₂SO₄）');
+   out+=TUBE(205,75,70,155,st>=1?0.82:0,'#eef8fc','负极 H₂',false)+
+     TUBE(325,75,70,155,st>=1?0.41:0,'#fff0ce','正极 O₂',false);
+   out+='<rect x="195" y="235" width="16" height="12" fill="'+C.blue+'"/><rect x="389" y="235" width="16" height="12" fill="'+C.orange+'"/>'+
+     tc(240,262,'负极（−）',12,C.blue)+tc(360,262,'正极（+）',12,C.orange);
+   if(st>=2){out+=BUBBLES(215,120,50,100,8,t)+BUBBLES(335,175,50,45,4,t)+
+     BX(45,60,130,60,C.mint,C.green,8)+tc(110,84,'V(H₂):V(O₂)',12,C.green)+tc(110,108,'= 2 : 1',15,C.green);}
+   if(st>=3)out+=BX(425,60,145,60,'#fff0ce',C.orange,8)+tc(497,84,'m(H₂):m(O₂)',12,C.orange)+tc(497,108,'= 1 : 8',15,C.orange);
+   return frame(out,a.note||'正氧负氢，氢二氧一（体积比）；水由氢、氧元素组成');
+  }
+  case 'h2':{
+   const st=a.stage;
+   let out=GASJAR(135,80,120,160,st>=1?'#d9ecf5':null,st>=1?'氢气 H₂':'收集一试管 H₂');
+   if(st>=1)out+=FLAME(195,225,true,'#6aa9e0')+tc(195,275,'2H₂ + O₂ 点燃 2H₂O',12,C.blue);
+   if(st>=2){out+=TUBE(355,75,54,120,0.9,'#d9ecf5','管口向下',false)+
+     '<path d="M382 75 Q390 55 382 42 Q374 55 382 75 Z" fill="'+C.orange+'"/>'+
+     tc(382,235,'移近火焰点火',12,C.orange);}
+   if(st>=3)out+=CARD(310,250,255,36,'验纯判断',['尖锐爆鸣声→不纯；轻微「噗」声→较纯'],C.green);
+   return frame(out,a.note||'点燃氢气前必须验纯');
+  }
+  case 'formula':{
+   const st=a.stage;
+   let out=BX(45,45,240,205,'#fff',C.green,10)+tc(165,72,'H₂O 的四层含义',14,C.green);
+   const lines=['① 表示水这种物质','② 水由氢、氧元素组成','③ 表示一个水分子','④ 一个水分子含 2H、1O'];
+   for(let i=0;i<4;i++)if(st>=i)out+=TX(60,112+i*33,lines[i],12,C.ink);
+   out+=CARD(310,45,245,205,st>=1?'化合价规则':'元素化合价',
+    st>=1?['化合物：代数和为 0','单质：化合价为 0','正上方标 +n / −n','先符号后数字']:
+    ['H +1，O −2','Na +1，Mg +2，Al +3','Cl −1，SO₄ −2','CO₃ −2，OH −1'],C.orange);
+   if(st>=3)out+=BX(45,260,510,28,'#fff0ce',C.orange,6)+tc(300,279,'Mg 上方 +2 是化合价；Mg²⁺ 右上角是离子电荷',11,C.orange);
+   return frame(out,a.note||'化学式有宏观与微观含义，化合价与离子写法不同');
+  }
+  case 'calcmr':{
+   const st=a.stage;
+   let out=MOL(140,155,[{x:0,y:-18,r:18,label:'O',col:C.orange},{x:-26,y:18,r:12,label:'H',col:C.blue},{x:26,y:18,r:12,label:'H',col:C.blue}],[[0,1],[0,2]],1.2)+
+     tc(140,235,'H₂O：2 个 H + 1 个 O',12,C.ink);
+   out+=CARD(270,55,285,190,st>=1?'相对分子质量 Mr':'已知相对原子质量',
+    st>=1?['Mr = Ar(H)×2 + Ar(O)×1','= 1×2 + 16','= 18（无单位）','不是 18 g']:
+    ['Ar(H) = 1','Ar(O) = 16','右下角数字表示原子个数','先列式再代入'],C.green);
+   if(st>=2)out+=BX(45,238,510,30,'#fff0ce',C.orange,7)+tc(300,258,'元素质量比：m(H):m(O) = (1×2):16 = 1:8',12,C.orange);
+   if(st>=3)out+=BX(45,270,510,28,C.mint,C.green,6)+tc(300,289,'对比检验：原子个数比 2:1 ≠ 质量比 1:8',11,C.green);
+   return frame(out,a.note||'Mr 与质量比都要按「Ar × 原子个数」计算');
+  }
+  case 'calcw':{
+   const st=a.stage;
+   let out=BX(60,70,220,160,'#fff',C.line,10)+tc(170,98,'水中元素质量占比',13,C.green);
+   out+='<rect x="85" y="135" width="170" height="40" rx="6" fill="#3577ad"/>'+
+     '<rect x="85" y="185" width="22" height="16" rx="3" fill="'+C.orange+'"/>'+
+     tc(170,161,'氧 88.9%（16/18）',12,'#fff')+TX(112,198,'氢 11.1%',11,C.orange);
+   out+=CARD(310,65,245,165,st>=1?'代入与检验':'质量分数公式',
+    st>=1?['w(O) = 16/18 × 100%','≈ 88.9%','w(H) ≈ 11.1%','88.9% + 11.1% = 100% ✓']:
+    ['w(元素) = (Ar×个数)/Mr','再 × 100%','先求 Mr = 18','分子只算该元素'],C.green);
+   if(st>=2)out+=BX(45,228,510,34,C.mint,C.green,8)+tc(300,250,'样品中纯物质质量 = 样品质量 × 纯度；元素质量 = 纯物质质量 × w(元素)',11,C.green);
+   if(st>=3)out+=BX(45,264,510,28,'#fff0ce',C.orange,6)+tc(300,282,'例：100 g 含 H₂O 80%（杂质不含氧）样品中，氧 ≈ 100×80%×88.9% = 71.1 g',11,C.orange);
+   return frame(out,a.note||'质量分数是比值，计算纯度时勿漏乘');
+  }
+  case 'waterpractice':{
+   const st=a.stage;
+   let out=BX(170,50,260,210,'#fff',C.muted,4)+tc(300,42,'自制净水器（水流自上而下）',12,C.green);
+   const layers=[['小卵石','截留大颗粒','#d9c8a9'],['石英砂','细滤悬浮物','#e8dfc0'],['活性炭','吸附色素异味','#60717a'],['蓬松棉','支撑防漏','#f4f5ef']];
+   for(let i=0;i<4;i++){
+    const y=75+i*45,on=st>=1;
+    out+='<rect x="175" y="'+y+'" width="250" height="42" fill="'+(on?layers[i][2]:'#f4f5ef')+'" opacity="'+(on?'.9':'1')+'" stroke="'+C.line+'"/>'+
+      TX(190,y+26,layers[i][0],12,on?(i===2?'#fff':C.ink):C.muted)+TX(305,y+26,on?layers[i][1]:'',11,on?(i===2?'#fff':C.muted):C.muted);
+   }
+   if(st>=2)out+=CARD(445,70,120,165,'水质检测',['pH','浊度','TDS','对比前后'],C.blue);
+   if(st>=3)out+=BX(45,265,510,28,'#fff0ce',C.orange,6)+tc(300,284,'净水器不能消毒杀菌，出水须煮沸或消毒后饮用',11,C.orange);
+   return frame(out,a.note||'先粗后细再吸附，净化不等于直饮');
+  }
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步推导">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='chem-2027-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>

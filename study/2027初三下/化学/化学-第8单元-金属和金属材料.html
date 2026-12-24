@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第8单元 金属和金属材料 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html#/2027初三下/化学">← 返回2027初三下 · 化学单元</a><a href="../../index.html">全部学期</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">CHEMISTRY LAB / 动画讲义 8</div>
+<h1><small>人教版（2024）· 九年级下册 · 化学</small>第8单元<br>金属和金属材料</h1>
+<p>认识金属与合金的性质、活动性规律、锈蚀防护与资源回收。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道分层例题</span><span>28 个分步演示</span><span>离线可用</span></div>
+<div class="chapter-nav" aria-label="化学单元切换"><a href="化学-第8单元-金属和金属材料.html" aria-current="page">第8单元 金属和金属材料</a><a href="化学-第9单元-溶液.html">第9单元 溶液</a><a href="化学-第10单元-常见的酸、碱、盐.html">第10单元 常见的酸、碱、盐</a><a href="化学-第11单元-化学与社会.html">第11单元 化学与社会</a></div>
+</div></header>
+<nav class="nav" aria-label="本单元导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道例题</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>3 个课题 + 实验活动5 + 实践7 · 8 个知识模块 · 20 道分层例题</strong><p>先观察条件与过程，再逐步分析、书写与检验；动画均为结构示意，不按真实比例。</p></div><div class="route">① 看演示 → ② 背结论 → ③ 分步解题</div></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把知识看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一单元</h2><p>必须背★ · 先说条件，再说结论</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 金属物理性质</b><p>大多数金属有银白色金属光泽、良好的导电性导热性和延展性；汞常温下为液态，铜紫红色，金黄色。性质决定用途。</p></div>
+<div class="cheat"><b>必须背★ / 合金</b><p>合金是由一种金属与其他一种或几种金属（或非金属）熔合而成的具有金属特性的混合物；一般硬度更大、熔点更低、抗腐蚀性更强。生铁含碳 2%～4.3%，钢含碳 0.03%～2%。</p></div>
+<div class="cheat"><b>必须背★ / 金属与氧气</b><p>Mg：2Mg + O₂ 点燃 2MgO（耀眼白光）；Al：4Al + 3O₂ = 2Al₂O₃（常温致密氧化膜）；Fe：3Fe + 2O₂ 点燃 Fe₃O₄；Cu：2Cu + O₂ 加热 2CuO；Au 高温不反应。</p></div>
+<div class="cheat"><b>必须背★ / 金属与酸</b><p>活动性在 H 前的金属能置换酸中氢：Mg + 2HCl = MgCl₂ + H₂↑；Zn + H₂SO₄ = ZnSO₄ + H₂↑；Fe + 2HCl = FeCl₂ + H₂↑（浅绿色溶液）。置换反应：单质 + 化合物 → 新单质 + 新化合物。</p></div>
+<div class="cheat"><b>必须背★ / 金属活动性顺序</b><p>K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au；前面的金属能把后面的金属从其盐溶液中置换出来（K、Ca、Na 先与水反应，不适用）。</p></div>
+<div class="cheat"><b>必须背★ / 铁生锈条件</b><p>铁与氧气和水同时接触才会生锈；酸、盐溶液会加速锈蚀。防锈：涂油、刷漆、电镀、保持干燥、制成不锈钢等合金。</p></div>
+<div class="cheat"><b>必须背★ / 炼铁原理</b><p>Fe₂O₃ + 3CO 高温 2Fe + 3CO₂；赤铁矿主要成分 Fe₂O₃，磁铁矿主要成分 Fe₃O₄；实验先通 CO 排空气再加热，尾气点燃处理。</p></div>
+<div class="cheat"><b>必须背★ / 金属资源保护</b><p>回收废旧金属、合理开采矿物、寻找代用品、防止金属腐蚀；垃圾分类中金属属可回收物。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道例题·一步一步推</h2><p>基础8道 / 中档8道 / 综合4道</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">先独立尝试，再点「播放解题动画」。第1步先显示依据，后续逐步展示推理、代入与检验。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>第8单元《金属和金属材料》· 动画讲义<br>人教版（2024）九年级下册 · 2027初三下</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="../../index.html#/2027初三下/化学">返回本学期化学单元</a><a href="化学-第9单元-溶液.html">第9单元 溶液 →</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=8;
+const lessons=[{"id": "metalphys", "sec": "8.1", "title": "金属的物理性质与用途", "core": "金属共性明显，但因性质差异用途各不相同。", "memory": "共性：金属光泽、导电导热、延展性；特性：汞液态、铜紫红、金黄色；性质决定用途，用途也需兼顾价格、资源与环保。", "note": "「所有金属都是银白色固体」错：汞是液态，铜紫红、金金黄。", "pitfall": "导电性最好的是银，但电线常用铜或铝，因为要综合考虑成本与密度。", "steps": [{"title": "共同性质", "eq": "有金属光泽，良好导电、导热、延展性", "text": "多数为银白色固体。", "scene": {"k": "metalphys", "stage": 0}}, {"title": "特性举例", "eq": "汞常温液态；铜紫红色；金黄色；铁能被磁铁吸引", "text": "颜色、状态、磁性存在差异。", "scene": {"k": "metalphys", "stage": 1}}, {"title": "性质定用途", "eq": "铜作导线（导电），铁作炊具（导热），铝箔包装（延展）", "text": "还须考虑价格、资源与耐腐蚀性。", "scene": {"k": "metalphys", "stage": 2}}, {"title": "综合权衡", "eq": "银导电最好却少作电线，因成本高、资源少", "text": "用途不是只看单一性质。", "scene": {"k": "metalphys", "stage": 3}}]}, {"id": "alloy", "sec": "8.1", "title": "合金", "core": "合金是混合物，性能通常优于组成它的纯金属。", "memory": "合金硬度一般更大、熔点更低、抗腐蚀性更强；生铁含碳 2%～4.3%，钢含碳 0.03%～2%，都是铁碳合金。", "note": "不锈钢因含铬、镍而抗腐蚀性强；青铜、黄铜是铜合金。", "pitfall": "「合金是纯净物」错；「钢是纯铁」错，钢含碳量低于生铁但高于纯铁。", "steps": [{"title": "合金定义", "eq": "一种金属与其他金属或非金属熔合而成，具有金属特性", "text": "属于混合物。", "scene": {"k": "alloy", "stage": 0}}, {"title": "性能变化", "eq": "不同大小原子打乱规则排列，使层间滑动变难 → 硬度增大", "text": "熔点常低于各组分纯金属。", "scene": {"k": "alloy", "stage": 1}}, {"title": "铁碳合金", "eq": "生铁含碳 2%～4.3%（硬而脆）；钢含碳 0.03%～2%（韧性好）", "text": "含碳量不同导致性能不同。", "scene": {"k": "alloy", "stage": 2}}, {"title": "常见合金", "eq": "不锈钢（抗腐蚀）、黄铜（Cu+Zn）、青铜（Cu+Sn）、铝合金", "text": "按需求选材料。", "scene": {"k": "alloy", "stage": 3}}]}, {"id": "metalo2", "sec": "8.2", "title": "金属与氧气反应", "core": "金属活动性不同，与氧气反应的难易和剧烈程度不同。", "memory": "2Mg + O₂ 点燃 2MgO；4Al + 3O₂ = 2Al₂O₃；3Fe + 2O₂ 点燃 Fe₃O₄；2Cu + O₂ 加热 2CuO；Au 不反应。", "note": "铝常温表面生成致密 Al₂O₃ 薄膜阻止进一步氧化，所以铝制品耐腐蚀；镁燃烧发出耀眼白光。", "pitfall": "「铝不活泼所以耐腐蚀」错：铝较活泼，耐腐蚀是靠致密氧化膜保护。", "steps": [{"title": "镁与铝", "eq": "镁点燃发出耀眼白光；铝常温形成致密氧化膜", "text": "4Al + 3O₂ = 2Al₂O₃ 保护内部。", "scene": {"k": "metalo2", "stage": 0}}, {"title": "铁与铜", "eq": "铁在氧气中点燃生成 Fe₃O₄；铜加热生成黑色 CuO", "text": "反应条件与剧烈程度不同。", "scene": {"k": "metalo2", "stage": 1}}, {"title": "金不反应", "eq": "「真金不怕火炼」说明金化学性质极稳定", "text": "高温也不与氧气反应。", "scene": {"k": "metalo2", "stage": 2}}, {"title": "归纳规律", "eq": "越易与氧气反应、反应越剧烈，金属活动性一般越强", "text": "可作为判断活动性的依据之一。", "scene": {"k": "metalo2", "stage": 3}}]}, {"id": "metalacid", "sec": "8.2", "title": "金属与酸反应", "core": "氢前金属能置换出酸中的氢，反应快慢反映活动性强弱。", "memory": "Mg + 2HCl = MgCl₂ + H₂↑；Zn + H₂SO₄ = ZnSO₄ + H₂↑；Fe + 2HCl = FeCl₂ + H₂↑（浅绿色）。", "note": "置换反应：一种单质与一种化合物反应，生成另一种单质和另一种化合物。", "pitfall": "铁与酸生成亚铁盐 Fe²⁺（浅绿色），不是 Fe³⁺（黄色）；铜在氢后不与稀盐酸、稀硫酸反应。", "steps": [{"title": "反应条件", "eq": "金属活动性排在 H 前，能置换稀盐酸/稀硫酸中的氢", "text": "Cu、Ag 等不反应。", "scene": {"k": "metalacid", "stage": 0}}, {"title": "快慢比较", "eq": "Mg 最快、Zn 较快、Fe 较慢，气泡产生速率不同", "text": "等质量、等酸浓度下比较才有意义。", "scene": {"k": "metalacid", "stage": 1}}, {"title": "方程式", "eq": "Fe + 2HCl = FeCl₂ + H₂↑；溶液由无色变浅绿色", "text": "Fe 显 +2 价，不能写成 FeCl₃。", "scene": {"k": "metalacid", "stage": 2}}, {"title": "反应类型", "eq": "单质 + 化合物 → 新单质 + 新化合物，属置换反应", "text": "与复分解反应区分。", "scene": {"k": "metalacid", "stage": 3}}]}, {"id": "activity", "sec": "8.2", "title": "金属活动性顺序", "core": "金属活动性顺序是判断置换反应能否发生的重要工具。", "memory": "K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au；前面金属置换后面金属盐溶液中的金属。", "note": "Fe + CuSO₄ = FeSO₄ + Cu（铁表面红色固体，蓝色溶液变浅绿）；Cu + 2AgNO₃ = Cu(NO₃)₂ + 2Ag。", "pitfall": "K、Ca、Na 太活泼，放入盐溶液先与水反应生成碱和 H₂，不能直接置换出盐中的金属。", "steps": [{"title": "顺序口诀", "eq": "钾钙钠镁铝，锌铁锡铅氢，铜汞银铂金", "text": "越靠前活动性越强。", "scene": {"k": "activity", "stage": 0}}, {"title": "与酸判断", "eq": "H 前金属置换稀盐酸/稀硫酸中的 H，H 后不能", "text": "注意酸须为稀盐酸或稀硫酸。", "scene": {"k": "activity", "stage": 1}}, {"title": "与盐判断", "eq": "前的金属置换后金属盐溶液中的金属（K Ca Na 除外）", "text": "Fe + CuSO₄ = FeSO₄ + Cu。", "scene": {"k": "activity", "stage": 2}}, {"title": "实验验证", "eq": "把金属插入另一种金属的盐溶液，观察是否析出固体与颜色变化", "text": "一次只比较相邻两种金属更清晰。", "scene": {"k": "activity", "stage": 3}}]}, {"id": "rust", "sec": "8.3", "title": "铁的锈蚀与防护", "core": "铁生锈是铁与氧气、水共同作用的缓慢氧化过程。", "memory": "铁锈主要成分 Fe₂O₃·xH₂O（红棕色、疏松多孔，不保护内层铁）；酸和盐溶液会加速锈蚀。", "note": "防锈核心是隔绝氧气和水：涂油、刷漆、电镀、烤蓝、保持干燥、制成不锈钢。", "pitfall": "「铁生锈只需氧气」或「只需水」都错；铝的氧化膜致密能保护自己，铁锈疏松反而加速腐蚀。", "steps": [{"title": "对照实验", "eq": "试管①干燥空气（无水）、②煮沸水加油层（无 O₂）、③水+空气", "text": "只有③中铁钉生锈。", "scene": {"k": "rust", "stage": 0}}, {"title": "生锈条件", "eq": "同时接触 O₂ 和 H₂O 才生锈，酸、盐加快腐蚀", "text": "铁锈疏松多孔，会继续吸水和氧。", "scene": {"k": "rust", "stage": 1}}, {"title": "防锈思路", "eq": "隔绝 O₂ 或水：刷漆、涂油、电镀、保持表面洁净干燥", "text": "自行车链条涂油、栏杆刷漆。", "scene": {"k": "rust", "stage": 2}}, {"title": "合金防锈", "eq": "制成不锈钢等合金，改变内部结构提高抗蚀性", "text": "比单纯覆盖保护层更持久。", "scene": {"k": "rust", "stage": 3}}]}, {"id": "resource", "sec": "8.3", "title": "金属资源与冶炼", "core": "金属矿物有限，需合理冶炼、回收利用并防止腐蚀。", "memory": "赤铁矿 Fe₂O₃、磁铁矿 Fe₃O₄；炼铁：Fe₂O₃ + 3CO 高温 2Fe + 3CO₂。", "note": "保护途径：防止金属腐蚀、回收废旧金属、合理开采、寻找代用品。", "pitfall": "炼铁实验中先通 CO 排空气再加热，结束先停热后停气，尾气点燃处理；CO 还原 Fe₂O₃ 生成的是铁，不是 Fe₃O₄。", "steps": [{"title": "常见矿石", "eq": "赤铁矿 Fe₂O₃（红棕）、磁铁矿 Fe₃O₄（黑）、菱铁矿 FeCO₃", "text": "矿石是混合物，铁元素以化合物形式存在。", "scene": {"k": "resource", "stage": 0}}, {"title": "还原原理", "eq": "Fe₂O₃ + 3CO 高温 2Fe + 3CO₂，CO 作还原剂", "text": "红棕色粉末逐渐变黑（铁粉）。", "scene": {"k": "resource", "stage": 1}}, {"title": "操作顺序", "eq": "先通 CO 排空气再加热；先停热、继续通 CO 至冷却", "text": "尾气点燃或收集，防止 CO 中毒。", "scene": {"k": "resource", "stage": 2}}, {"title": "保护资源", "eq": "回收废金属、合理开采、防锈、寻找代用品", "text": "回收比冶炼更节能减污。", "scene": {"k": "resource", "stage": 3}}]}, {"id": "metalpractice", "sec": "8·实验/实践", "title": "金属实验与分类回收", "core": "通过实验活动5比较金属性质，用垃圾分类促进金属回收。", "memory": "常见金属物理与化学性质比较；生活垃圾分可回收物、有害垃圾、厨余垃圾、其他垃圾，废旧金属属可回收物。", "note": "废电池含重金属属有害垃圾，应单独回收处理，不能混入普通金属回收。", "pitfall": "「所有金属垃圾都可一起回收」错：含重金属的废电池需专门处置。", "steps": [{"title": "物理性质实验", "eq": "测导电、导热、延展性，观察颜色与光泽", "text": "记录证据并对应用途。", "scene": {"k": "metalpractice", "stage": 0}}, {"title": "化学性质实验", "eq": "与 O₂、稀盐酸、盐溶液反应，比较活动性", "text": "控制金属表面积与酸浓度。", "scene": {"k": "metalpractice", "stage": 1}}, {"title": "垃圾分类", "eq": "可回收物：废铁、铝罐、铜线；有害垃圾：废电池、废灯管", "text": "分类投放便于资源化与防污染。", "scene": {"k": "metalpractice", "stage": 2}}, {"title": "回收价值", "eq": "废钢铁回炉重炼节省矿石与能源，减少污染", "text": "实践7 可调查社区回收现状。", "scene": {"k": "metalpractice", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "8.1", "title": "金属物理性质", "q": "为什么电线常用铜或铝而不用银？「所有金属在常温下都是银白色固体」对吗？", "d": 1, "steps": [{"title": "依据", "eq": "材料选用兼顾性质、价格、资源与加工性", "text": "银导电最好但成本高、产量少。", "scene": {"k": "explain"}}, {"title": "选铜铝", "eq": "铜、铝导电导热良好，价格相对低、易加工；铝密度小适合高压线", "text": "性质不是唯一标准。", "scene": {"k": "explain"}}, {"title": "判断说法", "eq": "不对：汞常温为液态，铜紫红色，金黄色", "text": "存在明显特性例外。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "性质决定用途，同时要综合成本与资源", "text": "描述金属共性应加「大多数」。", "scene": {"k": "explain"}}]}, {"n": 2, "s": "8.1", "title": "合金与含碳量", "q": "生铁和钢都是铁碳合金，含碳量各是多少？为什么性能不同？", "d": 1, "steps": [{"title": "依据", "eq": "含碳量不同导致内部结构与性能差异", "text": "生铁 2%～4.3%，钢 0.03%～2%。", "scene": {"k": "explain"}}, {"title": "生铁", "eq": "含碳 2%～4.3%，硬而脆，可铸不可锻", "text": "含碳高，脆性大。", "scene": {"k": "explain"}}, {"title": "钢", "eq": "含碳 0.03%～2%，韧性好、可锻轧，用途更广", "text": "含碳低，塑性与韧性更好。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "二者都是混合物；含碳量是性能差异关键因素", "text": "不锈钢还含铬、镍，抗腐蚀性增强。", "scene": {"k": "explain"}}]}, {"n": 3, "s": "8.2", "title": "铝的耐腐蚀", "q": "铝比铁活泼，为什么铝制品比铁制品更耐腐蚀？", "d": 1, "steps": [{"title": "依据", "eq": "铝常温与氧气反应生成致密 Al₂O₃ 薄膜", "text": "4Al + 3O₂ = 2Al₂O₃。", "scene": {"k": "explain"}}, {"title": "铝的保护膜", "eq": "致密氧化膜隔绝内部铝与氧气、水继续接触", "text": "阻止进一步氧化。", "scene": {"k": "explain"}}, {"title": "对比铁锈", "eq": "铁锈 Fe₂O₃·xH₂O 疏松多孔，吸水吸氧，反而加速腐蚀", "text": "铁锈不能保护内层铁。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "耐腐蚀不等于不活泼；铝靠致密氧化膜保护", "text": "不要用钢丝球猛擦铝制品破坏氧化膜。", "scene": {"k": "explain"}}]}, {"n": 4, "s": "8.2", "title": "金属与酸", "q": "写出镁、锌、铁分别与稀盐酸（或稀硫酸）反应的化学方程式各一个，并说明铁反应后的溶液颜色。", "d": 1, "steps": [{"title": "依据", "eq": "H 前金属置换稀盐酸/稀硫酸中的氢", "text": "铁生成亚铁盐 Fe²⁺。", "scene": {"k": "explain"}}, {"title": "镁与锌", "eq": "Mg + 2HCl = MgCl₂ + H₂↑；Zn + H₂SO₄ = ZnSO₄ + H₂↑", "text": "均为 +2 价盐。", "scene": {"k": "explain"}}, {"title": "铁", "eq": "Fe + 2HCl = FeCl₂ + H₂↑，溶液由无色变浅绿色", "text": "不能写成 FeCl₃（黄色）。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "三个反应均属置换反应，且均放出 H₂", "text": "铜与稀盐酸、稀硫酸均不反应。", "scene": {"k": "explain"}}]}, {"n": 5, "s": "8.2", "title": "金属活动性顺序", "q": "补全顺序：K Ca Na Mg ___ Zn Fe Sn Pb (H) Cu Hg Ag Pt Au，并判断铜能否与硝酸银溶液反应。", "d": 1, "steps": [{"title": "依据", "eq": "顺序中越靠前活动性越强；前面的金属置换后面金属盐溶液中的金属", "text": "空格为 Al（铝）。", "scene": {"k": "explain"}}, {"title": "补全", "eq": "K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au", "text": "口诀「钾钙钠镁铝，锌铁锡铅氢，铜汞银铂金」。", "scene": {"k": "explain"}}, {"title": "判断 Cu 与 AgNO₃", "eq": "Cu 在 Ag 前，能置换出银：Cu + 2AgNO₃ = Cu(NO₃)₂ + 2Ag", "text": "铜表面出现银白色固体，溶液由无色变蓝。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "Cu 2=2、N 2=2、Ag 2=2、O 12=12 ✓", "text": "注意 AgNO₃ 系数为 2。", "scene": {"k": "explain"}}]}, {"n": 6, "s": "8.3", "title": "铁生锈条件", "q": "探究铁生锈条件的三支试管分别如何设置？说明各自目的与结论。", "d": 1, "steps": [{"title": "依据", "eq": "控制变量法：分别排除水或氧气", "text": "三支试管只有一支同时具备 O₂ 和 H₂O。", "scene": {"k": "explain"}}, {"title": "试管①", "eq": "干燥空气 + 干燥剂（除水），铁钉不生锈", "text": "说明只有氧气、无水不生锈。", "scene": {"k": "explain"}}, {"title": "试管②", "eq": "煮沸水（除 O₂）+ 油层隔绝空气，铁钉不生锈", "text": "说明只有水、无氧气不生锈。", "scene": {"k": "explain"}}, {"title": "试管③", "eq": "水与空气同时存在，铁钉生锈", "text": "结论：铁与 O₂、H₂O 同时接触才生锈。", "scene": {"k": "explain"}}]}, {"n": 7, "s": "8.3", "title": "炼铁反应", "q": "写出一氧化碳还原氧化铁的化学方程式，并说明实验中「先通后点、先停热后停气」的原因。", "d": 1, "steps": [{"title": "依据", "eq": "Fe₂O₃ + 3CO 高温 2Fe + 3CO₂；CO 具有还原性与可燃性", "text": "尾气 CO 有毒须处理。", "scene": {"k": "explain"}}, {"title": "方程式", "eq": "Fe₂O₃ + 3CO 高温 2Fe + 3CO₂；Fe 2=2、C 3=3、O 6=6 ✓", "text": "红棕色 Fe₂O₃ 变为黑色铁粉。", "scene": {"k": "explain"}}, {"title": "先通后点", "eq": "先通 CO 排尽空气再加热，防止 CO 与空气混合爆炸", "text": "与 CO 还原 CuO 相同。", "scene": {"k": "explain"}}, {"title": "先停热后停气", "eq": "先停止加热、继续通 CO 至冷却，防止生成的铁被重新氧化", "text": "尾气点燃或收集处理。", "scene": {"k": "explain"}}]}, {"n": 8, "s": "8·实践", "title": "金属回收分类", "q": "废铁锅、铝制易拉罐、废干电池分别属于哪类垃圾？说明理由。", "d": 1, "steps": [{"title": "依据", "eq": "可回收物可循环再生；有害垃圾含重金属等需专门处置", "text": "看是否可安全回炉利用。", "scene": {"k": "explain"}}, {"title": "废铁锅与铝罐", "eq": "属可回收物，回炉重炼可节约矿石与能源", "text": "金属可多次回收利用。", "scene": {"k": "explain"}}, {"title": "废干电池", "eq": "属有害垃圾，含汞、镉、铅等重金属，随意丢弃污染土壤水体", "text": "须投有害垃圾桶，专门处理。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "不能把所有含金属废弃物一概混入普通金属回收", "text": "分类投放是资源化与防污染前提。", "scene": {"k": "explain"}}]}, {"n": 9, "s": "8.2", "title": "置换反应判断", "q": "下列反应属于置换反应的是：①2Mg + O₂ 点燃 2MgO ②Zn + H₂SO₄ = ZnSO₄ + H₂↑ ③Fe + CuSO₄ = FeSO₄ + Cu ④CaCO₃ 高温 CaO + CO₂↑", "d": 2, "steps": [{"title": "依据", "eq": "置换反应：单质 + 化合物 → 新单质 + 新化合物", "text": "反应物与生成物都必须有单质和化合物。", "scene": {"k": "explain"}}, {"title": "判断①④", "eq": "①两种物质生成一种，属化合反应；④一种生成两种，属分解反应", "text": "均不符合置换形式。", "scene": {"k": "explain"}}, {"title": "判断②③", "eq": "②Zn 与酸生成 H₂；③Fe 与盐溶液生成 Cu", "text": "均为单质+化合物→新单质+新化合物。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "置换反应为 ②③", "text": "不能仅凭「有单质参加」判断置换。", "scene": {"k": "explain"}}]}, {"n": 10, "s": "8.2", "title": "盐溶液反应现象", "q": "把洁净铁钉插入硫酸铜溶液一段时间，观察到什么现象？写出方程式并指出溶液质量如何变化。", "d": 2, "steps": [{"title": "依据", "eq": "Fe + CuSO₄ = FeSO₄ + Cu； 铁的相对原子质量 56，Cu 64", "text": "每溶解 56 份 Fe 析出 64 份 Cu。", "scene": {"k": "explain"}}, {"title": "现象", "eq": "铁钉表面析出红色固体，蓝色溶液逐渐变为浅绿色", "text": "铜红色、Fe²⁺ 浅绿色。", "scene": {"k": "explain"}}, {"title": "方程式", "eq": "Fe + CuSO₄ = FeSO₄ + Cu", "text": "Fe 在 Cu 前，能置换出铜。", "scene": {"k": "explain"}}, {"title": "溶液质量", "eq": "进入溶液 56 份 Fe、离开溶液 64 份 Cu → 溶液质量减小", "text": "固体（铁钉）质量增加 8 份。", "scene": {"k": "explain"}}]}, {"n": 11, "s": "8.2", "title": "活动性验证方案", "q": "设计最简实验验证 Fe、Cu、Ag 三种金属的活动性顺序，写出操作与结论。", "d": 2, "steps": [{"title": "依据", "eq": "用「两金夹一盐」或「两盐夹一金」验证三种金属", "text": "一次比较可减少实验次数。", "scene": {"k": "explain"}}, {"title": "方案一", "eq": "把 Fe 片和 Cu 片分别插入 AgNO₃ 溶液：两者表面都析出银", "text": "说明 Fe > Ag，Cu > Ag，不能比较 Fe 与 Cu。", "scene": {"k": "explain"}}, {"title": "最简方案", "eq": "把 Fe 片插入 CuSO₄ 溶液（置换出 Cu），把 Cu 片插入 AgNO₃ 溶液（置换出 Ag）", "text": "两步即可得 Fe > Cu > Ag。", "scene": {"k": "explain"}}, {"title": "也可", "eq": "把 Cu 片分别插入 FeSO₄ 与 AgNO₃ 溶液：前者无变化、后者析银", "text": "「两盐夹一金」同样得 Fe > Cu > Ag。", "scene": {"k": "explain"}}]}, {"n": 12, "s": "8.2", "title": "酸反应的定量比较", "q": "等质量的镁、锌、铁分别与足量稀盐酸完全反应，产生氢气质量由大到小顺序是？（Ar: Mg=24, Zn=65, Fe=56）", "d": 2, "steps": [{"title": "依据", "eq": "三者均显 +2 价：m(H₂) = m(金属) × 2 / Ar(金属)", "text": "等质量时 Ar 越小，产生 H₂ 越多。", "scene": {"k": "explain"}}, {"title": "写出关系", "eq": "Mg：2/24；Fe：2/56；Zn：2/65", "text": "比较分数大小。", "scene": {"k": "explain"}}, {"title": "排序", "eq": "Mg > Fe > Zn", "text": "镁最多，锌最少。", "scene": {"k": "explain"}}, {"title": "区分速率", "eq": "反应快慢 Mg > Zn > Fe 与最终产量 Mg > Fe > Zn 顺序不同", "text": "快慢看活动性，总量看相对原子质量与化合价。", "scene": {"k": "explain"}}]}, {"n": 13, "s": "8.3", "title": "防锈措施分析", "q": "自行车链条、铁栏杆、埋地铁管可分别采用什么防锈方法？共同原理是什么？", "d": 2, "steps": [{"title": "依据", "eq": "防锈共同原理：隔绝 O₂ 和水，或改变金属内部结构", "text": "具体方法结合使用场景。", "scene": {"k": "explain"}}, {"title": "链条", "eq": "涂油，既防锈又润滑", "text": "活动部件不宜刷漆。", "scene": {"k": "explain"}}, {"title": "栏杆", "eq": "刷漆（或喷塑），隔绝空气与雨水", "text": "美观且易维护。", "scene": {"k": "explain"}}, {"title": "埋地管线", "eq": "涂沥青/防腐层、外加牺牲阳极保护", "text": "共同原理是隔绝锈蚀条件或电化学保护。", "scene": {"k": "explain"}}]}, {"n": 14, "s": "8.2", "title": "铝与酸反应", "q": "写出铝与稀盐酸反应的化学方程式并配平；解释为什么铝制品不宜盛放酸性或碱性物质。", "d": 2, "steps": [{"title": "依据", "eq": "Al 显 +3 价，生成 AlCl₃ 与 H₂；氧化膜 Al₂O₃ 可与酸、碱反应", "text": "先配平 H、Cl 再核 Al。", "scene": {"k": "explain"}}, {"title": "配平", "eq": "2Al + 6HCl = 2AlCl₃ + 3H₂↑", "text": "Al 2=2、H 6=6、Cl 6=6 ✓。", "scene": {"k": "explain"}}, {"title": "氧化膜与酸", "eq": "Al₂O₃ + 6HCl = 2AlCl₃ + 3H₂O，保护膜被溶解", "text": "膜破后内部铝继续与酸反应。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "铝制品不宜长期盛放酸、碱性食物或清洁剂", "text": "铝元素摄入过量有害健康。", "scene": {"k": "explain"}}]}, {"n": 15, "s": "8.3", "title": "金属资源保护", "q": "列举保护金属资源的四条途径，并说明回收废旧金属的两点意义。", "d": 2, "steps": [{"title": "依据", "eq": "从「减量、复用、替代、防护」四方面考虑", "text": "金属资源不可再生。", "scene": {"k": "explain"}}, {"title": "四条途径", "eq": "防止金属腐蚀；回收利用废旧金属；合理有计划开采；寻找金属代用品", "text": "四条缺一不可。", "scene": {"k": "explain"}}, {"title": "回收意义一", "eq": "节约金属矿石与冶炼能源", "text": "废钢回炉能耗远低于从矿石炼铁。", "scene": {"k": "explain"}}, {"title": "回收意义二", "eq": "减少废渣、废气与重金属污染", "text": "注意废电池等有害垃圾单独回收。", "scene": {"k": "explain"}}]}, {"n": 16, "s": "8.2", "title": "滤液成分判断", "q": "把一定量铁粉加入硝酸银和硝酸铜的混合溶液中，充分反应后过滤。若滤渣中只有银，滤液中一定含有哪些溶质？", "d": 2, "steps": [{"title": "依据", "eq": "活动性 Fe > Cu > Ag，铁先置换最不活泼的 Ag，再置换 Cu", "text": "滤渣只有 Ag，说明 Cu 未被置换或 Fe 不足。", "scene": {"k": "explain"}}, {"title": "反应顺序", "eq": "Fe + 2AgNO₃ = Fe(NO₃)₂ + 2Ag 先发生；AgNO₃ 耗尽后 Fe 才与 Cu(NO₃)₂ 反应", "text": "先弱后强（先置换最不活泼金属）。", "scene": {"k": "explain"}}, {"title": "分析滤渣", "eq": "滤渣只有 Ag，说明 Fe 已全部反应，且 Cu(NO₃)₂ 未反应或部分未反应", "text": "Fe 不可能剩余。", "scene": {"k": "explain"}}, {"title": "滤液成分", "eq": "一定有 Fe(NO₃)₂ 和 Cu(NO₃)₂；AgNO₃ 可能有（若 Fe 不足）", "text": "不能断定 AgNO₃ 一定没有。", "scene": {"k": "explain"}}]}, {"n": 17, "s": "8.3", "title": "炼铁质量计算", "q": "用 100 t 含 Fe₂O₃ 80% 的赤铁矿炼铁（杂质不含铁、全部进入炉渣），理论上可得到铁多少吨？（Fe₂O₃ + 3CO 高温 2Fe + 3CO₂）", "d": 3, "steps": [{"title": "依据", "eq": "Mr(Fe₂O₃)=160，2Fe=112；质量比 160 : 112", "text": "先换算纯 Fe₂O₃ 质量。", "scene": {"k": "explain"}}, {"title": "纯物质质量", "eq": "m(Fe₂O₃) = 100 t × 80% = 80 t", "text": "不能直接把 100 t 代入方程式。", "scene": {"k": "explain"}}, {"title": "列比例", "eq": "160 / 80 = 112 / x → x = 56 t", "text": "80 t 为 0.5×10⁶ mol 级别，按比例即可。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "Fe₂O₃ 中铁元素质量分数 = 112/160 = 70%；80×70% = 56 t ✓", "text": "元素守恒法结果一致。", "scene": {"k": "explain"}}]}, {"n": 18, "s": "8.3", "title": "炼铁实验综合", "q": "用 CO 还原 8 g Fe₂O₃ 至完全反应，理论上消耗 CO 多少克、生成铁多少克？（Fe₂O₃ + 3CO 高温 2Fe + 3CO₂）", "d": 3, "steps": [{"title": "依据", "eq": "Mr(Fe₂O₃)=160，3CO=84，2Fe=112；质量比 160:84:112", "text": "Fe₂O₃ 完全反应。", "scene": {"k": "explain"}}, {"title": "求 CO", "eq": "160 / 8 = 84 / x → x = 4.2 g", "text": "8 g Fe₂O₃ 为 0.05 mol，需 0.15 mol CO。", "scene": {"k": "explain"}}, {"title": "求 Fe", "eq": "160 / 8 = 112 / y → y = 5.6 g", "text": "生成 0.1 mol Fe = 5.6 g。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "4.2 + 8 = 12.2；5.6 + CO₂ 6.6 = 12.2 ✓", "text": "CO₂ = 0.15×44 = 6.6 g；实际 CO 须过量。", "scene": {"k": "explain"}}]}, {"n": 19, "s": "8.2", "title": "金属与酸图像", "q": "向等质量的镁和锌中分别加入足量等浓度稀盐酸，画出氢气质量随盐酸质量变化的关系并比较：盐酸少量时谁产生氢气多？最终谁多？", "d": 3, "steps": [{"title": "依据", "eq": "盐酸不足时 H₂ 由 HCl 决定；金属不足时 H₂ 由金属决定", "text": "拐点前两线重合（盐酸完全反应）。", "scene": {"k": "explain"}}, {"title": "盐酸少量", "eq": "等量同浓度盐酸含等量 HCl，生成 H₂ 质量相等", "text": "Mg + 2HCl → H₂，Zn + 2HCl → H₂，均 73 份 HCl 出 2 份 H₂。", "scene": {"k": "explain"}}, {"title": "最终产量", "eq": "等质量金属完全反应：Mg（24）产 H₂ 多于 Zn（65）", "text": "m(H₂)=m金属×2/Ar。", "scene": {"k": "explain"}}, {"title": "图像特征", "eq": "开始两线重合，Zn 先到平台（需酸少），Mg 后到更高平台", "text": "斜率相同、平台高度不同。", "scene": {"k": "explain"}}]}, {"n": 20, "s": "8·实践", "title": "废金属综合处理", "q": "某回收站收到废铁、废铝、废铜和废电池。设计分类与利用流程，并说明为什么废电池不能与废铁一起入炉。", "d": 3, "steps": [{"title": "依据", "eq": "金属回收价值高；重金属污染需专门处置", "text": "按可回收物与有害垃圾分流。", "scene": {"k": "explain"}}, {"title": "分类", "eq": "废铁、废铝、废铜分别按材质分拣打包，送相应冶炼厂", "text": "材质分开才能再生利用。", "scene": {"k": "explain"}}, {"title": "废电池", "eq": "单列为有害垃圾，交有资质单位回收汞、镉、铅、锂等", "text": "防止重金属渗入土壤和地下水。", "scene": {"k": "explain"}}, {"title": "原因与意义", "eq": "废电池入炉会释放有毒重金属蒸气污染空气与炉料；分类回收既节能又安全", "text": "回收金属比原生冶炼更低碳。", "scene": {"k": "explain"}}]}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="化学原理动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'metalphys':{
+   const st=a.stage;
+   let out=BX(45,45,510,42,C.mint,C.green,10)+tc(300,72,'金属的物理性质与用途',14,C.green);
+   const ms=[['Cu 铜','紫红·导电','电线电缆'],['Al 铝','银白·轻·延展','飞机·铝箔'],['Hg 汞','常温液态','温度计'],['Fe 铁','银白·导热','炊具·建材']];
+   for(let i=0;i<4;i++){
+    const x=50+i*128,on=st>=i;
+    out+=BX(x,105,118,120,on?'#fff':'#f4f5ef',on?C.green:C.line,10)+
+      tc(x+59,138,ms[i][0],14,on?C.green:C.muted)+
+      TX(x+10,170,on?ms[i][1]:'',11,C.ink)+TX(x+10,196,on?ms[i][2]:'',10,C.orange);
+   }
+   if(st>=3)out+=BX(45,245,510,32,'#fff0ce',C.orange,7)+tc(300,266,'性质决定用途，还要综合考虑价格、资源、环保与加工性',11,C.orange);
+   return frame(out,a.note||'大多数金属有光泽、导电导热、延展性');
+  }
+  case 'alloy':{
+   const st=a.stage;
+   let out=BX(45,55,235,175,'#fff',C.blue,10)+tc(162,82,'纯金属：层状规则排列',12,C.blue);
+   let out2=BX(320,55,235,175,'#fff',C.green,10)+tc(437,82,'合金：大小原子打乱排列',12,C.green);
+   for(let r=0;r<3;r++)for(let c=0;c<4;c++){out+=AT(80+c*45,120+r*40,14,'',C.blue);out2+=AT(355+c*45,120+r*40,r%2&&c%2?11:14,'',(r+c)%2?C.orange:C.green);}
+   if(st>=1)out+=ARROW(280,140,320,140,C.orange,3)+tc(300,125,'熔合',10,C.orange);
+   if(st>=2){out+=BX(45,242,510,44,'#fff',C.line,8)+tc(300,262,'生铁含碳 2%～4.3%（硬脆）　|　钢含碳 0.03%～2%（韧性好）',11,C.green)+
+     '<rect x="110" y="272" width="140" height="8" rx="4" fill="'+C.orange+'"/><rect x="290" y="272" width="180" height="8" rx="4" fill="'+C.green+'"/>';}
+   if(st>=3)out+=TX(45,225,'合金一般硬度更大、熔点更低、抗腐蚀性更强',11,C.orange);
+   return frame(out+out2,a.note||'合金是混合物，性能通常优于纯金属');
+  }
+  case 'metalo2':{
+   const st=a.stage;
+   let out=BX(40,45,520,40,C.mint,C.green,10)+tc(300,70,'金属与氧气反应（活动性不同，难易不同）',13,C.green);
+   const items=[['Mg','2Mg + O₂ 点燃 2MgO','耀眼白光'],['Al','4Al + 3O₂ = 2Al₂O₃','致密氧化膜'],['Fe / Cu','3Fe+2O₂ 点燃 Fe₃O₄','2Cu+O₂ 加热 2CuO'],['Au','高温也不反应','真金不怕火炼']];
+   for(let i=0;i<4;i++){
+    const y=92+i*43,on=st>=i;
+    out+=BX(55,y,490,40,on?'#fff':'#f4f5ef',on?(i===3?C.purple:C.green):C.line,8)+
+      tc(90,y+26,items[i][0],13,on?(i===3?C.purple:C.green):C.muted)+
+      TX(145,y+26,on?items[i][1]:'',12,C.ink)+TX(405,y+26,on?items[i][2]:'',11,C.orange);
+   }
+   if(st>=3)out+=BX(45,266,510,26,C.mint,C.green,6)+tc(300,284,'越易与氧气反应、越剧烈，活动性一般越强',11,C.green);
+   return frame(out,a.note||'铝靠致密氧化膜保护，不是不活泼');
+  }
+  case 'metalacid':{
+   const st=a.stage;
+   let out=BX(45,45,510,40,C.mint,C.green,10)+tc(300,70,'金属与稀盐酸（H 前置换出 H₂）',14,C.green);
+   const ms=[['Mg',9],['Zn',6],['Fe',3],['Cu',0]];
+   for(let i=0;i<4;i++){
+    const x=55+i*130,on=st>=i;
+    out+=BEAKER(x,125,90,110,0.6,on?(ms[i][1]?'#e6f0f7':'#f4f5ef'):'#f4f5ef',ms[i][0]);
+    if(on&&ms[i][1])out+=BUBBLES(x+10,145,70,80,ms[i][1],t);
+    out+=tc(x+45,260,on?(ms[i][1]?'放出 H₂':'不反应'):'',11,on?(ms[i][1]?C.green:C.muted):C.muted);
+   }
+   if(st>=2)out+=TX(65,282,'Fe + 2HCl = FeCl₂ + H₂↑（浅绿色溶液，Fe²⁺）',11,C.orange);
+   return frame(out,a.note||'快慢：Mg > Zn > Fe；Cu 不反应');
+  }
+  case 'activity':{
+   const st=a.stage;
+   let out=BX(45,45,510,42,C.mint,C.green,10)+tc(300,72,'金属活动性顺序（由强到弱）',14,C.green);
+   const seq=['K','Ca','Na','Mg','Al','Zn','Fe','Sn','Pb','(H)','Cu','Hg','Ag','Pt','Au'];
+   for(let i=0;i<seq.length;i++){
+    const x=48+i*34,hi=st>=1&&(seq[i]==='(H)'?true:i<8);
+    out+=BX(x,110,30,42,hi?(seq[i]==='(H)'?'#fff0ce':C.mint):'#f4f5ef',hi?(seq[i]==='(H)'?C.orange:C.green):C.line,6)+
+      tc(x+15,137,seq[i],10,hi?(seq[i]==='(H)'?C.orange:C.green):C.muted);
+   }
+   if(st>=2)out+=CARD(55,175,235,90,'置换盐溶液',['Fe + CuSO₄ = FeSO₄ + Cu','前面的金属置换后面的金属'],C.green);
+   if(st>=3)out+=CARD(310,175,235,90,'两点例外',['K Ca Na 先与水反应','酸限稀盐酸/稀硫酸'],C.orange);
+   return frame(out,a.note||'钾钙钠镁铝，锌铁锡铅氢，铜汞银铂金');
+  }
+  case 'rust':{
+   const st=a.stage;
+   let out=BX(45,45,510,40,C.mint,C.green,10)+tc(300,70,'铁钉生锈条件对照实验',14,C.green);
+   const ts=[['① 干燥空气','只含 O₂','不生锈'],['② 煮沸水+油层','只含 H₂O','不生锈'],['③ 水 + 空气','O₂ + H₂O','生锈']];
+   for(let i=0;i<3;i++){
+    const x=55+i*172,on=st>=i;
+    out+=TUBE(x+45,105,52,120,on?(i===0?0:i===1?0.75:0.4):0,i===1?'#dbe9f2':'#9fd3ea',ts[i][0],false);
+    if(i===1&&on)out+='<rect x="'+(x+48)+'" y="112" width="46" height="8" fill="'+C.gold+'"/>';
+    if(i===2&&on)out+='<circle cx="'+(x+71)+'" cy="180" r="7" fill="'+C.orange+'"/><circle cx="'+(x+56)+'" cy="200" r="5" fill="'+C.orange+'"/>';
+    out+=tc(x+71,250,on?ts[i][1]:'',11,C.ink)+tc(x+71,270,on?ts[i][2]:'',12,on?(i===2?C.orange:C.green):C.muted);
+   }
+   if(st>=3)out+=BX(45,278,510,20,C.mint,C.green,6)+tc(300,293,'结论：铁与 O₂、H₂O 同时接触才生锈；隔绝二者即可防锈',11,C.green);
+   return frame(out,a.note||'铁锈疏松多孔，不能保护内层铁');
+  }
+  case 'resource':{
+   const st=a.stage;
+   let out=BX(45,50,270,210,'#fff',C.line,10)+tc(180,78,'CO 还原氧化铁装置',13,C.green);
+   out+='<rect x="85" y="115" width="170" height="40" rx="6" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>'+
+     '<rect x="165" y="120" width="70" height="30" fill="'+(st>=1?'#3f4b48':'#b05a3a')+'" opacity=".85"/>'+
+     '<path d="M85 135 Q55 135 55 210" fill="none" stroke="'+C.muted+'" stroke-width="3"/>'+
+     '<path d="M255 135 Q290 135 290 205" fill="none" stroke="'+C.muted+'" stroke-width="3"/>'+
+     FLAME(165,210,st===1)+BEAKER(260,195,65,50,0.45,'#d9f0e2','石灰水');
+   out+=CARD(335,60,225,195,st===0?'常见铁矿石':st===1?'炼铁原理':st===2?'操作顺序':'保护资源',
+    st===0?['赤铁矿 Fe₂O₃','磁铁矿 Fe₃O₄','矿石是混合物']:
+    st===1?['Fe₂O₃ + 3CO 高温','2Fe + 3CO₂','红棕→黑色铁粉']:
+    st===2?['先通 CO 后加热','先停热后停气','尾气点燃处理']:
+    ['防腐蚀','回收废金属','合理开采','寻找代用品'],C.green);
+   return frame(out,a.note||'先通后点、先停热后停气，尾气必须处理');
+  }
+  case 'metalpractice':{
+   const st=a.stage;
+   let out=STEP_BAR(45,45,['物理实验','化学实验','垃圾分类','回收利用'],Math.min(3,st),C.green);
+   const bins=[['可回收物','废铁·废铝·废铜','#3577ad'],['有害垃圾','废电池·废灯管','#bf4c46'],['厨余垃圾','果皮·菜叶','#7c9c4e'],['其他垃圾','污染纸张等','#60717a']];
+   for(let i=0;i<4;i++){
+    const x=55+i*130,on=st>=2;
+    out+=BX(x,120,118,120,on?'#fff':'#f4f5ef',on?bins[i][2]:C.line,10)+
+      '<rect x="'+(x+30)+'" y="140" width="58" height="46" rx="5" fill="'+(on?bins[i][2]:'#dce4df')+'" opacity=".85"/>'+
+      tc(x+59,205,bins[i][0],12,on?bins[i][2]:C.muted)+TX(x+8,228,on?bins[i][1]:'',10,C.ink);
+   }
+   if(st>=3)out+=BX(45,262,510,28,C.mint,C.green,6)+tc(300,280,'回收废金属节约矿石与能源；废电池含重金属须专门处置',11,C.green);
+   return frame(out,a.note||'分类投放是资源回收与防污染的前提');
+  }
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步推导">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='chem-2027-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>

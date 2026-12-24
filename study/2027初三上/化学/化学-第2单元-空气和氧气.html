@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第2单元 空气和氧气 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html#/2027初三上/化学">← 返回2027初三上 · 化学单元</a><a href="../../index.html">全部学期</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">CHEMISTRY LAB / 动画讲义 2</div>
+<h1><small>人教版（2024）· 九年级上册 · 化学</small>第2单元<br>空气和氧气</h1>
+<p>认识空气成分与氧气性质，掌握实验室制取、收集与检验氧气的完整方法。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道分层例题</span><span>28 个分步演示</span><span>离线可用</span></div>
+<div class="chapter-nav" aria-label="化学单元切换"><a href="化学-第1单元-走进化学世界.html">第1单元 走进化学世界</a><a href="化学-第2单元-空气和氧气.html" aria-current="page">第2单元 空气和氧气</a><a href="化学-第3单元-物质构成的奥秘.html">第3单元 物质构成的奥秘</a><a href="化学-第4单元-自然界的水.html">第4单元 自然界的水</a><a href="化学-第5单元-化学反应的定量关系.html">第5单元 化学反应的定量关系</a><a href="化学-第6单元-碳和碳的氧化物.html">第6单元 碳和碳的氧化物</a><a href="化学-第7单元-能源的合理利用与开发.html">第7单元 能源的合理利用与开发</a></div>
+</div></header>
+<nav class="nav" aria-label="本单元导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道例题</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>3 个课题 + 实验活动1 + 实践1 · 8 个知识模块 · 20 道分层例题</strong><p>先观察条件与过程，再逐步分析、书写与检验；动画均为结构示意，不按真实比例。</p></div><div class="route">① 看演示 → ② 背结论 → ③ 分步解题</div></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把知识看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一单元</h2><p>必须背★ · 先说条件，再说结论</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 空气成分（体积分数）</b><p>氮气约 78%、氧气约 21%、稀有气体约 0.94%、二氧化碳约 0.03%、其他气体和杂质约 0.03%。</p></div>
+<div class="cheat"><b>必须背★ / 测定空气中氧气含量</b><p>红磷足量、装置密闭、冷却至室温后打开止水夹，水进入集气瓶约 1/5；4P + 5O₂ 点燃 2P₂O₅。剩余气体主要是氮气，难溶于水、不支持燃烧。</p></div>
+<div class="cheat"><b>必须背★ / 氧气的检验与验满</b><p>检验：把带火星木条伸入集气瓶内，复燃则为 O₂；验满：把带火星木条放在集气瓶口，复燃则已满。</p></div>
+<div class="cheat"><b>必须背★ / 三大燃烧反应</b><p>S + O₂ 点燃 SO₂（蓝紫色火焰）；C + O₂ 点燃 CO₂（发白光）；3Fe + 2O₂ 点燃 Fe₃O₄（火星四射，生成黑色固体）。</p></div>
+<div class="cheat"><b>必须背★ / 铁丝燃烧瓶底防护</b><p>放少量水或铺一层细沙，防止高温熔融物溅落炸裂瓶底；硫燃烧放少量水是为吸收 SO₂ 防止污染空气，作用不同。</p></div>
+<div class="cheat"><b>必须背★ / 实验室制氧三反应</b><p>2KMnO₄ 加热 K₂MnO₄ + MnO₂ + O₂↑；2KClO₃ —MnO₂/加热→ 2KCl + 3O₂↑；2H₂O₂ —MnO₂→ 2H₂O + O₂↑。</p></div>
+<div class="cheat"><b>必须背★ / 制氧操作顺序</b><p>查 → 装 → 定 → 点 → 收 → 离 → 熄；实验结束先把导管移出水面，再熄灭酒精灯，防止水倒吸使试管炸裂。</p></div>
+<div class="cheat"><b>必须背★ / 催化剂</b><p>一变两不变：改变化学反应速率（可加快也可减慢），本身的质量和化学性质在反应前后不变。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道例题·一步一步推</h2><p>基础8道 / 中档8道 / 综合4道</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">先独立尝试，再点「播放解题动画」。第1步先显示依据，后续逐步展示推理、代入与检验。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>第2单元《空气和氧气》· 动画讲义<br>人教版（2024）九年级上册 · 2027初三上</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="化学-第1单元-走进化学世界.html">← 第1单元 走进化学世界</a><a href="../../index.html#/2027初三上/化学">返回本学期化学单元</a><a href="化学-第3单元-物质构成的奥秘.html">第3单元 物质构成的奥秘 →</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=2;
+const lessons=[{"id": "aircomp", "sec": "2.1", "title": "空气的成分与用途", "core": "空气是混合物，各成分体积分数相对稳定，性质决定用途。", "memory": "氮气 78%、氧气 21%、稀有气体 0.94%、CO₂ 0.03%、其他 0.03%（体积分数，不是质量分数）。", "note": "分离液态空气制氧气利用液氮、液氧沸点不同，属于物理变化。", "pitfall": "「稀有气体占 0.94%」是体积分数；氮气化学性质稳定是因为常温下分子结构难被破坏，不是「不活泼到任何条件都不反应」。", "steps": [{"title": "体积分数", "eq": "按体积计：N₂ 约 78%，O₂ 约 21%，其余约 1%", "text": "空气是混合物，各成分保持原有性质。", "scene": {"k": "aircomp", "stage": 0}}, {"title": "氮气与稀有气体", "eq": "N₂ 作保护气、制氮肥；稀有气体作电光源、保护气", "text": "利用其化学性质稳定或通电发光。", "scene": {"k": "aircomp", "stage": 1}}, {"title": "氧气与二氧化碳", "eq": "O₂ 供给呼吸、支持燃烧；CO₂ 参与光合作用、灭火", "text": "用途对应性质。", "scene": {"k": "aircomp", "stage": 2}}, {"title": "工业分离", "eq": "降温加压液化空气，再按沸点不同蒸馏分离", "text": "没有新物质生成，是物理变化。", "scene": {"k": "aircomp", "stage": 3}}]}, {"id": "airo2", "sec": "2.1", "title": "测定空气中氧气的含量", "core": "利用红磷只与氧气反应生成固体，使密闭装置内气体体积减少约 1/5。", "memory": "4P + 5O₂ 点燃 2P₂O₅；冷却至室温后水进入集气瓶约 1/5，余气主要是 N₂。", "note": "成功三要素：红磷足量、装置气密性良好、冷却到室温再读数。", "pitfall": "不能用木炭或硫代替红磷（生成气体补充了消耗的氧气），不能用铁丝（在空气中不燃烧）。", "steps": [{"title": "原理选择", "eq": "红磷燃烧只消耗 O₂，生成固体 P₂O₅", "text": "气体减少量 = 消耗的 O₂ 体积。", "scene": {"k": "airo2", "stage": 0}}, {"title": "点燃密闭", "eq": "点燃足量红磷，迅速伸入集气瓶并塞紧橡皮塞", "text": "产生大量白烟，放热。", "scene": {"k": "airo2", "stage": 1}}, {"title": "冷却开夹", "eq": "冷却至室温后打开止水夹，水被大气压压入瓶内", "text": "约进入集气瓶容积的 1/5。", "scene": {"k": "airo2", "stage": 2}}, {"title": "结论与误差", "eq": "O₂ 约占空气体积 1/5；红磷不足或漏气会使结果偏小", "text": "剩余 N₂ 难溶于水、不支持燃烧。", "scene": {"k": "airo2", "stage": 3}}]}, {"id": "o2prop", "sec": "2.2", "title": "氧气的性质与检验", "core": "氧气无色无味、不易溶于水、密度比空气略大，化学性质比较活泼。", "memory": "检验 O₂：带火星木条伸入瓶内复燃；验满：带火星木条放在瓶口复燃。", "note": "氧气具有助燃性，本身不可燃；「氧气能燃烧」是错误说法。", "pitfall": "带火星木条伸入瓶内是检验，放在瓶口是验满，位置不能颠倒。", "steps": [{"title": "物理性质", "eq": "无色无味气体，不易溶于水，密度 1.429 g/L 略大于空气", "text": "决定收集方法：排水法或向上排空气法。", "scene": {"k": "o2prop", "stage": 0}}, {"title": "检验方法", "eq": "把带火星木条伸入集气瓶内部，木条复燃", "text": "利用氧气支持燃烧的性质。", "scene": {"k": "o2prop", "stage": 1}}, {"title": "验满方法", "eq": "把带火星木条放在集气瓶口，木条复燃即已满", "text": "在瓶口检验逸出的氧气。", "scene": {"k": "o2prop", "stage": 2}}, {"title": "助燃非可燃", "eq": "氧气支持燃烧，但不是燃料，本身不能燃烧", "text": "区分「助燃性」与「可燃性」。", "scene": {"k": "o2prop", "stage": 3}}]}, {"id": "o2burn", "sec": "2.2", "title": "物质在氧气中燃烧", "core": "氧气浓度越大，燃烧越剧烈；比较硫、炭、铁丝燃烧的现象与产物。", "memory": "S + O₂ 点燃 SO₂；C + O₂ 点燃 CO₂；3Fe + 2O₂ 点燃 Fe₃O₄。", "note": "铁丝燃烧瓶底放少量水或细沙防炸裂；硫燃烧瓶底放水吸收 SO₂ 防污染。", "pitfall": "铁丝在氧气中生成黑色 Fe₃O₄，不是 Fe₂O₃；硫在空气中淡蓝色火焰，在氧气中明亮蓝紫色火焰。", "steps": [{"title": "硫的燃烧", "eq": "S + O₂ 点燃 SO₂；明亮蓝紫色火焰，刺激性气味气体", "text": "瓶底少量水吸收 SO₂，防止污染空气。", "scene": {"k": "o2burn", "stage": 0}}, {"title": "炭的燃烧", "eq": "C + O₂ 点燃 CO₂；发白光，生成使石灰水变浑浊的气体", "text": "氧气充足生成 CO₂，不足生成 CO。", "scene": {"k": "o2burn", "stage": 1}}, {"title": "铁丝燃烧", "eq": "3Fe + 2O₂ 点燃 Fe₃O₄；剧烈燃烧、火星四射、黑色固体", "text": "瓶底放少量水或细沙防熔融物炸裂瓶底。", "scene": {"k": "o2burn", "stage": 2}}, {"title": "对比归纳", "eq": "反应条件都是点燃，都是化合反应、氧化反应", "text": "现象描述要区分「火焰」「光」「火星」。", "scene": {"k": "o2burn", "stage": 3}}]}, {"id": "o2prep", "sec": "2.3", "title": "实验室制取氧气的原理与装置", "core": "根据反应物状态和反应条件选择发生装置。", "memory": "固固加热：KMnO₄ 或 KClO₃+MnO₂；固液不加热：H₂O₂+MnO₂。", "note": "加热 KMnO₄ 时试管口略向下倾斜并在管口放一团棉花；长颈漏斗下端须液封。", "pitfall": "试管口略向下倾斜是防冷凝水倒流炸裂试管；放棉花是防 KMnO₄ 粉末进入导管。", "steps": [{"title": "选装置依据", "eq": "反应物状态 + 反应条件 → 发生装置", "text": "固体加热或固液常温两类。", "scene": {"k": "o2prep", "stage": 0}}, {"title": "固固加热", "eq": "2KMnO₄ 加热 K₂MnO₄ + MnO₂ + O₂↑；管口放棉花", "text": "试管口略向下倾斜防冷凝水倒流。", "scene": {"k": "o2prep", "stage": 1}}, {"title": "氯酸钾制氧", "eq": "2KClO₃ —MnO₂/加热→ 2KCl + 3O₂↑；MnO₂ 作催化剂", "text": "先预热，再集中加热药品部位。", "scene": {"k": "o2prep", "stage": 2}}, {"title": "固液不加热", "eq": "2H₂O₂ —MnO₂→ 2H₂O + O₂↑；长颈漏斗末端须浸没液面", "text": "形成液封，防止气体从漏斗逸出。", "scene": {"k": "o2prep", "stage": 3}}]}, {"id": "o2collect", "sec": "2.3", "title": "收集、验满与操作顺序", "core": "按溶解性与密度选择收集方法，按「查装定点收离熄」规范操作。", "memory": "排水法（不易溶于水，气体较纯）；向上排空气法（密度比空气略大，气体较干燥）。", "note": "实验结束先把导管移出水面，再熄灭酒精灯，防水倒吸使热试管炸裂。", "pitfall": "刚开始冒气泡时不能立即收集，应先排尽装置内的空气。", "steps": [{"title": "排水法", "eq": "O₂ 不易溶于水，可用排水法收集，纯度较高", "text": "导管口气泡连续均匀冒出时再收集。", "scene": {"k": "o2collect", "stage": 0}}, {"title": "排空气法", "eq": "O₂ 密度略大于空气，可用向上排空气法，导管伸到瓶底", "text": "收集较干燥的氧气。", "scene": {"k": "o2collect", "stage": 1}}, {"title": "操作顺序", "eq": "查 → 装 → 定 → 点 → 收 → 离 → 熄", "text": "口诀「茶庄定点收利息」。", "scene": {"k": "o2collect", "stage": 2}}, {"title": "防倒吸", "eq": "结束时先离水、后熄灯；若先熄灯，水会倒吸进热试管", "text": "顺序颠倒有炸裂风险。", "scene": {"k": "o2collect", "stage": 3}}]}, {"id": "catalyst", "sec": "2.3", "title": "催化剂与催化作用", "core": "催化剂能改变化学反应速率，而本身质量和化学性质反应前后不变。", "memory": "一变：改变化学反应速率（加快或减慢）；两不变：质量不变、化学性质不变。", "note": "同一种物质对不同反应不一定都是催化剂；MnO₂ 催化 H₂O₂ 与 KClO₃ 分解。", "pitfall": "催化剂不能改变生成物的质量；物理性质（如颗粒大小）可能改变，所以「性质都不变」是错的。", "steps": [{"title": "提出问题", "eq": "不加 MnO₂ 时 H₂O₂ 分解很慢，加入后迅速放出气泡", "text": "反应速率明显改变。", "scene": {"k": "catalyst", "stage": 0}}, {"title": "一变", "eq": "改变化学反应速率，包括加快与减慢（负催化剂）", "text": "速率改变而产物种类不变。", "scene": {"k": "catalyst", "stage": 1}}, {"title": "两不变", "eq": "反应前后催化剂的质量与化学性质不变", "text": "要称量、回收并再次验证催化效果才能确认。", "scene": {"k": "catalyst", "stage": 2}}, {"title": "不影响产量", "eq": "催化剂只改变快慢，不改变最终生成 O₂ 的质量", "text": "等量 H₂O₂ 无论是否加 MnO₂，最终 O₂ 一样多。", "scene": {"k": "catalyst", "stage": 3}}]}, {"id": "airpractice", "sec": "2·实验/实践", "title": "氧气实验与空气质量监测", "core": "通过实验活动1巩固制取与性质，用微型检测站监测身边空气。", "memory": "空气质量常测 PM2.5、PM10、SO₂、NO₂、O₃、CO；AQI 越大空气质量越差。", "note": "化石燃料燃烧、工业废气与汽车尾气是主要污染源；植树造林、清洁能源可改善空气。", "pitfall": "PM2.5 指空气动力学直径 ≤ 2.5 μm 的细颗粒物，不是某种气体。", "steps": [{"title": "实验活动1", "eq": "自行设计制取并检验 O₂，观察木炭、铁丝在 O₂ 中燃烧", "text": "记录装置、操作顺序与现象证据。", "scene": {"k": "airpractice", "stage": 0}}, {"title": "检测指标", "eq": "颗粒物 PM2.5/PM10 与气态污染物 SO₂、NO₂、O₃、CO", "text": "各指标对应不同健康影响。", "scene": {"k": "airpractice", "stage": 1}}, {"title": "组装检测站", "eq": "传感模块采集数据 → 对照标准 → 分级评价 AQI", "text": "注意传感器校准与多点采样。", "scene": {"k": "airpractice", "stage": 2}}, {"title": "低碳护空气", "eq": "减少化石燃料使用、尾气净化、扬尘控制、绿化", "text": "先从本地污染源调查入手。", "scene": {"k": "airpractice", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "2.1", "title": "空气成分与用途", "q": "空气中体积分数约为 21% 的气体是什么？举出它的一种用途，并说出体积分数约 78% 的气体。", "d": 1, "steps": [{"title": "依据", "eq": "空气成分按体积分数：N₂ 78%、O₂ 21%、稀有气体 0.94%、CO₂ 0.03%", "text": "注意题问「体积分数」。", "scene": {"k": "explain"}}, {"title": "21% 的气体", "eq": "氧气 O₂，可供给呼吸、支持燃烧（医疗急救、炼钢等）", "text": "用途对应助燃与供呼吸性质。", "scene": {"k": "explain"}}, {"title": "78% 的气体", "eq": "氮气 N₂，化学性质较稳定，可作保护气、制氮肥", "text": "食品充氮防腐也利用其稳定性。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "78% + 21% ≈ 99%，其余约 1% 为稀有气体、CO₂ 等 ✓", "text": "比例之和为 100%。", "scene": {"k": "explain"}}]}, {"n": 2, "s": "2.1", "title": "红磷测氧现象", "q": "红磷燃烧测定空气中氧气含量时，可观察到哪些现象？冷却后打开止水夹看到什么？", "d": 1, "steps": [{"title": "依据", "eq": "红磷在密闭集气瓶内燃烧消耗 O₂，生成固体 P₂O₅", "text": "固体不占气体体积，瓶内压强减小。", "scene": {"k": "explain"}}, {"title": "燃烧现象", "eq": "红磷燃烧，放出热量，产生大量白烟", "text": "白烟是 P₂O₅ 固体小颗粒。", "scene": {"k": "explain"}}, {"title": "打开止水夹", "eq": "冷却至室温后打开，烧杯中的水进入集气瓶约 1/5 体积", "text": "大气压把水压入瓶内。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "氧气约占空气体积的 1/5，剩余气体主要是氮气", "text": "余气不支持燃烧、难溶于水。", "scene": {"k": "explain"}}]}, {"n": 3, "s": "2.2", "title": "氧气检验", "q": "怎样检验一瓶无色气体是氧气？怎样验满？两者操作位置有何不同？", "d": 1, "steps": [{"title": "依据", "eq": "氧气具有助燃性，能使带火星木条复燃", "text": "靠特征现象检验。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "将带火星木条伸入集气瓶内部，木条复燃则为 O₂", "text": "伸入瓶内接触瓶内气体。", "scene": {"k": "explain"}}, {"title": "验满", "eq": "将带火星木条放在集气瓶口，木条复燃说明已满", "text": "放在瓶口检验逸出气体。", "scene": {"k": "explain"}}, {"title": "区分", "eq": "检验伸入瓶内，验满放在瓶口", "text": "位置颠倒会导致误判。", "scene": {"k": "explain"}}]}, {"n": 4, "s": "2.2", "title": "铁丝燃烧", "q": "铁丝在氧气中燃烧的现象是什么？为什么集气瓶底要预先放少量水或铺细沙？", "d": 1, "steps": [{"title": "依据", "eq": "3Fe + 2O₂ 点燃 Fe₃O₄，反应剧烈放热，生成高温熔融物", "text": "熔融物落到底部会使玻璃受热不均。", "scene": {"k": "explain"}}, {"title": "现象", "eq": "剧烈燃烧、火星四射、放热，生成黑色固体", "text": "生成物是四氧化三铁 Fe₃O₄。", "scene": {"k": "explain"}}, {"title": "防护原理", "eq": "少量水或细沙承接高温熔融物，防止瓶底炸裂", "text": "水还起吸热降温作用。", "scene": {"k": "explain"}}, {"title": "注意", "eq": "硫燃烧瓶底放水是为吸收 SO₂ 防污染，目的不同", "text": "不要混淆两处「放水」。", "scene": {"k": "explain"}}]}, {"n": 5, "s": "2.2", "title": "硫燃烧", "q": "写出硫在氧气中燃烧的化学方程式，并说明集气瓶底放少量水的作用。", "d": 1, "steps": [{"title": "依据", "eq": "硫在氧气中燃烧生成二氧化硫 SO₂", "text": "SO₂ 有刺激性气味，会污染空气。", "scene": {"k": "explain"}}, {"title": "方程式", "eq": "S + O₂ 点燃 SO₂", "text": "反应物与生成物原子数已守恒。", "scene": {"k": "explain"}}, {"title": "现象", "eq": "发出明亮的蓝紫色火焰，放热，生成刺激性气味气体", "text": "在空气中火焰为淡蓝色。", "scene": {"k": "explain"}}, {"title": "水的作用", "eq": "吸收 SO₂，减少空气污染", "text": "不能用细沙代替水吸收气体。", "scene": {"k": "explain"}}]}, {"n": 6, "s": "2.3", "title": "制氧方程式", "q": "写出实验室用高锰酸钾加热制取氧气的化学方程式，并说明试管口放棉花的作用。", "d": 1, "steps": [{"title": "依据", "eq": "高锰酸钾受热分解生成锰酸钾、二氧化锰和氧气", "text": "反应物一种，生成物三种，属分解反应。", "scene": {"k": "explain"}}, {"title": "配平", "eq": "2KMnO₄ 加热 K₂MnO₄ + MnO₂ + O₂↑", "text": "K：2=2，Mn：2=1+1，O：8=4+2+2 ✓。", "scene": {"k": "explain"}}, {"title": "装置细节", "eq": "试管口略向下倾斜，并在管口放一团棉花", "text": "防冷凝水倒流炸裂；防 KMnO₄ 粉末进入导管。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "生成的气体使带火星木条复燃，证明是 O₂", "text": "气体符号 ↑ 标注正确。", "scene": {"k": "explain"}}]}, {"n": 7, "s": "2.3", "title": "催化剂概念", "q": "二氧化锰在过氧化氢分解制氧中作什么剂？其质量和化学性质在反应前后怎样变化？", "d": 1, "steps": [{"title": "依据", "eq": "催化剂「一变两不变」", "text": "改变速率，质量与化学性质不变。", "scene": {"k": "explain"}}, {"title": "作用", "eq": "MnO₂ 作催化剂，加快 H₂O₂ 分解速率", "text": "2H₂O₂ —MnO₂→ 2H₂O + O₂↑。", "scene": {"k": "explain"}}, {"title": "两不变", "eq": "反应前后 MnO₂ 的质量和化学性质均不变", "text": "需回收、称量并再次检验催化效果证明。", "scene": {"k": "explain"}}, {"title": "易错", "eq": "物理性质（如颗粒大小）可能改变；不影响 O₂ 总产量", "text": "「所有性质不变」的说法错误。", "scene": {"k": "explain"}}]}, {"n": 8, "s": "2.3", "title": "收集方法", "q": "氧气可用哪两种方法收集？分别依据氧气的什么性质？要收集较纯的氧气应选哪种？", "d": 1, "steps": [{"title": "依据", "eq": "收集方法由气体的溶解性与密度决定", "text": "先看是否溶于水，再比密度。", "scene": {"k": "explain"}}, {"title": "排水法", "eq": "O₂ 不易溶于水且不与水反应，可用排水法", "text": "所得气体较纯，且便于观察是否集满。", "scene": {"k": "explain"}}, {"title": "向上排空气法", "eq": "O₂ 密度比空气略大，可用向上排空气法", "text": "导管伸到集气瓶底，气体较干燥。", "scene": {"k": "explain"}}, {"title": "选择", "eq": "要较纯的氧气选排水法；要干燥选向上排空气法", "text": "气泡连续均匀冒出后再收集。", "scene": {"k": "explain"}}]}, {"n": 9, "s": "2.1", "title": "测氧误差分析", "q": "测定空气中氧气含量时，若①红磷量不足 ②未冷却到室温就打开止水夹 ③装置漏气，测量结果分别偏大还是偏小？", "d": 2, "steps": [{"title": "依据", "eq": "进入水的体积反映被消耗的 O₂ 体积，偏小说明消耗少或压强差不足", "text": "逐项分析气体体积变化。", "scene": {"k": "explain"}}, {"title": "①红磷不足", "eq": "O₂ 未耗尽，气体减少量偏小 → 进入水 < 1/5", "text": "结果偏小。", "scene": {"k": "explain"}}, {"title": "②未冷却", "eq": "瓶内气体温度高、压强较大，压强差小 → 进水偏少", "text": "结果偏小。", "scene": {"k": "explain"}}, {"title": "③装置漏气", "eq": "外界空气进入补充，压强差减小 → 进水偏少", "text": "结果偏小；三者均偏小。", "scene": {"k": "explain"}}]}, {"n": 10, "s": "2.1", "title": "替代物判断", "q": "为什么测定空气中氧气含量不能用木炭、硫或铁丝代替红磷？", "d": 2, "steps": [{"title": "依据", "eq": "替代物须满足：只与 O₂ 反应、生成物不为气体、能在空气中燃烧", "text": "三条同时满足才可。", "scene": {"k": "explain"}}, {"title": "木炭与硫", "eq": "C + O₂ → CO₂、S + O₂ → SO₂，生成气体补充了消耗的 O₂", "text": "瓶内气体体积几乎不变，水难进入。", "scene": {"k": "explain"}}, {"title": "铁丝", "eq": "铁丝在空气中不能燃烧，只在纯氧中剧烈燃烧", "text": "无法消耗空气中的 O₂。", "scene": {"k": "explain"}}, {"title": "补充", "eq": "若用木炭，须把生成 CO₂ 用 NaOH 溶液吸收才可行", "text": "红磷生成固体 P₂O₅ 最简便。", "scene": {"k": "explain"}}]}, {"n": 11, "s": "2.3", "title": "装置细节", "q": "加热高锰酸钾制氧气时，试管口为什么略向下倾斜？为什么要在管口放一团棉花？", "d": 2, "steps": [{"title": "依据", "eq": "药品或试管壁可能带水，加热时产生冷凝水", "text": "冷凝水流向受热处会导致炸裂。", "scene": {"k": "explain"}}, {"title": "向下倾斜", "eq": "试管口略低于管底，冷凝水流向管口，不倒流到受热处", "text": "防止试管炸裂。", "scene": {"k": "explain"}}, {"title": "放棉花", "eq": "KMnO₄ 粉末随气流易进入导管", "text": "棉花阻挡粉末，防止堵塞导管或进入水槽。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "用 KClO₃ 或 KClO₃+MnO₂ 时不需要放棉花", "text": "只有加热 KMnO₄ 需要该操作。", "scene": {"k": "explain"}}]}, {"n": 12, "s": "2.3", "title": "操作顺序", "q": "用排水法收集加热制得的氧气，实验结束时为什么必须先把导管移出水面，再熄灭酒精灯？", "d": 2, "steps": [{"title": "依据", "eq": "停止加热后试管内气体冷却收缩，压强减小", "text": "若导管仍在水下，水会被大气压压回试管。", "scene": {"k": "explain"}}, {"title": "先熄灯的错误", "eq": "先熄灭酒精灯 → 管内降温 → 水倒吸进入热试管", "text": "冷热不均导致试管炸裂。", "scene": {"k": "explain"}}, {"title": "正确顺序", "eq": "先将导管移出水面，再熄灭酒精灯", "text": "即「离」在「熄」之前。", "scene": {"k": "explain"}}, {"title": "口诀", "eq": "查装定点收离熄", "text": "与「茶庄定点收利息」对应。", "scene": {"k": "explain"}}]}, {"n": 13, "s": "2.3", "title": "收集对比", "q": "排水法与向上排空气法收集氧气各有什么优缺点？开始收集时机有何要求？", "d": 2, "steps": [{"title": "依据", "eq": "排水法靠不易溶于水，排空气法靠密度比空气略大", "text": "纯度与干燥度是常见比较维度。", "scene": {"k": "explain"}}, {"title": "排水法", "eq": "气体较纯，便于观察集满；但气体含水蒸气较湿", "text": "要较纯氧气时选它。", "scene": {"k": "explain"}}, {"title": "向上排空气法", "eq": "气体较干燥，操作方便；但易混入少量空气，纯度较低", "text": "导管要伸到集气瓶底部。", "scene": {"k": "explain"}}, {"title": "收集时机", "eq": "刚冒气泡是装置内空气，待气泡连续均匀冒出再收集", "text": "避免收集到空气导致不纯。", "scene": {"k": "explain"}}]}, {"n": 14, "s": "2.3", "title": "催化剂验证", "q": "某同学说「MnO₂ 在反应前后质量不变，所以它是催化剂」。这个说法完整吗？应如何补充验证？", "d": 2, "steps": [{"title": "依据", "eq": "催化剂须同时满足「一变两不变」", "text": "只验证质量不变不足以证明。", "scene": {"k": "explain"}}, {"title": "缺失项", "eq": "还需验证：①改变了反应速率；②化学性质反应前后不变", "text": "质量不变也可能是未参与反应的杂质。", "scene": {"k": "explain"}}, {"title": "验证方案", "eq": "对比加/不加 MnO₂ 时 H₂O₂ 放气快慢；回收洗涤干燥称量；再用于新 H₂O₂ 观察是否仍催化", "text": "三步缺一不可。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "三步均成立才能确认 MnO₂ 是催化剂", "text": "注意催化剂不影响最终 O₂ 产量。", "scene": {"k": "explain"}}]}, {"n": 15, "s": "2.2", "title": "气体鉴别", "q": "如何鉴别三瓶无色气体：氧气、二氧化碳、氮气？写出操作与现象。", "d": 2, "steps": [{"title": "依据", "eq": "O₂ 助燃，CO₂ 使澄清石灰水变浑浊，N₂ 两者都不表现", "text": "先用带火星木条筛出 O₂。", "scene": {"k": "explain"}}, {"title": "第一步", "eq": "分别伸入带火星木条，复燃的是氧气", "text": "剩下 CO₂ 与 N₂ 均使木条熄灭。", "scene": {"k": "explain"}}, {"title": "第二步", "eq": "向剩余两瓶加入澄清石灰水振荡，变浑浊的是 CO₂", "text": "Ca(OH)₂ + CO₂ = CaCO₃↓ + H₂O。", "scene": {"k": "explain"}}, {"title": "结论", "eq": "均无现象的是氮气", "text": "不能用燃着木条一次区分 CO₂ 与 N₂。", "scene": {"k": "explain"}}]}, {"n": 16, "s": "2.2", "title": "铁丝实验排错", "q": "做铁丝在氧气中燃烧实验时没有看到火星四射，可能有哪些原因？", "d": 2, "steps": [{"title": "依据", "eq": "燃烧需达到着火点、接触足够浓度的 O₂、铁丝表面可反应", "text": "从氧气、铁丝、温度三方面排查。", "scene": {"k": "explain"}}, {"title": "氧气因素", "eq": "收集的氧气纯度太低，或集气瓶敞口放置过久", "text": "应重新收集较纯 O₂。", "scene": {"k": "explain"}}, {"title": "铁丝因素", "eq": "铁丝表面有铁锈或油污，未用砂纸打磨；铁丝太粗", "text": "打磨除锈并绕成螺旋状增大受热面积。", "scene": {"k": "explain"}}, {"title": "温度因素", "eq": "火柴刚点燃就伸入，或火柴燃尽后才伸入，未把铁丝预热到着火点", "text": "待火柴快燃尽时伸入，利用火柴预热铁丝。", "scene": {"k": "explain"}}]}, {"n": 17, "s": "2.1", "title": "体积分数综合", "q": "某集气瓶容积 250 mL，用红磷法测定氧气含量，实验成功且冷却至室温后进入水的体积约为多少？若进入 30 mL，可能原因是什么？", "d": 3, "steps": [{"title": "依据", "eq": "氧气约占空气体积的 1/5", "text": "计算用体积分数，条件为装置密闭且冷却至室温。", "scene": {"k": "explain"}}, {"title": "理论值", "eq": "250 mL × 1/5 = 50 mL", "text": "这是理想情况下进水量。", "scene": {"k": "explain"}}, {"title": "误差分析", "eq": "实际 30 mL < 50 mL，说明耗氧不足或压强差不足", "text": "如红磷不足、未冷却、漏气、点燃后伸入过慢。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "50 mL 对应 1/5 ✓；偏小原因至少写两条", "text": "不能说「氧气含量不是 1/5」。", "scene": {"k": "explain"}}]}, {"n": 18, "s": "2.3", "title": "制氧质量计算", "q": "完全分解 31.6 g 高锰酸钾，理论上可制得氧气多少克？（KMnO₄ 相对分子质量 158）", "d": 3, "steps": [{"title": "依据", "eq": "2KMnO₄ 加热 K₂MnO₄ + MnO₂ + O₂↑", "text": "316 份质量 KMnO₄ 生成 32 份质量 O₂。", "scene": {"k": "explain"}}, {"title": "设与列比例", "eq": "设生成 O₂ 质量为 x；316 / 31.6 = 32 / x", "text": "对应化学计量数与相对分子质量乘积。", "scene": {"k": "explain"}}, {"title": "求解", "eq": "x = 31.6 × 32 / 316 = 3.2 g", "text": "注意反应完全、无损耗。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "31.6 g 为 0.2 mol KMnO₄，生成 0.1 mol O₂ = 3.2 g ✓", "text": "质量守恒：其余 28.4 g 为固体产物。", "scene": {"k": "explain"}}]}, {"n": 19, "s": "2.3", "title": "催化剂与产量", "q": "两份等质量、等浓度的过氧化氢溶液，一份加少量 MnO₂，一份不加。比较最终生成 O₂ 的质量与反应快慢，并说明理由。", "d": 3, "steps": [{"title": "依据", "eq": "催化剂只改变化学反应速率，不改变生成物总质量", "text": "反应物 H₂O₂ 的量相同。", "scene": {"k": "explain"}}, {"title": "反应快慢", "eq": "加 MnO₂ 的一份迅速放出气泡，不加的一份很慢", "text": "MnO₂ 降低反应所需活化能，加快分解。", "scene": {"k": "explain"}}, {"title": "最终产量", "eq": "两份完全反应后生成 O₂ 的质量相等", "text": "2H₂O₂ → 2H₂O + O₂，产量只由 H₂O₂ 决定。", "scene": {"k": "explain"}}, {"title": "检验", "eq": "若测量「相同时间内」的 O₂ 体积，加催化剂的更多；测「最终」则相同", "text": "注意比较的时间条件。", "scene": {"k": "explain"}}]}, {"n": 20, "s": "2.1", "title": "创新测氧实验", "q": "用两支注射器连接装有足量铜粉的硬质玻璃管，缓慢推拉 50 mL 空气通过灼热铜粉，冷却至室温后气体体积约减少多少？为何要缓慢推拉并冷却后读数？", "d": 3, "steps": [{"title": "依据", "eq": "2Cu + O₂ 加热 2CuO，铜只消耗空气中的 O₂", "text": "O₂ 约占空气体积 1/5。", "scene": {"k": "explain"}}, {"title": "体积减少", "eq": "50 mL × 1/5 = 10 mL", "text": "剩余约 40 mL，主要是 N₂。", "scene": {"k": "explain"}}, {"title": "缓慢推拉", "eq": "使空气与灼热铜粉充分接触，保证 O₂ 被完全消耗", "text": "推拉过快会反应不完全，结果偏小。", "scene": {"k": "explain"}}, {"title": "冷却读数", "eq": "气体热胀冷缩，须恢复室温再读数，否则体积偏大、减少量偏小", "text": "冷却至室温是读数前提。", "scene": {"k": "explain"}}]}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="化学原理动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'aircomp':{
+   const st=a.stage;
+   let out=BX(40,45,520,48,C.mint,C.green,10)+tc(300,75,'空气成分（体积分数）',15,C.green);
+   const parts=[['N₂ 氮气',78,'#3577ad'],['O₂ 氧气',21,'#cd6637'],['稀有气体+CO₂+其他',1,'#7c4d9c']];
+   let x=50;
+   for(const it of parts){const w=480*it[1]/100;out+='<rect x="'+x+'" y="108" width="'+w.toFixed(1)+'" height="46" rx="4" fill="'+it[2]+'" opacity=".85"/>'+tc(x+w/2,137,it[1]+'%',13,'#fff');x+=w;}
+   out+=TX(50,180,'N₂ 78%',12,C.blue)+TX(425,180,'O₂ 21%',12,C.orange)+TX(50,200,'其余约 1%（稀有 0.94%、CO₂ 0.03%、其他 0.03%）',11,C.muted);
+   if(st>=1)out+=CARD(50,200,160,58,'氮气 N₂',['作保护气、制氮肥'],C.blue);
+   if(st>=2)out+=CARD(220,200,160,58,'氧气 O₂',['供给呼吸、支持燃烧'],C.orange)+CARD(390,200,160,58,'CO₂ / 稀有气体',['光合作用 / 电光源'],C.purple);
+   if(st>=3)out+=STEP_BAR(60,262,['降温加压液化','利用沸点不同','蒸馏分离','物理变化'],3,C.green);
+   return frame(out,a.note||'空气是混合物，各成分体积分数相对稳定');
+  }
+  case 'airo2':{
+   const st=a.stage;
+   let out=BX(175,55,250,165,'#fff',C.muted,4)+'<line x1="175" y1="145" x2="425" y2="145" stroke="'+C.line+'" stroke-width="1.5" stroke-dasharray="6 4"/>'+
+     '<line x1="175" y1="190" x2="425" y2="190" stroke="'+C.line+'" stroke-width="1.5" stroke-dasharray="6 4"/>'+
+     tc(300,45,'集气瓶（容积均分 5 份）',12,C.green);
+   if(st>=1){
+    out+=BX(275,90,50,42,'#60717a',null,4)+'<path d="M300 90 Q308 65 300 52 Q292 65 300 90 Z" fill="'+C.orange+'"/>';
+    for(let i=0;i<9;i++){const xx=260+pseed(i*3+1)*85,yy=70+pseed(i*3+2)*45;out+='<circle cx="'+xx.toFixed(1)+'" cy="'+yy.toFixed(1)+'" r="'+(3+pseed(i*3+3)*3)+'" fill="#fff" opacity=".9" stroke="'+C.muted+'" stroke-width="1"/>';}
+   }
+   const lv=st>=2?0.2:0;
+   if(lv>0)out+='<rect x="177" y="'+(220-165*lv)+'" width="246" height="'+(165*lv).toFixed(1)+'" fill="#9fd3ea" opacity=".7"/>';
+   out+=BEAKER(105,185,120,75,0.8,'#9fd3ea','水槽')+'<path d="M210 220 Q250 220 250 190" fill="none" stroke="'+C.muted+'" stroke-width="3"/>';
+   if(st>=3)out+=CARD(435,80,130,140,'结论与误差',['进水 ≈ 1/5','余气主要是 N₂','红磷不足偏小','未冷却偏小'],C.green);
+   return frame(out,a.note||'红磷足量 · 密闭 · 冷却至室温后读数');
+  }
+  case 'o2prop':{
+   const st=a.stage;
+   let out=GASJAR(240,75,120,175,null,'集气瓶 O₂');
+   if(st>=1){
+    out+='<line x1="300" y1="105" x2="300" y2="195" stroke="'+C.muted+'" stroke-width="4"/>'+
+      '<path d="M300 105 Q290 92 300 78 Q310 92 300 105 Z" fill="'+(st>=1?C.orange:'#60717a')+'"/>'+
+      '<circle cx="300" cy="82" r="14" fill="#ffe08a" opacity=".8"/>'+
+      TX(370,120,'伸入瓶内复燃',12,C.orange)+ARROW(365,125,325,125,C.orange,2);
+   }
+   if(st>=2)out+=TX(370,180,'放瓶口复燃',12,C.green)+ARROW(365,185,345,105,C.green,2)+TX(70,130,'密度略大于空气',12,C.blue)+TX(70,155,'不易溶于水',12,C.blue);
+   if(st>=3)out+=STEP_BAR(60,252,['无色无味不易溶','检验：伸入瓶内','验满：放在瓶口','助燃≠可燃'],3,C.green);
+   return frame(out,a.note||'检验伸入瓶内，验满放在瓶口');
+  }
+  case 'o2burn':{
+   const st=a.stage;
+   let out=st>=3?BX(45,40,510,26,C.mint,C.green,6)+tc(300,58,'三者条件均为点燃，都是化合反应与氧化反应',11,C.green):'';
+   const specs=[['硫 S','S + O₂ → SO₂','蓝紫色火焰','瓶底水：吸收 SO₂'],['木炭 C','C + O₂ → CO₂','发白光','生成气体使石灰水浑浊'],['铁丝 Fe','3Fe + 2O₂ → Fe₃O₄','火星四射','水/细沙：防炸裂']];
+   const cols=[C.purple,C.orange,C.green];
+   for(let i=0;i<3;i++){
+    const x=45+i*180,on=st>=i;
+    out+=GASJAR(x,85,120,155,on?cols[i]:null,specs[i][0]);
+    if(on){
+     if(i===0)out+='<path d="M'+(x+60)+' 150 Q'+(x+78)+' 115 '+(x+60)+' 95 Q'+(x+42)+' 115 '+(x+60)+' 150 Z" fill="'+C.purple+'" opacity=".8"/>';
+     if(i===1)out+='<circle cx="'+(x+60)+'" cy="125" r="20" fill="#ffe08a" opacity=".85"/>';
+     if(i===2){out+='<line x1="'+(x+60)+'" y1="150" x2="'+(x+60)+'" y2="210" stroke="'+C.ink+'" stroke-width="3"/>';
+      for(let k=0;k<7;k++){const ang=pseed(k*5+1)*6.283,r=18+pseed(k*5+2)*34;out+='<circle cx="'+(x+60+r*Math.cos(ang)).toFixed(1)+'" cy="'+(160+r*Math.sin(ang)).toFixed(1)+'" r="2.6" fill="'+C.orange+'"/>';}}
+     if(i<2)out+='<rect x="'+(x+3)+'" y="220" width="114" height="18" fill="#9fd3ea" opacity=".7"/>';
+     else out+='<rect x="'+(x+3)+'" y="220" width="114" height="18" fill="#d9c8a9" opacity=".8"/>';
+    }
+    out+=tc(x+60,82,specs[i][0],13,on?cols[i]:C.muted)+
+      TX(x+5,272,on?specs[i][1]:'待观察',11,on?C.ink:C.muted)+
+      TX(x+5,288,on?specs[i][2]:'',10,on?cols[i]:C.muted);
+   }
+   return frame(out,a.note||'氧气浓度越大燃烧越剧烈；瓶底物质作用要区分');
+  }
+  case 'o2prep':{
+   const st=a.stage;
+   let out='';
+   if(st<=2){
+    out+=BX(50,50,310,215,'#fff',C.line,10)+tc(205,76,'固固加热型',14,C.green);
+    out+='<g transform="rotate(-8 200 155)"><rect x="105" y="115" width="170" height="46" rx="6" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/><rect x="205" y="120" width="55" height="36" fill="'+C.purple+'" opacity=".45"/>'+
+      '<line x1="255" y1="138" x2="320" y2="138" stroke="'+C.muted+'" stroke-width="3"/><path d="M275 138 Q300 138 300 205 L300 240" fill="none" stroke="'+C.muted+'" stroke-width="3"/></g>';
+    out+=FLAME(180,200,true);
+    if(st>=1)out+=TX(65,245,'试管口略向下倾斜 · 管口放棉花',11,C.orange);
+    if(st>=2)out+=TX(65,262,'2KClO₃ —MnO₂/加热→ 2KCl + 3O₂↑',11,C.green);
+   }else{
+    out+=BX(50,50,310,215,'#fff',C.line,10)+tc(205,76,'固液不加热型',14,C.green);
+    out+=BX(130,125,120,110,'#fff',C.muted,8)+'<rect x="134" y="180" width="112" height="51" rx="4" fill="#9fd3ea" opacity=".7"/>'+
+      '<line x1="165" y1="95" x2="165" y2="200" stroke="'+C.muted+'" stroke-width="5"/>'+
+      '<path d="M150 95 L180 95 L172 112 L158 112 Z" fill="'+C.mint+'" stroke="'+C.green+'"/>'+
+      '<path d="M250 145 Q285 145 285 175 L285 235" fill="none" stroke="'+C.muted+'" stroke-width="3"/>';
+    out+=BUBBLES(140,185,100,40,7,t)+TX(65,255,'长颈漏斗下端须浸没液面（液封）',11,C.orange);
+   }
+   out+=CARD(380,60,185,185,st===0?'选装置依据':st===1?'高锰酸钾':st===2?'氯酸钾':'过氧化氢',
+     st===0?['看反应物状态','看反应条件','固固加热','固液常温']:
+     st===1?['2KMnO₄ 加热','→ K₂MnO₄','+ MnO₂ + O₂↑','管口放棉花']:
+     st===2?['2KClO₃ 加热','MnO₂ 催化','→ 2KCl + 3O₂↑','先预热后集中']:
+     ['2H₂O₂ —MnO₂→','2H₂O + O₂↑','无需加热','长颈漏斗液封'],C.green);
+   return frame(out,a.note||'反应物状态与条件决定发生装置');
+  }
+  case 'o2collect':{
+   const st=a.stage;
+   let out='';
+   if(st===0){
+    out+=BEAKER(170,125,150,120,0.75,'#9fd3ea','水槽')+GASJAR(205,70,80,130,'#e8f3fb','排水法')+
+      BUBBLES(215,150,60,80,6,t)+TX(60,80,'O₂ 不易溶于水',12,C.blue)+TX(60,105,'所得气体较纯',12,C.green);
+   }else if(st===1){
+    out+=GASJAR(220,75,110,165,'#e8f3fb','向上排空气法')+'<path d="M275 245 L275 100" stroke="'+C.muted+'" stroke-width="3"/>'+
+      TX(60,100,'O₂ 密度略大于空气',12,C.blue)+TX(60,125,'导管伸到集气瓶底',12,C.green)+TX(60,150,'气体较干燥',12,C.orange);
+   }else{
+    out+=STEP_BAR(50,70,['查','装','定','点','收','离','熄'],st===2?4:6,C.green)+
+      TX(60,130,'查气密性 → 装药品 → 固定装置 → 点灯加热 → 收集 → 离水 → 熄灯',12,C.ink);
+    if(st>=3)out+=CARD(80,160,440,105,'防倒吸：先离后熄',['若先熄灯：管内冷却收缩 → 水倒吸入热试管 → 试管炸裂','正确：先把导管移出水面，再熄灭酒精灯'],C.orange);
+   }
+   return frame(out,a.note||'查装定点收离熄，先离后熄防倒吸');
+  }
+  case 'catalyst':{
+   const st=a.stage;
+   let out=BX(50,50,500,180,'#fff',C.line,10)+tc(300,78,'H₂O₂ 分解制氧气',15,C.green);
+   const n=st===0?3:10;
+   for(let i=0;i<n;i++){const bx=90+pseed(i*7+1)*110,by=110+pseed(i*7+2)*95;out+=AT(bx,by,10,'O',C.orange);out+=AT(bx+16,by+8,6,'H',C.blue);}
+   out+=ARROW(240,140,330,140,C.orange,3)+tc(285,125,st>=1?'加 MnO₂':'不加',12,C.orange);
+   if(st>=2){out+=BX(360,95,80,80,C.mint,C.green,10)+tc(400,132,'MnO₂',15,C.green)+tc(400,154,'回收再用',11,C.green);}
+   else out+=BX(360,95,80,80,'#f4f5ef',C.line,10)+tc(400,138,'反应慢',13,C.muted);
+   if(st>=3)out+=STEP_BAR(55,245,['一变：速率改变','两不变：质量不变','化学性质不变','产量不变'],3,C.green);
+   return frame(out,a.note||'催化剂只改变速率，不改变生成物总量');
+  }
+  case 'airpractice':{
+   const st=a.stage;
+   let out=STEP_BAR(50,50,['实验活动1','监测指标','组装检测','改善空气'],Math.min(3,st),C.green);
+   const items=[['PM2.5','细颗粒物'],['PM10','可吸入颗粒物'],['SO₂','二氧化硫'],['NO₂','二氧化氮'],['O₃','臭氧'],['CO','一氧化碳']];
+   for(let i=0;i<6;i++){
+    const on=st>=1,x=50+(i%3)*172,y=110+Math.floor(i/3)*70;
+    out+=BX(x,y,160,56,on?'#fff':'#f4f5ef',on?C.green:C.line,8)+tc(x+80,y+24,items[i][0],13,on?C.green:C.muted)+tc(x+80,y+45,items[i][1],11,C.ink);
+   }
+   if(st>=3)out+=BX(50,260,500,26,C.mint,C.green,6)+tc(300,278,'AQI 越大污染越重；减排、净化、绿化改善空气质量',11,C.green);
+   return frame(out,a.note||'空气质量问题看指标，治理从污染源入手');
+  }
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步推导">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='chem-2027-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>
