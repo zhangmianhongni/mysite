@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第22章 能源与可持续发展 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html#/2027初三上/物理">← 返回2027初三上 · 物理章节</a><a href="../../index.html">全部学期</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">PHYSICS LAB / 动画讲义 22</div>
+<h1><small>人教版（2024）· 九年级全一册 · 物理</small>第22章<br>能源与可持续发展</h1>
+<p>从能源分类与利用现状出发，认识能量耗散与环境问题，理解核能、太阳能等新能源及节约能源的可行方案。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道分层例题</span><span>浅色主题 · 全步骤动画</span><span>跨学科实践</span></div>
+<div class="chapter-nav" aria-label="物理章节切换"><a href="物理-第21章-电磁波及其应用.html">← 第21章 电磁波及其应用</a><a href="物理-第22章-能源与可持续发展.html" aria-current="page">第22章 能源与可持续发展</a></div>
+</div></header>
+<nav class="nav" aria-label="本章导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道例题</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>22.1 能源利用的现状和面临的挑战 · 22.2 新能源的发展 · 22.3 跨学科实践：为节约能源设计方案</strong><p>先观察条件与过程，再逐步代入、计算与检验；动画均为结构示意，不按真实比例。</p></div><div class="route">① 看演示 → ② 背结论 → ③ 分步解题</div></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把知识看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一章</h2><p>必须背★ · 先说条件，再说结论</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 能源分类</b><p>一次/二次看是否直接取自自然；可再生/不可再生看能否短期补充。</p></div>
+<div class="cheat"><b>必须背★ / 化石能源</b><p>煤、石油、天然气不可再生，仍为主力能源，供应与环境双重压力。</p></div>
+<div class="cheat"><b>必须背★ / 能源危机实质</b><p>能量守恒，但能量耗散使可利用的高品质能量减少。</p></div>
+<div class="cheat"><b>必须背★ / 环境影响</b><p>CO₂→温室效应；SO₂、NOₓ→酸雨；烟尘、CO→空气污染。</p></div>
+<div class="cheat"><b>必须背★ / 核裂变与聚变</b><p>现有核电站用可控裂变，控制棒吸收中子；太阳靠聚变发光。</p></div>
+<div class="cheat"><b>必须背★ / 太阳能转换</b><p>光热→内能；光伏→电能；光化→化学能；受昼夜天气影响。</p></div>
+<div class="cheat"><b>必须背★ / 新能源</b><p>风/水/地热/潮汐/生物质可再生；氢能是二次能源，需因地制宜。</p></div>
+<div class="cheat"><b>必须背★ / 节能方案</b><p>基线能耗→重点环节→节电量与节能率→成本与可行性评估。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道例题·一步一步推</h2><p>基础8道 / 中档8道 / 综合4道</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">先独立尝试，再点「播放解题动画」。第1步先显示依据，后续逐步展示推理、代入与检验。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>第22章《能源与可持续发展》· 动画讲义<br>人教版（2024）九年级全一册 · 2027初三上</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="物理-第21章-电磁波及其应用.html">← 第21章 电磁波及其应用</a><a href="../../index.html#/2027初三上/物理">返回本学期物理章节</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+</body></html><script>
+"use strict";
+const chapterNo=22;
+const lessons=[{"id": "classify", "sec": "22.1", "title": "能源及其分类", "core": "能提供有用能量的物质或资源叫能源。按是否可直接从自然界获取分为一次能源与二次能源；按能否在短期内再生分为可再生能源与不可再生能源。", "memory": "一次能源：煤、石油、天然气、太阳能、风能、水能、地热能、核能；二次能源：电能、汽油、柴油、氢能（由其他能源制取）。", "note": "可再生与不可再生看「能否在短期内从自然界得到补充」，与是否清洁无关。", "pitfall": "「核能是可再生能源」「电能是一次能源」都错；核能的核燃料（铀等）不可再生，电能是由一次能源转化来的二次能源。", "steps": [{"title": "依据", "eq": "能源＝能提供可利用能量的资源；按获取方式分一次/二次", "text": "先判断是否直接来自自然界。", "scene": {"k": "energyClass", "stage": 0}}, {"title": "代入与推理", "eq": "煤、石油、太阳能直接取自自然 → 一次能源；电能、汽油由加工转化 → 二次能源", "text": "同一次能源可转化为多种二次能源。", "scene": {"k": "energyClass", "stage": 1}}, {"title": "再分类", "eq": "太阳能、风能、水能可短期补充 → 可再生；煤、石油、天然气、核燃料不可再生", "text": "分类标准不同，两套分类可交叉。", "scene": {"k": "energyClass", "stage": 2}}, {"title": "结论与检验", "eq": "常规能源（化石能源、水能）vs 新能源（核能、太阳能、风能等）", "text": "「可再生」≠「无污染」，「新能源」≠「可再生」。", "scene": {"k": "energyClass", "stage": 3}}]}, {"id": "fossil", "sec": "22.1", "title": "化石能源与能源现状", "core": "煤、石油、天然气由古代生物经漫长地质变化形成，储量有限且不可再生；目前世界与我国能源消费仍以化石能源为主。", "memory": "化石能源形成需数百万年至数亿年，人类开采速度远超其生成速度。", "note": "化石能源不仅是燃料，也是重要化工原料，应节约并综合利用。", "pitfall": "「化石能源迟早会用完」指可经济开采的储量有限，不是能量不守恒。", "steps": [{"title": "依据", "eq": "古代生物遗体 → 漫长地质作用 → 煤 / 石油 / 天然气", "text": "形成周期以百万年计。", "scene": {"k": "fossil", "stage": 0, "share": [62, 28, 10]}}, {"title": "代入与推理", "eq": "当前全球一次能源消费中化石能源占比约 80%", "text": "高依赖度带来供应与环境的双重压力。", "scene": {"k": "fossil", "stage": 1, "share": [62, 28, 10]}}, {"title": "储量挑战", "eq": "可采储量有限、分布不均，开采难度与成本上升", "text": "必须提高能效并发展替代能源。", "scene": {"k": "fossil", "stage": 2, "share": [45, 25, 30]}}, {"title": "检验", "eq": "节约化石能源＋开发新能源双管齐下", "text": "能源结构向低碳、多元转型。", "scene": {"k": "fossil", "stage": 3, "share": [35, 20, 45]}}]}, {"id": "dissipation", "sec": "22.1", "title": "能量守恒与能源危机", "core": "能量既不会凭空消灭也不会凭空产生，但能量转化与转移具有方向性：可利用的高品质能量逐步耗散为难以再利用的内能，这就是「能源危机」的实质。", "memory": "能量总量守恒 ≠ 可利用能量不变；能量耗散使可利用能减少。", "note": "热机效率、输电效率、用电效率低都会使更多能量以废热形式散失。", "pitfall": "不能说「能量用完了」或「能量不守恒所以不会有能源危机」；危机在于可利用能源与品质退化。", "steps": [{"title": "依据", "eq": "总能量守恒：输入 100 J = 有用能 + 散失内能", "text": "先画能量流向。", "scene": {"k": "dissipation", "stage": 0, "eff": 30}}, {"title": "代入与推理", "eq": "热机把化学能转化为机械能，大量能量以废气、散热形式散失", "text": "效率 η = 有用能 / 输入能。", "scene": {"k": "dissipation", "stage": 1, "eff": 30, "note": "热机：化学能→内能→机械能，部分以废热散失"}}, {"title": "方向性", "eq": "散失到环境中的内能难以自动聚集再变回机械能", "text": "能量转化有方向性，可利用品质下降。", "scene": {"k": "dissipation", "stage": 2, "eff": 30}}, {"title": "提高效率", "eq": "少一次转化、减少摩擦与散热、余热回收 → 提高有效利用率", "text": "节能的本质是减少无谓耗散。", "scene": {"k": "dissipation", "stage": 3, "eff": 30}}]}, {"id": "environment", "sec": "22.1", "title": "化石能源利用与环境", "core": "化石燃料燃烧排放 CO₂、SO₂、氮氧化物与烟尘，带来温室效应、酸雨和空气污染；需清洁利用、脱硫除尘并发展低碳能源。", "memory": "CO₂ 主要导致温室效应；SO₂ 与氮氧化物是酸雨的主要成因；不完全燃烧还会产生 CO 与碳颗粒。", "note": "「CO₂ 是大气污染物」表述不严谨：CO₂ 是温室气体，通常不列入有毒空气污染物。", "pitfall": "不能把温室效应与酸雨混为一谈，两者的主要成因物质不同。", "steps": [{"title": "依据", "eq": "煤、石油燃烧：C + O₂ → CO₂；含硫杂质燃烧生成 SO₂", "text": "先辨认产物与影响。", "scene": {"k": "environment", "stage": 0}}, {"title": "代入与推理", "eq": "CO₂ 增多加剧温室效应；SO₂、NOₓ 溶于雨水形成酸雨", "text": "酸雨会腐蚀建筑、酸化土壤。", "scene": {"k": "environment", "stage": 1}}, {"title": "治理措施", "eq": "脱硫脱硝、除尘、提高燃烧效率、集中供热", "text": "从源头与末端同时减排。", "scene": {"k": "environment", "stage": 2}}, {"title": "低碳转型", "eq": "减少化石燃料消耗、发展可再生能源与核能", "text": "兼顾能源安全与环境保护。", "scene": {"k": "environment", "stage": 3}}]}, {"id": "nuclear", "sec": "22.2", "title": "核能：裂变与聚变", "core": "核能是原子核结构变化时释放的能量。重核裂变（如铀-235）可形成链式反应，核电站用控制棒吸收中子实现可控；轻核聚变是太阳发光发热的能量来源，目前尚不能稳定商用发电。", "memory": "裂变：重核 → 两个中等核 + 2~3 个中子 + 能量；聚变：轻核（氘、氚）→ 较重的氦核 + 中子 + 能量。", "note": "核电站：核能 → 内能 → 机械能 → 电能；控制棒吸收中子控制反应速度，慢化剂使中子减速。", "pitfall": "「核电站利用核聚变发电」错误，现有核电站均为可控核裂变；聚变发电仍在研究中。", "steps": [{"title": "依据", "eq": "铀-235 吸收 1 个中子后裂变，放出 2~3 个中子与大量能量", "text": "一个中子引发多个中子，形成链式反应。", "scene": {"k": "nuclear", "stage": 0, "mode": "fission"}}, {"title": "代入与推理", "eq": "1 → 2 → 4 增殖；控制棒吸收多余中子使每次裂变平均只引发 1 次新裂变", "text": "可控链式反应才能稳定输出能量。", "scene": {"k": "nuclear", "stage": 1, "mode": "fission"}}, {"title": "能量转化", "eq": "核能 → 水蒸气内能 → 汽轮机机械能 → 电能", "text": "与火电的差别只在第一级热源。", "scene": {"k": "nuclear", "stage": 2, "mode": "fission"}}, {"title": "聚变对照", "eq": "氘 + 氚 → 氦 + 中子 + 能量（太阳发光原理），原料丰富、产物放射性小", "text": "可控聚变尚未大规模商用。", "scene": {"k": "nuclear", "stage": 3, "mode": "fusion"}}]}, {"id": "solar", "sec": "22.2", "title": "太阳能及其转换", "core": "太阳能取之不尽、清洁无污染，但受昼夜、天气与纬度影响、能量密度较低。利用方式主要有光热转换（热水器）、光伏转换（太阳能电池）、光化转换（植物光合作用）。", "memory": "光热：太阳能 → 内能；光伏：太阳能 → 电能；光化：太阳能 → 化学能。", "note": "太阳能电池板输出电压随光照强度变化，常配蓄电池储能。", "pitfall": "「太阳能热水器把光能直接变成电能」错，它是光热转换（变成内能）。", "steps": [{"title": "依据", "eq": "太阳以电磁辐射形式向地球输送能量", "text": "每秒到达地面的能量极为巨大。", "scene": {"k": "solar", "stage": 0, "mode": "heat"}}, {"title": "代入与推理", "eq": "光热转换：集热器把太阳能转化为水的内能", "text": "太阳能热水器、太阳灶。", "scene": {"k": "solar", "stage": 1, "mode": "heat"}}, {"title": "光伏转换", "eq": "半导体太阳能电池：太阳能直接转化为电能", "text": "光伏发电需逆变器与储能配合。", "scene": {"k": "solar", "stage": 2, "mode": "pv"}}, {"title": "光化与局限", "eq": "光合作用：太阳能 → 化学能；受昼夜、天气影响，需储能与备用电源", "text": "清洁可再生但间歇性强。", "scene": {"k": "solar", "stage": 3, "mode": "chem"}}]}, {"id": "newEnergy", "sec": "22.2", "title": "其他新能源与特点", "core": "除核能、太阳能外，风能、水能、地热能、潮汐能、生物质能、氢能等也是重要的新能源；各自受地理、气候、成本与技术条件制约，需因地制宜、多能互补。", "memory": "风能、水能、潮汐能本质多源于太阳能与天体引力；地热能来自地球内部；氢能是二次能源（需用电解水等制取）。", "note": "氢能燃烧产物是水，清洁但制取、储存与运输成本高，是否低碳取决于制氢电源。", "pitfall": "「氢能是一次能源」「所有新能源都稳定无缺点」均错误。", "steps": [{"title": "依据", "eq": "按来源与可用性比较各类新能源", "text": "先区分一次能源与二次能源。", "scene": {"k": "newEnergy", "stage": 0, "sel": 0}}, {"title": "代入与推理", "eq": "风能、水能：技术成熟、可再生，但受地域与季节限制", "text": "水电还可承担调峰。", "scene": {"k": "newEnergy", "stage": 1, "sel": 1}}, {"title": "对比", "eq": "地热能、潮汐能稳定但地域性强；生物质能可储存但需防污染", "text": "因地制宜选择，多能互补。", "scene": {"k": "newEnergy", "stage": 2, "sel": 2}}, {"title": "氢能辨析", "eq": "氢能由一次能源制取 → 二次能源；燃烧产物水，储运难", "text": "「绿氢」指用可再生电力制取。", "scene": {"k": "newEnergy", "stage": 3, "sel": 3}}]}, {"id": "plan", "sec": "22.3", "title": "跨学科实践：节约能源设计方案", "core": "按「能耗调查 → 找出主要耗能环节 → 提出措施并估算节能量 → 评估成本与可行性」的流程设计方案，用数据说话。", "memory": "节能量 = 原能耗 − 新能耗；节能率 = 节能量 / 原能耗 × 100%；投资回收期 = 投入 / 年节约费用。", "note": "方案需兼顾节能效果、经济成本、安全与可操作性，不能只写口号。", "pitfall": "估算节能量时要明确统计口径（时间、范围、单位 kW·h），避免把功率与电能混用。", "steps": [{"title": "依据", "eq": "调查家庭/学校一个月电表读数，列出主要耗能设备", "text": "先获得基线能耗 W₀。", "scene": {"k": "plan", "stage": 0, "w0": 300, "save": 45}}, {"title": "代入与推理", "eq": "照明、空调、待机设备是常见重点；量化各项占比", "text": "抓主要矛盾，优先改高耗能环节。", "scene": {"k": "plan", "stage": 1, "w0": 300, "save": 45}}, {"title": "措施与估算", "eq": "换 LED、合理设定空调温度、拔掉待机插头；估算月节电 45 kW·h", "text": "节能率 = 45/300 × 100% = 15%。", "scene": {"k": "plan", "stage": 2, "w0": 300, "save": 45}}, {"title": "评估与检验", "eq": "核算节约费用与改造成本，评估回收期，形成可执行方案", "text": "节能方案要有数据、有依据、可复核。", "scene": {"k": "plan", "stage": 3, "w0": 300, "save": 45}}]}];
+const qs=[{"n": 1, "s": "22.1", "title": "能源分类判断", "q": "下列各组中，全部属于一次能源的是哪一组？A 电能、汽油、柴油　B 煤、石油、天然气　C 电能、氢能、太阳能　D 汽油、风能、核能", "d": "1", "steps": [{"title": "依据", "eq": "一次能源：直接来自自然界，未经加工转换", "text": "先逐个判断来源。", "scene": {"k": "energyClass", "stage": 0}}, {"title": "代入与推理", "eq": "A 中电能、汽油、柴油均为二次能源；C 中电能、氢能为二次能源", "text": "排除 A、C。", "scene": {"k": "energyClass", "stage": 1}}, {"title": "逐项辨析", "eq": "D 中汽油是二次能源；B 中煤、石油、天然气均直接取自自然界", "text": "B 全部为一次能源。", "scene": {"k": "energyClass", "stage": 2}}, {"title": "检验", "eq": "答案 B；且煤、石油、天然气同时属于不可再生能源 ✓", "text": "两套分类标准不要混淆。", "scene": {"k": "energyClass", "stage": 3}}]}, {"n": 2, "s": "22.1", "title": "可再生与不可再生", "q": "太阳能、风能、核能、天然气中，哪些属于可再生能源？哪些属于不可再生能源？", "d": "1", "steps": [{"title": "依据", "eq": "可再生能源能在短期内从自然界得到补充", "text": "看补充周期，不看是否清洁。", "scene": {"k": "energyClass", "stage": 2}}, {"title": "代入与推理", "eq": "太阳能、风能源源不断 → 可再生", "text": "可长期使用。", "scene": {"k": "energyClass", "stage": 2, "note": "太阳能、风能：短期可自然补充"}}, {"title": "辨析", "eq": "核能所用铀等核燃料、天然气形成极慢 → 不可再生", "text": "核能≠可再生。", "scene": {"k": "energyClass", "stage": 3, "note": "核能、天然气：短期不可补充"}}, {"title": "检验", "eq": "可再生：太阳能、风能；不可再生：核能、天然气 ✓", "text": "分类依据明确。", "scene": {"k": "energyClass", "stage": 3}}]}, {"n": 3, "s": "22.1", "title": "能量守恒与耗散", "q": "既然能量守恒，为什么还要节约能源？", "d": "1", "steps": [{"title": "依据", "eq": "能量总量守恒，但转化与转移有方向性", "text": "先区分「总量」与「可利用性」。", "scene": {"k": "dissipation", "stage": 0, "eff": 30}}, {"title": "代入与推理", "eq": "高品质能量（电能、化学能）使用后耗散为难以再利用的内能", "text": "可利用能量减少，即能量耗散。", "scene": {"k": "dissipation", "stage": 2, "eff": 30}}, {"title": "举例", "eq": "燃料化学能经热机只有一部分变机械能，其余以废热散失", "text": "效率越低，浪费越多。", "scene": {"k": "dissipation", "stage": 1, "eff": 30}}, {"title": "结论", "eq": "节约能源是节约可利用能源、提高能量利用率 ✓", "text": "不违反能量守恒定律。", "scene": {"k": "dissipation", "stage": 3, "eff": 30}}]}, {"n": 4, "s": "22.1", "title": "热机效率与有效利用", "q": "某热机从燃料获得 2000 J 能量，对外做有用功 500 J，求效率与散失能量。", "d": "1", "steps": [{"title": "依据", "eq": "η = W有用 / W总 × 100%", "text": "先找有用能与输入能。", "scene": {"k": "calcCard", "stage": 0, "top": "W总 = 2000 J，W有用 = 500 J", "mid": "η = W有用 / W总", "bot": "求效率与散失能量"}}, {"title": "代入", "eq": "η = 500 / 2000 × 100% = 25%", "text": "写成百分数。", "scene": {"k": "calcCard", "stage": 1, "top": "η = 500/2000 × 100%", "mid": "= 25%", "bot": "散失 = 2000 − 500"}}, {"title": "求散失", "eq": "W散失 = 2000 − 500 = 1500 J", "text": "以废气与散热形式耗散。", "scene": {"k": "calcCard", "stage": 2, "top": "W散失 = W总 − W有用", "mid": "= 1500 J", "bot": "可用能品质下降"}}, {"title": "检验", "eq": "500 + 1500 = 2000 J，能量守恒 ✓", "text": "效率 25% 说明改进空间大。", "scene": {"k": "calcCard", "stage": 3, "top": "25% + 75% = 100%", "mid": "能量守恒", "bot": "结论 ✓"}}]}, {"n": 5, "s": "22.1", "title": "燃烧产物与环境", "q": "煤燃烧主要产生哪些物质？分别对应什么环境问题？", "d": "1", "steps": [{"title": "依据", "eq": "煤主要含碳，还含硫、氮等杂质", "text": "先看燃烧产物。", "scene": {"k": "environment", "stage": 0}}, {"title": "代入与推理", "eq": "CO₂ 加剧温室效应；SO₂、氮氧化物形成酸雨", "text": "烟尘造成可吸入颗粒物污染。", "scene": {"k": "environment", "stage": 1}}, {"title": "补充", "eq": "氧气不足时不完全燃烧产生有毒 CO 和碳黑", "text": "改善燃烧条件可减少 CO。", "scene": {"k": "environment", "stage": 2}}, {"title": "检验", "eq": "脱硫脱硝除尘与低碳转型可减轻影响 ✓", "text": "区分温室效应与酸雨成因。", "scene": {"k": "environment", "stage": 3}}]}, {"n": 6, "s": "22.2", "title": "核裂变与链式反应", "q": "核电站利用的是核裂变还是核聚变？控制棒起什么作用？", "d": "1", "steps": [{"title": "依据", "eq": "现有核电站利用铀-235 的可控核裂变", "text": "重核分裂释放能量。", "scene": {"k": "nuclear", "stage": 0, "mode": "fission"}}, {"title": "代入与推理", "eq": "1 个中子引发裂变放出 2~3 个中子，可形成链式反应", "text": "不加控制会瞬间释放巨大能量。", "scene": {"k": "nuclear", "stage": 1, "mode": "fission"}}, {"title": "控制棒", "eq": "吸收多余中子，使反应平稳可控", "text": "慢化剂使快中子减速，更易被铀核俘获。", "scene": {"k": "nuclear", "stage": 2, "mode": "fission"}}, {"title": "检验", "eq": "聚变是太阳的能量来源，尚未大规模商用 ✓", "text": "不要把裂变与聚变混淆。", "scene": {"k": "nuclear", "stage": 3, "mode": "fusion", "note": "答案 B：轻核结合释放能量"}}]}, {"n": 7, "s": "22.2", "title": "核聚变辨析", "q": "关于核聚变，下列说法正确的是？A 现有核电站主要利用聚变　B 聚变是轻核结合成较重核　C 聚变需要吸收中子才能发生　D 太阳不靠聚变发光", "d": "1", "steps": [{"title": "依据", "eq": "聚变：氘、氚等轻核结合成较重核并释放能量", "text": "条件：极高温度与压强。", "scene": {"k": "nuclear", "stage": 3, "mode": "fusion"}}, {"title": "代入与推理", "eq": "B 正确；A 错（核电站用裂变）", "text": "现有可控聚变尚未商用发电。", "scene": {"k": "nuclear", "stage": 0, "mode": "fission"}}, {"title": "逐项排除", "eq": "C 错（聚变不需吸收中子引发链式反应）；D 错（太阳靠聚变发光）", "text": "排除 A、C、D。", "scene": {"k": "nuclear", "stage": 3, "mode": "fusion", "note": "A、C、D 均与聚变事实不符"}}, {"title": "检验", "eq": "答案 B；聚变原料储量丰富、产物放射性小 ✓", "text": "可控聚变仍是前沿难题。", "scene": {"k": "nuclear", "stage": 3, "mode": "fusion"}}]}, {"n": 8, "s": "22.2", "title": "太阳能转换方式", "q": "太阳能热水器、太阳能电池、绿色植物光合作用分别实现哪种能量转化？", "d": "1", "steps": [{"title": "依据", "eq": "太阳能利用有光热、光伏、光化三类", "text": "按输出能量形式辨析。", "scene": {"k": "solar", "stage": 0, "mode": "heat"}}, {"title": "代入与推理", "eq": "热水器：太阳能 → 内能（光热转换）", "text": "水被加热。", "scene": {"k": "solar", "stage": 1, "mode": "heat"}}, {"title": "继续辨析", "eq": "太阳能电池：太阳能 → 电能（光伏）", "text": "光伏发电可直接供电或给蓄电池充电。", "scene": {"k": "solar", "stage": 2, "mode": "pv"}}, {"title": "检验", "eq": "光合作用：太阳能 → 化学能（光化）✓", "text": "三者输出形式分别是内能、电能、化学能。", "scene": {"k": "solar", "stage": 3, "mode": "chem"}}]}, {"n": 9, "s": "22.1", "title": "能源结构比例计算", "q": "某地区能源消费结构为化石能源 75%、水能 15%、核能 10%。若总消费量为 4000 万吨标准煤，化石能源与新能源各消费多少？", "d": "2", "steps": [{"title": "依据", "eq": "新能源＝水能＋核能（非化石部分）= 25%", "text": "先明确统计口径。", "scene": {"k": "calcCard", "stage": 0, "top": "总量 4000 万吨标准煤", "mid": "化石 75%，水能 15%，核能 10%", "bot": "求化石与新能源消费量"}}, {"title": "代入", "eq": "化石能源 = 4000 × 75% = 3000 万吨", "text": "注意单位是标准煤。", "scene": {"k": "calcCard", "stage": 1, "top": "4000 × 0.75", "mid": "= 3000 万吨标准煤", "bot": "化石能源"}}, {"title": "求新能源", "eq": "新能源 = 4000 × (15% + 10%) = 4000 × 25% = 1000 万吨", "text": "也可 4000 − 3000 = 1000。", "scene": {"k": "calcCard", "stage": 2, "top": "4000 × 25%", "mid": "= 1000 万吨标准煤", "bot": "水能 600 + 核能 400"}}, {"title": "检验", "eq": "3000 + 1000 = 4000 万吨 ✓；占比 75% + 25% = 100%", "text": "比例之和必须为 100%。", "scene": {"k": "calcCard", "stage": 3, "top": "3000 + 1000 = 4000", "mid": "占比合计 100%", "bot": "结论 ✓"}}]}, {"n": 10, "s": "22.1", "title": "能量流向与效率", "q": "某燃煤电厂输入化学能 1000 J，发电 350 J，其余以废热散失。若通过余热回收把 200 J 废热用于供暖，综合利用率是多少？", "d": "2", "steps": [{"title": "依据", "eq": "综合利用率 =（电能 + 利用的余热）/ 输入能量", "text": "先分清有用能与散失能。", "scene": {"k": "dissipation", "stage": 1, "eff": 35}}, {"title": "代入", "eq": "发电效率 = 350/1000 = 35%；废热 = 650 J", "text": "未回收时利用率仅 35%。", "scene": {"k": "dissipation", "stage": 1, "eff": 35, "note": "发电效率 35%，废热 650 J"}}, {"title": "余热回收", "eq": "有效利用 = 350 + 200 = 550 J；综合利用率 = 550/1000 = 55%", "text": "热电联产可显著提高能效。", "scene": {"k": "dissipation", "stage": 3, "eff": 55, "note": "回收 200 J 废热后综合利用率 55%"}}, {"title": "检验", "eq": "550 < 1000，未超过总能量，符合能量守恒 ✓", "text": "提升效率的关键是减少无谓耗散。", "scene": {"k": "dissipation", "stage": 3, "eff": 55, "note": "有效利用 550 J < 输入 1000 J ✓"}}]}, {"n": 11, "s": "22.2", "title": "核裂变中子数计算", "q": "某次铀-235 裂变每次平均放出 2 个中子，若这 2 个中子全部引发下一代裂变，第 1、2、3、4 代分别有多少次裂变？总裂变次数是多少？", "d": "2", "steps": [{"title": "依据", "eq": "每一代裂变次数是上一代的 2 倍：1、2、4、8", "text": "这是理想无吸收的链式反应。", "scene": {"k": "nuclear", "stage": 0, "mode": "fission"}}, {"title": "代入与推理", "eq": "第 1~4 代：1、2、4、8 次裂变", "text": "中子数按 2 的幂增长。", "scene": {"k": "nuclear", "stage": 1, "mode": "fission"}}, {"title": "求总数", "eq": "1 + 2 + 4 + 8 = 15 次裂变", "text": "若每代均被控制为 1 次，则平稳释放能量。", "scene": {"k": "calcCard", "stage": 2, "top": "1 + 2 + 4 + 8", "mid": "= 15 次裂变", "bot": "实际需控制棒吸收中子"}}, {"title": "检验", "eq": "核电站靠控制棒维持「每次裂变平均只引发 1 次新裂变」✓", "text": "失控增殖会瞬间释放巨大能量。", "scene": {"k": "nuclear", "stage": 2, "mode": "fission"}}]}, {"n": 12, "s": "22.2", "title": "太阳能供电估算", "q": "某太阳能电池板面积 2 m²，每平方米接收太阳辐射功率 800 W，光电转换效率 15%。求输出电功率；若每天有效光照 4 h，一天发电多少 kW·h？", "d": "2", "steps": [{"title": "依据", "eq": "P出 = P入 × η；W = Pt", "text": "先求接收功率再乘效率。", "scene": {"k": "calcCard", "stage": 0, "top": "2 m² × 800 W/m² = 1600 W", "mid": "η = 15%", "bot": "有效光照 4 h"}}, {"title": "代入", "eq": "P出 = 1600 × 15% = 240 W = 0.24 kW", "text": "输出电功率。", "scene": {"k": "calcCard", "stage": 1, "top": "P出 = 1600 × 0.15", "mid": "= 240 W = 0.24 kW", "bot": "光伏：太阳能→电能"}}, {"title": "求电能", "eq": "W = 0.24 kW × 4 h = 0.96 kW·h", "text": "约 0.96 度电。", "scene": {"k": "calcCard", "stage": 2, "top": "W = Pt = 0.24 × 4", "mid": "= 0.96 kW·h", "bot": "= 3.456×10⁶ J"}}, {"title": "检验", "eq": "0.96 kW·h × 3.6×10⁶ = 3.456×10⁶ J ✓", "text": "光照不足时需储能或备用电源。", "scene": {"k": "solar", "stage": 3, "mode": "pv"}}]}, {"n": 13, "s": "22.3", "title": "家庭节能率计算", "q": "某家庭改造前月用电 320 kW·h，换 LED 灯并减少待机后月用电 272 kW·h，求月节电量与节能率。", "d": "2", "steps": [{"title": "依据", "eq": "节电量 = W₀ − W₁；节能率 = 节电量/W₀ × 100%", "text": "先明确改造前后口径。", "scene": {"k": "plan", "stage": 0, "w0": 320, "save": 48}}, {"title": "代入", "eq": "节电量 = 320 − 272 = 48 kW·h", "text": "按整月统计。", "scene": {"k": "plan", "stage": 1, "w0": 320, "save": 48}}, {"title": "求节能率", "eq": "节能率 = 48/320 × 100% = 15%", "text": "48/320 = 0.15。", "scene": {"k": "plan", "stage": 2, "w0": 320, "save": 48}}, {"title": "检验", "eq": "320 × 15% = 48 kW·h ✓；272 + 48 = 320 ✓", "text": "数据自洽，可写入节能方案。", "scene": {"k": "plan", "stage": 3, "w0": 320, "save": 48}}]}, {"n": 14, "s": "22.2", "title": "氢能与二次能源", "q": "为什么说氢能是二次能源而不是一次能源？使用氢能一定「零碳」吗？", "d": "2", "steps": [{"title": "依据", "eq": "一次能源直接来自自然界；氢在自然界极少以单质大量存在", "text": "通常需电解水或重整制取。", "scene": {"k": "newEnergy", "stage": 3, "sel": 3}}, {"title": "代入与推理", "eq": "制氢消耗电能或化石燃料 → 氢能是由其他能源转化来的二次能源", "text": "它更像「能量载体」。", "scene": {"k": "energyClass", "stage": 1}}, {"title": "碳排放辨析", "eq": "若用煤电制氢，全过程仍排放 CO₂；用风光水电制氢才近似零碳", "text": "需看全生命周期而不是只看燃烧端。", "scene": {"k": "newEnergy", "stage": 3, "sel": 3}}, {"title": "检验", "eq": "氢燃烧产物为水，但制取与储运有能耗和成本 ✓", "text": "「绿氢」才强调可再生电力制取。", "scene": {"k": "newEnergy", "stage": 2, "sel": 2}}]}, {"n": 15, "s": "22.1", "title": "能源利用与温室效应", "q": "为什么减少化石燃料消耗能缓解温室效应？请写出完整逻辑链。", "d": "2", "steps": [{"title": "依据", "eq": "化石燃料含碳，燃烧生成 CO₂", "text": "先明确化学反应产物。", "scene": {"k": "environment", "stage": 0}}, {"title": "代入与推理", "eq": "大气中 CO₂ 浓度增加 → 吸收地面长波辐射能力增强 → 温室效应加剧", "text": "注意区分正常温室效应与增强的温室效应。", "scene": {"k": "environment", "stage": 1}}, {"title": "减排路径", "eq": "少用化石燃料、提高能效、改用非化石能源 → CO₂ 排放减少", "text": "增汇（植树）也有帮助。", "scene": {"k": "environment", "stage": 3}}, {"title": "检验", "eq": "SO₂ 导致酸雨而不是温室效应，切勿混淆 ✓", "text": "逻辑链：燃烧→CO₂→辐射→增温。", "scene": {"k": "environment", "stage": 2}}]}, {"n": 16, "s": "22.3", "title": "节能方案投资回收", "q": "某校更换 LED 灯具投入 6000 元，每月节电 500 kW·h，电价 0.6 元/(kW·h)。求每月节约电费与静态投资回收期（月）。", "d": "3", "steps": [{"title": "依据", "eq": "月节约电费 = 月节电量 × 电价；回收期 = 投入 / 月节约", "text": "统一按「月」为时间单位。", "scene": {"k": "plan", "stage": 0, "w0": 1200, "save": 500}}, {"title": "代入", "eq": "月节电 = 500 kW·h；月省电费 = 500 × 0.6 = 300 元", "text": "别把 kW 与 kW·h 混用。", "scene": {"k": "calcCard", "stage": 1, "top": "500 × 0.6", "mid": "= 300 元/月", "bot": "投入 6000 元"}}, {"title": "求回收期", "eq": "回收期 = 6000 / 300 = 20 个月", "text": "约 1 年 8 个月收回成本。", "scene": {"k": "calcCard", "stage": 2, "top": "6000 / 300", "mid": "= 20 个月", "bot": "之后为净节约"}}, {"title": "检验", "eq": "20 个月节电 10000 kW·h，省 6000 元 = 投入 ✓", "text": "还需评估灯具寿命与维护成本。", "scene": {"k": "plan", "stage": 3, "w0": 1200, "save": 500}}]}, {"n": 17, "s": "22.2", "title": "核电能量转化链与效率", "q": "某核电站年输出电能 6×10⁹ kW·h，发电效率 33%。求该年核反应释放的总能量约合多少焦耳？（1 kW·h = 3.6×10⁶ J）", "d": "3", "steps": [{"title": "依据", "eq": "η = W电 / E核；E核 = W电 / η", "text": "先统一单位，注意效率是小数。", "scene": {"k": "calcCard", "stage": 0, "top": "W电 = 6×10⁹ kW·h", "mid": "η = 33% = 0.33", "bot": "1 kW·h = 3.6×10⁶ J"}}, {"title": "代入电能", "eq": "W电 = 6×10⁹ × 3.6×10⁶ = 2.16×10¹⁶ J", "text": "先化成焦耳。", "scene": {"k": "calcCard", "stage": 1, "top": "W电 = 6×10⁹ × 3.6×10⁶", "mid": "= 2.16×10¹⁶ J", "bot": "输出电能"}}, {"title": "求核能", "eq": "E核 = 2.16×10¹⁶ / 0.33 ≈ 6.55×10¹⁶ J", "text": "约 6.5×10¹⁶ J。", "scene": {"k": "calcCard", "stage": 2, "top": "E核 = W电 / 0.33", "mid": "≈ 6.55×10¹⁶ J", "bot": "约 2/3 以废热散失"}}, {"title": "检验", "eq": "W电 < E核，且 0.33 < 1 ✓；能量总量守恒", "text": "核能→内能→机械能→电能各级均有损耗。", "scene": {"k": "dissipation", "stage": 3, "eff": 33}}]}, {"n": 18, "s": "22.2", "title": "新能源因地制宜选择", "q": "某沿海城市风力强、潮汐明显、日照一般、地热资源贫乏；某内陆盆地日照充足、风力弱。请分别给出优先发展的新能源组合并说明理由。", "d": "2", "steps": [{"title": "依据", "eq": "新能源选择应因地制宜：看资源禀赋、稳定性与成本", "text": "不能照搬别地方案。", "scene": {"k": "newEnergy", "stage": 0, "sel": 1}}, {"title": "代入与推理", "eq": "沿海：风能＋潮汐能（均丰富、互补），可配光伏补充", "text": "潮汐规律性强、可预测。", "scene": {"k": "newEnergy", "stage": 2, "sel": 2}}, {"title": "另一地区", "eq": "内陆盆地：优先光伏发电（日照足），必要时配储能与生物质能", "text": "风电效率低，地热无资源。", "scene": {"k": "solar", "stage": 3, "mode": "pv"}}, {"title": "检验", "eq": "两地组合均匹配当地资源条件、多能互补 ✓", "text": "避免「所有地区都上同一项目」。", "scene": {"k": "newEnergy", "stage": 3, "sel": 3}}]}, {"n": 19, "s": "22.3", "title": "学校综合节能方案评估", "q": "某校月用电 5000 kW·h：照明 1500、空调 2000、多媒体及其他 1500。方案 A 改 LED 使照明降 40%；方案 B 空调设定提高 1 ℃ 使空调降 10%。分别节电多少？哪个更多？", "d": "3", "steps": [{"title": "依据", "eq": "分项节电 = 该项用电 × 降幅；比较总量", "text": "先按分项核算，不能用总电量乘降幅。", "scene": {"k": "plan", "stage": 1, "w0": 5000, "save": 600}}, {"title": "代入方案 A", "eq": "照明节电 = 1500 × 40% = 600 kW·h", "text": "仅影响照明分项。", "scene": {"k": "calcCard", "stage": 1, "top": "1500 × 40%", "mid": "= 600 kW·h", "bot": "方案 A（照明）"}}, {"title": "代入方案 B", "eq": "空调节电 = 2000 × 10% = 200 kW·h", "text": "仅影响空调分项。", "scene": {"k": "calcCard", "stage": 2, "top": "2000 × 10%", "mid": "= 200 kW·h", "bot": "方案 B（空调）"}}, {"title": "检验", "eq": "600 > 200，方案 A 节电更多；两项都做可节 800 kW·h（16%）✓", "text": "注意分项基数不同。", "scene": {"k": "plan", "stage": 3, "w0": 5000, "save": 800}}]}, {"n": 20, "s": "22.1", "title": "化石能源综合利用与可持续", "q": "某电厂燃烧 1 t 煤（热值 3×10⁷ J/kg）发电效率 38%。求发电量与未利用能量；若把其中 20% 的废热用于供暖，总共有效利用多少能量？", "d": "3", "steps": [{"title": "依据", "eq": "E放 = mq；W电 = E放×η；有效利用 = W电 + 回收余热", "text": "先统一质量单位：1 t = 1000 kg。", "scene": {"k": "calcCard", "stage": 0, "top": "m = 1000 kg，q = 3×10⁷ J/kg", "mid": "η发 = 38%", "bot": "求发电与有效利用"}}, {"title": "代入放热", "eq": "E放 = 1000 × 3×10⁷ = 3×10¹⁰ J", "text": "煤完全燃烧释放的化学能。", "scene": {"k": "calcCard", "stage": 1, "top": "E放 = mq = 3×10¹⁰ J", "mid": "W电 = 3×10¹⁰×0.38", "bot": "= 1.14×10¹⁰ J"}}, {"title": "废热回收", "eq": "废热 = 3×10¹⁰ − 1.14×10¹⁰ = 1.86×10¹⁰ J；回收 20% = 3.72×10⁹ J", "text": "有效利用 = 1.14×10¹⁰ + 3.72×10⁹ = 1.512×10¹⁰ J。", "scene": {"k": "calcCard", "stage": 2, "top": "废热 1.86×10¹⁰ J，回收 20%", "mid": "= 3.72×10⁹ J", "bot": "有效利用 1.512×10¹⁰ J"}}, {"title": "检验", "eq": "综合利用率 = 1.512/3 = 50.4% < 100% ✓；其余仍耗散", "text": "提高能效与综合利用是节能重要途径。", "scene": {"k": "dissipation", "stage": 3, "eff": 50}}]}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="物理原理动画">'+SC+inner+(note?tc(300,325,note,12,'#60717a'):'')+'</svg>'}
+function tempTube(x,T,label){const yTop=230-Math.max(0,Math.min(100,T));return '<rect x="'+(x-7)+'" y="105" width="14" height="130" rx="7" fill="#fff" stroke="#60717a" stroke-width="2"/><rect x="'+(x-4)+'" y="'+yTop+'" width="8" height="'+(230-yTop)+'" rx="4" fill="#cd6637"/><circle cx="'+x+'" cy="236" r="10" fill="#cd6637"/>'+tc(x,95,label+' '+fmt(T)+' ℃',13)}
+function sceneFlow(a,b,t){
+ let A=a.a,B=a.b,ar=a.arrows,eq=a.equal;
+ if(b&&b.k===a.k){A=mix(b.a,a.a,t);B=mix(b.b,a.b,t)}
+ const out='<rect x="55" y="105" width="190" height="155" rx="12" fill="'+(a.equal?'#f4f5ef':'#fff0ce')+'" stroke="#cd6637" stroke-width="2"/>'+
+ '<rect x="355" y="105" width="190" height="155" rx="12" fill="'+(a.equal?'#f4f5ef':'#e6f3eb')+'" stroke="#126a5c" stroke-width="2"/>'+
+ tempTube(150,A,a.la||'物体A')+tempTube(450,B,a.lb||'物体B');
+ let mid='';
+ if(eq)mid=tc(300,185,'温度相同',16,'#126a5c')+tc(300,210,'热传递停止',12,'#60717a');
+ else if(ar>0){const dir=A>B?1:-1,x1=dir>0?265:335,x2=dir>0?335:265;
+  mid=ARROW(x1,165,x2,165,'#cd6637',3.5)+ARROW(x1,195,x2,195,'#cd6637',3.5)+tc(300,148,'热量 Q',13,'#cd6637');}
+ return frame(out+mid,a.note||(eq?'高温→低温，直至温度相等':'热量从高温物体传向低温物体'));
+}
+function sceneHeater(a,b,t){
+ let TA=a.ta,TB=a.tb,tm=a.time;
+ if(b&&b.k===a.k){TA=mix(b.ta,a.ta,t);TB=mix(b.tb,a.tb,t);tm=mix(b.time||0,a.time,t)}
+ const beaker=(x,nm,T,c)=>'<rect x="'+x+'" y="105" width="140" height="130" rx="8" fill="#fff" stroke="#60717a" stroke-width="2"/><rect x="'+(x+4)+'" y="140" width="132" height="91" fill="'+c+'" opacity=".35"/>'+tempTube(x+70,T,nm)+'<rect x="'+(x+25)+'" y="242" width="90" height="26" rx="6" fill="#fff0ce" stroke="#cd6637" stroke-width="2"/><path d="M'+(x+35)+' 255 h70" stroke="#cd6637" stroke-width="3" stroke-dasharray="8 5"/>';
+ const out=beaker(80,a.na,TA,'#126a5c')+beaker(380,a.nb,TB,'#cd6637')+
+ tc(300,284,'相同电加热器 · 加热时间 '+fmt(tm)+' min → 吸热相同',12,'#172d38')+
+ '<rect x="110" y="292" width="380" height="16" rx="8" fill="#e6f3eb" stroke="#b7cbbd"/><rect x="110" y="292" width="'+(380*Math.min(1,tm/6))+'" height="16" rx="8" fill="#126a5c" opacity=".75"/>'+
+ (a.result?tc(300,68,'水升温少 → 吸热能力强',15,'#126a5c'):'');
+ return frame(out,a.note||'控制变量：质量、初温、加热器相同');
+}
+function sceneBars(a,b,t){
+ const items=a.items||[],u=t,scale=340/4.2;
+ let out=TXT(50,45,a.formula?'c = Q / (m·Δt)　单位：J/(kg·℃)':'比热容 c / [×10³ J/(kg·℃)]',' font-size="15" fill="#126a5c" font-weight="700"');
+ items.forEach((it,i)=>{const y=72+i*48,w=it[1]*scale*u,hi=it[0]===a.hi;
+  out+=tl(55,y+22,it[0],14,hi?'#cd6637':'#172d38')+'<rect x="165" y="'+y+'" width="380" height="30" rx="6" fill="#f4f5ef"/>'+
+  '<rect x="165" y="'+y+'" width="'+Math.max(2,w)+'" height="30" rx="6" fill="'+(hi?'#cd6637':'#126a5c')+'" opacity="'+(hi?'.9':'.72')+'"/>'+
+  tl(175+Math.max(2,w),y+21,it[1]?fmt(it[1]):'?',13,hi?'#cd6637':'#172d38');});
+ if(a.apply)out+=tc(300,322,'同 Q、m 时 Δt=Q/(cm)：水温度变化最小',12,'#126a5c');
+ return frame(out,a.note||'c 只与物质种类和状态有关');
+}
+function sceneQcalc(a,b,t){
+ const Y=T=>270-(T/120)*215;
+ const cur=mix(a.t0,a.t,t),show=a.delta&&t>.45,q=a.q&&t>.72;
+ let out='<line x1="105" y1="45" x2="105" y2="275" stroke="#60717a" stroke-width="2"/>'+ARROW(105,275,105,40,'#60717a',2);
+ for(let T=0;T<=120;T+=20)out+='<line x1="99" y1="'+Y(T)+'" x2="111" y2="'+Y(T)+'" stroke="#60717a"/>'+tl(72,Y(T)+5,T+'℃',12);
+ out+='<circle cx="105" cy="'+Y(a.t0)+'" r="5" fill="#60717a"/>'+tl(122,Y(a.t0)+5,'初温 '+a.t0+' ℃',12);
+ out+='<circle cx="105" cy="'+Y(cur)+'" r="6" fill="#cd6637"/>'+tl(122,Y(cur)+4,'当前 '+fmt(cur)+' ℃',12,'#cd6637');
+ if(show){const y1=Y(Math.min(a.t0,a.t)),y2=Y(Math.max(a.t0,a.t));
+  out+='<line x1="265" y1="'+y1+'" x2="265" y2="'+y2+'" stroke="#126a5c" stroke-width="2"/><line x1="258" y1="'+y1+'" x2="272" y2="'+y1+'" stroke="#126a5c"/><line x1="258" y1="'+y2+'" x2="272" y2="'+y2+'" stroke="#126a5c"/>'+
+  tc(265,(y1+y2)/2,'Δt='+Math.abs(a.t-a.t0)+'℃',12,'#126a5c');}
+ out+='<rect x="320" y="70" width="245" height="195" rx="12" fill="#fff" stroke="#dce4df" stroke-width="2"/>'+
+ TXT(338,102,'m = '+a.m+' kg',14,' font-weight="600" fill="#172d38"')+
+ TXT(338,132,'c = '+(a.c/1000)+'×10³ J/(kg·℃)',13,' fill="#172d38"')+
+ TXT(338,162,'Δt = '+Math.abs(a.t-a.t0)+' ℃',14,' font-weight="600" fill="#172d38"')+
+ TXT(338,202,(a.mode==='cool'?'Q放 = ':'Q吸 = ')+'cmΔt',15,' font-weight="700" fill="#126a5c"')+
+ (q?TXT(338,240,'= '+a.q,17,' font-weight="700" fill="#cd6637"'):TXT(338,240,'先算 Δt，再代入',12,' fill="#60717a"'));
+ return frame(out,a.note||(a.mode==='balance'?'不计热损失：Q放 = Q吸':'Q = cmΔt'));
+}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function sceneMix(a,b,t){
+ const u=mix(b&&b.k===a.k?b.u:0,a.u,t);
+ if(a.mode==='volume'){
+  const cyl=(x,vol,label,col)=>{const h=(vol/100)*180,y=250-h;return '<rect x="'+x+'" y="70" width="76" height="180" rx="8" fill="#fff" stroke="#60717a" stroke-width="2"/><rect x="'+(x+4)+'" y="'+y+'" width="68" height="'+h+'" fill="'+col+'" opacity=".55"/>'+[20,40,60,80,100].map(v=>'<line x1="'+(x+56)+'" y1="'+(250-(v/100)*180)+'" x2="'+(x+76)+'" y2="'+(250-(v/100)*180)+'" stroke="#60717a"/>'+tl(x+82,254-(v/100)*180,v,10)).join('')+tc(x+38,62,label,13)};
+  let out=cyl(60,a.v1,'水 '+a.v1+' mL','#3577ad')+TXT(155,175,'＋',' font-size="24" fill="#60717a"')+cyl(185,a.v2,'酒精 '+a.v2+' mL','#cd6637')+TXT(280,175,'→',' font-size="24" fill="#60717a"')+cyl(330,a.vmix?mix(100,a.vmix,u):100,'混合后 '+(a.vmix?fmt(mix(100,a.vmix,u)):100)+' mL','#126a5c');
+  if(a.vmix&&u>.85)out+=tc(450,150,'< 100 mL：分子间有空隙',13,'#cd6637').replace('<','&lt;');
+  if(a.explain){for(let i=0;i<14;i++)out+='<circle cx="'+(338+pseed(i*3+1)*64).toFixed(1)+'" cy="'+(262-(a.vmix/100)*180+pseed(i*3+2)*((a.vmix/100)*180-12)).toFixed(1)+'" r="3.2" fill="'+(i%2?'#3577ad':'#cd6637')+'"/>';
+   out+=tc(450,200,'分子大小不变',13,'#126a5c')+tc(450,220,'只是进入彼此空隙',12,'#60717a');}
+  return frame(out,a.note||'混合后体积变小，说明分子间有空隙');
+ }
+ const box=(x,T,label,u2)=>{let s='<rect x="'+x+'" y="70" width="210" height="190" rx="10" fill="#fff" stroke="#60717a" stroke-width="2"/><line x1="'+(x+105)+'" y1="70" x2="'+(x+105)+'" y2="260" stroke="#cbd5e1" stroke-dasharray="5 4"/>';
+  for(let i=0;i<24;i++){const r=pseed(i*2),rr=pseed(i*2+1),left=i<12;
+   const sx=left?x+14+r*78:x+118+r*78,tx=x+12+pseed(i*7+3)*186;
+   const sy=82+rr*166,ty=82+pseed(i*11+5)*166,px=mix(sx,tx,u2),py=mix(sy,ty,u2);
+   s+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="4.5" fill="'+(left?'#cd6637':'#3577ad')+'"/>';}
+  return s+tc(x+105,58,label+' '+T+' ℃',13);};
+ let out;
+ if(a.mode==='compare')out=box(55,a.tc,'冷水',u*.55)+box(335,a.th,'热水',u)+tc(300,300,'温度越高，扩散越快',14,'#cd6637');
+ else out=box(55,a.tc,'接触前（分区）',0)+box(335,a.th,'扩散后（混合）',u)+tc(300,300,'分子不停做无规则运动，且分子间有空隙',13,'#126a5c');
+ return frame(out,a.note||'扩散现象');
+}
+function sceneForce(a,b,t){
+ const d=mix(b&&b.k===a.k?b.d:90,a.d,t),x1=300-d/2,x2=300+d/2;
+ const dom=a.dom,f=Math.min(1,t+.15);
+ let out='<line x1="60" y1="160" x2="540" y2="160" stroke="#e6ece8" stroke-width="2"/>'+
+ '<circle cx="'+x1+'" cy="160" r="18" fill="#e6f3eb" stroke="#126a5c" stroke-width="2"/><circle cx="'+x2+'" cy="160" r="18" fill="#fff0ce" stroke="#cd6637" stroke-width="2"/>'+
+ tc(x1,165,'分子A',11)+tc(x2,165,'分子B',11);
+ if(dom==='intro'){
+  out+='<line x1="'+(x1-22)+'" y1="115" x2="'+(x1-22+34)+'" y2="115" stroke="#126a5c" stroke-width="2" stroke-dasharray="5 4"/>'+
+  '<line x1="'+(x2+22)+'" y1="115" x2="'+(x2+22-34)+'" y2="115" stroke="#126a5c" stroke-width="2" stroke-dasharray="5 4"/>'+
+  '<line x1="'+(x1-22)+'" y1="210" x2="'+(x1-22-34)+'" y2="210" stroke="#cd6637" stroke-width="2" stroke-dasharray="5 4"/>'+
+  '<line x1="'+(x2+22)+'" y1="210" x2="'+(x2+22+34)+'" y2="210" stroke="#cd6637" stroke-width="2" stroke-dasharray="5 4"/>'+
+  tl(60,108,'引力 F引',12,'#126a5c')+tl(60,220,'斥力 F斥',12,'#cd6637')+tc(300,300,'两种力同时存在',13,'#60717a');
+ }else if(dom!=='none'){
+  const Lr=dom==='repel'?58:dom==='attract'?20:34,La=dom==='attract'?58:dom==='repel'?20:34;
+  if(Lr*f>4){out+=ARROW(x1-22,210,x1-22-Lr*f,210,'#cd6637',3)+ARROW(x2+22,210,x2+22+Lr*f,210,'#cd6637',3);}
+  if(La*f>4){out+=ARROW(x1-22,115,x1-22+La*f,115,'#126a5c',3)+ARROW(x2+22,115,x2+22-La*f,115,'#126a5c',3);}
+  out+=tl(60,108,'引力 F引',12,'#126a5c')+tl(60,220,'斥力 F斥',12,'#cd6637');
+ }else out+=tc(300,110,'距离很大 → 引力与斥力均可忽略',13,'#60717a');
+ if(a.balance)out+='<rect x="230" y="228" width="140" height="28" rx="8" fill="#e6f3eb" stroke="#126a5c"/>'+tc(300,247,'F引 = F斥，合力为 0',12,'#126a5c');
+ out+='<line x1="'+x1+'" y1="275" x2="'+x2+'" y2="275" stroke="#60717a" stroke-width="1.6"/><line x1="'+x1+'" y1="268" x2="'+x1+'" y2="282" stroke="#60717a"/><line x1="'+x2+'" y1="268" x2="'+x2+'" y2="282" stroke="#60717a"/>'+tc(300,300,'分子间距 d = '+Math.round(d)+' 单位（r₀ 约为 90）',12,'#60717a');
+ return frame(out,a.note||'分子间引力与斥力同时存在');
+}
+function sceneInternal(a,b,t){
+ const T=mix(b&&b.k===a.k?b.T:15,a.T,t),n=mix(b&&b.k===a.k?b.n:12,a.n,t),ek=mix(b&&b.k===a.k?b.ek:28,a.ek,t),ep=mix(b&&b.k===a.k?b.ep:40,a.ep,t);
+ let out='<rect x="45" y="70" width="255" height="190" rx="10" fill="#fff" stroke="#60717a" stroke-width="2"/>'+tc(172,58,a.tag||'物体内部分子',13);
+ const count=Math.round(n);
+ for(let i=0;i<count;i++){const px=60+pseed(i*3+1)*225,py=85+pseed(i*3+2)*160,v=(T/100)*20,ang=pseed(i*13+7)*6.283;
+  out+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="4" fill="'+(a.state==='solid'?'#126a5c':'#3577ad')+'"/>'+
+  '<line x1="'+px.toFixed(1)+'" y1="'+py.toFixed(1)+'" x2="'+(px+v*Math.cos(ang)).toFixed(1)+'" y2="'+(py+v*Math.sin(ang)).toFixed(1)+'" stroke="#cd6637" stroke-width="1.6"/>';}
+ const bar=(y,val,label,col)=>tl(330,y+19,label,13,'#172d38')+'<rect x="410" y="'+y+'" width="150" height="26" rx="6" fill="#f4f5ef"/><rect x="410" y="'+y+'" width="'+(val*1.5)+'" height="26" rx="6" fill="'+col+'" opacity=".85"/>'+tl(565,y+18,Math.round(val),12);
+ out+=bar(95,ek,'分子动能','#cd6637')+bar(145,ep,'分子势能','#126a5c')+
+ '<rect x="330" y="195" width="230" height="58" rx="10" fill="#fff0ce" stroke="#cd6637"/>'+tc(445,218,'内能 = 动能 + 势能',13)+tc(445,240,'≈ '+Math.round(ek+ep)+'（相对示意）',12,'#cd6637');
+ return frame(out,a.note||'一切物体都有内能');
+}
+function sceneWork(a,t){
+ const mode=a.mode,u=t;
+ let out='';
+ if(mode==='classify'){
+  out+='<rect x="55" y="80" width="205" height="180" rx="10" fill="#fff" stroke="#cd6637" stroke-width="2" stroke-dasharray="6 4"/>'+
+  '<rect x="95" y="'+(130+40*u)+'" width="125" height="14" fill="#60717a"/>'+tc(157,62,'A 打磨 / C 锤击 / E 打气',12,'#cd6637')+tc(157,290,'有外力做功？',13,'#cd6637')+
+  '<rect x="340" y="80" width="205" height="180" rx="10" fill="#fff" stroke="#126a5c" stroke-width="2" stroke-dasharray="6 4"/>'+
+  '<rect x="380" y="130" width="125" height="110" rx="8" fill="#e6f3eb" stroke="#60717a"/>'+tc(442,62,'B 热水袋 / D 晒太阳',12,'#126a5c')+tc(442,290,'有温度差？',13,'#126a5c')+
+  tc(300,180,'？',26,'#60717a');
+  return frame(out,a.note||'先按「做功」还是「热传递」分类');
+ }
+ if(mode==='compress'||mode==='expand'||mode==='equivalent'){
+  const p=mode==='compress'?mix(100,185,u):mode==='expand'?mix(185,100,u):mix(100,170,u);
+  out+='<rect x="60" y="80" width="170" height="180" rx="8" fill="#fff" stroke="#60717a" stroke-width="2"/>'+
+  '<rect x="60" y="'+p+'" width="170" height="14" fill="#60717a"/><line x1="145" y1="'+(p-45)+'" x2="145" y2="'+p+'" stroke="#cd6637" stroke-width="4" marker-end="url(#ar)"/>'+
+  tc(145,62,mode==='expand'?'气体对外做功':'外界对气体做功',13,'#cd6637');
+  for(let i=0;i<12;i++)out+='<circle cx="'+(76+pseed(i*5+1)*138).toFixed(1)+'" cy="'+(p+25+pseed(i*5+2)*(250-p-30)).toFixed(1)+'" r="4" fill="#126a5c"/>';
+  out+=tc(145,295,mode==='expand'?'内能 → 机械能':'机械能 → 内能',13,'#126a5c');
+ }
+ if(mode==='heat'||mode==='equivalent'){
+  const x=mode==='equivalent'?360:225;
+  out+='<rect x="'+x+'" y="110" width="150" height="130" rx="8" fill="#fff" stroke="#60717a" stroke-width="2"/><rect x="'+(x+4)+'" y="145" width="142" height="91" fill="#3577ad" opacity=".28"/>'+
+  '<path d="M'+(x+55)+' 270 q15 -30 20 -15 q10 -25 25 0 q15 -15 20 15 z" fill="#cd6637" opacity=".85"/>'+
+  ARROW(x+75,250,x+75,225,'#cd6637',3)+tc(x+75,95,'热传递：内能转移',13,'#126a5c')+tc(x+75,295,'高温 → 低温',12,'#60717a');
+ }
+ if(mode==='equivalent')out+=tc(300,180,'≡',26,'#cd6637')+tc(300,318,'做功与热传递改变内能等效',12,'#126a5c');
+ return frame(out,a.note||'改变内能的两种方式');
+}
+
+const NOTE=(n)=>n?'<rect x="90" y="292" width="420" height="26" rx="6" fill="#fff0ce"/>'+tc(300,310,n,12,'#cd6637'):'';
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'energyClass':{
+   const st=a.stage;
+   let out='<rect x="60" y="55" width="480" height="225" rx="12" fill="#fff" stroke="#dce4df"/>'+
+    tc(300,88,'能源分类（两套标准可交叉）',16,'#126a5c');
+   if(st>=1){
+    out+='<rect x="80" y="110" width="200" height="60" rx="8" fill="#e6f3eb" stroke="#126a5c"/>'+tc(180,134,'一次能源',14,'#126a5c')+tc(180,156,'直接取自自然',11,'#60717a')+
+     '<rect x="320" y="110" width="200" height="60" rx="8" fill="#fff0ce" stroke="#cd6637"/>'+tc(420,134,'二次能源',14,'#cd6637')+tc(420,156,'由一次能源转化',11,'#60717a')+
+     tc(180,192,'煤·石油·天然气·太阳能·风能',11,'#172d38')+tc(420,192,'电能·汽油·柴油·氢能',11,'#172d38');
+   }
+   if(st>=2)out+='<rect x="80" y="210" width="440" height="52" rx="8" fill="#f4f5ef" stroke="#cbd5e1"/>'+
+    tc(190,231,'可再生：太阳能、风能、水能',12,'#126a5c')+tc(410,231,'不可再生：化石能源、核燃料',12,'#cd6637')+
+    tc(300,251,'「可再生」与「清洁」不是同一概念',11,'#60717a');
+   if(st===3)out+='<rect x="80" y="185" width="440" height="24" rx="6" fill="#fff0ce"/>'+tc(300,202,'常规能源（化石、水能）｜新能源（核能、太阳能、风能…）',11,'#cd6637');
+   out+=NOTE(a.note);
+   return frame(out,'先按获取方式，再按再生能力分类');
+  }
+  case 'fossil':{
+   const st=a.stage,sh=a.share,f=sh[0]/100;
+   let out='<rect x="60" y="60" width="480" height="200" rx="12" fill="#fff" stroke="#dce4df"/>'+
+    tc(300,92,'化石能源：古代生物经漫长地质作用形成',14,'#126a5c')+
+    '<rect x="100" y="120" width="400" height="36" rx="6" fill="#f4f5ef"/>'+
+    '<rect x="100" y="120" width="'+(400*f)+'" height="36" rx="6" fill="#cd6637" opacity=".85"/>'+
+    tc(100+200*f,143,'化石能源 '+sh[0]+'%',13,'#fff')+
+    tc(100+400*f+55,143,'非化石 '+sh[1]+sh[2]+'%',12,'#126a5c')+
+    tc(300,190,'形成：数百万年 ～ 数亿年　｜　消耗：短短数百年',13,'#172d38')+
+    '<line x1="100" y1="215" x2="500" y2="215" stroke="#60717a" stroke-width="1.6" marker-end="url(#ar)"/>'+
+    tc(300,240,'不可再生 → 储量有限、分布不均',13,'#cd6637');
+   if(st===1)out+=tc(300,295,'当前高依赖度：供应安全＋环境压力',12,'#cd6637');
+   if(st===2)out+=tc(300,295,'可采储量下降 → 必须节能并开发替代能源',12,'#cd6637');
+   if(st===3)out+=tc(300,295,'能源结构向低碳、多元、可持续转型',12,'#126a5c');
+   out+=NOTE(a.note);
+   return frame(out,'化石能源不可再生，结构需转型');
+  }
+  case 'dissipation':{
+   const st=a.stage,eff=a.eff;
+   let out='<rect x="50" y="70" width="150" height="80" rx="10" fill="#e6f3eb" stroke="#126a5c" stroke-width="2"/>'+tc(125,105,'输入能量',14,'#126a5c')+tc(125,130,'100 J',18,'#172d38')+
+    ARROW(205,110,275,110,'#126a5c',3)+
+    '<rect x="280" y="55" width="270" height="60" rx="10" fill="#fff0ce" stroke="#cd6637" stroke-width="2"/>'+tc(415,80,'有效利用 '+eff+' J',15,'#cd6637')+
+    '<rect x="280" y="135" width="270" height="60" rx="10" fill="#f4f5ef" stroke="#60717a" stroke-width="2"/>'+tc(415,160,'散失内能 '+(100-eff)+' J',14,'#60717a')+
+    '<line x1="205" y1="110" x2="242" y2="165" stroke="#60717a" stroke-width="2.5" marker-end="url(#ar)"/>'+
+    tc(415,180,'以废气、散热等形式耗散',11,'#60717a');
+   if(st===2)out+='<rect x="80" y="215" width="440" height="50" rx="8" fill="#fff5f5" stroke="#bf4c46"/>'+tc(300,238,'能量总量守恒，但转化有方向性',13,'#bf4c46')+tc(300,256,'散失内能难以自动变回高品质能量',11,'#bf4c46');
+   if(st===3)out+='<rect x="80" y="215" width="440" height="50" rx="8" fill="#e6f3eb"/>'+tc(300,238,'减少摩擦与散热、余热回收 → 提高利用率',12,'#126a5c')+tc(300,256,'节能的本质：减少无谓耗散',11,'#60717a');
+   out+=NOTE(a.note);
+   return frame(out,'能量守恒 ≠ 可利用能不变');
+  }
+  case 'environment':{
+   const st=a.stage;
+   let out='<rect x="70" y="65" width="140" height="105" rx="10" fill="#fff0ce" stroke="#cd6637" stroke-width="2"/>'+tc(140,100,'化石燃料',14,'#cd6637')+tc(140,130,'C、S、N 杂质',12,'#172d38')+
+    ARROW(215,118,275,118,'#cd6637',3)+
+    '<rect x="280" y="55" width="270" height="135" rx="10" fill="#fff" stroke="#dce4df"/>';
+   if(st>=1)out+=tc(415,85,'CO₂ → 温室效应增强',13,'#cd6637')+tc(415,115,'SO₂ / NOₓ → 酸雨',13,'#bf4c46')+tc(415,145,'烟尘 / CO → 空气污染',13,'#60717a')+tc(415,172,'（氧气不足时 CO 增多）',11,'#60717a');
+   else out+=tc(415,120,'燃烧产物？',15,'#60717a');
+   if(st===2)out+='<rect x="80" y="215" width="440" height="42" rx="8" fill="#e6f3eb"/>'+tc(300,234,'脱硫脱硝 + 除尘 + 提高燃烧效率',13,'#126a5c')+tc(300,251,'从源头减少生成，从末端净化排放',11,'#60717a');
+   if(st===3)out+='<rect x="80" y="215" width="440" height="42" rx="8" fill="#fff0ce"/>'+tc(300,234,'发展低碳能源，优化能源结构',13,'#cd6637')+tc(300,251,'温室效应 ≠ 酸雨，成因物质不同',11,'#60717a');
+   out+=NOTE(a.note);
+   return frame(out,'化石能源燃烧的环境影响与治理');
+  }
+  case 'nuclear':{
+   const st=a.stage,fus=a.mode==='fusion';
+   let out='<rect x="50" y="55" width="500" height="225" rx="12" fill="#fff" stroke="#dce4df"/>';
+   if(!fus){
+    out+=tc(300,85,'核裂变：铀-235 吸收 1 个中子 → 裂变 + 2~3 个中子',14,'#cd6637');
+    const gen=st===0?1:st===1?4:4;
+    out+='<circle cx="300" cy="135" r="14" fill="#fff0ce" stroke="#cd6637" stroke-width="2"/>'+tc(300,140,'U',12,'#cd6637');
+    for(let i=0;i<gen;i++){const x=120+i*120;
+     out+=ARROW(300,150,x,190,'#cd6637',1.8)+'<circle cx="'+x+'" cy="200" r="11" fill="#e6f3eb" stroke="#126a5c"/>'+tc(x,204,'n',11,'#126a5c');}
+    if(st===1)out+='<rect x="380" y="215" width="150" height="44" rx="7" fill="#fff5f5" stroke="#bf4c46"/>'+tc(455,234,'控制棒吸收中子',11,'#bf4c46')+tc(455,250,'1→2→4 受控',11,'#bf4c46');
+    if(st===2)out+='<rect x="80" y="230" width="440" height="32" rx="7" fill="#e6f3eb"/>'+tc(300,251,'核能 → 水蒸气内能 → 汽轮机机械能 → 电能',12,'#126a5c');
+   }else{
+    out+=tc(300,88,'核聚变：氘 + 氚 → 氦核 + 中子 + 能量',14,'#126a5c')+
+     '<circle cx="180" cy="165" r="28" fill="#fff0ce" stroke="#cd6637" stroke-width="2"/>'+tc(180,170,'氘',14,'#cd6637')+
+     '<circle cx="275" cy="165" r="28" fill="#fff0ce" stroke="#cd6637" stroke-width="2"/>'+tc(275,170,'氚',14,'#cd6637')+
+     ARROW(310,165,365,165,'#cd6637',3)+
+     '<circle cx="420" cy="165" r="32" fill="#e6f3eb" stroke="#126a5c" stroke-width="2"/>'+tc(420,170,'氦',15,'#126a5c')+
+     '<rect x="90" y="222" width="420" height="42" rx="8" fill="#fff0ce"/>'+tc(300,242,'太阳发光发热的能量来源；可控聚变尚未大规模商用',12,'#cd6637')+tc(300,258,'原料丰富、产物放射性小',11,'#60717a');
+   }
+   out+=NOTE(a.note);
+   return frame(out,fus?'聚变：轻核结合释放能量':'裂变：重核分裂，链式反应需控制');
+  }
+  case 'solar':{
+   const st=a.stage,m=a.mode;
+   let out='<rect x="60" y="60" width="480" height="210" rx="12" fill="#fff" stroke="#dce4df"/>'+
+    '<circle cx="135" cy="145" r="36" fill="#fff0ce" stroke="#cd6637" stroke-width="2"/>'+tc(135,152,'☀',30,'#cd6637')+
+    ARROW(180,145,250,145,'#cd6637',3)+tc(215,132,'太阳能',12,'#cd6637');
+   if(m==='heat'){
+    out+='<rect x="255" y="110" width="240" height="70" rx="8" fill="#e6f3eb" stroke="#126a5c" stroke-width="2"/>'+tc(375,138,'集热器 / 热水器',14,'#126a5c')+tc(375,162,'太阳能 → 内能（光热）',13,'#172d38');
+   }else if(m==='pv'){
+    out+='<rect x="255" y="110" width="240" height="70" rx="8" fill="#e6f3eb" stroke="#126a5c" stroke-width="2"/>'+tc(375,138,'太阳能电池板',14,'#126a5c')+tc(375,162,'太阳能 → 电能（光伏）',13,'#172d38');
+   }else{
+    out+='<rect x="255" y="110" width="240" height="70" rx="8" fill="#e6f3eb" stroke="#126a5c" stroke-width="2"/>'+tc(375,138,'植物光合作用',14,'#126a5c')+tc(375,162,'太阳能 → 化学能（光化）',13,'#172d38');
+   }
+   if(st===0)out+=tc(300,220,'太阳能取之不尽、清洁无污染',13,'#126a5c');
+   if(st===1)out+='<rect x="80" y="232" width="440" height="28" rx="7" fill="#fff0ce"/>'+tc(300,251,'光热转换：太阳能转化为内能',12,'#cd6637');
+   if(st===2)out+='<rect x="80" y="232" width="440" height="28" rx="7" fill="#fff0ce"/>'+tc(300,251,'光伏转换：半导体直接输出电压与电流',12,'#cd6637');
+   if(st===3)out+='<rect x="80" y="232" width="440" height="28" rx="7" fill="#e6f3eb"/>'+tc(300,251,'受昼夜、天气影响 → 需储能与备用电源',12,'#126a5c');
+   out+=NOTE(a.note);
+   return frame(out,'太阳能的三种利用方式与局限');
+  }
+  case 'newEnergy':{
+   const st=a.stage,sel=a.sel;
+   const rows=[['风能','可再生·一次','资源丰富，随机性强'],['水能','可再生·一次','技术成熟，受地形水文限制'],
+               ['地热/潮汐','可再生·一次','稳定但地域性强'],['氢能','二次能源','燃烧产物水，制取与储运成本高']];
+   let out='<rect x="50" y="55" width="500" height="225" rx="12" fill="#fff" stroke="#dce4df"/>'+tc(300,82,'新能源对比（因地制宜 · 多能互补）',14,'#126a5c');
+   rows.forEach((r,i)=>{const y=100+i*40,on=i===sel;
+    out+='<rect x="70" y="'+y+'" width="460" height="34" rx="6" fill="'+(on?'#fff0ce':'#f4f5ef')+'" stroke="'+(on?'#cd6637':'#dce4df')+'"/>'+
+     tl(88,y+22,r[0],13,on?'#cd6637':'#172d38')+tl(190,y+22,r[1],12,'#126a5c')+tl(305,y+22,r[2],11,'#60717a');});
+   if(st===3)out+=tc(300,315,'氢能不是一次能源；是否低碳取决于制氢电源',12,'#cd6637');
+   out+=NOTE(a.note);
+   return frame(out,'按资源禀赋选择新能源组合');
+  }
+  case 'plan':{
+   const st=a.stage,w0=a.w0,save=a.save,rate=Math.round(save/w0*1000)/10;
+   let out='<rect x="55" y="60" width="490" height="205" rx="12" fill="#fff" stroke="#dce4df"/>'+
+    tc(300,92,'跨学科实践：节约能源设计方案',15,'#126a5c')+
+    TXT(90,140,'基线月用电 W₀ = '+w0+' kW·h',' font-size="15" font-weight="700" fill="#172d38"')+
+    TXT(90,180,'措施后节电 ΔW = '+save+' kW·h',' font-size="15" font-weight="700" fill="'+(st>=1?'#cd6637':'#60717a')+'"')+
+    TXT(90,220,st>=2?'节能率 = ΔW/W₀ × 100% = '+fmt(rate)+'%':'核算节电量与节能率',' font-size="17" font-weight="800" fill="'+(st>=2?'#126a5c':'#60717a')+'"');
+   if(st===3)out+='<rect x="90" y="235" width="420" height="26" rx="6" fill="#e6f3eb"/>'+tc(300,253,'再评估投入、回收期、安全与可操作性',12,'#126a5c');
+   out+=NOTE(a.note);
+   return frame(out,'调查 → 找重点 → 估算节能量 → 评估可行性');
+  }
+  case 'calcCard':{
+   const st=a.stage;
+   let out='<rect x="60" y="60" width="480" height="215" rx="12" fill="#fff" stroke="#dce4df"/>'+
+    TXT(90,115,a.top,' font-size="18" font-weight="700" fill="#172d38"')+
+    TXT(90,175,a.mid,' font-size="21" font-weight="800" fill="'+(st>=1?'#126a5c':'#60717a')+'"')+
+    TXT(90,235,a.bot,' font-size="16" font-weight="600" fill="'+(st>=2?'#cd6637':'#60717a')+'"')+
+    '<circle cx="510" cy="95" r="14" fill="'+(st>=3?'#e6f3eb':'#f4f5ef')+'" stroke="#126a5c"/>'+tc(510,100,st+1,12,'#126a5c');
+   out+=NOTE(a.note);
+   return frame(out,'按「依据 → 代入 → 求解 → 检验」推进');
+  }
+  default:return frame('');
+ }
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步推导">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='physics-2027-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第31章 相似 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){.wrap.hero{padding-left:20px;padding-right:20px}}
+@media(max-width:420px){.wrap.hero{padding-left:16px;padding-right:16px}}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html#/2027初三下/数学">← 返回2027初三下 · 数学章节</a><a href="../../index.html">全部学期</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">MATH LAB / 动画讲义 31</div>
+<h1><small>人教版 · 九年级下册 · 数学</small>第31章<br>相似</h1>
+<p>从图形的相似与相似比出发，掌握平行线分线段、相似判定与性质、实际测量应用及位似变换。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道分层例题</span><span>离线可用</span></div>
+<div class="chapter-nav" aria-label="数学章节切换"><a href="数学-第31章-相似.html" aria-current="page">第31章 相似</a><a href="数学-第32章-锐角三角函数.html">第32章 锐角三角函数</a><a href="数学-第33章-投影与视图.html">第33章 投影与视图</a><a href="数学-第34章-随机事件的概率.html">第34章 随机事件的概率</a></div>
+</div></header>
+<nav class="nav" aria-label="本章导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道例题</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>31.1 图形的相似 · 31.2 相似三角形（分线段、判定、性质） · 31.3 相似三角形的应用 · 31.4 位似</strong><p>先看动画、复述条件和结论，再独立解题。几何示意图标注“结构示意”时，计算以题目条件为准。</p></div><div class="route">① 看演示 → ② 背结论 → ③ 分步解题</div></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把知识看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一章</h2><p>必须背★ · 先说条件，再说结论</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 相似定义</b><p>对应角相等、对应边成比例；相似比与书写顺序有关，互为倒数。</p></div>
+<div class="cheat"><b>必须背★ / 平行线分线段</b><p>l₁∥l₂∥l₃ ⇒ AB/BC=DE/EF；DE∥BC ⇒ △ADE∽△ABC。</p></div>
+<div class="cheat"><b>必须背★ / 判定</b><p>AA（两角）、SAS（夹角）、SSS（三边）；SSA 不能判定。</p></div>
+<div class="cheat"><b>必须背★ / 性质</b><p>对应高/中线/角平分线比 = k，周长比 = k，面积比 = k²。</p></div>
+<div class="cheat"><b>必须背★ / 应用</b><p>同一时刻太阳光线平行 ⇒ 物高/影长恒定；镜面反射角相等。</p></div>
+<div class="cheat"><b>必须背★ / 位似</b><p>对应点连线过位似中心；原点为 k·(x,y)，k>0 同侧、k<0 异侧。</p></div>
+<div class="cheat"><b>必须背★ / 三大模型</b><p>A 型、X 型、母子型（斜边高，射影定理）。</p></div>
+<div class="cheat"><b>必须背★ / 放缩与比例尺</b><p>比例尺 = 图上/实际；边长 ×k，周长 ×k，面积 ×k²。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道例题·一步一步推</h2><p>基础8道 / 中档8道 / 综合4道</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">先独立尝试，再点“播放解题动画”。第1步先显示依据，后续逐步展示推理、代入与检验。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>第31章《相似》· 动画讲义<br>人教版九年级下册 · 2027初三下</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="../../index.html#/2027初三下/数学">返回本学期数学章节</a><a href="数学-第32章-锐角三角函数.html">第32章 锐角三角函数</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){
+    try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
+  });
+  sync();
+})();
+</script>
+<script>
+'use strict';
+const chapter={"number": 31, "name": "相似", "lessons": [{"id": "m1", "sec": "31.1", "title": "相似图形与相似比", "core": "形状相同的图形叫相似图形；对应角相等、对应边成比例，这个比值叫相似比 k。全等是 k=1 的特殊相似。", "memory": "若 △ABC∽△A′B′C′，则 ∠A=∠A′，AB/A′B′=BC/B′C′=AC/A′C′=k。", "note": "相似比与书写顺序有关：△ABC∽△DEF 与 △DEF∽△ABC 的相似比互为倒数。", "pitfall": "「对应边成比例」必须按对应顶点顺序配边；「形状相同」不要求大小相同。", "steps": [{"title": "依据", "text": "先按对应顶点排好顺序。", "visual": {"type": "similar", "step": 0, "params": {"k": 1.5}}}, {"title": "构造与推理", "text": "对应角不变，对应边都乘 k。", "visual": {"type": "similar", "step": 1, "params": {"k": 1.5}}}, {"title": "数量关系", "text": "相似比互为倒数。", "visual": {"type": "similar", "step": 2, "params": {"k": 1.5}}}, {"title": "结论验证", "text": "对应角相等、对应边成比例。", "visual": {"type": "similar", "step": 3, "params": {"k": 1.5}}}]}, {"id": "m2", "sec": "31.2.1", "title": "平行线分线段成比例", "core": "三条平行线截两条直线，所得对应线段成比例；平行于三角形一边的直线截其他两边，所得对应线段成比例，且截得的小三角形与原三角形相似。", "memory": "l₁∥l₂∥l₃ ⇒ AB/BC = DE/EF；DE∥BC ⇒ AD/AB = AE/AC = DE/BC。", "note": "「对应线段」要按同一条截线上的相邻段配对，不可交叉配对。", "pitfall": "推论中必须是「平行于三角形一边」，只给两条线段成比例不能反推平行。", "steps": [{"title": "依据", "text": "先找对应线段。", "visual": {"type": "parallel", "step": 0, "params": {"mode": "lines"}}}, {"title": "构造与推理", "text": "对应线段成比例。", "visual": {"type": "parallel", "step": 1, "params": {"mode": "lines"}}}, {"title": "三角形推论", "text": "A 型相似小三角形。", "visual": {"type": "parallel", "step": 2, "params": {"mode": "A", "t": 0.6}}}, {"title": "结论验证", "text": "X 型同理可由对顶角与内错角判定。", "visual": {"type": "parallel", "step": 3, "params": {"mode": "X"}}}]}, {"id": "m3", "sec": "31.2.2", "title": "相似三角形的判定", "core": "两角分别相等(AA)、两边成比例且夹角相等(SAS)、三边成比例(SSS) 都可判定两三角形相似。", "memory": "AA：∠A=∠D、∠B=∠E；SAS：AB/DE=AC/DF 且 ∠A=∠D；SSS：AB/DE=BC/EF=AC/DF。", "note": "SAS 的角必须是两组对应边的夹角；AA 只需两组角（第三组自动相等）。", "pitfall": "SSA（两边成比例＋其中一边的对角相等）不能判定相似，存在两种不同形状。", "steps": [{"title": "依据", "text": "找出两组对应角。", "visual": {"type": "criteria", "step": 0, "params": {"mode": "AA"}}}, {"title": "代入与推理", "text": "角必须是两边的夹角。", "visual": {"type": "criteria", "step": 1, "params": {"mode": "SAS"}}}, {"title": "反例辨析", "text": "第三边可以不同。", "visual": {"type": "criteria", "step": 2, "params": {"mode": "SSA"}}}, {"title": "结论验证", "text": "三组对应边比值相等即相似。", "visual": {"type": "criteria", "step": 3, "params": {"mode": "SSS"}}}]}, {"id": "m4", "sec": "31.2.3", "title": "相似三角形的性质", "core": "相似三角形对应角相等、对应边成比例；对应高、中线、角平分线之比等于相似比 k，周长比等于 k，面积比等于 k²。", "memory": "若相似比为 k：h₁/h₂ = C₁/C₂ = k，S₁/S₂ = k²。", "note": "面积比是相似比的平方，这是最常错的一点。", "pitfall": "「对应高之比 = k」要求高是对应边上的高，不是任意两条高。", "steps": [{"title": "依据", "text": "先确定 k 的方向。", "visual": {"type": "props", "step": 0, "params": {"k": 1.5}}}, {"title": "构造与推理", "text": "对应高、中线、角平分线均成比例。", "visual": {"type": "props", "step": 1, "params": {"k": 1.5}}}, {"title": "代入与推理", "text": "各边同乘 k，和也乘 k。", "visual": {"type": "props", "step": 2, "params": {"k": 1.5}}}, {"title": "结论验证", "text": "k=1.5 时面积比 2.25。", "visual": {"type": "props", "step": 3, "params": {"k": 1.5}}}]}, {"id": "m5", "sec": "31.3", "title": "相似三角形的应用", "core": "同一时刻太阳光线平行，物高与影长成比例；利用相似与镜面反射可间接测量不可达的高度或距离。", "memory": "同一时刻：物高₁/影长₁ = 物高₂/影长₂；平面镜反射：入射角 = 反射角，可得相似直角三角形。", "note": "影长法必须「同一时刻、同一平地、太阳光线平行」；灯光下影长不成比例。", "pitfall": "比例式要对应：物高比影长 = 物高比影长，不能把物高与影长交叉相除。", "steps": [{"title": "依据", "text": "确认平行光线与水平地面。", "visual": {"type": "shadow", "step": 0, "params": {"h1": 2, "s1": 3, "s2": 7.5}}}, {"title": "代入与推理", "text": "h/7.5 = 2/3。", "visual": {"type": "shadow", "step": 1, "params": {"h1": 2, "s1": 3, "s2": 7.5}}}, {"title": "求解", "text": "比例式两边同乘 7.5。", "visual": {"type": "shadow", "step": 2, "params": {"h1": 2, "s1": 3, "s2": 7.5}}}, {"title": "检验", "text": "注意给出测量条件。", "visual": {"type": "shadow", "step": 3, "params": {"h1": 2, "s1": 3, "s2": 7.5}}}]}, {"id": "m6", "sec": "31.4", "title": "位似与坐标变换", "core": "如果两个相似图形对应点的连线都经过同一点，这样的相似变换叫位似，该点叫位似中心；位似比 k>0 时对应点在中心同侧，k<0 时在异侧。", "memory": "以原点为位似中心：P(x,y) → P′(kx,ky) 或 P′(−kx,−ky)；对应边互相平行（或在同一直线上）。", "note": "位似是特殊的相似：既保持形状，又保证对应点连线共点。", "pitfall": "k<0 时不是「不合格的相似比」，而是位似中心在两图形之间（异侧）；k≠0。", "steps": [{"title": "依据", "text": "先定位位似中心。", "visual": {"type": "homothety", "step": 0, "params": {"k": 1.5, "mode": "origin"}}}, {"title": "代入与推理", "text": "P′ = (kx, ky)。", "visual": {"type": "homothety", "step": 1, "params": {"k": 1.5, "mode": "origin"}}}, {"title": "异侧", "text": "异侧位似相当于中心对称＋缩放。", "visual": {"type": "homothety", "step": 2, "params": {"k": -1, "mode": "origin"}}}, {"title": "结论验证", "text": "位似中心也可取任意点。", "visual": {"type": "homothety", "step": 3, "params": {"k": -1.5, "mode": "general"}}}]}, {"id": "m7", "sec": "31.2", "title": "相似基本模型", "core": "A 型（DE∥BC）、X 型（AB∥CD）、母子型（直角三角形斜边上的高）是相似三角形最常见的三种结构。", "memory": "A 型：△ADE∽△ABC；X 型：△AOB∽△DOC；母子型：△ACD∽△ABC∽△CBD。", "note": "先找平行线或对顶角，再列对应边比例。", "pitfall": "母子型中三个直角三角形相似，但对应斜边不同，列比例时须按对应顶点顺序。", "steps": [{"title": "依据", "text": "小三角形在大三角形内。", "visual": {"type": "model", "step": 0, "params": {"mode": "A"}}}, {"title": "构造与推理", "text": "对顶角 + 内错角。", "visual": {"type": "model", "step": 1, "params": {"mode": "X"}}}, {"title": "代入与推理", "text": "由直角与余角相等判定。", "visual": {"type": "model", "step": 2, "params": {"mode": "mother"}}}, {"title": "结论验证", "text": "射影定理来自对应边比例。", "visual": {"type": "model", "step": 3, "params": {"mode": "mother"}}}]}, {"id": "m8", "sec": "31.3", "title": "比例尺与图形放缩", "core": "比例尺 = 图上距离 / 实际距离；按同一比例放大或缩小图形，对应线段比等于比例因子，面积比等于其平方。", "memory": "图上 1 cm 表示实际 2 m ⇒ 比例尺 1:200；面积放大倍数是长度放大倍数的平方。", "note": "单位先统一再求比例尺。", "pitfall": "「把图形各边放大 2 倍」后面积变为 4 倍，不是 2 倍。", "steps": [{"title": "依据", "text": "先把实际距离化成同一单位。", "visual": {"type": "scale", "step": 0, "params": {"k": 200}}}, {"title": "代入与推理", "text": "3/600 = 1/200。", "visual": {"type": "scale", "step": 1, "params": {"k": 200}}}, {"title": "放缩关系", "text": "相似比 k 决定长度与面积。", "visual": {"type": "scale", "step": 2, "params": {"k": 2}}}, {"title": "检验", "text": "比例尺是无单位的比。", "visual": {"type": "scale", "step": 3, "params": {"k": 2}}}]}], "questions": [{"n": 1, "s": "31.1", "title": "相似比方向", "q": "已知 △ABC∽△DEF，AB=6，DE=9，则 △ABC 与 △DEF 的相似比及 △DEF 与 △ABC 的相似比各是多少？", "d": "1", "steps": [{"title": "依据", "text": "按书写顺序配对。", "visual": {"type": "similar", "step": 0, "params": {"k": 1.5}}}, {"title": "代入", "text": "化简分数。", "visual": {"type": "similar", "step": 1, "params": {"k": 1.5}}}, {"title": "反向", "text": "互为倒数。", "visual": {"type": "similar", "step": 2, "params": {"k": 1.5}}}, {"title": "检验", "text": "(2/3)×(3/2)=1 ✓；对应角相等", "visual": {"type": "similar", "step": 3, "params": {"k": 1.5}}}]}, {"n": 2, "s": "31.2.1", "title": "平行线分线段", "q": "l₁∥l₂∥l₃ 截两条直线，AB=4，BC=6，DE=5，求 EF。", "d": "1", "steps": [{"title": "依据", "text": "按对应段配对。", "visual": {"type": "parallel", "step": 0, "params": {"mode": "lines"}}}, {"title": "代入", "text": "交叉相乘。", "visual": {"type": "parallel", "step": 1, "params": {"mode": "lines"}}}, {"title": "求解", "text": "注意交叉相乘方向。", "visual": {"type": "parallel", "step": 2, "params": {"mode": "lines"}}}, {"title": "检验", "text": "对应比值相等。", "visual": {"type": "parallel", "step": 3, "params": {"mode": "lines"}}}]}, {"n": 3, "s": "31.2.2", "title": "AA 判定相似", "q": "△ABC 中 ∠A=50°、∠B=60°；△DEF 中 ∠D=50°、∠F=70°，两三角形是否相似？", "d": "1", "steps": [{"title": "依据", "text": "先算第三角。", "visual": {"type": "criteria", "step": 0, "params": {"mode": "AA"}}}, {"title": "代入与推理", "text": "两组对应角相等。", "visual": {"type": "criteria", "step": 1, "params": {"mode": "AA"}}}, {"title": "对应顺序", "text": "顶点顺序必须对应。", "visual": {"type": "criteria", "step": 3, "params": {"mode": "SSS"}}}, {"title": "检验", "text": "∠B=60°=∠E ✓，结论成立", "visual": {"type": "criteria", "step": 3, "params": {"mode": "AA"}}}]}, {"n": 4, "s": "31.2.3", "title": "周长与面积比", "q": "两个相似三角形的相似比为 2:5，小三角形周长 12 cm、面积 16 cm²，求大三角形的周长与面积。", "d": "1", "steps": [{"title": "依据", "text": "先分清小:大方向。", "visual": {"type": "props", "step": 0, "params": {"k": 0.4}}}, {"title": "代入周长", "text": "大三角形更长。", "visual": {"type": "props", "step": 2, "params": {"k": 0.4}}}, {"title": "代入面积", "text": "面积按平方放大。", "visual": {"type": "props", "step": 3, "params": {"k": 0.4}}}, {"title": "检验", "text": "面积比不是 2.5。", "visual": {"type": "props", "step": 3, "params": {"k": 1.5}}}]}, {"n": 5, "s": "31.3", "title": "影长测高", "q": "同一时刻，1.6 m 高的竹竿影长 2.4 m，一栋楼影长 18 m，求楼高。", "d": "1", "steps": [{"title": "依据", "text": "确认平地与同一时刻。", "visual": {"type": "shadow", "step": 0, "params": {"h1": 1.6, "s1": 2.4, "s2": 18}}}, {"title": "代入", "text": "楼高对应楼影。", "visual": {"type": "shadow", "step": 1, "params": {"h1": 1.6, "s1": 2.4, "s2": 18}}}, {"title": "求解", "text": "1.6/2.4 = 2/3。", "visual": {"type": "shadow", "step": 2, "params": {"h1": 1.6, "s1": 2.4, "s2": 18}}}, {"title": "检验", "text": "比例对应正确。", "visual": {"type": "shadow", "step": 3, "params": {"h1": 1.6, "s1": 2.4, "s2": 18}}}]}, {"n": 6, "s": "31.4", "title": "位似坐标", "q": "以原点为位似中心，把 A(3,−2) 按 k=−2 位似，求 A′ 的坐标，并说明 A、O、A′ 的位置关系。", "d": "1", "steps": [{"title": "依据", "text": "k<0 时在异侧。", "visual": {"type": "homothety", "step": 0, "params": {"k": -2, "mode": "origin"}}}, {"title": "代入", "text": "负号分别乘两个坐标。", "visual": {"type": "homothety", "step": 2, "params": {"k": -1, "mode": "origin"}}}, {"title": "位置关系", "text": "异侧位似。", "visual": {"type": "homothety", "step": 2, "params": {"k": -1.5, "mode": "general"}}}, {"title": "检验", "text": "对应边仍平行。", "visual": {"type": "homothety", "step": 3, "params": {"k": -1.5, "mode": "general"}}}]}, {"n": 7, "s": "31.2.1", "title": "A 型比例", "q": "△ABC 中 DE∥BC，D 在 AB 上、E 在 AC 上，AD=3，DB=2，AE=4，求 EC 与 DE/BC。", "d": "1", "steps": [{"title": "依据", "text": "先分清「部分比部分」与「部分比整体」。", "visual": {"type": "parallel", "step": 2, "params": {"mode": "A", "t": 0.6}}}, {"title": "代入求 EC", "text": "不可误用 AD/AB = AE/EC。", "visual": {"type": "parallel", "step": 2, "params": {"mode": "A", "t": 0.6, "note": "代入求 EC：不可误用 AD/AB = AE/EC。"}}}, {"title": "求 DE/BC", "text": "用整体 AB。", "visual": {"type": "parallel", "step": 3, "params": {"mode": "A", "t": 0.6}}}, {"title": "检验", "text": "△ADE∽△ABC。", "visual": {"type": "parallel", "step": 3, "params": {"mode": "A", "t": 0.6, "note": "检验：△ADE∽△ABC。"}}}]}, {"n": 8, "s": "31.2.3", "title": "对应高之比", "q": "两个相似三角形对应边之比为 3:4，较小三角形的对应高为 6 cm，求较大三角形的对应高。", "d": "1", "steps": [{"title": "依据", "text": "高与对应边同步缩放。", "visual": {"type": "props", "step": 0, "params": {"k": 1.333}}}, {"title": "代入", "text": "按小:大方向列式。", "visual": {"type": "props", "step": 1, "params": {"k": 1.333}}}, {"title": "求解", "text": "大三角形的高更长。", "visual": {"type": "props", "step": 1, "params": {"k": 1.5}}}, {"title": "检验", "text": "不是面积比（面积比为 9:16）。", "visual": {"type": "props", "step": 3, "params": {"k": 1.5}}}]}, {"n": 9, "s": "31.2.2", "title": "SAS 判定", "q": "△ABC 与 △DEF 中，AB/DE = AC/DF = 2/3，∠A=∠D=40°，能否判定相似？若给的是 ∠B=∠E=40° 呢？", "d": "2", "steps": [{"title": "依据", "text": "先检查角的位置。", "visual": {"type": "criteria", "step": 1, "params": {"mode": "SAS"}}}, {"title": "代入与推理", "text": "满足 SAS。", "visual": {"type": "criteria", "step": 1, "params": {"mode": "SAS", "note": "代入与推理：满足 SAS。"}}}, {"title": "反例辨析", "text": "可能出现两种不同形状。", "visual": {"type": "criteria", "step": 2, "params": {"mode": "SSA"}}}, {"title": "结论", "text": "务必核对「夹角」。", "visual": {"type": "criteria", "step": 2, "params": {"mode": "SSA", "note": "结论：务必核对「夹角」。"}}}]}, {"n": 10, "s": "31.2.3", "title": "面积反求边长", "q": "两个相似三角形面积比为 9:25，较小三角形的某边长为 6 cm，求较大三角形的对应边长。", "d": "2", "steps": [{"title": "依据", "text": "先由面积比开方得相似比。", "visual": {"type": "props", "step": 3, "params": {"k": 0.6}}}, {"title": "代入", "text": "注意开方后才是长度比。", "visual": {"type": "props", "step": 2, "params": {"k": 0.6}}}, {"title": "求解", "text": "长度放大 5/3 倍。", "visual": {"type": "props", "step": 3, "params": {"k": 0.6}}}, {"title": "检验", "text": "不可直接用 9/25 乘边长。", "visual": {"type": "props", "step": 3, "params": {"k": 1.5}}}]}, {"n": 11, "s": "31.2.2", "title": "SSS 判定与周长", "q": "△ABC 三边 6、8、10，△DEF 三边 9、12、15，求相似比及两三角形周长比。", "d": "2", "steps": [{"title": "依据", "text": "先排序配对。", "visual": {"type": "criteria", "step": 3, "params": {"mode": "SSS"}}}, {"title": "代入", "text": "三组比值相等。", "visual": {"type": "criteria", "step": 3, "params": {"mode": "SSS", "note": "代入：三组比值相等。"}}}, {"title": "求周长比", "text": "周长比 = 相似比。", "visual": {"type": "props", "step": 2, "params": {"k": 0.667}}}, {"title": "检验", "text": "结论自洽。", "visual": {"type": "props", "step": 3, "params": {"k": 0.667}}}]}, {"n": 12, "s": "31.4", "title": "位似作图与放大", "q": "以 O 为位似中心把 △ABC 放大为原来的 2 倍且与 O 异侧，若 OA=3 cm，求 OA′ 及 O 是否在线段 AA′ 上。", "d": "2", "steps": [{"title": "依据", "text": "先确定方向与倍数。", "visual": {"type": "homothety", "step": 0, "params": {"k": -2, "mode": "general"}}}, {"title": "代入", "text": "长度取绝对值。", "visual": {"type": "homothety", "step": 2, "params": {"k": -1.5, "mode": "general"}}}, {"title": "位置", "text": "对应点连线过位似中心。", "visual": {"type": "homothety", "step": 3, "params": {"k": -1.5, "mode": "general"}}}, {"title": "检验", "text": "k>0 同侧时 O 不在线段 AA′ 上。", "visual": {"type": "homothety", "step": 1, "params": {"k": 1.5, "mode": "general"}}}]}, {"n": 13, "s": "31.3", "title": "镜面反射测高", "q": "小明站在离平面镜 2 m 处，眼睛高 1.5 m，刚好从镜中看到树的顶端；镜到树root的距离为 12 m，求树高。", "d": "2", "steps": [{"title": "依据", "text": "镜面水平放置。", "visual": {"type": "shadow", "step": 0, "params": {"h1": 1.5, "s1": 2, "s2": 12}}}, {"title": "代入", "text": "人眼高比人到镜距离 = 树高比树到镜距离。", "visual": {"type": "shadow", "step": 1, "params": {"h1": 1.5, "s1": 2, "s2": 12}}}, {"title": "求解", "text": "注意距离从镜面起算。", "visual": {"type": "shadow", "step": 2, "params": {"h1": 1.5, "s1": 2, "s2": 12}}}, {"title": "检验", "text": "与影长法条件不同，原理同为相似。", "visual": {"type": "shadow", "step": 3, "params": {"h1": 1.5, "s1": 2, "s2": 12}}}]}, {"n": 14, "s": "31.2.1", "title": "X 型比例", "q": "梯形 ABCD 中 AB∥CD，对角线 AC、BD 交于 O，AB=6，CD=9，求 AO/OC。", "d": "2", "steps": [{"title": "依据", "text": "X 型相似。", "visual": {"type": "model", "step": 1, "params": {"mode": "X"}}}, {"title": "代入", "text": "对应边成比例。", "visual": {"type": "model", "step": 1, "params": {"mode": "X", "note": "代入：对应边成比例。"}}}, {"title": "求解", "text": "不要写成 3/2。", "visual": {"type": "model", "step": 2, "params": {"mode": "X"}}}, {"title": "检验", "text": "对应顶点 A↔C、B↔D。", "visual": {"type": "model", "step": 3, "params": {"mode": "X"}}}]}, {"n": 15, "s": "31.1", "title": "相似多边形周长与面积", "q": "两个相似多边形对应边之比 3:5，周长之差 12 cm，求两个多边形的周长。", "d": "2", "steps": [{"title": "依据", "text": "设两周长为 3x、5x。", "visual": {"type": "scale", "step": 2, "params": {"k": 1.667}}}, {"title": "代入", "text": "先求一份。", "visual": {"type": "scale", "step": 2, "params": {"k": 1.667, "note": "代入：先求一份。"}}}, {"title": "求解", "text": "3×6=18，5×6=30。", "visual": {"type": "scale", "step": 3, "params": {"k": 1.667}}}, {"title": "检验", "text": "面积比则为 9:25。", "visual": {"type": "scale", "step": 3, "params": {"k": 2}}}]}, {"n": 16, "s": "31.2.3", "title": "母子型射影定理", "q": "Rt△ABC 中 ∠C=90°，CD⊥AB 于 D，AD=4，BD=9，求 CD 与 AC。", "d": "3", "steps": [{"title": "依据", "text": "先确认 CD 是斜边上的高。", "visual": {"type": "model", "step": 2, "params": {"mode": "mother"}}}, {"title": "代入求 CD", "text": "取正值。", "visual": {"type": "model", "step": 3, "params": {"mode": "mother"}}}, {"title": "求 AC", "text": "注意 AC 对应靠近 A 的射影 AD。", "visual": {"type": "model", "step": 3, "params": {"mode": "mother", "note": "求 AC：注意 AC 对应靠近 A 的射影 AD。"}}}, {"title": "检验", "text": "勾股定理验证通过。", "visual": {"type": "model", "step": 3, "params": {"mode": "mother"}}}]}, {"n": 17, "s": "31.4", "title": "位似与面积结合", "q": "以原点为位似中心，把 △ABC 按 k=3 放大得到 △A′B′C′，已知 △ABC 面积为 5，求 △A′B′C′ 的面积及 A(1,2) 的对应点坐标。", "d": "2", "steps": [{"title": "依据", "text": "先区分坐标变换与面积变换。", "visual": {"type": "homothety", "step": 1, "params": {"k": 1.5, "mode": "origin"}}}, {"title": "代入坐标", "text": "坐标乘 k。", "visual": {"type": "homothety", "step": 1, "params": {"k": 1.5, "mode": "origin", "note": "代入坐标：坐标乘 k。"}}}, {"title": "求面积", "text": "面积乘 k²，不是 15。", "visual": {"type": "props", "step": 3, "params": {"k": 3}}}, {"title": "检验", "text": "两种变换规则不可混。", "visual": {"type": "homothety", "step": 3, "params": {"k": 1.5, "mode": "general"}}}]}, {"n": 18, "s": "31.3", "title": "综合测高（含视线高度）", "q": "用 1.2 m 高的测角仪测树高：仪器到树水平距离 20 m，沿视线方向相似比为 1:5（仪器高对应 1.2 m 与视线升高 6 m），求树高。", "d": "3", "steps": [{"title": "依据", "text": "别漏加测角仪高度。", "visual": {"type": "shadow", "step": 0, "params": {"h1": 1.2, "s1": 4, "s2": 20}}}, {"title": "代入", "text": "由相似三角形求升高 6 m。", "visual": {"type": "shadow", "step": 1, "params": {"h1": 1.2, "s1": 4, "s2": 20}}}, {"title": "求树高", "text": "加上仪器自身高度。", "visual": {"type": "shadow", "step": 2, "params": {"h1": 1.2, "s1": 4, "s2": 20}}}, {"title": "检验", "text": "画清两条相似三角形再列式。", "visual": {"type": "shadow", "step": 3, "params": {"h1": 1.2, "s1": 4, "s2": 20}}}]}, {"n": 19, "s": "31.2.2", "title": "相似判定综合证明", "q": "△ABC 中 D 在 AB 上、E 在 AC 上，AD=4、AB=10、AE=2.4、AC=6，求证 △ADE∽△ABC，并求 DE/BC。", "d": "3", "steps": [{"title": "依据", "text": "两组边成比例且夹角 ∠A 公共。", "visual": {"type": "criteria", "step": 1, "params": {"mode": "SAS"}}}, {"title": "代入与推理", "text": "注意对应关系 A↔A、D↔B、E↔C。", "visual": {"type": "criteria", "step": 1, "params": {"mode": "SAS", "note": "代入与推理：注意对应关系 A↔A、D↔B、E↔C。"}}}, {"title": "求比值", "text": "由相似性质。", "visual": {"type": "props", "step": 1, "params": {"k": 0.4}}}, {"title": "检验", "text": "若再给 DE∥BC 则属 A 型。", "visual": {"type": "props", "step": 3, "params": {"k": 0.4}}}]}, {"n": 20, "s": "31.4", "title": "位似中心反求", "q": "已知 A(2,4) 与其位似对应点 A′(−1,−2)，B(4,2) 与 B′(−2,−1)，求位似中心与位似比 k。", "d": "3", "steps": [{"title": "依据", "text": "先观察坐标倍数。", "visual": {"type": "homothety", "step": 0, "params": {"k": -0.5, "mode": "origin"}}}, {"title": "代入与推理", "text": "两组均满足同一变换。", "visual": {"type": "homothety", "step": 2, "params": {"k": -0.5, "mode": "origin"}}}, {"title": "求 k", "text": "负号表示异侧。", "visual": {"type": "homothety", "step": 3, "params": {"k": -0.5, "mode": "origin"}}}, {"title": "检验", "text": "对应边平行且长度减半。", "visual": {"type": "homothety", "step": 3, "params": {"k": -1.5, "mode": "general"}}}]}]},lessons=chapter.lessons,qs=chapter.questions;const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const players=new Map();let active=null;
+// Chapter 30: derive contacts, centers, and radii before mapping to the SVG.
+function geometry30(type,step,params,label){
+ const k=step,m=Array.isArray(params)?{}:params||{},green='#126a5c',orange='#cd6637',blue='#3477a4',red='#bf4c46';
+ const length=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+ let scale=1,fit=p=>p;
+ const setup=pts=>{const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);scale=Math.min(390/Math.max(x1-x0,1),185/Math.max(y1-y0,1),42);fit=p=>[300+(p[0]-(x0+x1)/2)*scale,169-(p[1]-(y0+y1)/2)*scale]};
+ const text=(x,y,s,c=green,size=14,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+c+'" font-size="'+size+'">'+esc(s)+'</text>';
+ const title=s=>text(300,25,s),footer=s=>text(300,321,s);
+ const dot=(p,name,c=green,onCircle=false,dx=14,dy=-12)=>{const q=fit(p),center=/^O[₁₂]?$/.test(name)||name==='I';return '<circle data-point="'+name+'"'+(onCircle?' data-on-circle="true"':'')+' cx="'+q[0]+'" cy="'+q[1]+'" r="4.5" fill="'+c+'"/>'+text(q[0]+(name==='I'?-20:center?-14:dx),q[1]+(name==='I'?5:center?21:dy),center?(name==='I'?'内心 I':'圆心 '+name):name,c,14,center?'end':dx<0?'end':'start')};
+ const line=(a,b,c=green,role='',dash=false)=>{const p=fit(a),q=fit(b);return '<line data-role="'+role+'" x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="2.5"'+(dash?' stroke-dasharray="5 5"':'')+'/>'};
+ const circle=(o,r,role='main-circle',fill='#eef7ef')=>{const p=fit(o);return '<circle data-role="'+role+'" data-radius="'+r+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r*scale)+'" fill="'+fill+'" stroke="'+orange+'" stroke-width="2.5"/>'};
+ const polygon=(ps,c=green,role='polygon')=>'<polygon data-role="'+role+'" points="'+ps.map(p=>fit(p).join(',')).join(' ')+'" fill="'+c+'12" stroke="'+c+'" stroke-width="2.5"/>';
+ const right=(v,u,w)=>{const q=fit(v),a=fit(u),b=fit(w),unit=p=>{const d=length(p,q);return [(p[0]-q[0])/d*8,(p[1]-q[1])/d*8]},x=unit(a),y=unit(b);return '<path data-role="right-angle" d="M '+[q[0]+x[0],q[1]+x[1]].join(' ')+' L '+[q[0]+x[0]+y[0],q[1]+x[1]+y[1]].join(' ')+' L '+[q[0]+y[0],q[1]+y[1]].join(' ')+'" fill="none" stroke="'+blue+'" stroke-width="2"/>'};
+ const angle=(a,v,b,c=orange)=>{const p=fit(a),q=fit(v),w=fit(b),start=Math.atan2(p[1]-q[1],p[0]-q[0]),end=Math.atan2(w[1]-q[1],w[0]-q[0]),d=Math.atan2(Math.sin(end-start),Math.cos(end-start)),r=23,A=[q[0]+r*Math.cos(start),q[1]+r*Math.sin(start)],B=[q[0]+r*Math.cos(start+d),q[1]+r*Math.sin(start+d)];return '<path data-role="angle-mark" data-degrees="'+Math.abs(d*180/Math.PI)+'" d="M '+A.join(' ')+' A '+r+' '+r+' 0 0 '+(d>0?1:0)+' '+B.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2"/>'};
+ const tick=(a,b)=>{const p=fit(a),q=fit(b),v=mid(p,q),len=length(p,q),dx=-(q[1]-p[1])/len*5,dy=(q[0]-p[0])/len*5;return '<path d="M '+[v[0]-dx,v[1]-dy].join(' ')+' L '+[v[0]+dx,v[1]+dy].join(' ')+'" stroke="'+orange+'" stroke-width="2"/>'};
+ const projection=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy);return [a[0]+t*dx,a[1]+t*dy]};
+ const O=[0,0];let body='';
+ if(type==='position'||type==='optimize'){
+  const r=m.radius||5,compare=m.kind==='compareRoads',demo=!m.kind&&type==='position',ds=compare?[8,3]:[demo?[7,5,2][k]:m.distance??8],maxD=demo?7:Math.max(...ds);
+  setup([[-2*r,-r],[2*r,Math.max(r,maxD)]]);body=title(compare?'路线筛选：道路不得穿过花坛内部':type==='optimize'?'道路与圆形花坛的位置关系':'比较圆心到直线的距离d与半径r')+circle(O,r)+dot(O,'O');
+  ds.forEach((d,i)=>{const H=[0,d],a=[-2*r,d],b=[2*r,d],color=compare?(i===0?blue:red):green;body+=line(a,b,color,compare?'road':'position-line');const p=fit(b);body+=text(p[0]+12,p[1]-6,compare?(i===0?'方案A':'方案B'):'l',color,13,'start');
+   if(k>=1||compare){body+=line(O,H,blue,'distance',true)+right(H,O,b)+dot(H,compare?(i===0?'H₁':'H₂'):'H',blue,Math.abs(d-r)<1e-9,12,-10)}
+   if(k===2&&d<r){const x=Math.sqrt(r*r-d*d);body+=dot([-x,d],compare?'P₂':'P',orange,true,-14,-12)+dot([x,d],compare?'Q₂':'Q',orange,true,12,21)}
+  });
+  const d=ds[0],relation=d>r?'相离，无公共点':d===r?'相切，1个公共点':'相交，2个公共点';
+  body+=footer(compare?'r=5：方案A的d=8不穿花坛；方案B的d=3穿过花坛':demo?'r=5，d='+d+'：'+relation:m.kind==='radiusUnknown'?(k===0?'已知相切，圆心到直线距离d=9':k===1?'相切时d=r':'r=d=9'):type==='optimize'?(k===0?'花坛半径r=5，道路到圆心距离d=8':k===1?'d=8>r=5，直线与圆相离':'此道路与花坛无交点，不会穿过花坛内部'):(k===0?'已知r='+r+'，d='+d:k===1?'比较：d'+(d>r?'>':d===r?'=':'<')+'r':relation));
+  return svgWrap(body,label);
+ }
+ if(type==='tangent'){
+  const r=5,T=[0,r],left=[-2*r,r],rightEnd=[2*r,r];setup([[-2*r,-r],[2*r,r]]);
+  body=title('切线经过圆上点T，并垂直于半径OT')+circle(O,r)+line(left,rightEnd,green,'tangent')+dot(O,'O')+dot(T,'T',orange,true,13,-17);const end=fit(rightEnd);body+=text(end[0]+14,end[1]+4,'l',green,14,'start');
+  if(k>=1)body+=line(O,T,blue,'radius');if(k===2)body+=right(T,O,rightEnd);
+  body+=footer(k===0?'T在圆O上，直线l经过T':k===1?'连接半径OT，核对与l的垂直关系':'OT⊥l，夹角为90°；l是圆O在T处的切线');return svgWrap(body,label);
+ }
+ if(type==='tangentlen'){
+  const r=m.radius||5,d=m.kind==='angle'?r/Math.sin(m.angle*Math.PI/360):m.distance??Math.sqrt(r*r+(m.length??8)**2),P=[d,0],x=r*r/d,y=r*Math.sqrt(1-r*r/(d*d)),A=[x,y],B=[x,-y],single=m.kind==='lengthFromOP',demo=!m.kind;
+  setup([[-r,-r],[Math.max(d,r),r]]);body=title(m.kind==='angle'?'两切线夹角与两半径夹角':single?'半径垂直切线，用勾股定理求切线长':'同一圆外点向同一圆引出的切线段')+circle(O,r)+dot(O,'O')+dot(P,'P',blue,false,15,5)+line(P,A,green,'tangent-segment')+dot(A,'A',green,true,8,-15);
+  if(!single&&(!demo||k>=1))body+=line(P,B,green,'tangent-segment')+dot(B,'B',green,true,8,22);
+  if(single||k>=1)body+=line(O,P,blue,'center-distance',true);
+  if(k>=1){body+=line(O,A,orange,'radius')+right(A,O,P);if(!single)body+=line(O,B,orange,'radius')+right(B,O,P)}
+  if(m.kind==='angle'){body+=angle(A,P,B,blue);if(k===2)body+=angle(A,O,B,orange)}
+  if(k===2&&!single)body+=tick(P,A)+tick(P,B);
+  body+=footer(m.kind==='lengthFromOP'?(k===0?'已知PO=13，r=5，PA为切线':k===1?'∠OAP=90°，PA²=PO²−OA²':'PA=√(13²−5²)=12'):m.kind==='equalLengths'?(k===0?'结构示意：PA=11，求PB':k===1?'OA⊥PA，OB⊥PB；两切线段从同一外点P引出':'PA=PB=11'):m.kind==='angle'?(k===0?'已知∠APB=70°':k===1?'∠OAP=∠OBP=90°':'∠AOB=360°−90°−90°−70°=110°'):k===0?'P在圆外，PA为切线段':k===1?'再作切线PB，连接两条半径':'PA=PB，切线段端点A、B均为切点');return svgWrap(body,label);
+ }
+ if(type==='incircle'){
+  let pts=m.kind==='equilateral'?[[0,3*Math.sqrt(3)],[-3,0],[3,0]]:m.kind==='sides556'?[[0,4],[-3,0],[3,0]]:[[0,6],[-4,0],[5,0]];
+  const compute=ps=>{const [A,B,C]=ps,a=length(B,C),b=length(C,A),c=length(A,B),per=a+b+c,I=[(a*A[0]+b*B[0]+c*C[0])/per,(a*A[1]+b*B[1]+c*C[1])/per],area=Math.abs((B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]))/2;return {I,r:2*area/per}};
+  let data=compute(pts);if(m.kind==='area'){const factor=m.radius/data.r;pts=pts.map(p=>p.map(v=>v*factor));data=compute(pts)}
+  const [A,B,C]=pts,{I,r}=data,sides=[[B,C],[C,A],[A,B]],feet=sides.map(([a,b])=>projection(I,a,b)),knownCircle=m.kind==='area';setup(pts);
+  body=title(m.kind==='sides556'?'三边5、5、6的三角形内切圆':m.kind==='equilateral'?'等边三角形边长6与内切圆':'内心由角平分线决定，半径为到三边的距离')+polygon(pts,green,'triangle');
+  if(k===2||knownCircle)body+=circle(I,r,'incircle',k===2?'#ffe0b7':'none');
+  if(k>=1)pts.forEach(p=>body+=line(p,I,blue,'bisector',true));
+  if(k>=1||knownCircle)body+=dot(I,'I',blue);
+  if(m.kind==='equilateral'&&k>=1)body+=line(A,feet[0],blue,'altitude',true);
+  if(k===2||knownCircle){const indexes=k>=1?[0,1,2]:[0];indexes.forEach(i=>{body+=line(I,feet[i],orange,'inradius')+right(feet[i],I,sides[i][0])+dot(feet[i],['H','E','F'][i],orange,true,i===2?-12:12,i===0?21:-10)})}
+  pts.forEach((p,i)=>body+=dot(p,['A','B','C'][i],green,false,i===1?-12:12,i===0?-14:22));
+  body+=footer(m.kind==='equilateral'?(k===0?'等边三角形边长为6':k===1?'高h=√(6²−3²)=3√3，内切半径为h/3':'r=h/3=√3，圆与三边分别相切'):m.kind==='sides556'?(k===0?'AB=AC=5，BC=6；半周长s=8，面积12':k===1?'连接内心与顶点：S=½r(a+b+c)=rs':'r=S/s=12/8=3/2，三个切点到内心距离均为r'):m.kind==='area'?(k===0?'已知内切圆半径r=3':k===1?'半径平方，使用圆面积公式S=πr²':'S=π×3²=9π'):k===0?'先确定三角形ABC':k===1?'三个内角的平分线交于内心I':'IH=IE=IF=r，三个切点H、E、F均在三角形边上');return svgWrap(body,label);
+ }
+ if(type==='polygon'){
+  const compare=m.kind==='comparePlans',count=m.sides||6,r=m.kind==='area'?Math.sqrt(2*m.triangleArea/Math.sin(2*Math.PI/count)):m.radius||5;
+  const draw=(n,r,cx=300,cy=168,R=92,name='O')=>{scale=R/r;fit=p=>[cx+p[0]*scale,cy-p[1]*scale];const ps=Array.from({length:n},(_,i)=>[r*Math.cos(Math.PI/2-i*2*Math.PI/n),r*Math.sin(Math.PI/2-i*2*Math.PI/n)]);let b=circle(O,r);
+   if(!compare||k>=1)b+=polygon(ps,green,'regular-polygon');
+   b+=dot(O,name,blue);
+   if(k>=1||compare){b+=line(O,ps[0],orange,'radius')+line(O,ps[1],orange,'radius')+angle(ps[0],O,ps[1],orange)}
+   if(!compare){ps.forEach((p,i)=>b+=dot(p,String.fromCharCode(65+i),green,true,p[0]<-1e-8?-10:10,p[1]>0?-10:20));if(m.kind==='lesson'&&k>=1){const M=mid(ps[0],ps[1]),rho=length(O,M);b+=circle(O,rho,'polygon-incircle','none').replace('stroke="'+orange+'"','stroke="'+blue+'"')+line(O,M,blue,'apothem')+right(M,O,ps[0])+dot(M,'M',blue,true,12,14)}if(m.kind==='area'&&k>=1){for(let i=2;i<n;i++)b+=line(O,ps[i],orange,'radius');b+=polygon([O,ps[0],ps[1]],orange,'unit-triangle')}}
+   return b};
+  body=title(compare?'用中心角复核两个正多边形方案':m.kind==='area'?'把正六边形分成6个全等的中心三角形':'正多边形的顶点均在同一个外接圆上');
+  if(compare){body+=draw(8,5,175,165,70,'O₁')+draw(5,5,425,165,70,'O₂')+text(175,281,'方案A：中心角45°')+text(425,281,'方案B：中心角72°');body+=footer(k===0?'分别观察已知中心角':k===1?'n=360°÷中心角': '方案A为正八边形；方案B为正五边形');}
+  else{body+=draw(count,r);body+=footer(m.kind==='sideLength'?(k===0?'已知外接圆半径R=8':k===1?'中心角60°，OA=OB，△OAB为等边三角形':'边长AB=OA=OB=R=8'):m.kind==='area'?(k===0?'每个中心三角形面积为10':k===1?'连接圆心与全部顶点，得到6个全等三角形':'S=6×10=60'):k===0?'正'+count+'边形与其外接圆':k===1?(m.kind==='lesson'?'外圈为外接圆；内圈与各边相切，半径为边心距OM':'圆心连向相邻顶点，观察中心角'): '中心角=360°÷'+count+'='+360/count+'°');}
+  return svgWrap(body,label);
+ }
+ throw new Error('Unsupported chapter 30 geometry: '+type);
+}
+
+
+function geometry31(type,step,params,label){
+ const foot=(P,X,Y)=>{const vx=Y[0]-X[0],vy=Y[1]-X[1],t=((P[0]-X[0])*vx+(P[1]-X[1])*vy)/(vx*vx+vy*vy);return [X[0]+t*vx,X[1]+t*vy]};
+ const k=step,m=Array.isArray(params)?{}:params||{},green='#126a5c',orange='#cd6637',blue='#3477a4',red='#bf4c46';
+ const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+ let scale=1,fit=p=>p;
+ const setup=pts=>{const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  scale=Math.min(420/Math.max(x1-x0,1),205/Math.max(y1-y0,1),55);fit=p=>[300+(p[0]-(x0+x1)/2)*scale,168-(p[1]-(y0+y1)/2)*scale];};
+ const text=(x,y,s,c=green,size=14,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+c+'" font-size="'+size+'">'+esc(s)+'</text>';
+ const title=s=>text(300,24,s),footer=s=>text(300,320,s);
+ const dot=(p,name,c=green,dx=12,dy=-10)=>{const q=fit(p);return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4.5" fill="'+c+'"/>'+text(q[0]+dx,q[1]+dy,name,c,14,dx<0?'end':'start');};
+ const seg=(a,b,c=green,dash=false,w=2.6)=>{const p=fit(a),q=fit(b);return '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="6 5"':'')+'/>';};
+ const poly=(pts,c=green,fill='none',w=2.6)=>'<polygon points="'+pts.map(p=>fit(p).map(v=>v.toFixed(1)).join(',')).join(' ')+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+ const arrow=(a,b,c=orange)=>{const p=fit(a),q=fit(b);return '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="2.4" marker-end="url(#ar)"/>';};
+ const arc=(o,a,b,r,c=orange)=>{const A=fit(a),B=fit(b),O=fit(o);const an1=Math.atan2(A[1]-O[1],A[0]-O[0])*180/Math.PI,an2=Math.atan2(B[1]-O[1],B[0]-O[0])*180/Math.PI;
+  let d=an2-an1;while(d>180)d-=360;while(d<-180)d+=360;const r0=O[0]+r*Math.cos(an1*Math.PI/180),r1=O[1]+r*Math.sin(an1*Math.PI/180),r2=O[0]+r*Math.cos((an1+d)*Math.PI/180),r3=O[1]+r*Math.sin((an1+d)*Math.PI/180);
+  return '<path d="M'+r0.toFixed(1)+' '+r1.toFixed(1)+' A'+r+' '+r+' 0 '+(Math.abs(d)>180?1:0)+' '+(d>0?1:0)+' '+r2.toFixed(1)+' '+r3.toFixed(1)+'" fill="none" stroke="'+c+'" stroke-width="2"/>';};
+ const note=s=>footer(s);
+ const S=(body,cap)=>'<svg viewBox="0 0 600 340" role="img" aria-label="'+esc(label)+'"><rect width="600" height="340" fill="#f3f8f4"/>'+title(cap)+body+(m.note?footer(m.note):'')+'</svg>';
+
+ if(type==='similar'){
+  const K=m.k||1.5,A=[0,0],B=[4,0],C=[1,3],t=p=>[6.5+p[0]*K,p[1]*K];
+  const A2=t(A),B2=t(B),C2=t(C);
+  setup([A,B,C,A2,B2,C2]);
+  let b=poly([A,B,C],green,'rgba(18,106,92,.08)')+poly([A2,B2,C2],orange,'rgba(205,102,55,.08)')+
+   dot(A,'A',green,-16,16)+dot(B,'B',green,10,16)+dot(C,'C',green,-16,-12)+
+   dot(A2,'A′',orange,-16,16)+dot(B2,'B′',orange,10,16)+dot(C2,'C′',orange,8,-10);
+  if(k>=1){b+=arc(A,C,B,18,orange)+arc(A2,C2,B2,18,green);}
+  if(k>=2){b+=seg(A,B,orange)+seg(A2,B2,orange);b+=text(300,294,'AB/A′B′ = 1/'+K+' = '+Number((1/K).toFixed(2))+'　｜　A′B′/AB = '+K,orange,13);}
+  if(k>=3)b+=text(300,312,'对应角相等、对应边成比例（k≠0）',green,12);
+  return S(b,'相似图形：形状相同，大小按比例 k 变化');
+ }
+ if(type==='parallel'){
+  const mode=m.mode||'lines';
+  if(mode==='lines'){
+   const l=(y,x0,dx)=>[x0+y*dx,y],P1=[0,0],P2=[0,2],P3=[0,5],Q1=[6,0],Q2=[7.2,2],Q3=[9,5];
+   setup([P1,P3,Q1,Q3]);
+   let b=seg([-1,0],[10,0],blue,false,2)+seg([-1,2],[10,2],blue,false,2)+seg([-1,5],[10,5],blue,false,2)+
+    seg(P1,P3)+seg(Q1,Q3)+dot(P1,'A',green,-14,16)+dot(P2,'B',green,-14,16)+dot(P3,'C',green,-14,-10)+
+    dot(Q1,'D',orange,10,16)+dot(Q2,'E',orange,10,16)+dot(Q3,'F',orange,10,-10)+
+    text(520,fit([0,0])[1]+16,'l₁',blue,13)+text(520,fit([0,2])[1]+16,'l₂',blue,13)+text(520,fit([0,5])[1]+16,'l₃',blue,13);
+   if(k>=1)b+=seg(P1,P2,orange,false,4)+seg(Q1,Q2,orange,false,4)+seg(P2,P3,blue,false,4)+seg(Q2,Q3,blue,false,4);
+   if(k>=2){const r1=dist(P1,P2),r2=dist(P2,P3),s1=dist(Q1,Q2),s2=dist(Q2,Q3);
+    b+=text(300,285,'AB/BC = '+r1.toFixed(2)+'/'+r2.toFixed(2)+' = '+(r1/r2).toFixed(2)+'　DE/EF = '+(s1/s2).toFixed(2),orange,13);}
+   if(k>=3)b+=note('三条平行线截两条直线，对应线段成比例');
+   return S(b,'平行线分线段成比例');
+  }
+  if(mode==='A'){
+   const A=[0,4],B=[6,0],C=[0,0],t=m.t||0.6,D=[A[0]+t*(B[0]-A[0]),A[1]+t*(B[1]-A[1])],E=[A[0]+t*(C[0]-A[0]),A[1]+t*(C[1]-A[1])];
+   setup([A,B,C,D,E]);
+   let b=poly([A,B,C],green,'rgba(18,106,92,.05)')+poly([A,D,E],orange,'rgba(205,102,55,.12)')+
+    seg(D,E,orange,false,3.5)+dot(A,'A',green,-16,-10)+dot(B,'B',green,10,16)+dot(C,'C',green,-16,16)+dot(D,'D',orange,10,-10)+dot(E,'E',orange,-16,4);
+   if(k>=2)b+=arc(A,E,B,20,orange)+text(300,285,'DE∥BC ⇒ AD/AB = AE/AC = DE/BC = '+t,orange,13);
+   if(k>=3)b+=note('△ADE∽△ABC（公共角 ＋ 同位角）');
+   return S(b,'A 型：平行于三角形一边的线段');
+  }
+  const A=[0,4],B=[4,4],C=[0,0],D=[6,0];
+  const inter=(p1,p2,p3,p4)=>{const den=(p2[0]-p1[0])*(p4[1]-p3[1])-(p2[1]-p1[1])*(p4[0]-p3[0]);const u=((p3[0]-p1[0])*(p4[1]-p3[1])-(p3[1]-p1[1])*(p4[0]-p3[0]))/den;
+   return [p1[0]+u*(p2[0]-p1[0]),p1[1]+u*(p2[1]-p1[1])];};
+  const O=inter(A,D,B,C);setup([A,B,C,D,O]);
+  let b=poly([A,B,C,D],green,'none')+seg(A,D,blue)+seg(B,C,blue)+
+   dot(A,'A',green,-16,-10)+dot(B,'B',green,10,-10)+dot(C,'C',green,-16,16)+dot(D,'D',green,10,16)+dot(O,'O',orange,10,-10);
+  if(k>=2){b+=arc(O,A,B,18,orange)+text(300,290,'AB/CD = '+dist(A,B).toFixed(1)+'/'+dist(C,D).toFixed(1)+' = '+(dist(A,B)/dist(C,D)).toFixed(2),orange,13);}
+  if(k>=3)b+=note('△AOB∽△DOC（对顶角 ＋ 内错角）');
+  return S(b,'X 型：平行线＋对角线交点');
+ }
+ if(type==='criteria'){
+  const mode=m.mode||'AA';
+  if(mode==='SSA'){
+   // A=(0,0), B=(6,0), 射线 30°, |BC|=4 → 两交点
+   const A=[0,0],B=[6,0],ang=Math.PI/6,ca=Math.cos(ang),sa=Math.sin(ang);
+   const disc=16-36*sa*sa, t1=6*ca+Math.sqrt(disc), t2=6*ca-Math.sqrt(disc);
+   const C1=[t1*ca,t1*sa],C2=[t2*ca,t2*sa];setup([A,B,C1,C2]);
+   let b=seg(A,B,green,false,3.2)+seg(A,C1,orange,false,3)+seg(B,C1,orange,false,3)+seg(A,C2,blue,false,3)+seg(B,C2,blue,false,3)+
+    dot(A,'A',green,-16,16)+dot(B,'B',green,10,16)+dot(C1,'C₁',orange,10,-10)+dot(C2,'C₂',blue,-24,4)+arc(A,B,C1,22,orange);
+   if(k>=1)b+=text(300,286,'∠A=30°，AB=6，BC₁=BC₂=4（同一组边与对角）',orange,12);
+   if(k>=2)b+=text(300,305,'但 △ABC₁ 与 △ABC₂ 形状不同 ⇒ SSA 不能判定相似',red,13);
+   return S(b,'反例：SSA 不能判定相似');
+  }
+  const tri1=[[0,0],[4,0],[1.2,3]],ratio=1.35;
+  const rot=(p,th)=>[p[0]*Math.cos(th)-p[1]*Math.sin(th),p[0]*Math.sin(th)+p[1]*Math.cos(th)];
+  const T1=tri1,T2=tri1.map(p=>[6+p[0]*ratio,p[1]*ratio]);
+  setup([...T1,...T2]);
+  let b=poly(T1,green,'rgba(18,106,92,.08)')+poly(T2,orange,'rgba(205,102,55,.08)')+
+   dot(T1[0],'A',green,-16,16)+dot(T1[1],'B',green,10,16)+dot(T1[2],'C',green,-16,-10)+
+   dot(T2[0],'D',orange,-16,16)+dot(T2[1],'E',orange,10,16)+dot(T2[2],'F',orange,-16,-10);
+  if(mode==='AA'){if(k>=1){b+=arc(T1[0],T1[1],T1[2],20,orange)+arc(T2[0],T2[1],T2[2],20,orange);}if(k>=2){b+=arc(T1[1],T1[0],T1[2],18,orange)+arc(T2[1],T2[0],T2[2],18,orange);}b+=footer(k>=1?'两角分别相等（AA）':'先找两组对应角');}
+  else if(mode==='SAS'){b+=seg(T1[0],T1[1],orange,false,4)+seg(T1[0],T1[2],orange,false,4)+seg(T2[0],T2[1],orange,false,4)+seg(T2[0],T2[2],orange,false,4)+arc(T1[0],T1[1],T1[2],20,red)+arc(T2[0],T2[1],T2[2],20,red)+footer('两边成比例且夹角相等（SAS）');}
+  else {b+=seg(T1[0],T1[1],orange,false,3.5)+seg(T1[1],T1[2],orange,false,3.5)+seg(T1[2],T1[0],orange,false,3.5)+seg(T2[0],T2[1],blue,false,3.5)+seg(T2[1],T2[2],blue,false,3.5)+seg(T2[2],T2[0],blue,false,3.5)+footer('三边成比例（SSS），比值 '+ratio);}
+  return S(b,'相似三角形判定 · '+mode);
+ }
+ if(type==='props'){
+  const K=m.k||1.5,A=[0,0],B=[4,0],C=[1,3],T=p=>[6.5+p[0]*K,p[1]*K],A2=T(A),B2=T(B),C2=T(C);
+  const foot=(P,X,Y)=>{const vx=Y[0]-X[0],vy=Y[1]-X[1],t=((P[0]-X[0])*vx+(P[1]-X[1])*vy)/(vx*vx+vy*vy);return [X[0]+t*vx,X[1]+t*vy];};
+  const H=foot(C,A,B),H2=foot(C2,A2,B2);setup([A,B,C,A2,B2,C2]);
+  let b=poly([A,B,C],green,'rgba(18,106,92,.07)')+poly([A2,B2,C2],orange,'rgba(205,102,55,.08)')+
+   dot(A,'A',green,-16,16)+dot(B,'B',green,10,16)+dot(C,'C',green,-16,-10)+
+   dot(A2,'A′',orange,-16,16)+dot(B2,'B′',orange,10,16)+dot(C2,'C′',orange,8,-10);
+  if(k>=1)b+=seg(C,H,blue,false,2.4)+seg(C2,H2,blue,false,2.4)+seg(A,B,green,false,2.6)+seg(A2,B2,orange,false,2.6);
+  if(k>=2){const p1=dist(A,B)+dist(B,C)+dist(C,A),p2=dist(A2,B2)+dist(B2,C2)+dist(C2,A2);
+   b+=text(300,288,'对应高之比 = '+dist(C,H).toFixed(2)+'/'+dist(C2,H2).toFixed(2)+' = 1/'+K+'；周长比 = 1/'+K,blue,12);}
+  if(k>=3){const area=p=>Math.abs((p[1][0]-p[0][0])*(p[2][1]-p[0][1])-(p[2][0]-p[0][0])*(p[1][1]-p[0][1]))/2;
+   b+=text(300,308,'面积比 = ('+area([A,B,C]).toFixed(2)+')/('+area([A2,B2,C2]).toFixed(2)+') = 1/'+Number((K*K).toFixed(2))+' = 1/k²',orange,13);}
+  return S(b,'相似性质：高与周长比 k，面积比 k²');
+ }
+ if(type==='shadow'){
+  const h1=m.h1||2,s1=m.s1||3,s2=m.s2||7.5,h2=h1*s2/s1;
+  const P0=[0,0],P1=[s1,0],P2=[s1,h1],Q0=[s1+0.8,0],Q1=[s1+0.8+s2,0],Q2=[s1+0.8+s2,h2];
+  setup([P0,P1,P2,Q0,Q1,Q2]);
+  let b=seg([-0.5,0],[s1+0.8+s2+0.5,0],green,false,2.5)+seg(P1,P2,orange,false,3.5)+seg(Q1,Q2,orange,false,3.5)+
+   seg(P0,P2,blue,false,2.4)+seg(Q0,Q2,blue,false,2.4)+dot(P1,'竿底',green,0,16)+dot(Q1,'树根',green,0,16);
+  if(k>=1)b+=text(fit(P1)[0],fit([P1[0],h1/2])[1],'h₁='+h1+' m',orange,13)+text(fit([s1/2,0])[0],fit([0,0])[1]+24,'s₁='+s1+' m',blue,13);
+  if(k>=2)b+=text(fit([Q1[0],h2/2])[0]+15,fit([Q1[0],h2/2])[1],'h₂=?',orange,13)+text(fit([Q0[0]+s2/2,0])[0],fit([0,0])[1]+24,'s₂='+s2+' m',blue,13);
+  if(k>=3)b+=text(300,295,'h₂ = h₁·s₂/s₁ = '+h1+'×'+s2+'/'+s1+' = '+Number(h2.toFixed(2))+' m',orange,14);
+  return S(b,'同一时刻太阳光线平行：物高与影长成比例');
+ }
+ if(type==='homothety'){
+  const K=m.k===undefined?1.5:m.k,general=m.mode==='general';
+  const O=general?[-1,0]:[0,0],A=[2,1],B=[4,0],C=[2,3];
+  const H=p=>[O[0]+K*(p[0]-O[0]),O[1]+K*(p[1]-O[1])];
+  const A2=H(A),B2=H(B),C2=H(C);setup([O,A,B,C,A2,B2,C2]);
+  let b=seg(A,B,green)+seg(B,C,green)+seg(C,A,green)+seg(A2,B2,orange)+seg(B2,C2,orange)+seg(C2,A2,orange)+
+   dot(O,'O',red,12,-10)+dot(A,'A',green,-16,-10)+dot(B,'B',green,10,16)+dot(C,'C',green,-16,-10)+
+   dot(A2,'A′',orange,10,-10)+dot(B2,'B′',orange,10,16)+dot(C2,'C′',orange,10,-10);
+  if(k>=1)b+=seg(O,A2,blue,true,2)+seg(O,B2,blue,true,2)+seg(O,C2,blue,true,2);
+  if(k>=2){b+=text(300,288,'k = '+K+'（'+(K>0?'同侧':'异侧')+'）　A'+'('+A[0]+','+A[1]+') → A′('+A2[0]+','+A2[1]+')',orange,12);}
+  if(k>=3)b+=note('对应点连线过 O，对应边互相平行');
+  return S(b,'位似：k>0 同侧，k<0 异侧');
+ }
+ if(type==='model'){
+  const mode=m.mode||'A';
+  if(mode==='mother'){
+   const A0=[0,0],B0=[5,0],C0=[1.8,2.4],D0=foot(C0,A0,B0); // AC=3,BC=4,AB=5，∠C=90°
+   setup([A0,B0,C0,D0]);
+   let b=poly([A0,B0,C0],green,'rgba(18,106,92,.06)')+seg(C0,D0,orange,false,3.4)+
+    dot(A0,'A',green,-16,16)+dot(B0,'B',green,10,16)+dot(C0,'C',green,-16,-10)+dot(D0,'D',orange,4,18);
+   if(k>=1)b+=arc(C0,A0,B0,18,orange)+arc(D0,C0,B0,14,blue)+arc(D0,A0,C0,14,blue);
+   if(k>=2)b+=text(300,285,'CD⊥AB ⇒ △ACD∽△ABC∽△CBD',orange,13);
+   if(k>=3)b+=note('射影：AC²=AD·AB，BC²=BD·AB，CD²=AD·BD');
+   return S(b,'母子型：直角三角形斜边上的高');
+  }
+  if(mode==='A')return geometry31('parallel',k,Object.assign({},m,{mode:'A',t:m.t||0.6}),label);
+  return geometry31('parallel',k,Object.assign({},m,{mode:'X'}),label);
+ }
+ if(type==='scale'){
+  const K=m.k||2,base=[[0,0],[3,0],[3,2],[0,2]],big=base.map(p=>[p[0]*K,p[1]*K]);setup([...base,...big]);
+  let b=poly(base,green,'rgba(18,106,92,.08)')+poly(big,orange,'none');
+  if(k>=1)b+=dot(base[0],'1',green,-14,16)+dot(base[1],'k',green,10,16)+dot(big[1],'k',orange,10,16);
+  if(k>=2)b+=text(300,285,'长度 × '+K+'　周长 × '+K+'　面积 × '+Number((K*K).toFixed(2)),orange,13);
+  if(k>=3)b+=note('比例尺 = 图上距离 / 实际距离（单位先统一）');
+  return S(b,'图形的放缩与比例尺');
+ }
+ return S(text(300,170,'结构示意',green,16),label);
+}
+
+function svgWrap(body,label){return '<svg viewBox="0 0 600 340" role="img" aria-label="'+esc(label)+'"><rect width="600" height="340" fill="#f3f8f4"/>'+body+'</svg>'}
+const tx=(x,y,v,c='#405c54',s=14)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="'+s+'">'+esc(v)+'</text>';const ln=(x1,y1,x2,y2,c='#126a5c',dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="3"'+(dash?' stroke-dasharray="6 5"':'')+'/><circle cx="'+x1+'" cy="'+y1+'" r="3" fill="'+c+'"/><circle cx="'+x2+'" cy="'+y2+'" r="3" fill="'+c+'"/>';
+function visual(type,step,m,label){
+ if(chapter.number>=31)return geometry31(type,step,m,label);
+ const S=svgWrap,st=step+1,A='#126a5c',B='#cd6637',C='#3477a4',G='#687b71';
+ const point=(x,y,t,c=A)=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+c+'"/>'+tx(x+13,y-8,t,c);
+ const line=(x1,y1,x2,y2,c=A,d='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="3"'+(d?' stroke-dasharray="6 5"':'')+'/>';
+ if(type==='angles')type='angle';if(type==='concept'){const cx=300,cy=175,R=95;let b='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#eef7ef" stroke="#126a5c" stroke-width="3"/>'+point(cx,cy,'O');if(st>=2)b+=line(cx,cy,cx+R*.7,cy-R*.7,'#cd6637')+point(cx+R*.7,cy-R*.7,'A','#cd6637');if(st>=3)b+=line(cx-R,cy,cx+R,cy,'#3477a4')+tx(300,320,'直径是过圆心的弦',A,15);return S(b,label)}if(type==='property'){let b=line(185,240,335,150,A)+line(265,275,415,185,B)+point(185,240,'A',A)+point(335,150,'B',A)+point(265,275,'A′',B)+point(415,185,'B′',B);if(st>=2)b+=line(185,240,265,275,C,'d')+line(335,150,415,185,C,'d');if(st>=3)b+=tx(300,320,'对应线段相等，对应角相等',A,15);return S(b,label)}if(chapter.number===28){
+  const cx=300,cy=175, isCenter=type==='center', isPoly=type==='polygon', isArc=type==='arc';
+  if(isPoly){const n=Math.max(3,Number(m&&m[0])||3),R=105,pts=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a)])}let b='<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="#e4f0fa" stroke="'+A+'" stroke-width="3"/>'+point(cx,cy,'O',A);if(st>=2)b+=line(cx,cy,pts[0][0],pts[0][1],B)+line(cx,cy,pts[1][0],pts[1][1],B);if(st>=3)b+=tx(300,320,'正'+(n===3?'三':n===4?'方':'')+'形旋转对称，最小角='+Math.round(360/n)+'°',A,14);return S(b,label)}
+  const ang=isCenter?180*(st/3):isArc?(Number(m&&m[1])||90)*(st/3):(type==='rotate'?(Number(m&&m[2])??90)*(st/3):60*(st/3));
+  let px=370,py=140,qx=300+(px-cx)*Math.cos(ang*Math.PI/180)-(py-cy)*Math.sin(ang*Math.PI/180),qy=cy+(px-cx)*Math.sin(ang*Math.PI/180)+(py-cy)*Math.cos(ang*Math.PI/180);let ox=cx,oy=cy;
+  if(isCenter&&m&&m.length>=4){if(String(label).includes('关于C')){px=cx+(Number(m[0])||0)*28;py=cy-(Number(m[1])||0)*28;ox=cx+(Number(m[2])||0)*28;oy=cy-(Number(m[3])||0)*28;qx=2*ox-px;qy=2*oy-py}else{px=cx+(Number(m[0])||0)*28;py=cy-(Number(m[1])||0)*28;qx=cx+(Number(m[2])||0)*28;qy=cy-(Number(m[3])||0)*28;ox=(px+qx)/2;oy=(py+qy)/2}}
+  if(type==='coordinate'){px=370;py=110;qx=230;qy=240;}
+  let b=line(70,cy,540,cy,G)+line(cx,35,cx,310,G)+point(ox,oy,isCenter?'C':'O',A);if(st>=1)b+=point(px,py,type==='coordinate'?'P':'A',A);if(st>=2){b+=line(ox,oy,px,py,C,'d');if(type==='coordinate'||isCenter)b+=line(ox,oy,qx,qy,C,'d');else b+='<path d="M '+px+' '+py+' A '+Math.hypot(px-ox,py-oy)+' '+Math.hypot(px-ox,py-oy)+' 0 0 1 '+qx+' '+qy+'" fill="none" stroke="'+B+'" stroke-width="3"/>'}if(st>=3){b+=point(qx,qy,type==='coordinate'?'P′':'A′',B);if(type==='coordinate')b+=tx(300,28,'P(x,y)→P′(−x,−y)',A,14);else if(isCenter)b+=tx(300,28,'对应点连线被中心平分',A,14);else if(type==='property')b+=tx(300,28,'对应线段和对应角相等',A,14);else if(type==='distance')b+=tx(300,28,'OA=OA′',A,14);else if(type==='angle')b+=tx(300,28,'对应角相等',A,14);else if(type==='shape')b+=tx(300,28,'面积或周长保持不变',A,14);else b+=tx(300,28,'中心O、方向、角度='+Math.round(ang)+'°',A,14)}return S(b,label)
+ }
+ if(chapter.number===29){
+  const cx=300,cy=175,R=Math.min(125,Math.max(70,(Number(m&&m[0])||6)*12));let b='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#eef7ef" stroke="'+A+'" stroke-width="3"/>'+point(cx,cy,'O',A);
+  if(type==='point'){const rr=Math.min(R,Math.max(20,(Number(m&&m[1])||Number(m&&m[0])||6)*12));const p=[cx,cy-R];if(st>=2)b+=line(cx,cy,p[0],p[1],B)+point(p[0],p[1],'P',B);if(st>=3)b+=tx(300,320,'OP=r，P在圆上',A,15);return S(b,label)}
+  if(type==='three'){const pts=[[cx-70,cy-45],[cx+70,cy-45],[cx,cy+75]];if(st>=2)b+=pts.map((p,i)=>point(p[0],p[1],String.fromCharCode(65+i),B)).join('')+line(cx,cy,pts[0][0],pts[0][1],C,'d')+line(cx,cy,pts[1][0],pts[1][1],C,'d');if(st>=3)b+=tx(300,320,'三点不共线，垂直平分线交于外心O',A,15);return S(b,label)}
+  if(type==='chord'||type==='perpendicular'){const title=String(label),half=title.includes('弦长')?((Number(m&&m[1])||10)/2):Math.min(8,Number(m&&m[1])||5), d=title.includes('垂径求弦长')?Math.sqrt(Math.max(1,(Number(m&&m[0])||5)**2-(Number(m&&m[1])||3)**2)):Math.sqrt(Math.max(1,(Number(m&&m[0])||8)**2-half*half));const sx=half*10,yy=cy-d*10;b+=line(cx-sx,yy,cx+sx,yy,C)+point(cx,yy,'M',B);if(st>=2)b+=line(cx,cy,cx,yy,B,'d');if(st>=3)b+=tx(300,320,'OM⊥AB，M平分弦AB',A,15);return S(b,label)}
+  if(type==='diameter'){const left=[cx-R,cy],right=[cx+R,cy],top=[cx,cy-R];b+=line(left[0],left[1],right[0],right[1],C);if(st>=2)b+=line(top[0],top[1],left[0],left[1],B)+line(top[0],top[1],right[0],right[1],B)+point(top[0],top[1],'C',B);if(st>=3)b+=tx(300,320,'AB为直径，∠ACB=90°',A,15);return S(b,label)}
+  if(type==='angle'){const a=(Number(m&&m[0])||70)*Math.PI/180,A1=[cx+R,cy],B1=[cx+R*Math.cos(Math.PI-a),cy+R*Math.sin(Math.PI-a)],V=[cx,cy-R];b+=line(cx,cy,A1[0],A1[1],C)+line(cx,cy,B1[0],B1[1],C)+line(V[0],V[1],A1[0],A1[1],B)+line(V[0],V[1],B1[0],B1[1],B)+point(V[0],V[1],'C',B);if(st>=3)b+=tx(300,320,'圆周角顶点在圆上，同弧关系成立',A,15);return S(b,label)}
+  if(type==='sector'){const r=Math.min(125,Math.max(70,(Number(m&&m[0])||6)*12)),a=(Number(m&&m[1])||90)*st/3*Math.PI/180,x=cx+r*Math.cos(-Math.PI/2+a),y=cy+r*Math.sin(-Math.PI/2+a);b='<path d="M '+cx+' '+cy+' L '+cx+' '+(cy-r)+' A '+r+' '+r+' 0 0 1 '+x+' '+y+' Z" fill="#ffe0b7" stroke="'+B+'" stroke-width="3"/>'+tx(300,320,'r='+((Number(m&&m[0])||6))+'，圆心角='+Math.round(a*180/Math.PI)+'°',A,15);return S(b,label)}return S(b+tx(300,320,'圆的几何关系',A,15),label)
+ }
+ if(chapter.number===30){
+  const cx=300,cy=180,r=Math.max(4,Number(m&&m[0])||5),scale=11,R=r*scale;let b='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#eef7ef" stroke="'+A+'" stroke-width="3"/>'+point(cx,cy,'O',A);
+  if(type==='position'||type==='optimize'){const d=Number(m&&m[1])||8,y=cy-d*scale;b+=line(60,y,540,y,B)+line(cx,cy,cx,y,C,'d');if(st>=2)b+=point(cx,y,'H',C)+tx(300,28,'比较d与r',A,15);if(st>=3&&d<r){const dx=R*Math.sqrt(1-(d/r)**2);b+=point(cx-dx,y,'P',B)+point(cx+dx,y,'Q',B)}if(st>=3)b+=tx(300,320,d>r?'相离：0个交点':d===r?'相切：1个切点':'相交：2个交点',A,15);return S(b,label)}
+  if(type==='tangent'||type==='tangentlen'){const title=String(label),ang=title.includes('夹角')?Number(m&&m[0])||70:0;let rr=title.includes('切线段综合')?5:5,R2=rr*11;const O=[300,180],T=[O[0]+R2*.6,O[1]-R2*.8],T2=[O[0]+R2*.6,O[1]+R2*.8],P=[O[0]+R2*1.7,O[1]+(ang?0:R2*.2)];b='<circle cx="'+O[0]+'" cy="'+O[1]+'" r="'+R2+'" fill="#eef7ef" stroke="'+A+'" stroke-width="3"/>'+point(O[0],O[1],'O',A);if(title.includes('切线长')||title.includes('切线段综合')||title.includes('夹角'))b+=point(P[0],P[1],'P',B);if(st>=2){b+=point(T[0],T[1],'A',B)+line(O[0],O[1],T[0],T[1],C);if(title.includes('切线长')||title.includes('切线段综合')||title.includes('夹角'))b+=point(T2[0],T2[1],'B',B)+line(O[0],O[1],T2[0],T2[1],C)}if(st>=3){b+=line(P[0],P[1],T[0],T[1],B);if(title.includes('切线长')||title.includes('切线段综合')||title.includes('夹角'))b+=line(P[0],P[1],T2[0],T2[1],B);b+=tx(300,320,title.includes('夹角')?'∠APB='+ang+'°，∠AOB='+String(180-ang)+'°':title.includes('切线段综合')?'PO=13，OA=5，PA=12':'PA=PB，切线垂直半径',A,15)}return S(b,label)}
+  if(type==='incircle'){const A1=[300,45],B1=[150,275],C1=[480,275];b='<polygon points="'+A1+' '+B1+' '+C1+'" fill="#eef7ef" stroke="'+A+'" stroke-width="3"/>';if(st>=2)b+=line(A1[0],A1[1],300,190,C,'d')+line(B1[0],B1[1],300,190,C,'d')+line(C1[0],C1[1],300,190,C,'d');if(st>=3)b+='<circle cx="300" cy="190" r="52" fill="#ffe0b7" stroke="'+B+'" stroke-width="3"/>'+point(300,190,'I',B)+tx(300,320,'内心到三边距离相等，圆与三边相切',A,15);return S(b,label)}
+  if(type==='polygon'){const title=String(label);if(title.includes('方案复核')){const draw=(cx2,n,txt)=>{const rr=65,ps=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;ps.push((cx2+rr*Math.cos(a))+','+(cy+rr*Math.sin(a)))}return '<circle cx="'+cx2+'" cy="'+cy+'" r="'+rr+'" fill="none" stroke="'+A+'" stroke-width="2"/><polygon points="'+ps.join(' ')+'" fill="#e4f0fa" stroke="'+A+'" stroke-width="3"/>'+tx(cx2,320,txt,A,13)};return S((st>=1?draw(190,8,'方案A：45°→8边形'):'')+(st>=2?draw(410,5,'方案B：72°→5边形'):'')+(st>=3?tx(300,40,'n=360°÷θ，分别得到8和5',A,14):''),label)}const n=Math.max(3,Math.round(Number(m&&m[0])||6)),R3=Math.min(115,Math.max(70,Number(m&&m[1])?Number(m[1])*10:85)),pts=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;pts.push([cx+R3*Math.cos(a),cy+R3*Math.sin(a)])}b+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R3+'" fill="none" stroke="'+A+'" stroke-width="2"/><polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="#e4f0fa" stroke="'+A+'" stroke-width="3"/>';if(st>=2)b+=line(cx,cy,pts[0][0],pts[0][1],B)+line(cx,cy,pts[1][0],pts[1][1],B);if(st>=3)b+=tx(300,320,'外接圆已显示，中心角=360°/'+n,A,15);return S(b,label)}return S(b+tx(300,320,'直线与圆的几何关系',A,15),label)
+ }
+ return S(tx(300,170,'步骤图',A,15),label);
+}
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+function render(p){const s=p.steps[p.pos];p.root.querySelector('.visual').innerHTML=visual(s.visual.type,p.pos,s.visual.params,p.title);p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;p.root.querySelector('[data-act="prev"]').disabled=p.pos===0;p.root.querySelector('[data-act="next"]').disabled=p.pos===p.steps.length-1;p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':'播放'}function stop(p){p.running=false;if(p.timer)clearInterval(p.timer);p.timer=0;if(active===p)active=null;render(p)}function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,timer:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='play'){if(p.running){stop(p);return}stopAll(p);p.running=true;render(p);p.timer=setInterval(()=>{if(p.pos<p.steps.length-1){p.pos++;render(p)}else stop(p)},+$('#speed').value);return}stop(p);if(a==='next')p.pos=Math.min(p.steps.length-1,p.pos+1);if(a==='prev')p.pos=Math.max(0,p.pos-1);if(a==='reset')p.pos=0;render(p)})}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+esc(l.id)+'"><div class="lesson-top"><span class="pill">'+esc(l.sec)+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+esc(l.id)+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="qsec">'+esc(q.s)+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{const a=document.getElementById('question-'+q.n),p=init('q'+q.n,q);a.addEventListener('toggle',()=>{if(!a.open)stop(p)})});let mastered=new Set(),filter=0;const key='math-2027-'+chapter.number;try{mastered=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}function apply(){qs.forEach(q=>{const e=$('#question-'+q.n);e.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(e.hidden)stop(players.get('q'+q.n))})}document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());progress();apply();
+</script></body></html>
