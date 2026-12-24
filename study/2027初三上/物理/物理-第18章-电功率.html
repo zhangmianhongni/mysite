@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第18章 电功率 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html#/2027初三上/物理">← 返回2027初三上 · 物理章节</a><a href="../../index.html">全部学期</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">PHYSICS LAB / 动画讲义 18</div>
+<h1><small>人教版（2024）· 九年级全一册 · 物理</small>第18章<br>电功率</h1>
+<p>从电能、电功与电能表读数出发，建立电功率概念，贯通小灯泡功率测量、焦耳定律与串并联功率分配。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道分层例题</span><span>闭合电路 · 端点对齐</span><span>动画分步推导</span></div>
+<div class="chapter-nav" aria-label="物理章节切换"><a href="物理-第17章-欧姆定律.html">← 第17章 欧姆定律</a><a href="物理-第18章-电功率.html" aria-current="page">第18章 电功率</a><a href="物理-第19章-生活用电.html" aria-current="page">第19章 生活用电</a></div>
+</div></header>
+<nav class="nav" aria-label="本章导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道例题</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>18.1 电能 电功 · 18.2 电功率 · 18.3 测量小灯泡的电功率 · 18.4 焦耳定律</strong><p>先观察条件与过程，再逐步代入、计算与检验；动画均为结构示意，不按真实比例。</p></div><div class="route">① 看演示 → ② 背结论 → ③ 分步解题</div></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把知识看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一章</h2><p>必须背★ · 先说条件，再说结论</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 电能与电功</b><p>W = UIt = Pt；1 kW·h = 3.6×10⁶ J；单位换算 t 用 s。</p></div>
+<div class="cheat"><b>必须背★ / 电能表</b><p>末位小数；ΔW = 月末 − 月初；W = n/N（转数/表参数）。</p></div>
+<div class="cheat"><b>必须背★ / 电功率</b><p>P = W/t = UI；纯电阻 P = I²R = U²/R；1 kW = 1000 W。</p></div>
+<div class="cheat"><b>必须背★ / 额定与实际</b><p>额定电压下才是额定功率；亮度由实际功率决定。</p></div>
+<div class="cheat"><b>必须背★ / 测小灯泡功率</b><p>电压表并联灯泡、电流表串联；多次测功率不能取平均。</p></div>
+<div class="cheat"><b>必须背★ / 焦耳定律</b><p>Q = I²Rt；纯电阻 Q = W，非纯电阻 Q < W。</p></div>
+<div class="cheat"><b>必须背★ / 串联功率</b><p>P = I²R，P₁:P₂ = R₁:R₂（电阻大功率大）。</p></div>
+<div class="cheat"><b>必须背★ / 并联功率与挡位</b><p>P = U²/R，P₁:P₂ = R₂:R₁；电压一定时电阻越小功率越大。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道例题·一步一步推</h2><p>基础8道 / 中档8道 / 综合4道</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">先独立尝试，再点「播放解题动画」。第1步先显示依据，后续逐步展示推理、代入与检验。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>第18章《电功率》· 动画讲义<br>人教版（2024）九年级全一册 · 2027初三上</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="物理-第17章-欧姆定律.html">← 第17章 欧姆定律</a><a href="../../index.html#/2027初三上/物理">返回本学期物理章节</a><a href="物理-第19章-生活用电.html">第19章 生活用电</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+</body></html><script>
+"use strict";
+const chapterNo=18;
+const lessons=[{"id": "energy", "sec": "18.1", "title": "电能与电功", "core": "电流做功的过程就是电能转化为其他形式能的过程；电功 W = UIt = Pt，单位焦耳(J)，生活中常用千瓦时(kW·h)。", "memory": "1 kW·h = 3.6×10⁶ J（1 度电）；W = UIt 中 U 用 V、I 用 A、t 用 s 时得 J。", "note": "用电器消耗多少电能，电流就做多少功，电能转化为其他形式的能。", "pitfall": "「度」是电能（电功）单位，不是电功率单位；kW·h 与 kW 不能混用。", "steps": [{"title": "依据", "eq": "电流做功 W = UIt；能量从电能转化为光能、内能、机械能等", "text": "先明确电能的去向。", "scene": {"k": "energyCalc", "stage": 0, "u": 220, "i": 0.5, "t": 60, "w": 6600}}, {"title": "代入与推理", "eq": "U = 220 V、I = 0.5 A、t = 60 s → W = 220×0.5×60 = 6600 J", "text": "时间单位必须用秒。", "scene": {"k": "energyCalc", "stage": 1, "u": 220, "i": 0.5, "t": 60, "w": 6600}}, {"title": "常用单位", "eq": "1 kW·h = 1000 W × 3600 s = 3.6×10⁶ J", "text": "电表读数常用 kW·h。", "scene": {"k": "energyCalc", "stage": 2, "u": 220, "i": 0.5, "t": 60, "w": 6600}}, {"title": "变形与检验", "eq": "W = Pt；P = 110 W 时 60 s 做功 6600 J", "text": "两种公式结果一致。", "scene": {"k": "energyCalc", "stage": 3, "u": 220, "i": 0.5, "t": 60, "w": 6600}}]}, {"id": "meter", "sec": "18.1", "title": "电能表与电能计量", "core": "电能表串联在干路上计量消耗的电能；读数末位为小数，月用电量 = 月末示数 − 月初示数。", "memory": "「220 V」额定电压；「10(20) A」标定电流 10 A、额定最大电流 20 A；「600 rev/(kW·h)」每消耗 1 kW·h 转 600 转。", "note": "转盘转数 n 与消耗电能 W 的关系：W = n / N（N 为表盘参数）。", "pitfall": "电能表不是测量电功率的仪表，它累计的是电能（kW·h）。", "steps": [{"title": "依据", "eq": "电能表接在干路上，读数窗口最后一位为小数", "text": "两次读数相减得一段时间用电量。", "scene": {"k": "meterRead", "stage": 0, "a": 1250.6, "b": 1382.6, "n": 600}}, {"title": "代入与推理", "eq": "月末 1382.6 − 月初 1250.6 = 132.0 kW·h", "text": "注意小数位与单位。", "scene": {"k": "meterRead", "stage": 1, "a": 1250.6, "b": 1382.6, "n": 600}}, {"title": "转盘转数", "eq": "N = 600 rev/(kW·h)，n = 132 × 600 = 79200 转", "text": "每 1 度电对应 600 转。", "scene": {"k": "meterRead", "stage": 2, "a": 1250.6, "b": 1382.6, "n": 600}}, {"title": "换算检验", "eq": "132 kW·h = 132 × 3.6×10⁶ J = 4.752×10⁸ J", "text": "大数值用科学记数法表示。", "scene": {"k": "meterRead", "stage": 3, "a": 1250.6, "b": 1382.6, "n": 600}}]}, {"id": "power", "sec": "18.2", "title": "电功率与额定功率", "core": "电功率表示电流做功的快慢：P = W/t = UI，单位瓦特(W)，1 kW = 1000 W。用电器在额定电压下的功率叫额定功率。", "memory": "P = UI = W/t；纯电阻还可用 P = I²R = U²/R。灯泡亮度由实际功率决定。", "note": "实际电压低于额定电压时，实际功率小于额定功率，灯泡变暗；高于额定电压可能烧坏。", "pitfall": "额定功率是定值，不随实际电压变化；变化的是实际功率。", "steps": [{"title": "依据", "eq": "P = W/t = UI；由 P = 110 W、U = 220 V 求 I", "text": "先明确所求量与已知量对应。", "scene": {"k": "powerFormula", "stage": 0, "u": 220, "i": 0.5, "p": 110}}, {"title": "代入与推理", "eq": "I = P/U = 110/220 = 0.5 A；W = Pt = 110×60 = 6600 J", "text": "功率是单位时间做功。", "scene": {"k": "powerFormula", "stage": 1, "u": 220, "i": 0.5, "p": 110}}, {"title": "额定与实际", "eq": "标「220 V 110 W」，接 110 V 时 P实 = U实²/R = 27.5 W", "text": "电压减半，功率降为 1/4。", "scene": {"k": "powerFormula", "stage": 2, "u": 110, "i": 0.25, "p": 27.5}}, {"title": "检验", "eq": "R = U额²/P额 = 440 Ω，110 V 时 110²/440 = 27.5 W ✓", "text": "亮度由实际功率决定。", "scene": {"k": "powerFormula", "stage": 3, "u": 110, "i": 0.25, "p": 27.5}}]}, {"id": "lampP", "sec": "18.3", "title": "测量小灯泡的电功率", "core": "用电压表测灯泡两端电压 U、电流表测电流 I，由 P = UI 求实际功率；调节滑变使 U 分别为 0.8U额、U额、1.2U额，观察亮度。", "memory": "电路与伏安法测电阻相同，但测小灯泡功率时不能把几次功率取平均。", "note": "滑变作用：保护电路；改变灯泡两端电压以获得不同实际功率。", "pitfall": "灯丝电阻随温度升高而增大，所以小灯泡不同电压下的 R 不同，不能求平均电阻。", "steps": [{"title": "依据", "eq": "电路：电流表串联、电压表并联在灯泡两端，滑变串联", "text": "连接时开关断开、滑变置最大阻值。", "scene": {"k": "lampPowerCircuit", "stage": 0, "u": 1.6, "i": 0.18, "p": 0.29, "bright": 0.35}}, {"title": "代入与推理", "eq": "U = 0.8U额 = 2.0 V，I = 0.20 A → P = 0.40 W", "text": "灯泡较暗。", "scene": {"k": "lampPowerCircuit", "stage": 1, "u": 2.0, "i": 0.2, "p": 0.4, "bright": 0.45}}, {"title": "额定功率", "eq": "调到 U额 = 2.5 V，I额 = 0.24 A → P额 = 0.60 W", "text": "正常发光，此时的功率才是额定功率。", "scene": {"k": "lampPowerCircuit", "stage": 2, "u": 2.5, "i": 0.24, "p": 0.6, "bright": 0.85}}, {"title": "超压对比", "eq": "U = 1.2U额 = 3.0 V，I = 0.26 A → P = 0.78 W，很亮", "text": "不可长时间超过额定电压，以免烧坏灯丝。", "scene": {"k": "lampPowerCircuit", "stage": 3, "u": 3.0, "i": 0.26, "p": 0.78, "bright": 1.0}}]}, {"id": "joule", "sec": "18.4", "title": "焦耳定律", "core": "电流通过导体产生的热量跟电流的二次方成正比、跟电阻成正比、跟通电时间成正比：Q = I²Rt。", "memory": "纯电阻电路（电能全部转化为内能）：Q = W = UIt = U²t/R；非纯电阻（如电动机）：Q < W。", "note": "研究 Q 与 R 的关系时两电阻串联（I、t 相同）；研究与 I 的关系时采用并联分流使 I 不同。", "pitfall": "不能把 Q = I²Rt 与 Q = U²t/R 无条件混用：后者仅适用于纯电阻电路。", "steps": [{"title": "依据", "eq": "串联 R₁ = 5 Ω、R₂ = 10 Ω，使 I 与 t 相同", "text": "控制变量法：只让电阻不同。", "scene": {"k": "jouleExp", "stage": 0, "i": 0.6, "t": 60, "r1": 5, "r2": 10, "q1": 108, "q2": 216}}, {"title": "代入与推理", "eq": "Q₁ = I²R₁t = 0.6²×5×60 = 108 J；Q₂ = 216 J", "text": "热量与电阻成正比，R₂ 瓶中温度计升得更高。", "scene": {"k": "jouleExp", "stage": 1, "i": 0.6, "t": 60, "r1": 5, "r2": 10, "q1": 108, "q2": 216}}, {"title": "电流平方关系", "eq": "电阻、时间不变时 I 变为 2 倍 → Q 变为 4 倍", "text": "焦耳定律中电流的指数是 2。", "scene": {"k": "jouleExp", "stage": 2, "i": 1.2, "t": 60, "r1": 5, "r2": 10, "q1": 432, "q2": 864}}, {"title": "纯电阻辨析", "eq": "电热器：Q = W；电动机：W = Q + 机械能，故 Q < W", "text": "先判断电能是否全部转化为内能。", "scene": {"k": "jouleExp", "stage": 3, "i": 0.6, "t": 60, "r1": 5, "r2": 10, "q1": 108, "q2": 216}}]}, {"id": "seriesP", "sec": "18.2", "title": "串联电路的电功率", "core": "串联电流处处相等，由 P = I²R 得 P₁ : P₂ = R₁ : R₂（功率与电阻成正比），P总 = P₁ + P₂。", "memory": "串联分压、分功都正比于电阻：电阻越大，分得电压越多、功率越大、越亮（同为纯电阻时）。", "note": "总功率等于各用电器实际功率之和，与连接方式无关。", "pitfall": "「串联大电阻更亮」指同电流下纯电阻（如串联的两只灯泡）；额定功率大的灯泡电阻反而小。", "steps": [{"title": "依据", "eq": "R₁ = 10 Ω、R₂ = 20 Ω 串联，I = 0.3 A", "text": "串联电流相同，选 P = I²R。", "scene": {"k": "powerDist", "mode": "series", "stage": 0, "u": 9, "r1": 10, "r2": 20, "i": 0.3, "p1": 0.9, "p2": 1.8}}, {"title": "代入与推理", "eq": "P₁ = 0.3²×10 = 0.9 W；P₂ = 0.3²×20 = 1.8 W", "text": "P₁ : P₂ = 1 : 2 = R₁ : R₂。", "scene": {"k": "powerDist", "mode": "series", "stage": 1, "u": 9, "r1": 10, "r2": 20, "i": 0.3, "p1": 0.9, "p2": 1.8}}, {"title": "总功率", "eq": "P总 = P₁ + P₂ = 2.7 W；也可 P总 = UI = 9×0.3 = 2.7 W", "text": "两种方法互相验证。", "scene": {"k": "powerDist", "mode": "series", "stage": 2, "u": 9, "r1": 10, "r2": 20, "i": 0.3, "p1": 0.9, "p2": 1.8}}, {"title": "检验", "eq": "R总 = 30 Ω，P总 = U²/R总 = 81/30 = 2.7 W ✓", "text": "串联总功率等于各段之和。", "scene": {"k": "powerDist", "mode": "series", "stage": 3, "u": 9, "r1": 10, "r2": 20, "i": 0.3, "p1": 0.9, "p2": 1.8}}]}, {"id": "parallelP", "sec": "18.2", "title": "并联电路的电功率", "core": "并联各支路电压相等，由 P = U²/R 得 P₁ : P₂ = R₂ : R₁（功率与电阻成反比），P总 = P₁ + P₂。", "memory": "家庭用电器并联：电阻小的（大功率）支路电流大、功率大。", "note": "并联总功率随接入用电器增多而增大，干路电流 I总 = P总/U 也随之增大。", "pitfall": "「大功率用电器电阻小」是在并联电压相同的条件下成立的。", "steps": [{"title": "依据", "eq": "R₁ = 20 Ω、R₂ = 40 Ω 并联在 U = 8 V 电源上", "text": "并联电压相同，选 P = U²/R。", "scene": {"k": "powerDist", "mode": "parallel", "stage": 0, "u": 8, "r1": 20, "r2": 40, "i": 0.6, "p1": 3.2, "p2": 1.6}}, {"title": "代入与推理", "eq": "P₁ = 8²/20 = 3.2 W；P₂ = 8²/40 = 1.6 W", "text": "P₁ : P₂ = 2 : 1 = R₂ : R₁。", "scene": {"k": "powerDist", "mode": "parallel", "stage": 1, "u": 8, "r1": 20, "r2": 40, "i": 0.6, "p1": 3.2, "p2": 1.6}}, {"title": "总功率", "eq": "P总 = 3.2 + 1.6 = 4.8 W；干路 I = 4.8/8 = 0.6 A", "text": "也可用 I₁+I₂ = 0.4+0.2 = 0.6 A。", "scene": {"k": "powerDist", "mode": "parallel", "stage": 2, "u": 8, "r1": 20, "r2": 40, "i": 0.6, "p1": 3.2, "p2": 1.6}}, {"title": "检验", "eq": "R总 = 20×40/60 ≈ 13.33 Ω；U²/R总 = 4.8 W ✓", "text": "两种算法一致。", "scene": {"k": "powerDist", "mode": "parallel", "stage": 3, "u": 8, "r1": 20, "r2": 40, "i": 0.6, "p1": 3.2, "p2": 1.6}}]}, {"id": "heatUse", "sec": "18.4", "title": "电热的利用、防止与挡位", "core": "利用电热：电热水器、电饭锅等（Q = W）；防止电热带来的危害：散热孔、风扇、保险丝熔断保护。", "memory": "高低温挡判断：电压一定时 P = U²/R，接入电阻越小功率越大（高温挡），电阻越大功率越小（低温挡）。", "note": "保险丝用电阻率大、熔点低的铅锑合金，电流过大时熔断切断电路；不能用铜丝、铁丝代替。", "pitfall": "「发热多」并不总是好事，电动机、电视机需及时散热以防绝缘老化。", "steps": [{"title": "依据", "eq": "两电热丝 R₁ = 20 Ω、R₂ = 20 Ω，可通过开关短路 R₂", "text": "先看两种状态下接入电路的总电阻。", "scene": {"k": "gear", "stage": 0, "u": 220, "r1": 20, "r2": 20, "mode": "low", "p": 1210}}, {"title": "代入与推理", "eq": "低温挡：S 断开，R₁、R₂ 串联 R总 = 40 Ω，P低 = 220²/40 = 1210 W", "text": "总电阻大，功率小。", "scene": {"k": "gear", "stage": 1, "u": 220, "r1": 20, "r2": 20, "mode": "low", "p": 1210}}, {"title": "高温挡", "eq": "S 闭合，R₂ 被短路，R总 = 20 Ω，P高 = 220²/20 = 2420 W", "text": "总电阻小，功率大，为低温挡 2 倍。", "scene": {"k": "gear", "stage": 2, "u": 220, "r1": 20, "r2": 20, "mode": "high", "p": 2420}}, {"title": "安全与防止", "eq": "保险丝与散热：电流过大时保险丝先熔断；电器留散热孔", "text": "严禁用铜丝代替保险丝。", "scene": {"k": "gear", "stage": 3, "u": 220, "r1": 20, "r2": 20, "mode": "high", "p": 2420}}]}];
+const qs=[{"n": 1, "s": "18.1", "title": "电功基本计算", "q": "一盏灯接在 12 V 电源上，通过电流 0.5 A，通电 2 min 电流做功多少焦？", "d": "1", "steps": [{"title": "依据", "eq": "W = UIt，t 需换算为秒", "text": "2 min = 120 s。", "scene": {"k": "calcCard", "stage": 0, "top": "U=12 V，I=0.5 A", "mid": "t = 2 min = 120 s", "bot": "求电功 W"}}, {"title": "代入", "eq": "W = 12 × 0.5 × 120 = 720 J", "text": "先算 UI = 6 W，再乘 120 s。", "scene": {"k": "calcCard", "stage": 1, "top": "W = UIt", "mid": "= 12×0.5×120", "bot": "= 720 J"}}, {"title": "换用 P 验算", "eq": "P = UI = 6 W，W = Pt = 6×120 = 720 J", "text": "两式一致。", "scene": {"k": "calcCard", "stage": 2, "top": "P = UI = 6 W", "mid": "W = Pt = 720 J", "bot": "单位：J"}}, {"title": "结论", "eq": "电流做功 720 J", "text": "注意分钟必须换成秒。", "scene": {"k": "calcCard", "stage": 3, "top": "W = 720 J", "mid": "电能转化为光能和内能", "bot": "结论 ✓"}}]}, {"n": 2, "s": "18.1", "title": "千瓦时换算", "q": "某空调耗电 2.5 kW·h，合多少焦耳？若功率为 1.25 kW，连续工作多久消耗这些电能？", "d": "1", "steps": [{"title": "依据", "eq": "1 kW·h = 3.6×10⁶ J；t = W/P", "text": "先做单位换算。", "scene": {"k": "calcCard", "stage": 0, "top": "W = 2.5 kW·h", "mid": "1 kW·h = 3.6×10⁶ J", "bot": "P = 1.25 kW"}}, {"title": "代入换算", "eq": "W = 2.5 × 3.6×10⁶ = 9×10⁶ J", "text": "科学记数法。", "scene": {"k": "calcCard", "stage": 1, "top": "W = 2.5×3.6×10⁶ J", "mid": "= 9×10⁶ J", "bot": "即 9 000 000 J"}}, {"title": "求时间", "eq": "t = W/P = 2.5 kW·h / 1.25 kW = 2 h", "text": "用 kW·h 与 kW 相除直接得 h。", "scene": {"k": "calcCard", "stage": 2, "top": "t = 2.5 / 1.25", "mid": "= 2 h = 7200 s", "bot": "也可用 9×10⁶/1250 = 7200 s"}}, {"title": "检验", "eq": "1.25 kW × 2 h = 2.5 kW·h ✓", "text": "单位对应一致。", "scene": {"k": "calcCard", "stage": 3, "top": "W = Pt = 2.5 kW·h", "mid": "与题给相符", "bot": "结论 ✓"}}]}, {"n": 3, "s": "18.1", "title": "电能表读数", "q": "电能表月初示数 342.8 kW·h，月末示数 418.8 kW·h，本月用电多少千瓦时？合多少焦？", "d": "1", "steps": [{"title": "依据", "eq": "月用电量 = 月末 − 月初", "text": "注意最后一位是小数。", "scene": {"k": "meterRead", "stage": 0, "a": 342.8, "b": 418.8, "n": 600}}, {"title": "代入", "eq": "418.8 − 342.8 = 76.0 kW·h", "text": "即常说的 76 度电。", "scene": {"k": "meterRead", "stage": 1, "a": 342.8, "b": 418.8, "n": 600}}, {"title": "换算", "eq": "76 × 3.6×10⁶ = 2.736×10⁸ J", "text": "1 度 = 3.6×10⁶ J。", "scene": {"k": "meterRead", "stage": 2, "a": 342.8, "b": 418.8, "n": 600}}, {"title": "检验", "eq": "读数差为正且符合家庭月用电量级", "text": "若月末小于月初应检查是否抄错或换表。", "scene": {"k": "meterRead", "stage": 3, "a": 342.8, "b": 418.8, "n": 600}}]}, {"n": 4, "s": "18.2", "title": "电功率基本计算", "q": "一台电热水器铭牌「220 V 2000 W」，正常工作 15 min 消耗的电能是多少焦？", "d": "1", "steps": [{"title": "依据", "eq": "正常工作 → P = P额 = 2000 W；t = 15 min = 900 s", "text": "先把时间换成秒。", "scene": {"k": "powerFormula", "stage": 0, "u": 220, "i": 9.09, "p": 2000}}, {"title": "代入", "eq": "W = Pt = 2000 × 900 = 1.8×10⁶ J", "text": "或 W = 2 kW × 0.25 h = 0.5 kW·h。", "scene": {"k": "powerFormula", "stage": 1, "u": 220, "i": 9.09, "p": 2000}}, {"title": "求电流", "eq": "I = P/U = 2000/220 ≈ 9.09 A", "text": "可据此选择插座与保险丝。", "scene": {"k": "powerFormula", "stage": 2, "u": 220, "i": 9.09, "p": 2000}}, {"title": "检验", "eq": "0.5 kW·h × 3.6×10⁶ = 1.8×10⁶ J ✓", "text": "两种单位结果一致。", "scene": {"k": "powerFormula", "stage": 3, "u": 220, "i": 9.09, "p": 2000}}]}, {"n": 5, "s": "18.2", "title": "额定与实际电压", "q": "灯泡标「6 V 3 W」，接在 3 V 电源上（不考虑电阻随温度变化），实际功率是多少？", "d": "1", "steps": [{"title": "依据", "eq": "先求电阻 R = U额²/P额 = 36/3 = 12 Ω", "text": "额定功率对应额定电压。", "scene": {"k": "calcCard", "stage": 0, "top": "U额=6 V，P额=3 W", "mid": "R = U额²/P额 = 12 Ω", "bot": "接 U实 = 3 V"}}, {"title": "代入", "eq": "P实 = U实²/R = 3²/12 = 0.75 W", "text": "电压减半，功率为额定的 1/4。", "scene": {"k": "calcCard", "stage": 1, "top": "P实 = 3² / 12", "mid": "= 0.75 W", "bot": "灯泡明显变暗"}}, {"title": "规律", "eq": "U实 = ½U额 → P实 = ¼P额", "text": "平方关系，不是减半。", "scene": {"k": "calcCard", "stage": 2, "top": "P ∝ U²（R 不变时）", "mid": "(½)² = ¼", "bot": "3 W × ¼ = 0.75 W"}}, {"title": "检验", "eq": "I实 = 3/12 = 0.25 A，P = UI = 0.75 W ✓", "text": "额定功率 3 W 本身不变。", "scene": {"k": "calcCard", "stage": 3, "top": "P实 = 0.75 W", "mid": "P额仍为 3 W", "bot": "结论 ✓"}}]}, {"n": 6, "s": "18.3", "title": "测小灯泡功率读数", "q": "测量「2.5 V」小灯泡功率时，电压表示数 2.5 V，电流表示数 0.28 A，求额定功率。", "d": "1", "steps": [{"title": "依据", "eq": "电压等于额定电压 → 此时功率为额定功率", "text": "读电流表确认量程与分度值。", "scene": {"k": "lampPowerCircuit", "stage": 0, "u": 2.5, "i": 0.22, "p": 0.55, "bright": 0.6}}, {"title": "代入", "eq": "P额 = U额 I额 = 2.5 × 0.28 = 0.70 W", "text": "单位 W。", "scene": {"k": "lampPowerCircuit", "stage": 2, "u": 2.5, "i": 0.28, "p": 0.7, "bright": 0.85}}, {"title": "辨析", "eq": "若三次测得不同电压下功率，不能取平均作为额定功率", "text": "只有 U = U额 时的功率才是额定功率。", "scene": {"k": "lampPowerCircuit", "stage": 3, "u": 3.0, "i": 0.3, "p": 0.9, "bright": 1.0}}, {"title": "检验", "eq": "0.70 W 与 2.5 V 小灯泡常见功率数量级相符", "text": "注意小灯泡电阻随温度变化。", "scene": {"k": "lampPowerCircuit", "stage": 2, "u": 2.5, "i": 0.28, "p": 0.7, "bright": 0.85}}]}, {"n": 7, "s": "18.4", "title": "焦耳定律直接计算", "q": "电阻为 20 Ω 的电热丝通过 2 A 电流，通电 5 min 产生多少热量？", "d": "1", "steps": [{"title": "依据", "eq": "Q = I²Rt，t = 5 min = 300 s", "text": "不要漏掉电流的平方。", "scene": {"k": "calcCard", "stage": 0, "top": "I=2 A，R=20 Ω", "mid": "t = 5 min = 300 s", "bot": "求热量 Q"}}, {"title": "代入", "eq": "Q = 2² × 20 × 300 = 24000 J", "text": "2² = 4；4×20×300 = 24000。", "scene": {"k": "calcCard", "stage": 1, "top": "Q = I²Rt", "mid": "= 4×20×300", "bot": "= 2.4×10⁴ J"}}, {"title": "纯电阻核对", "eq": "若为纯电阻：W = UIt = 40×2×300 = 24000 J = Q", "text": "U = IR = 40 V。", "scene": {"k": "calcCard", "stage": 2, "top": "U = IR = 40 V", "mid": "W = 40×2×300 = 2.4×10⁴ J", "bot": "Q = W ✓"}}, {"title": "结论", "eq": "产生热量 2.4×10⁴ J", "text": "电流加倍会使热量变为 4 倍。", "scene": {"k": "calcCard", "stage": 3, "top": "Q = 2.4×10⁴ J", "mid": "纯电阻电能全转化为内能", "bot": "结论 ✓"}}]}, {"n": 8, "s": "18.4", "title": "串联放热比较", "q": "两根电阻丝 R₁ = 4 Ω、R₂ = 6 Ω 串联在电路中，通电相同时间，产生热量之比 Q₁ : Q₂ 是多少？", "d": "1", "steps": [{"title": "依据", "eq": "串联 I、t 相同 → Q = I²Rt，Q ∝ R", "text": "控制变量法。", "scene": {"k": "jouleExp", "stage": 0, "i": 0.5, "t": 60, "r1": 4, "r2": 6, "q1": 60, "q2": 90}}, {"title": "代入与推理", "eq": "Q₁ : Q₂ = R₁ : R₂ = 4 : 6 = 2 : 3", "text": "大电阻放热更多。", "scene": {"k": "jouleExp", "stage": 1, "i": 0.5, "t": 60, "r1": 4, "r2": 6, "q1": 60, "q2": 90}}, {"title": "具体值", "eq": "若 I = 0.5 A、t = 60 s：Q₁ = 60 J，Q₂ = 90 J", "text": "0.25×4×60 = 60；0.25×6×60 = 90。", "scene": {"k": "jouleExp", "stage": 2, "i": 0.5, "t": 60, "r1": 4, "r2": 6, "q1": 60, "q2": 90}}, {"title": "检验", "eq": "Q₁+Q₂ = 150 J = I²(R₁+R₂)t = 0.25×10×60 ✓", "text": "总热量等于整体放热。", "scene": {"k": "jouleExp", "stage": 3, "i": 0.5, "t": 60, "r1": 4, "r2": 6, "q1": 60, "q2": 90}}]}, {"n": 9, "s": "18.2", "title": "功率公式变形", "q": "一台电动机额定功率 1.5 kW，工作电压 220 V，正常工作时电流约为多少？若工作 10 s 消耗电能多少？", "d": "2", "steps": [{"title": "依据", "eq": "P = 1.5 kW = 1500 W；I = P/U", "text": "单位先化为 W。", "scene": {"k": "calcCard", "stage": 0, "top": "P=1500 W，U=220 V", "mid": "I = P / U", "bot": "t = 10 s"}}, {"title": "代入", "eq": "I = 1500/220 ≈ 6.82 A", "text": "取两位小数。", "scene": {"k": "calcCard", "stage": 1, "top": "I = 1500 / 220", "mid": "≈ 6.82 A", "bot": "不是纯电阻，不能用 U²/R 求热"}}, {"title": "求电能", "eq": "W = Pt = 1500 × 10 = 1.5×10⁴ J", "text": "电能一部分变机械能，一部分变内能。", "scene": {"k": "calcCard", "stage": 2, "top": "W = Pt = 1500×10", "mid": "= 1.5×10⁴ J", "bot": "Q < W（非纯电阻）"}}, {"title": "检验", "eq": "W = UIt = 220×6.82×10 ≈ 1.5×10⁴ J ✓", "text": "与非纯电阻的 Q = I²Rt 区别开。", "scene": {"k": "calcCard", "stage": 3, "top": "W = 1.5×10⁴ J", "mid": "Q < W", "bot": "结论 ✓"}}]}, {"n": 10, "s": "18.1", "title": "电能表参数求转数", "q": "电能表标「600 rev/(kW·h)」，某用电器单独工作 20 min 表盘转了 120 转，求它消耗的电能与功率。", "d": "2", "steps": [{"title": "依据", "eq": "W = n/N = 120/600 kW·h", "text": "n 为转数，N 为表盘参数。", "scene": {"k": "meterRead", "stage": 0, "a": 0, "b": 0.2, "n": 600}}, {"title": "代入", "eq": "W = 0.2 kW·h = 0.2×3.6×10⁶ = 7.2×10⁵ J", "text": "先求 kW·h 再换算。", "scene": {"k": "meterRead", "stage": 1, "a": 0, "b": 0.2, "n": 600}}, {"title": "求功率", "eq": "t = 20 min = 1/3 h；P = W/t = 0.2/(1/3) = 0.6 kW = 600 W", "text": "用 kW·h ÷ h 得 kW。", "scene": {"k": "meterRead", "stage": 2, "a": 0, "b": 0.2, "n": 600}}, {"title": "检验", "eq": "n = 0.2×600 = 120 转 ✓；P = 600 W 合理", "text": "转数与电能成正比。", "scene": {"k": "meterRead", "stage": 3, "a": 0, "b": 0.2, "n": 600}}]}, {"n": 11, "s": "18.2", "title": "串并联功率比", "q": "R₁ = 5 Ω 与 R₂ = 15 Ω 串联时功率比 P₁:P₂ 是多少？改为并联时功率比又是多少？", "d": "2", "steps": [{"title": "依据", "eq": "串联 P = I²R → P ∝ R；并联 P = U²/R → P ∝ 1/R", "text": "先确定不变量。", "scene": {"k": "powerDist", "mode": "series", "stage": 0, "u": 8, "r1": 5, "r2": 15, "i": 0.4, "p1": 0.8, "p2": 2.4}}, {"title": "代入（串联）", "eq": "P₁:P₂ = 5:15 = 1:3", "text": "串联大电阻功率大。", "scene": {"k": "powerDist", "mode": "series", "stage": 2, "u": 8, "r1": 5, "r2": 15, "i": 0.4, "p1": 0.8, "p2": 2.4}}, {"title": "代入（并联）", "eq": "P₁:P₂ = R₂:R₁ = 15:5 = 3:1", "text": "并联小电阻功率大。", "scene": {"k": "powerDist", "mode": "parallel", "stage": 2, "u": 8, "r1": 5, "r2": 15, "i": 2.13, "p1": 12.8, "p2": 4.27}}, {"title": "检验", "eq": "同一对电阻，串并联功率比互为倒数 ✓", "text": "关键是电流相同还是电压相同。", "scene": {"k": "powerDist", "mode": "parallel", "stage": 3, "u": 8, "r1": 5, "r2": 15, "i": 2.13, "p1": 12.8, "p2": 4.27}}]}, {"n": 12, "s": "18.3", "title": "测功率实验的滑变调节", "q": "测「3.8 V」小灯泡额定功率，电源电压 6 V，电压表 0～15 V 量程，闭合后电压表示数 2.5 V，应如何调节滑变？", "d": "2", "steps": [{"title": "依据", "eq": "要使灯泡电压从 2.5 V 升到 3.8 V", "text": "串联分压：U灯 = U · R灯/(R灯+R滑)。", "scene": {"k": "lampPowerCircuit", "stage": 0, "u": 2.5, "i": 0.2, "p": 0.5, "bright": 0.4}}, {"title": "代入与推理", "eq": "减小滑变接入电阻 → 总电阻减小、电流增大 → 灯泡电压升高", "text": "同时观察电压表，不可超过 3.8 V 太多。", "scene": {"k": "lampPowerCircuit", "stage": 1, "u": 3.2, "i": 0.24, "p": 0.77, "bright": 0.65}}, {"title": "读数", "eq": "调到 U = 3.8 V，读出 I额 后 P额 = 3.8×I额", "text": "若 I额 = 0.30 A，则 P额 = 1.14 W。", "scene": {"k": "lampPowerCircuit", "stage": 2, "u": 3.8, "i": 0.3, "p": 1.14, "bright": 0.9}}, {"title": "检验", "eq": "电压表用 0～15 V 量程（6 V > 3 V）；滑变方向正确 ✓", "text": "若电压表选 0～3 V 则无法测到 3.8 V。", "scene": {"k": "lampPowerCircuit", "stage": 3, "u": 3.8, "i": 0.3, "p": 1.14, "bright": 0.9}}]}, {"n": 13, "s": "18.4", "title": "非纯电阻热量计算", "q": "一台线圈电阻为 2 Ω 的电动机，接 12 V 电源，工作电流 1.5 A，通电 10 s。求消耗电能与线圈产生热量。", "d": "2", "steps": [{"title": "依据", "eq": "非纯电阻：W = UIt；Q = I²Rt（不能用 U²t/R）", "text": "电动机把电能转化为机械能和内能。", "scene": {"k": "calcCard", "stage": 0, "top": "U=12 V，I=1.5 A", "mid": "R=2 Ω，t=10 s", "bot": "求 W 与 Q"}}, {"title": "代入求电能", "eq": "W = 12 × 1.5 × 10 = 180 J", "text": "这是消耗的总电能。", "scene": {"k": "calcCard", "stage": 1, "top": "W = UIt = 180 J", "mid": "总电能", "bot": "大于线圈发热量"}}, {"title": "代入求热量", "eq": "Q = 1.5² × 2 × 10 = 45 J", "text": "只能用 I²Rt。", "scene": {"k": "calcCard", "stage": 2, "top": "Q = I²Rt = 45 J", "mid": "机械能 = 180 − 45 = 135 J", "bot": "效率 = 135/180 = 75%"}}, {"title": "检验", "eq": "若误用 U²t/R = 720 J 则远超总电能，明显错误 ✓", "text": "非纯电阻必须用 Q = I²Rt。", "scene": {"k": "calcCard", "stage": 3, "top": "W=180 J，Q=45 J", "mid": "Q < W ✓", "bot": "结论 ✓"}}]}, {"n": 14, "s": "18.4", "title": "焦耳定律电流平方", "q": "某电热丝电流由 1 A 增大到 3 A，电阻与时间不变，产生的热量变为原来的几倍？", "d": "2", "steps": [{"title": "依据", "eq": "Q = I²Rt，R、t 不变 → Q ∝ I²", "text": "先确定不变量。", "scene": {"k": "jouleExp", "stage": 0, "i": 1, "t": 60, "r1": 5, "r2": 10, "q1": 300, "q2": 600}}, {"title": "代入与推理", "eq": "I 变为 3 倍 → Q 变为 3² = 9 倍", "text": "不是 3 倍。", "scene": {"k": "jouleExp", "stage": 2, "i": 3, "t": 60, "r1": 5, "r2": 10, "q1": 2700, "q2": 5400}}, {"title": "具体数值", "eq": "若 R = 5 Ω、t = 60 s：原 Q = 300 J，现 Q = 2700 J", "text": "2700/300 = 9。", "scene": {"k": "calcCard", "stage": 2, "top": "R = 5 Ω，t = 60 s", "mid": "原 Q = 1²×5×60 = 300 J", "bot": "现 Q = 3²×5×60 = 2700 J"}}, {"title": "检验", "eq": "3² = 9：热量变为原来的 9 倍", "text": "导线超载发热剧增正源于此。", "scene": {"k": "calcCard", "stage": 3, "top": "I = 3 A（原来的 3 倍）", "mid": "Q = 3² × Q原 = 9 Q原", "bot": "300 J → 2700 J，2700/300 = 9 ✓"}}]}, {"n": 15, "s": "18.2", "title": "电能与电费", "q": "某家庭电能表标「1200 rev/(kW·h)」，只让一台电暖器工作，5 min 转盘转 100 转。求电暖器功率和 2 h 耗电量。", "d": "2", "steps": [{"title": "依据", "eq": "W = n/N = 100/1200 = 1/12 kW·h", "text": "先由转数求电能。", "scene": {"k": "meterRead", "stage": 0, "a": 0, "b": 0.0833, "n": 1200}}, {"title": "代入", "eq": "t = 5 min = 1/12 h；P = W/t = (1/12)/(1/12) = 1 kW = 1000 W", "text": "注意时间也用小时。", "scene": {"k": "meterRead", "stage": 1, "a": 0, "b": 0.0833, "n": 1200}}, {"title": "求 2 h 耗电", "eq": "W₂ = Pt = 1 kW × 2 h = 2 kW·h（2 度）", "text": "按每度电价即可算电费。", "scene": {"k": "meterRead", "stage": 2, "a": 0, "b": 2, "n": 1200}}, {"title": "检验", "eq": "2 h 转数 = 2×1200 = 2400 转 ✓", "text": "电能与转数成正比。", "scene": {"k": "meterRead", "stage": 3, "a": 0, "b": 2, "n": 1200}}]}, {"n": 16, "s": "18.2", "title": "灯泡串并联亮度比较", "q": "两只灯泡 L₁「6 V 6 W」、L₂「6 V 3 W」，串联接在 6 V 电源上，哪只更亮？（不考虑电阻变化）", "d": "3", "steps": [{"title": "依据", "eq": "先由 R = U额²/P额 比较电阻：R₁ = 6 Ω，R₂ = 12 Ω", "text": "额定功率小的灯泡电阻反而大。", "scene": {"k": "calcCard", "stage": 0, "top": "R₁ = 36/6 = 6 Ω", "mid": "R₂ = 36/3 = 12 Ω", "bot": "串联电流相同"}}, {"title": "代入与推理", "eq": "串联 P = I²R，R₂ > R₁ → P₂ > P₁", "text": "L₂（额定 3 W）实际功率更大。", "scene": {"k": "powerDist", "mode": "series", "stage": 1, "u": 6, "r1": 6, "r2": 12, "i": 0.3333333333333333, "p1": 0.67, "p2": 1.33}}, {"title": "具体功率", "eq": "I = 6/(6+12) = 1/3 A；P₁ = 2/3 W，P₂ = 4/3 W", "text": "P₂ 是 P₁ 的 2 倍。", "scene": {"k": "powerDist", "mode": "series", "stage": 2, "u": 6, "r1": 6, "r2": 12, "i": 0.3333333333333333, "p1": 0.67, "p2": 1.33}}, {"title": "检验", "eq": "亮度由实际功率决定 → L₂ 更亮；若并联则 L₁ 更亮 ✓", "text": "务必先判断串联还是并联。", "scene": {"k": "powerDist", "mode": "parallel", "stage": 3, "u": 6, "r1": 6, "r2": 12, "i": 1.5, "p1": 6, "p2": 3}}]}, {"n": 17, "s": "18.4", "title": "电热器挡位计算", "q": "某电热器有 R₁ = 30 Ω、R₂ = 70 Ω 两根电热丝，电源电压 220 V。只接 R₁ 为高温挡，R₁ 与 R₂ 串联为低温挡，求两挡功率。", "d": "2", "steps": [{"title": "依据", "eq": "电压一定，P = U²/R；电阻越小功率越大", "text": "只接 R₁ 时电阻 30 Ω 较小，确为高温挡。", "scene": {"k": "gear", "stage": 0, "u": 220, "r1": 30, "r2": 70, "mode": "low", "p": 484}}, {"title": "代入高温挡", "eq": "P高 = 220²/30 ≈ 1613.3 W", "text": "48400/30 ≈ 1613.3。", "scene": {"k": "gear", "stage": 2, "u": 220, "r1": 30, "r2": 70, "mode": "high", "p": 1613.3}}, {"title": "代入低温挡", "eq": "R总 = 30 + 70 = 100 Ω；P低 = 220²/100 = 484 W", "text": "电阻变为 100 Ω，功率显著减小。", "scene": {"k": "gear", "stage": 1, "u": 220, "r1": 30, "r2": 70, "mode": "low", "p": 484}}, {"title": "检验", "eq": "P高 > P低 ✓；低温挡 1 h 耗电 0.484 kW·h", "text": "两挡功率比 100:30 = 10:3。", "scene": {"k": "gear", "stage": 3, "u": 220, "r1": 30, "r2": 70, "mode": "low", "p": 484}}]}, {"n": 18, "s": "18.3", "title": "测小灯泡功率故障与计算", "q": "连接测小灯泡功率电路，闭合后灯泡不亮、电流表无示数、电压表示数约等于电源电压，故障可能是什么？排除后 U=2.5 V、I=0.3 A，求额定功率。", "d": "3", "steps": [{"title": "依据", "eq": "电流表为 0 → 断路；电压表≈电源电压 → 断点在灯泡处", "text": "电压表与灯泡并联，跨接在断点两端。", "scene": {"k": "lampP", "stage": 0, "u": 2.5, "i": 0.3, "p": 0.75}}, {"title": "定位故障", "eq": "小灯泡断路（或灯座接触不良）", "text": "若滑动变阻器断路，电压表读数约为 0。", "scene": {"k": "calcCard", "stage": 0, "top": "I = 0，U表 ≈ U电源", "mid": "⇒ 灯泡处断路", "bot": "先断电再更换"}}, {"title": "求额定功率", "eq": "排除故障后 P额 = UI = 2.5 × 0.3 = 0.75 W", "text": "U 等于额定电压时的功率才是额定功率。", "scene": {"k": "lampPowerCircuit", "stage": 2, "u": 2.5, "i": 0.3, "p": 0.75, "bright": 0.9}}, {"title": "检验", "eq": "多次不同电压下的功率不能取平均", "text": "灯丝电阻随温度变化。", "scene": {"k": "lampPowerCircuit", "stage": 3, "u": 3.0, "i": 0.32, "p": 0.96, "bright": 1.0}}]}, {"n": 19, "s": "18.4", "title": "电热综合与效率", "q": "电热水壶铭牌「220 V 1000 W」，将 1 kg 水从 20 ℃ 加热到 100 ℃ 用时 6 min，已知 c水 = 4.2×10³ J/(kg·℃)。求水吸热、消耗电能与加热效率。", "d": "3", "steps": [{"title": "依据", "eq": "Q吸 = cmΔt；W = Pt；η = Q吸/W", "text": "先统一时间单位 s。", "scene": {"k": "calcCard", "stage": 0, "top": "m=1 kg，Δt=80 ℃", "mid": "P=1000 W，t=6 min=360 s", "bot": "c=4.2×10³ J/(kg·℃)"}}, {"title": "求水吸热", "eq": "Q吸 = 4.2×10³ × 1 × 80 = 3.36×10⁵ J", "text": "水实际获得的热量。", "scene": {"k": "calcCard", "stage": 1, "top": "Q吸 = cmΔt", "mid": "= 4.2×10³×1×80", "bot": "= 3.36×10⁵ J"}}, {"title": "求消耗电能", "eq": "W = Pt = 1000 × 360 = 3.6×10⁵ J", "text": "电热丝为纯电阻，放出的热量等于 W。", "scene": {"k": "calcCard", "stage": 2, "top": "W = Pt = 1000×360", "mid": "= 3.6×10⁵ J", "bot": "散失 Q损 = 2.4×10⁴ J"}}, {"title": "求效率", "eq": "η = 3.36/3.6 ≈ 93.3%", "text": "效率小于 100%，符合能量守恒 ✓", "scene": {"k": "calcCard", "stage": 3, "top": "η = Q吸/W", "mid": "≈ 93.3%", "bot": "有少量热量散失到空气"}}]}, {"n": 20, "s": "18.2", "title": "家庭多用电器总电流", "q": "某家庭同时开启「220 V 1000 W」电热水壶、「220 V 40 W」台灯和「220 V 120 W」电风扇，干路总电流是多少？若电能表标「220 V 10(20) A」，是否安全？", "d": "3", "steps": [{"title": "依据", "eq": "家庭用电器并联，P总 = P₁+P₂+P₃", "text": "I总 = P总/U。", "scene": {"k": "parallelP", "mode": "parallel", "stage": 0, "u": 220, "r1": 48.4, "r2": 1210, "i": 5.27, "p1": 1000, "p2": 40}}, {"title": "代入总功率", "eq": "P总 = 1000 + 40 + 120 = 1160 W = 1.16 kW", "text": "未超过常见家用额定负荷。", "scene": {"k": "calcCard", "stage": 1, "top": "P总 = 1160 W", "mid": "U = 220 V", "bot": "I总 = P总 / U"}}, {"title": "求总电流", "eq": "I总 = 1160/220 ≈ 5.27 A", "text": "各支路电流 4.55 + 0.18 + 0.55 ≈ 5.27 A。", "scene": {"k": "calcCard", "stage": 2, "top": "I总 = 1160 / 220", "mid": "≈ 5.27 A", "bot": "小于标定电流 10 A"}}, {"title": "检验", "eq": "5.27 A < 10 A < 20 A，电能表与线路均安全 ✓", "text": "同时再接入大功率电器需重新核算。", "scene": {"k": "calcCard", "stage": 3, "top": "5.27 A < 10 A", "mid": "电能表安全运行", "bot": "结论 ✓"}}]}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="物理原理动画">'+SC+inner+(note?tc(300,325,note,12,'#60717a'):'')+'</svg>'}
+function tempTube(x,T,label){const yTop=230-Math.max(0,Math.min(100,T));return '<rect x="'+(x-7)+'" y="105" width="14" height="130" rx="7" fill="#fff" stroke="#60717a" stroke-width="2"/><rect x="'+(x-4)+'" y="'+yTop+'" width="8" height="'+(230-yTop)+'" rx="4" fill="#cd6637"/><circle cx="'+x+'" cy="236" r="10" fill="#cd6637"/>'+tc(x,95,label+' '+fmt(T)+' ℃',13)}
+function sceneFlow(a,b,t){
+ let A=a.a,B=a.b,ar=a.arrows,eq=a.equal;
+ if(b&&b.k===a.k){A=mix(b.a,a.a,t);B=mix(b.b,a.b,t)}
+ const out='<rect x="55" y="105" width="190" height="155" rx="12" fill="'+(a.equal?'#f4f5ef':'#fff0ce')+'" stroke="#cd6637" stroke-width="2"/>'+
+ '<rect x="355" y="105" width="190" height="155" rx="12" fill="'+(a.equal?'#f4f5ef':'#e6f3eb')+'" stroke="#126a5c" stroke-width="2"/>'+
+ tempTube(150,A,a.la||'物体A')+tempTube(450,B,a.lb||'物体B');
+ let mid='';
+ if(eq)mid=tc(300,185,'温度相同',16,'#126a5c')+tc(300,210,'热传递停止',12,'#60717a');
+ else if(ar>0){const dir=A>B?1:-1,x1=dir>0?265:335,x2=dir>0?335:265;
+  mid=ARROW(x1,165,x2,165,'#cd6637',3.5)+ARROW(x1,195,x2,195,'#cd6637',3.5)+tc(300,148,'热量 Q',13,'#cd6637');}
+ return frame(out+mid,a.note||(eq?'高温→低温，直至温度相等':'热量从高温物体传向低温物体'));
+}
+function sceneHeater(a,b,t){
+ let TA=a.ta,TB=a.tb,tm=a.time;
+ if(b&&b.k===a.k){TA=mix(b.ta,a.ta,t);TB=mix(b.tb,a.tb,t);tm=mix(b.time||0,a.time,t)}
+ const beaker=(x,nm,T,c)=>'<rect x="'+x+'" y="105" width="140" height="130" rx="8" fill="#fff" stroke="#60717a" stroke-width="2"/><rect x="'+(x+4)+'" y="140" width="132" height="91" fill="'+c+'" opacity=".35"/>'+tempTube(x+70,T,nm)+'<rect x="'+(x+25)+'" y="242" width="90" height="26" rx="6" fill="#fff0ce" stroke="#cd6637" stroke-width="2"/><path d="M'+(x+35)+' 255 h70" stroke="#cd6637" stroke-width="3" stroke-dasharray="8 5"/>';
+ const out=beaker(80,a.na,TA,'#126a5c')+beaker(380,a.nb,TB,'#cd6637')+
+ tc(300,284,'相同电加热器 · 加热时间 '+fmt(tm)+' min → 吸热相同',12,'#172d38')+
+ '<rect x="110" y="292" width="380" height="16" rx="8" fill="#e6f3eb" stroke="#b7cbbd"/><rect x="110" y="292" width="'+(380*Math.min(1,tm/6))+'" height="16" rx="8" fill="#126a5c" opacity=".75"/>'+
+ (a.result?tc(300,68,'水升温少 → 吸热能力强',15,'#126a5c'):'');
+ return frame(out,a.note||'控制变量：质量、初温、加热器相同');
+}
+function sceneBars(a,b,t){
+ const items=a.items||[],u=t,scale=340/4.2;
+ let out=TXT(50,45,a.formula?'c = Q / (m·Δt)　单位：J/(kg·℃)':'比热容 c / [×10³ J/(kg·℃)]',' font-size="15" fill="#126a5c" font-weight="700"');
+ items.forEach((it,i)=>{const y=72+i*48,w=it[1]*scale*u,hi=it[0]===a.hi;
+  out+=tl(55,y+22,it[0],14,hi?'#cd6637':'#172d38')+'<rect x="165" y="'+y+'" width="380" height="30" rx="6" fill="#f4f5ef"/>'+
+  '<rect x="165" y="'+y+'" width="'+Math.max(2,w)+'" height="30" rx="6" fill="'+(hi?'#cd6637':'#126a5c')+'" opacity="'+(hi?'.9':'.72')+'"/>'+
+  tl(175+Math.max(2,w),y+21,it[1]?fmt(it[1]):'?',13,hi?'#cd6637':'#172d38');});
+ if(a.apply)out+=tc(300,322,'同 Q、m 时 Δt=Q/(cm)：水温度变化最小',12,'#126a5c');
+ return frame(out,a.note||'c 只与物质种类和状态有关');
+}
+function sceneQcalc(a,b,t){
+ const Y=T=>270-(T/120)*215;
+ const cur=mix(a.t0,a.t,t),show=a.delta&&t>.45,q=a.q&&t>.72;
+ let out='<line x1="105" y1="45" x2="105" y2="275" stroke="#60717a" stroke-width="2"/>'+ARROW(105,275,105,40,'#60717a',2);
+ for(let T=0;T<=120;T+=20)out+='<line x1="99" y1="'+Y(T)+'" x2="111" y2="'+Y(T)+'" stroke="#60717a"/>'+tl(72,Y(T)+5,T+'℃',12);
+ out+='<circle cx="105" cy="'+Y(a.t0)+'" r="5" fill="#60717a"/>'+tl(122,Y(a.t0)+5,'初温 '+a.t0+' ℃',12);
+ out+='<circle cx="105" cy="'+Y(cur)+'" r="6" fill="#cd6637"/>'+tl(122,Y(cur)+4,'当前 '+fmt(cur)+' ℃',12,'#cd6637');
+ if(show){const y1=Y(Math.min(a.t0,a.t)),y2=Y(Math.max(a.t0,a.t));
+  out+='<line x1="265" y1="'+y1+'" x2="265" y2="'+y2+'" stroke="#126a5c" stroke-width="2"/><line x1="258" y1="'+y1+'" x2="272" y2="'+y1+'" stroke="#126a5c"/><line x1="258" y1="'+y2+'" x2="272" y2="'+y2+'" stroke="#126a5c"/>'+
+  tc(265,(y1+y2)/2,'Δt='+Math.abs(a.t-a.t0)+'℃',12,'#126a5c');}
+ out+='<rect x="320" y="70" width="245" height="195" rx="12" fill="#fff" stroke="#dce4df" stroke-width="2"/>'+
+ TXT(338,102,'m = '+a.m+' kg',14,' font-weight="600" fill="#172d38"')+
+ TXT(338,132,'c = '+(a.c/1000)+'×10³ J/(kg·℃)',13,' fill="#172d38"')+
+ TXT(338,162,'Δt = '+Math.abs(a.t-a.t0)+' ℃',14,' font-weight="600" fill="#172d38"')+
+ TXT(338,202,(a.mode==='cool'?'Q放 = ':'Q吸 = ')+'cmΔt',15,' font-weight="700" fill="#126a5c"')+
+ (q?TXT(338,240,'= '+a.q,17,' font-weight="700" fill="#cd6637"'):TXT(338,240,'先算 Δt，再代入',12,' fill="#60717a"'));
+ return frame(out,a.note||(a.mode==='balance'?'不计热损失：Q放 = Q吸':'Q = cmΔt'));
+}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function sceneMix(a,b,t){
+ const u=mix(b&&b.k===a.k?b.u:0,a.u,t);
+ if(a.mode==='volume'){
+  const cyl=(x,vol,label,col)=>{const h=(vol/100)*180,y=250-h;return '<rect x="'+x+'" y="70" width="76" height="180" rx="8" fill="#fff" stroke="#60717a" stroke-width="2"/><rect x="'+(x+4)+'" y="'+y+'" width="68" height="'+h+'" fill="'+col+'" opacity=".55"/>'+[20,40,60,80,100].map(v=>'<line x1="'+(x+56)+'" y1="'+(250-(v/100)*180)+'" x2="'+(x+76)+'" y2="'+(250-(v/100)*180)+'" stroke="#60717a"/>'+tl(x+82,254-(v/100)*180,v,10)).join('')+tc(x+38,62,label,13)};
+  let out=cyl(60,a.v1,'水 '+a.v1+' mL','#3577ad')+TXT(155,175,'＋',' font-size="24" fill="#60717a"')+cyl(185,a.v2,'酒精 '+a.v2+' mL','#cd6637')+TXT(280,175,'→',' font-size="24" fill="#60717a"')+cyl(330,a.vmix?mix(100,a.vmix,u):100,'混合后 '+(a.vmix?fmt(mix(100,a.vmix,u)):100)+' mL','#126a5c');
+  if(a.vmix&&u>.85)out+=tc(450,150,'< 100 mL：分子间有空隙',13,'#cd6637').replace('<','&lt;');
+  if(a.explain){for(let i=0;i<14;i++)out+='<circle cx="'+(338+pseed(i*3+1)*64).toFixed(1)+'" cy="'+(262-(a.vmix/100)*180+pseed(i*3+2)*((a.vmix/100)*180-12)).toFixed(1)+'" r="3.2" fill="'+(i%2?'#3577ad':'#cd6637')+'"/>';
+   out+=tc(450,200,'分子大小不变',13,'#126a5c')+tc(450,220,'只是进入彼此空隙',12,'#60717a');}
+  return frame(out,a.note||'混合后体积变小，说明分子间有空隙');
+ }
+ const box=(x,T,label,u2)=>{let s='<rect x="'+x+'" y="70" width="210" height="190" rx="10" fill="#fff" stroke="#60717a" stroke-width="2"/><line x1="'+(x+105)+'" y1="70" x2="'+(x+105)+'" y2="260" stroke="#cbd5e1" stroke-dasharray="5 4"/>';
+  for(let i=0;i<24;i++){const r=pseed(i*2),rr=pseed(i*2+1),left=i<12;
+   const sx=left?x+14+r*78:x+118+r*78,tx=x+12+pseed(i*7+3)*186;
+   const sy=82+rr*166,ty=82+pseed(i*11+5)*166,px=mix(sx,tx,u2),py=mix(sy,ty,u2);
+   s+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="4.5" fill="'+(left?'#cd6637':'#3577ad')+'"/>';}
+  return s+tc(x+105,58,label+' '+T+' ℃',13);};
+ let out;
+ if(a.mode==='compare')out=box(55,a.tc,'冷水',u*.55)+box(335,a.th,'热水',u)+tc(300,300,'温度越高，扩散越快',14,'#cd6637');
+ else out=box(55,a.tc,'接触前（分区）',0)+box(335,a.th,'扩散后（混合）',u)+tc(300,300,'分子不停做无规则运动，且分子间有空隙',13,'#126a5c');
+ return frame(out,a.note||'扩散现象');
+}
+function sceneForce(a,b,t){
+ const d=mix(b&&b.k===a.k?b.d:90,a.d,t),x1=300-d/2,x2=300+d/2;
+ const dom=a.dom,f=Math.min(1,t+.15);
+ let out='<line x1="60" y1="160" x2="540" y2="160" stroke="#e6ece8" stroke-width="2"/>'+
+ '<circle cx="'+x1+'" cy="160" r="18" fill="#e6f3eb" stroke="#126a5c" stroke-width="2"/><circle cx="'+x2+'" cy="160" r="18" fill="#fff0ce" stroke="#cd6637" stroke-width="2"/>'+
+ tc(x1,165,'分子A',11)+tc(x2,165,'分子B',11);
+ if(dom==='intro'){
+  out+='<line x1="'+(x1-22)+'" y1="115" x2="'+(x1-22+34)+'" y2="115" stroke="#126a5c" stroke-width="2" stroke-dasharray="5 4"/>'+
+  '<line x1="'+(x2+22)+'" y1="115" x2="'+(x2+22-34)+'" y2="115" stroke="#126a5c" stroke-width="2" stroke-dasharray="5 4"/>'+
+  '<line x1="'+(x1-22)+'" y1="210" x2="'+(x1-22-34)+'" y2="210" stroke="#cd6637" stroke-width="2" stroke-dasharray="5 4"/>'+
+  '<line x1="'+(x2+22)+'" y1="210" x2="'+(x2+22+34)+'" y2="210" stroke="#cd6637" stroke-width="2" stroke-dasharray="5 4"/>'+
+  tl(60,108,'引力 F引',12,'#126a5c')+tl(60,220,'斥力 F斥',12,'#cd6637')+tc(300,300,'两种力同时存在',13,'#60717a');
+ }else if(dom!=='none'){
+  const Lr=dom==='repel'?58:dom==='attract'?20:34,La=dom==='attract'?58:dom==='repel'?20:34;
+  if(Lr*f>4){out+=ARROW(x1-22,210,x1-22-Lr*f,210,'#cd6637',3)+ARROW(x2+22,210,x2+22+Lr*f,210,'#cd6637',3);}
+  if(La*f>4){out+=ARROW(x1-22,115,x1-22+La*f,115,'#126a5c',3)+ARROW(x2+22,115,x2+22-La*f,115,'#126a5c',3);}
+  out+=tl(60,108,'引力 F引',12,'#126a5c')+tl(60,220,'斥力 F斥',12,'#cd6637');
+ }else out+=tc(300,110,'距离很大 → 引力与斥力均可忽略',13,'#60717a');
+ if(a.balance)out+='<rect x="230" y="228" width="140" height="28" rx="8" fill="#e6f3eb" stroke="#126a5c"/>'+tc(300,247,'F引 = F斥，合力为 0',12,'#126a5c');
+ out+='<line x1="'+x1+'" y1="275" x2="'+x2+'" y2="275" stroke="#60717a" stroke-width="1.6"/><line x1="'+x1+'" y1="268" x2="'+x1+'" y2="282" stroke="#60717a"/><line x1="'+x2+'" y1="268" x2="'+x2+'" y2="282" stroke="#60717a"/>'+tc(300,300,'分子间距 d = '+Math.round(d)+' 单位（r₀ 约为 90）',12,'#60717a');
+ return frame(out,a.note||'分子间引力与斥力同时存在');
+}
+function sceneInternal(a,b,t){
+ const T=mix(b&&b.k===a.k?b.T:15,a.T,t),n=mix(b&&b.k===a.k?b.n:12,a.n,t),ek=mix(b&&b.k===a.k?b.ek:28,a.ek,t),ep=mix(b&&b.k===a.k?b.ep:40,a.ep,t);
+ let out='<rect x="45" y="70" width="255" height="190" rx="10" fill="#fff" stroke="#60717a" stroke-width="2"/>'+tc(172,58,a.tag||'物体内部分子',13);
+ const count=Math.round(n);
+ for(let i=0;i<count;i++){const px=60+pseed(i*3+1)*225,py=85+pseed(i*3+2)*160,v=(T/100)*20,ang=pseed(i*13+7)*6.283;
+  out+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="4" fill="'+(a.state==='solid'?'#126a5c':'#3577ad')+'"/>'+
+  '<line x1="'+px.toFixed(1)+'" y1="'+py.toFixed(1)+'" x2="'+(px+v*Math.cos(ang)).toFixed(1)+'" y2="'+(py+v*Math.sin(ang)).toFixed(1)+'" stroke="#cd6637" stroke-width="1.6"/>';}
+ const bar=(y,val,label,col)=>tl(330,y+19,label,13,'#172d38')+'<rect x="410" y="'+y+'" width="150" height="26" rx="6" fill="#f4f5ef"/><rect x="410" y="'+y+'" width="'+(val*1.5)+'" height="26" rx="6" fill="'+col+'" opacity=".85"/>'+tl(565,y+18,Math.round(val),12);
+ out+=bar(95,ek,'分子动能','#cd6637')+bar(145,ep,'分子势能','#126a5c')+
+ '<rect x="330" y="195" width="230" height="58" rx="10" fill="#fff0ce" stroke="#cd6637"/>'+tc(445,218,'内能 = 动能 + 势能',13)+tc(445,240,'≈ '+Math.round(ek+ep)+'（相对示意）',12,'#cd6637');
+ return frame(out,a.note||'一切物体都有内能');
+}
+function sceneWork(a,t){
+ const mode=a.mode,u=t;
+ let out='';
+ if(mode==='classify'){
+  out+='<rect x="55" y="80" width="205" height="180" rx="10" fill="#fff" stroke="#cd6637" stroke-width="2" stroke-dasharray="6 4"/>'+
+  '<rect x="95" y="'+(130+40*u)+'" width="125" height="14" fill="#60717a"/>'+tc(157,62,'A 打磨 / C 锤击 / E 打气',12,'#cd6637')+tc(157,290,'有外力做功？',13,'#cd6637')+
+  '<rect x="340" y="80" width="205" height="180" rx="10" fill="#fff" stroke="#126a5c" stroke-width="2" stroke-dasharray="6 4"/>'+
+  '<rect x="380" y="130" width="125" height="110" rx="8" fill="#e6f3eb" stroke="#60717a"/>'+tc(442,62,'B 热水袋 / D 晒太阳',12,'#126a5c')+tc(442,290,'有温度差？',13,'#126a5c')+
+  tc(300,180,'？',26,'#60717a');
+  return frame(out,a.note||'先按「做功」还是「热传递」分类');
+ }
+ if(mode==='compress'||mode==='expand'||mode==='equivalent'){
+  const p=mode==='compress'?mix(100,185,u):mode==='expand'?mix(185,100,u):mix(100,170,u);
+  out+='<rect x="60" y="80" width="170" height="180" rx="8" fill="#fff" stroke="#60717a" stroke-width="2"/>'+
+  '<rect x="60" y="'+p+'" width="170" height="14" fill="#60717a"/><line x1="145" y1="'+(p-45)+'" x2="145" y2="'+p+'" stroke="#cd6637" stroke-width="4" marker-end="url(#ar)"/>'+
+  tc(145,62,mode==='expand'?'气体对外做功':'外界对气体做功',13,'#cd6637');
+  for(let i=0;i<12;i++)out+='<circle cx="'+(76+pseed(i*5+1)*138).toFixed(1)+'" cy="'+(p+25+pseed(i*5+2)*(250-p-30)).toFixed(1)+'" r="4" fill="#126a5c"/>';
+  out+=tc(145,295,mode==='expand'?'内能 → 机械能':'机械能 → 内能',13,'#126a5c');
+ }
+ if(mode==='heat'||mode==='equivalent'){
+  const x=mode==='equivalent'?360:225;
+  out+='<rect x="'+x+'" y="110" width="150" height="130" rx="8" fill="#fff" stroke="#60717a" stroke-width="2"/><rect x="'+(x+4)+'" y="145" width="142" height="91" fill="#3577ad" opacity=".28"/>'+
+  '<path d="M'+(x+55)+' 270 q15 -30 20 -15 q10 -25 25 0 q15 -15 20 15 z" fill="#cd6637" opacity=".85"/>'+
+  ARROW(x+75,250,x+75,225,'#cd6637',3)+tc(x+75,95,'热传递：内能转移',13,'#126a5c')+tc(x+75,295,'高温 → 低温',12,'#60717a');
+ }
+ if(mode==='equivalent')out+=tc(300,180,'≡',26,'#cd6637')+tc(300,318,'做功与热传递改变内能等效',12,'#126a5c');
+ return frame(out,a.note||'改变内能的两种方式');
+}
+
+const WIRE=(x1,y1,x2,y2)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#1e3a5f" stroke-width="3"/>';
+const LAMP=(x,y,on)=>'<circle cx="'+x+'" cy="'+y+'" r="18" fill="'+(on?'#fff0ce':'#f4f5ef')+'" stroke="#1e3a5f" stroke-width="2.5"/><path d="M'+(x-11)+' '+(y-11)+' L'+(x+11)+' '+(y+11)+' M'+(x+11)+' '+(y-11)+' L'+(x-11)+' '+(y+11)+'" stroke="'+(on?'#cd6637':'#60717a')+'" stroke-width="2"/>';
+const BAT=(x,y)=>'<line x1="'+(x-22)+'" y1="'+(y-8)+'" x2="'+(x+22)+'" y2="'+(y-8)+'" stroke="#1e3a5f" stroke-width="4"/>'+
+'<line x1="'+(x-14)+'" y1="'+(y+8)+'" x2="'+(x+14)+'" y2="'+(y+8)+'" stroke="#1e3a5f" stroke-width="4"/>'+
+tc(x+32,y-5,'＋',13,'#cd6637')+tc(x+26,y+22,'−',13,'#60717a');
+const SW=(x,y,closed)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#1e3a5f"/><circle cx="'+(x+45)+'" cy="'+y+'" r="4" fill="#1e3a5f"/>'+'<line x1="'+x+'" y1="'+y+'" x2="'+(x+45)+'" y2="'+(closed?y:y-22)+'" stroke="'+(closed?'#126a5c':'#cd6637')+'" stroke-width="3"/>';
+const RES=(x,y,label)=>'<rect x="'+(x-20)+'" y="'+(y-12)+'" width="40" height="24" rx="4" fill="#fff" stroke="#cd6637" stroke-width="2.5"/>'+
+ (label?tc(x,y-22,label,12,'#cd6637'):'');
+const AMM=(x,y,val)=>'<circle cx="'+x+'" cy="'+y+'" r="18" fill="#fff" stroke="#126a5c" stroke-width="2.5"/>'+tc(x,y+5,'Ⓐ',15,'#126a5c')+
+ (val!==undefined&&val!==null?tc(x,y+34,val,12,'#cd6637'):'');
+const VOLT=(x,y,val)=>'<circle cx="'+x+'" cy="'+y+'" r="17" fill="#fff" stroke="#126a5c" stroke-width="2.5"/>'+tc(x,y+5,'Ⓥ',14,'#126a5c')+
+ (val!==undefined&&val!==null?tc(x,y+33,val,12,'#cd6637'):'');
+const FUSE=(x,y)=>'<rect x="'+(x-20)+'" y="'+(y-11)+'" width="40" height="22" rx="4" fill="#fff" stroke="#cd6637" stroke-width="2.5"/>'+
+ '<line x1="'+(x-14)+'" y1="'+y+'" x2="'+(x+14)+'" y2="'+y+'" stroke="#cd6637" stroke-width="2"/>';
+/* 主回路框架：电池在左(80,175)，上边 y=70，下边 y=280，右边 x=520；上边留空供元件串接 */
+const LOOP=BAT(80,175)+WIRE(80,167,80,70)+WIRE(80,183,80,280)+WIRE(80,280,520,280)+WIRE(520,280,520,70);
+/* 在上边 y=70 的 a、b 两点之间并联一只电压表（竖直支路到 y=vy） */
+const VOLTPARA=(a,b,vy,val)=>{
+ const cx=(a+b)/2,r=17;
+ return WIRE(a,70,a,vy)+WIRE(a,vy,cx-r,vy)+VOLT(cx,vy,val)+WIRE(cx+r,vy,b,vy)+WIRE(b,vy,b,70);
+};
+/* 图示坐标系：x 轴标签与 y 轴标签 */
+const AXES=(xlab,ylab)=>'<line x1="105" y1="275" x2="525" y2="275" stroke="#60717a" stroke-width="2" marker-end="url(#ar)"/>'+
+ '<line x1="105" y1="275" x2="105" y2="45" stroke="#60717a" stroke-width="2" marker-end="url(#ar)"/>'+
+ tc(530,268,xlab,13,'#172d38')+tc(105,34,ylab,13,'#172d38')+tc(65,275,'O',12,'#60717a');
+
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'energyCalc':{
+   const st=a.stage,u=a.u,i=a.i,sec=a.t,w=a.w;
+   let out='<rect x="55" y="55" width="490" height="215" rx="12" fill="#fff" stroke="#dce4df"/>'+
+    TXT(85,100,'U = '+u+' V　　I = '+i+' A　　t = '+sec+' s',' font-size="16" font-weight="700" fill="#172d38"')+
+    TXT(85,155,'W = UIt',' font-size="20" font-weight="800" fill="#126a5c"');
+   if(st>=1)out+=TXT(85,205,'= '+u+'×'+i+'×'+sec+' = '+fmt(w)+' J',' font-size="20" font-weight="800" fill="#cd6637"');
+   if(st>=2)out+='<rect x="85" y="225" width="430" height="32" rx="7" fill="#e6f3eb"/>'+tc(300,246,'1 kW·h = 3.6×10⁶ J（生活中「1 度电」）',13,'#126a5c');
+   if(st===3)out+='<rect x="85" y="225" width="430" height="32" rx="7" fill="#fff0ce"/>'+tc(300,246,'W = Pt = '+(u*i)+' W × '+sec+' s = '+fmt(w)+' J ✓',13,'#cd6637');
+   return frame(out,'电功 = 电压 × 电流 × 时间（t 用 s）');
+  }
+  case 'meterRead':{
+   const st=a.stage,a0=a.a,b=a.b,N=a.n,diff=Math.max(0,b-a0);
+   let out='<rect x="70" y="55" width="460" height="150" rx="12" fill="#fff" stroke="#1e3a5f" stroke-width="2.5"/>'+
+    tc(300,85,'单相电能表 · kW·h',14,'#126a5c')+
+    '<rect x="150" y="100" width="300" height="52" rx="6" fill="#172d38"/>'+
+    tc(300,136,fmt(st>=1?b:a0)+' kW·h',24,'#fff0ce')+
+    tc(300,185,'220 V　10(20) A　'+N+' rev/(kW·h)',12,'#60717a');
+   const cx=510,cy=245;
+   out+='<circle cx="'+cx+'" cy="'+cy+'" r="32" fill="#fff" stroke="#cd6637" stroke-width="2"/>'+
+    '<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+22*Math.cos(st>=2?-0.8:-2.4))+'" y2="'+(cy+22*Math.sin(st>=2?-0.8:-2.4))+'" stroke="#cd6637" stroke-width="3"/>'+tc(cx,cy+5,'转',12);
+   if(st===0)out+='<rect x="90" y="235" width="330" height="50" rx="8" fill="#e6f3eb"/>'+tc(255,256,'月初 '+fmt(a0)+' kW·h → 月末 '+fmt(b)+' kW·h',12,'#126a5c')+tc(255,276,'末位为小数，读数相减得用电量',11,'#60717a');
+   if(st>=1)out+='<rect x="90" y="235" width="330" height="50" rx="8" fill="#fff0ce"/>'+tc(255,256,'用电量 W = '+fmt(b)+' − '+fmt(a0)+' = '+fmt(diff)+' kW·h',13,'#cd6637')+
+    tc(255,276,st===1?'1 kW·h = 3.6×10⁶ J':st===2?'转盘转数 n = W × N':'换算：1 kW·h = 3.6×10⁶ J ✓',11,'#60717a');
+   if(st>=2)out+='<rect x="90" y="235" width="330" height="50" rx="8" fill="#fff0ce"/>'+tc(255,256,'n = '+fmt(diff)+' × '+N+' = '+fmt(diff*N)+' 转',13,'#cd6637')+tc(255,276,'每消耗 1 kW·h 转盘转 '+N+' 转',11,'#60717a');
+   return frame(out,'电能表计量电能，读数单位 kW·h');
+  }
+  case 'powerFormula':{
+   const st=a.stage,u=a.u,i=a.i,p=a.p;
+   let out='<rect x="55" y="55" width="490" height="215" rx="12" fill="#fff" stroke="#dce4df"/>'+
+    tc(300,95,'电功率 P = W / t = U I',18,'#126a5c')+
+    TXT(90,145,'U = '+fmt(u)+' V　　I = '+fmt(i)+' A',' font-size="16" fill="#172d38" font-weight="700"')+
+    TXT(90,195,st>=1?'P = UI = '+fmt(u)+'×'+fmt(i)+' = '+fmt(p)+' W':'求 P 或 I 先对应用电器',' font-size="20" fill="'+(st>=1?'#cd6637':'#60717a')+'" font-weight="800"');
+   if(st>=2)out+='<rect x="85" y="215" width="430" height="38" rx="7" fill="#fff0ce"/>'+tc(300,240,'U实 = ½U额 → P实 = ¼P额（R 不变时 P ∝ U²）',12,'#cd6637');
+   if(st===3)out+='<rect x="85" y="215" width="430" height="38" rx="7" fill="#e6f3eb"/>'+tc(300,240,'亮度看「实际功率」，额定功率是固定铭牌值',12,'#126a5c');
+   return frame(out,'电功率表示电流做功的快慢');
+  }
+  case 'lampPowerCircuit':{
+   const st=a.stage,u=a.u,i=a.i,p=a.p,b=a.bright;
+   let out=LOOP+WIRE(80,70,140,70)+SW(140,70,st>0)+WIRE(185,70,222,70)+AMM(240,70,fmt(i)+' A')+
+    WIRE(258,70,275,70)+'<rect x="275" y="50" width="90" height="40" rx="6" fill="#fff" stroke="#cd6637" stroke-width="2.5"/>'+
+    '<line x1="290" y1="62" x2="'+(290+60*(1-b*.75))+'" y2="62" stroke="#cd6637" stroke-width="3"/>'+tc(320,82,'滑变',11,'#cd6637')+
+    WIRE(365,70,410,70)+LAMP(430,70,b>0.35)+WIRE(448,70,520,70)+VOLTPARA(395,465,155,fmt(u)+' V');
+   out+='<rect x="130" y="215" width="340" height="52" rx="9" fill="'+(st>=2?'#fff0ce':'#fff')+'" stroke="#dce4df"/>'+
+    tc(300,238,'P = UI = '+fmt(u)+' × '+fmt(i)+' = '+fmt(p)+' W',15,'#cd6637')+
+    tc(300,258,'亮度 '+Math.round(b*100)+'%（由实际功率决定）',11,'#60717a');
+   if(st===0)out+=tc(300,312,'连接时开关断开，滑变置最大阻值端',12,'#126a5c');
+   if(st===3)out+=tc(300,312,'超过额定电压时间过久会烧坏灯丝',12,'#bf4c46');
+   return frame(out,'测小灯泡电功率：不同电压下功率不可取平均');
+  }
+  case 'jouleExp':{
+   const st=a.stage,I=a.i,sec=a.t,r1=a.r1,r2=a.r2,q1=a.q1,q2=a.q2;
+   let out=LOOP+WIRE(80,70,140,70)+SW(140,70,true)+WIRE(185,70,222,70)+AMM(240,70,fmt(I)+' A')+
+    WIRE(258,70,270,70)+RES(290,70,'R₁='+r1+' Ω')+WIRE(310,70,380,70)+RES(400,70,'R₂='+r2+' Ω')+WIRE(420,70,520,70);
+   const bottle=(x,q,nm)=>{const h=Math.min(70,q/12);
+    return '<rect x="'+x+'" y="125" width="110" height="110" rx="8" fill="#e6f3eb" stroke="#126a5c" stroke-width="2"/>'+
+     '<rect x="'+(x+12)+'" y="'+(225-h)+'" width="86" height="'+h+'" rx="4" fill="#cd6637" opacity=".6"/>'+
+     tc(x+55,118,nm,12,'#126a5c')+tc(x+55,255,'Q = '+fmt(q)+' J',12,'#cd6637');};
+   out+=bottle(135,q1,'煤油瓶 A（R₁）')+bottle(355,q2,'煤油瓶 B（R₂）');
+   if(st===0)out+='<rect x="110" y="290" width="380" height="24" rx="6" fill="#e6f3eb"/>'+tc(300,309,'串联：I、t 相同，只改变电阻',12,'#126a5c');
+   if(st===1)out+='<rect x="110" y="290" width="380" height="24" rx="6" fill="#fff0ce"/>'+tc(300,309,'Q₁:Q₂ = '+r1+':'+r2+'；大电阻温升更高',12,'#cd6637');
+   if(st===2)out+='<rect x="110" y="290" width="380" height="24" rx="6" fill="#fff0ce"/>'+tc(300,307,'I 变 2 倍 → Q 变 4 倍（Q ∝ I²）',12,'#cd6637');
+   if(st===3)out+='<rect x="110" y="290" width="380" height="24" rx="6" fill="#e6f3eb"/>'+tc(300,307,'纯电阻 Q = W；非纯电阻（电动机）Q < W',11,'#126a5c');
+   return frame(out,'焦耳定律 Q = I²Rt');
+  }
+  case 'powerDist':{
+   const st=a.stage,ser=a.mode==='series',u=a.u,r1=a.r1,r2=a.r2,i=a.i,p1=a.p1,p2=a.p2;
+   let out;
+   if(ser){
+    out=LOOP+WIRE(80,70,140,70)+SW(140,70,true)+WIRE(185,70,222,70)+AMM(240,70,fmt(i)+' A')+
+     WIRE(258,70,300,70)+RES(320,70,'R₁='+r1+' Ω')+WIRE(340,70,400,70)+RES(420,70,'R₂='+r2+' Ω')+WIRE(440,70,520,70)+
+     VOLTPARA(295,345,155,fmt(a.i*r1)+' V')+VOLTPARA(395,445,155,fmt(a.i*r2)+' V');
+    out+='<rect x="130" y="205" width="340" height="56" rx="8" fill="#fff0ce"/>'+
+     tc(300,228,'P₁ = '+fmt(p1)+' W，P₂ = '+fmt(p2)+' W',14,'#cd6637')+
+     tc(300,250,st>=3?'P总 = '+fmt(p1+p2)+' W；P₁:P₂ = '+r1+':'+r2:st>=2?'P总 = '+fmt(p1+p2)+' W = UI':st===1?'P₁:P₂ = '+r1+':'+r2+' = '+fmt(p1)+':'+fmt(p2):'串联电流相同，选 P = I²R',12,'#126a5c');
+   }else{
+    out=LOOP+WIRE(80,70,140,70)+SW(140,70,true)+WIRE(185,70,222,70)+AMM(240,70,fmt(i)+' A')+WIRE(258,70,350,70)+
+     RES(370,70,'R₁='+r1+' Ω')+WIRE(390,70,520,70)+
+     WIRE(260,225,350,225)+RES(370,225,'R₂='+r2+' Ω')+WIRE(390,225,432,225)+AMM(450,225,fmt(u/r2)+' A')+WIRE(468,225,520,225)+
+     WIRE(260,70,260,280)+WIRE(520,70,520,280)+VOLTPARA(260,520,150,fmt(u)+' V');
+    out+='<rect x="130" y="290" width="340" height="28" rx="7" fill="#fff0ce"/>'+
+     tc(300,309,st>=3?'P总 = '+fmt(p1+p2)+' W；P₁:P₂ = '+r2+':'+r1:st>=2?'P总 = '+fmt(p1+p2)+' W = UI':st===1?'P₁='+fmt(p1)+' W，P₂='+fmt(p2)+' W（P ∝ 1/R）':'各支路电压均 = '+fmt(u)+' V',12,'#cd6637');
+   }
+   if(ser&&st===3)out+=tc(300,292,'串联分功率正比于电阻 ✓',12,'#126a5c');
+   return frame(out,ser?'串联功率与电阻成正比':'并联功率与电阻成反比');
+  }
+  case 'gear':{
+   const st=a.stage,u=a.u,r1=a.r1,r2=a.r2,high=a.mode==='high',p=a.p;
+   let out=LOOP+WIRE(80,70,140,70)+SW(140,70,true)+WIRE(185,70,250,70)+RES(270,70,'R₁='+r1+' Ω')+
+    WIRE(290,70,370,70)+RES(390,70,'R₂='+r2+' Ω')+WIRE(410,70,520,70)+
+    WIRE(355,70,355,155)+WIRE(355,155,365,155)+SW(365,155,high)+WIRE(410,155,410,70);
+   out+='<rect x="135" y="200" width="330" height="62" rx="9" fill="'+(high?'#fff0ce':'#e6f3eb')+'" stroke="#dce4df"/>'+
+    tc(300,224,(high?'高温挡：S 闭合，R₂ 被短路':'低温挡：S 断开，R₁ 与 R₂ 串联'),14,high?'#cd6637':'#126a5c')+
+    tc(300,248,st===0?'先判断 S 的通断，确定接入电阻':(high?'R₂ 被短路':'R₁ 与 R₂ 串联')+'，R总 = '+(high?r1:r1+r2)+' Ω，P = '+fmt(p)+' W',12,'#cd6637');
+   if(st===3)out+='<rect x="135" y="275" width="330" height="28" rx="7" fill="#fff5f5"/>'+tc(300,294,'保险丝熔断保护；严禁用铜丝、铁丝代替',12,'#bf4c46');
+   return frame(out,'电压一定：电阻越小，功率越大（高温挡）');
+  }
+  case 'calcCard':{
+   const st=a.stage;
+   let out='<rect x="60" y="60" width="480" height="215" rx="12" fill="#fff" stroke="#dce4df"/>'+
+    TXT(90,115,a.top,' font-size="19" font-weight="700" fill="#172d38"')+
+    TXT(90,175,a.mid,' font-size="21" font-weight="800" fill="'+(st>=1?'#126a5c':'#60717a')+'"')+
+    TXT(90,235,a.bot,' font-size="16" font-weight="600" fill="'+(st>=2?'#cd6637':'#60717a')+'"')+
+    '<circle cx="510" cy="95" r="14" fill="'+(st>=3?'#e6f3eb':'#f4f5ef')+'" stroke="#126a5c"/>'+tc(510,100,st+1,12,'#126a5c');
+   return frame(out,'按「依据 → 代入 → 求解 → 检验」推进');
+  }
+  default:return frame('');
+ }
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步推导">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='physics-2027-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>

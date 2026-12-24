@@ -1,0 +1,470 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第17章 欧姆定律 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html#/2027初三上/物理">← 返回2027初三上 · 物理章节</a><a href="../../index.html">全部学期</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">PHYSICS LAB / 动画讲义 17</div>
+<h1><small>人教版（2024）· 九年级全一册 · 物理</small>第17章<br>欧姆定律</h1>
+<p>从探究 I 与 U、R 的定量关系出发，推导欧姆定律，并贯通伏安法测电阻、串并联分压分流与动态电路。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道分层例题</span><span>闭合电路 · 端点对齐</span><span>动画分步推导</span></div>
+<div class="chapter-nav" aria-label="物理章节切换"><a href="物理-第16章-电压 电阻.html">← 第16章 电压 电阻</a><a href="物理-第17章-欧姆定律.html" aria-current="page">第17章 欧姆定律</a><a href="物理-第18章-电功率.html" aria-current="page">第18章 电功率</a></div>
+</div></header>
+<nav class="nav" aria-label="本章导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道例题</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>17.1 电流与电压和电阻的关系 · 17.2 欧姆定律 · 17.3 电阻的测量 · 17.4 欧姆定律在串、并联电路中的应用</strong><p>先观察条件与过程，再逐步代入、计算与检验；动画均为结构示意，不按真实比例。</p></div><div class="route">① 看演示 → ② 背结论 → ③ 分步解题</div></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把知识看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一章</h2><p>必须背★ · 先说条件，再说结论</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 电流与电压</b><p>电阻一定时，I ∝ U；U-I 图像过原点直线。</p></div>
+<div class="cheat"><b>必须背★ / 电流与电阻</b><p>电压一定时，I ∝ 1/R；换电阻后调滑变保持电压不变。</p></div>
+<div class="cheat"><b>必须背★ / 欧姆定律</b><p>I = U/R（U=IR，R=U/I）；三量同体、同时、同段，单位 A/V/Ω。</p></div>
+<div class="cheat"><b>必须背★ / 伏安法测电阻</b><p>电流表串联、电压表并联 Rx；多次测量取平均减小误差。</p></div>
+<div class="cheat"><b>必须背★ / 串联电阻与分压</b><p>R总 = R₁+R₂；U₁:U₂ = R₁:R₂（分压正比）。</p></div>
+<div class="cheat"><b>必须背★ / 并联电阻与分流</b><p>1/R = 1/R₁+1/R₂；I₁:I₂ = R₂:R₁（分流反比）。</p></div>
+<div class="cheat"><b>必须背★ / 动态电路顺序</b><p>局部 R → 总 R → 总 I → 定值电压 → 变阻器电压。</p></div>
+<div class="cheat"><b>必须背★ / 故障判断</b><p>I=0 为断路；电压表有示数≈电源电压，则与其并联处断路。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道例题·一步一步推</h2><p>基础8道 / 中档8道 / 综合4道</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">先独立尝试，再点「播放解题动画」。第1步先显示依据，后续逐步展示推理、代入与检验。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>第17章《欧姆定律》· 动画讲义<br>人教版（2024）九年级全一册 · 2027初三上</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="物理-第16章-电压 电阻.html">← 第16章 电压 电阻</a><a href="../../index.html#/2027初三上/物理">返回本学期物理章节</a><a href="物理-第18章-电功率.html">第18章 电功率</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+</body></html><script>
+"use strict";
+const chapterNo=17;
+const lessons=[{"id": "iv", "sec": "17.1", "title": "探究电流与电压的关系", "core": "电阻一定时，通过导体的电流与导体两端的电压成正比：I ∝ U。U-I 图像是过原点的直线，斜率反映 1/R。", "memory": "控制变量：保持定值电阻 R 不变，调节滑动变阻器改变 R 两端电压，记录电流。", "note": "滑动变阻器作用：保护电路；改变定值电阻两端电压以获得多组数据。", "pitfall": "不能说「电压与电流成正比」（电压由电源提供，是原因不是结果）；应说「电流与电压成正比」。", "steps": [{"title": "依据", "eq": "保持 R = 10 Ω 不变，调节滑变改变 U", "text": "控制变量：只让电压改变。", "scene": {"k": "ivGraph", "stage": 0, "r": 10, "u": 1}}, {"title": "代入与推理", "eq": "U = 2 V → I = U/R = 0.2 A；U = 4 V → I = 0.4 A", "text": "电压变为 2 倍，电流也变为 2 倍。", "scene": {"k": "ivGraph", "stage": 1, "r": 10, "u": 4}}, {"title": "图像验证", "eq": "描点 (1,0.1)(2,0.2)(3,0.3)(4,0.4)(5,0.5) 连成直线", "text": "直线过原点，说明 I 与 U 成正比。", "scene": {"k": "ivGraph", "stage": 2, "r": 10, "u": 5}}, {"title": "结论与检验", "eq": "R 一定：I₁/I₂ = U₁/U₂", "text": "斜率越大，定值电阻 R 越小。", "scene": {"k": "ivGraph", "stage": 3, "r": 10, "u": 5}}]}, {"id": "ir", "sec": "17.1", "title": "探究电流与电阻的关系", "core": "电压一定时，通过导体的电流与导体的电阻成反比：I ∝ 1/R。更换电阻后必须调滑变保持电压表示数不变。", "memory": "控制变量：保持定值电阻两端电压 U 不变，换用不同阻值电阻。", "note": "换大电阻后，应把滑变接入电阻调大，才能使定值电阻两端电压回到原值。", "pitfall": "「电流与电阻成反比」的前提是电压一定；缺少这个前提的结论不成立。", "steps": [{"title": "依据", "eq": "U = 3 V 保持不变，依次换 5 Ω、10 Ω、15 Ω、20 Ω", "text": "每次换电阻后先调滑变使电压表仍为 3 V。", "scene": {"k": "irGraph", "stage": 0, "u": 3, "r": 5}}, {"title": "代入与推理", "eq": "R：5 Ω → 10 Ω，I：0.6 A → 0.3 A", "text": "电阻变为 2 倍，电流减半。", "scene": {"k": "irGraph", "stage": 1, "u": 3, "r": 10}}, {"title": "图像验证", "eq": "I-R 图像为双曲线的一支：I = 3/R", "text": "乘积 I·R = 3 V 恒定。", "scene": {"k": "irGraph", "stage": 2, "u": 3, "r": 15}}, {"title": "结论与检验", "eq": "U 一定：I₁/I₂ = R₂/R₁", "text": "反比关系，不是「电流随电阻均匀减小」。", "scene": {"k": "irGraph", "stage": 3, "u": 3, "r": 20}}]}, {"id": "ohm", "sec": "17.2", "title": "欧姆定律", "core": "导体中的电流，跟导体两端的电压成正比，跟导体的电阻成反比：I = U / R。", "memory": "公式 I = U/R；变形 U = IR、R = U/I。单位：I—安培(A)，U—伏特(V)，R—欧姆(Ω)。", "note": "同体性、同时性、同段性：U、I、R 必须对应同一导体、同一时刻、同一段电路。", "pitfall": "R = U/I 只是电阻的量度式，不能说「R 与 U 成正比、与 I 成反比」；电阻由导体本身决定。", "steps": [{"title": "依据", "eq": "欧姆定律 I = U / R", "text": "由 I∝U 与 I∝1/R 合并得到。", "scene": {"k": "ohmLaw", "stage": 0, "u": 6, "r": 12, "i": 0.5}}, {"title": "代入与推理", "eq": "U = 6 V、R = 12 Ω → I = 6 / 12 = 0.5 A", "text": "先统一单位再代入。", "scene": {"k": "ohmLaw", "stage": 1, "u": 6, "r": 12, "i": 0.5}}, {"title": "变形", "eq": "U = IR = 0.5 × 12 = 6 V；R = U/I = 6 / 0.5 = 12 Ω", "text": "三个量中已知任意两个可求第三个。", "scene": {"k": "ohmLaw", "stage": 2, "u": 6, "r": 12, "i": 0.5}}, {"title": "结论与检验", "eq": "三量必须对应同一导体同一时刻", "text": "U 加在谁两端，I 就取通过谁的电流。", "scene": {"k": "ohmLaw", "stage": 3, "u": 6, "r": 12, "i": 0.5}}]}, {"id": "ohmCalc", "sec": "17.2", "title": "欧姆定律的计算步骤", "core": "按「审题画图 → 对应 U、I、R → 选公式代入 → 单位与检验」四步求解。", "memory": "串联处电流处处相等；并联处各支路电压相等——这是找对应量的常用突破口。", "note": "计算时电流用 A、电压用 V、电阻用 Ω；mA、kΩ 需先换算。", "pitfall": "把串联总电压当成某个电阻两端电压，是最常见的对应错误。", "steps": [{"title": "依据", "eq": "画出电路并标出已知量：U = 9 V，R = 18 Ω", "text": "先明确所求量对应哪一段电路。", "scene": {"k": "ohmCalc", "stage": 0, "u": 9, "r": 18, "i": 0.5}}, {"title": "代入与推理", "eq": "I = U/R = 9 / 18 = 0.5 A", "text": "代入公式并保留单位。", "scene": {"k": "ohmCalc", "stage": 1, "u": 9, "r": 18, "i": 0.5}}, {"title": "变形求量", "eq": "若已知 I = 0.5 A、R = 18 Ω，则 U = IR = 9 V", "text": "变形只改变运算，不改变物理对应。", "scene": {"k": "ohmCalc", "stage": 2, "u": 9, "r": 18, "i": 0.5}}, {"title": "检验", "eq": "R = U/I = 9/0.5 = 18 Ω，与题给一致", "text": "回代检验，确认数量级合理。", "scene": {"k": "ohmCalc", "stage": 3, "u": 9, "r": 18, "i": 0.5}}]}, {"id": "voltAmp", "sec": "17.3", "title": "伏安法测电阻", "core": "用电压表测 Rx 两端电压 U，用电流表测通过 Rx 的电流 I，由 R = U/I 计算；多次测量取平均减小误差。", "memory": "电流表与 Rx 串联；电压表与 Rx 并联；闭合开关前滑变调到最大阻值端。", "note": "滑动变阻器：①保护电路 ②改变 Rx 两端电压与电流，获得多组数据。", "pitfall": "测定值电阻取平均是减小误差；测小灯泡电阻不能取平均（灯丝电阻随温度变化）。", "steps": [{"title": "依据", "eq": "按电路图连接：电流表串联、电压表并联在 Rx 两端", "text": "连接时开关断开，滑变置最大阻值。", "scene": {"k": "voltAmp", "stage": 0, "u": 2.0, "i": 0.2, "r": 10, "tmax": 0}}, {"title": "代入与推理", "eq": "闭合开关，调滑变得 U = 2.0 V、I = 0.20 A", "text": "读数前确认量程与分度值。", "scene": {"k": "voltAmp", "stage": 1, "u": 2.0, "i": 0.2, "r": 10, "tmax": 1}}, {"title": "多次测量", "eq": "再取 U = 3.0 V / I = 0.30 A、U = 4.0 V / I = 0.40 A", "text": "R 分别约为 10 Ω、10 Ω、10 Ω。", "scene": {"k": "voltAmp", "stage": 2, "u": 3.0, "i": 0.3, "r": 10, "tmax": 2}}, {"title": "结论与检验", "eq": "取平均 R̄ = (R₁+R₂+R₃)/3 ≈ 10 Ω", "text": "R 不随电压电流改变，平均可减小误差。", "scene": {"k": "voltAmp", "stage": 3, "u": 4.0, "i": 0.4, "r": 10, "tmax": 3}}]}, {"id": "seriesR", "sec": "17.4", "title": "串联电路的电阻与分压", "core": "串联总电阻 R = R₁ + R₂；电流处处相等，故 U₁ : U₂ = R₁ : R₂（串联分压，正比于电阻）。", "memory": "串联相当于增大导体长度，总电阻比任何一个分电阻都大。", "note": "分压公式：U₁ = U·R₁/(R₁+R₂)，U₂ = U·R₂/(R₁+R₂)。", "pitfall": "「串联分压正比」的条件是电流相同；若两电阻并联则不成立。", "steps": [{"title": "依据", "eq": "R₁ = 10 Ω 与 R₂ = 20 Ω 串联，接 U = 6 V", "text": "串联电路电流处处相等。", "scene": {"k": "seriesR", "stage": 0, "u": 6, "r1": 10, "r2": 20, "i": 0.2, "u1": 2, "u2": 4}}, {"title": "代入与推理", "eq": "R总 = 10 + 20 = 30 Ω；I = 6 / 30 = 0.2 A", "text": "先求总电阻，再求干路电流。", "scene": {"k": "seriesR", "stage": 1, "u": 6, "r1": 10, "r2": 20, "i": 0.2, "u1": 2, "u2": 4}}, {"title": "分压计算", "eq": "U₁ = IR₁ = 2 V，U₂ = IR₂ = 4 V", "text": "U₁ : U₂ = 10 : 20 = 1 : 2。", "scene": {"k": "seriesR", "stage": 2, "u": 6, "r1": 10, "r2": 20, "i": 0.2, "u1": 2, "u2": 4}}, {"title": "检验", "eq": "U₁ + U₂ = 2 + 4 = 6 V = 总电压", "text": "分压之和等于总电压，结果自洽。", "scene": {"k": "seriesR", "stage": 3, "u": 6, "r1": 10, "r2": 20, "i": 0.2, "u1": 2, "u2": 4}}]}, {"id": "parallelR", "sec": "17.4", "title": "并联电路的电阻与分流", "core": "并联总电阻满足 1/R = 1/R₁ + 1/R₂（两支路时 R = R₁R₂/(R₁+R₂)）；各支路电压相等，I₁ : I₂ = R₂ : R₁（分流反比）。", "memory": "并联相当于增大横截面积，总电阻比任一支路电阻都小。", "note": "分流公式：I₁ = I·R₂/(R₁+R₂)，I₂ = I·R₁/(R₁+R₂)。", "pitfall": "「总电阻变小」是因为多了电流通道，不是支路电阻变小。", "steps": [{"title": "依据", "eq": "R₁ = 10 Ω 与 R₂ = 30 Ω 并联，接 U = 6 V", "text": "各支路两端电压都等于 6 V。", "scene": {"k": "parallelR", "stage": 0, "u": 6, "r1": 10, "r2": 30, "i1": 0.6, "i2": 0.2, "i": 0.8}}, {"title": "代入与推理", "eq": "I₁ = 6/10 = 0.6 A，I₂ = 6/30 = 0.2 A", "text": "支路电流与该支路电阻成反比。", "scene": {"k": "parallelR", "stage": 1, "u": 6, "r1": 10, "r2": 30, "i1": 0.6, "i2": 0.2, "i": 0.8}}, {"title": "总电阻", "eq": "I总 = 0.8 A，R总 = 6/0.8 = 7.5 Ω；或 10×30/(10+30) = 7.5 Ω", "text": "7.5 Ω < 10 Ω，符合并联规律。", "scene": {"k": "parallelR", "stage": 2, "u": 6, "r1": 10, "r2": 30, "i1": 0.6, "i2": 0.2, "i": 0.8}}, {"title": "检验", "eq": "I₁ + I₂ = 0.8 A = I总", "text": "分流之和等于干路电流。", "scene": {"k": "parallelR", "stage": 3, "u": 6, "r1": 10, "r2": 30, "i1": 0.6, "i2": 0.2, "i": 0.8}}]}, {"id": "dynamic", "sec": "17.4", "title": "动态电路与电路故障", "core": "滑片移动 → 变阻器接入电阻改变 → 总电阻、电流、电压重新分配；分析顺序：局部 R → 总 R → 总 I → 定值电压 → 变阻器电压。", "memory": "串联：变大电阻分得更多电压（串联分压正比）；总电阻变大则电流变小。", "note": "判断故障：电流表无示数多为断路；电压表有示数且接近电源电压，说明与它并联的部分断路。", "pitfall": "电压表串联接入会使电路几乎无电流；电流表并联在用电器两端会造成短路。", "steps": [{"title": "依据", "eq": "定值电阻 R = 10 Ω 与滑变串联，电源 U = 6 V", "text": "观察滑片左移时接入电阻变小。", "scene": {"k": "dynamic", "stage": 0, "u": 6, "r": 10, "rp": 20, "mode": "normal"}}, {"title": "代入与推理", "eq": "接入 R滑：20 Ω → 10 Ω，R总 30 → 20 Ω，I：0.2 → 0.3 A", "text": "总电阻减小，电流增大。", "scene": {"k": "dynamic", "stage": 1, "u": 6, "r": 10, "rp": 10, "mode": "normal"}}, {"title": "电压重分配", "eq": "定值电阻电压 U_R = IR：2 V → 3 V；变阻器电压 4 V → 3 V", "text": "定值电阻电压随电流增大而增大。", "scene": {"k": "dynamic", "stage": 2, "u": 6, "r": 10, "rp": 10, "mode": "normal"}}, {"title": "故障对照", "eq": "若 R 断路：I = 0，并联在 R 两端的电压表读 6 V（≈电源电压）", "text": "先断电再检查，禁止带电拆接。", "scene": {"k": "dynamic", "stage": 3, "u": 6, "r": 10, "rp": 10, "mode": "fault"}}]}];
+const qs=[{"n": 1, "s": "17.1", "title": "电流与电压的比例", "q": "某定值电阻两端电压从 3 V 增大到 6 V 时，电流从 0.15 A 变为多少？", "d": "1", "steps": [{"title": "依据", "eq": "电阻不变，I 与 U 成正比", "text": "先求电阻或直接用比例。", "scene": {"k": "calcCard", "stage": 0, "top": "U₁=3 V，I₁=0.15 A", "mid": "R 一定 → I ∝ U", "bot": "U₂/U₁ = 6/3 = 2"}}, {"title": "代入与推理", "eq": "R = U₁/I₁ = 3 / 0.15 = 20 Ω", "text": "电阻是定值，不随电压改变。", "scene": {"k": "calcCard", "stage": 1, "top": "R = U₁/I₁ = 3/0.15", "mid": "= 20 Ω", "bot": "R 保持不变"}}, {"title": "求新电流", "eq": "I₂ = U₂/R = 6 / 20 = 0.3 A", "text": "也可直接 I₂ = 2I₁ = 0.3 A。", "scene": {"k": "calcCard", "stage": 2, "top": "I₂ = U₂/R = 6/20", "mid": "= 0.3 A", "bot": "验算：I₂/I₁ = 2 = U₂/U₁"}}, {"title": "检验", "eq": "0.3 A 是原来的 2 倍，与电压倍数一致", "text": "正比关系成立。", "scene": {"k": "calcCard", "stage": 3, "top": "I₂ = 0.3 A", "mid": "I ∝ U（R 一定）", "bot": "结论自洽 ✓"}}]}, {"n": 2, "s": "17.1", "title": "电压不变换电阻", "q": "电压保持 4 V 不变，电阻由 8 Ω 换成 16 Ω，电流由 0.5 A 变为多少？", "d": "1", "steps": [{"title": "依据", "eq": "U 一定时 I 与 R 成反比", "text": "换电阻后需调滑变保持 4 V。", "scene": {"k": "irGraph", "stage": 0, "u": 4, "r": 8}}, {"title": "代入与推理", "eq": "原电流 I₁ = 4/8 = 0.5 A；R 变为 2 倍", "text": "反比：电流减半。", "scene": {"k": "irGraph", "stage": 1, "u": 4, "r": 16}}, {"title": "求新电流", "eq": "I₂ = U/R₂ = 4/16 = 0.25 A", "text": "I₁/I₂ = R₂/R₁ = 2。", "scene": {"k": "irGraph", "stage": 2, "u": 4, "r": 16}}, {"title": "检验", "eq": "I₂·R₂ = 0.25×16 = 4 V，与 U 相等", "text": "乘积恒定 ✓", "scene": {"k": "irGraph", "stage": 3, "u": 4, "r": 16}}]}, {"n": 3, "s": "17.2", "title": "直接套用欧姆定律", "q": "一只定值电阻为 24 Ω，两端电压为 12 V，通过它的电流是多少？", "d": "1", "steps": [{"title": "依据", "eq": "I = U/R，对应同一电阻", "text": "U = 12 V，R = 24 Ω。", "scene": {"k": "ohmLaw", "stage": 0, "u": 12, "r": 24, "i": 0.5}}, {"title": "代入", "eq": "I = 12 / 24 = 0.5 A", "text": "单位已为 V 与 Ω，直接得 A。", "scene": {"k": "ohmLaw", "stage": 1, "u": 12, "r": 24, "i": 0.5}}, {"title": "变形核对", "eq": "U = IR = 0.5 × 24 = 12 V", "text": "回代一致。", "scene": {"k": "ohmLaw", "stage": 2, "u": 12, "r": 24, "i": 0.5}}, {"title": "结论", "eq": "电流为 0.5 A", "text": "注意写单位。", "scene": {"k": "ohmLaw", "stage": 3, "u": 12, "r": 24, "i": 0.5}}]}, {"n": 4, "s": "17.2", "title": "求导体两端电压", "q": "通过 15 Ω 电阻的电流为 0.4 A，该电阻两端电压是多少？", "d": "1", "steps": [{"title": "依据", "eq": "U = IR", "text": "已知 I 与 R，求对应电压。", "scene": {"k": "ohmCalc", "stage": 0, "u": 6, "r": 15, "i": 0.4}}, {"title": "代入", "eq": "U = 0.4 × 15 = 6 V", "text": "电流单位 A，电阻 Ω。", "scene": {"k": "ohmCalc", "stage": 1, "u": 6, "r": 15, "i": 0.4}}, {"title": "反算核对", "eq": "I = U/R = 6/15 = 0.4 A", "text": "与题给电流一致。", "scene": {"k": "ohmCalc", "stage": 2, "u": 6, "r": 15, "i": 0.4}}, {"title": "结论", "eq": "电压为 6 V", "text": "三量对应同一电阻。", "scene": {"k": "ohmCalc", "stage": 3, "u": 6, "r": 15, "i": 0.4}}]}, {"n": 5, "s": "17.3", "title": "伏安法读数求阻", "q": "伏安法测得某电阻两端电压 2.4 V，电流 0.12 A，求该电阻阻值。", "d": "1", "steps": [{"title": "依据", "eq": "R = U/I", "text": "电压表与电流表读数对应同一待测电阻。", "scene": {"k": "voltAmp", "stage": 0, "u": 2.4, "i": 0.12, "r": 20, "tmax": 0}}, {"title": "代入", "eq": "R = 2.4 / 0.12 = 20 Ω", "text": "分子分母同时扩大 100 倍：240/12。", "scene": {"k": "voltAmp", "stage": 1, "u": 2.4, "i": 0.12, "r": 20, "tmax": 1}}, {"title": "多次测量意义", "eq": "换电压再测，求平均减小读数误差", "text": "定值电阻阻值不随 U、I 变化。", "scene": {"k": "voltAmp", "stage": 2, "u": 3.6, "i": 0.18, "r": 20, "tmax": 2}}, {"title": "结论", "eq": "Rx = 20 Ω", "text": "若测小灯泡则不能取平均。", "scene": {"k": "voltAmp", "stage": 3, "u": 3.6, "i": 0.18, "r": 20, "tmax": 3}}]}, {"n": 6, "s": "17.4", "title": "串联求总电阻与电流", "q": "R₁ = 6 Ω 与 R₂ = 12 Ω 串联接在 9 V 电源两端，求电路中的电流。", "d": "1", "steps": [{"title": "依据", "eq": "串联 R总 = R₁ + R₂", "text": "先求总电阻再求电流。", "scene": {"k": "seriesR", "stage": 0, "u": 9, "r1": 6, "r2": 12, "i": 0.5, "u1": 3, "u2": 6}}, {"title": "代入", "eq": "R总 = 6 + 12 = 18 Ω", "text": "串联总电阻大于任一分电阻。", "scene": {"k": "seriesR", "stage": 1, "u": 9, "r1": 6, "r2": 12, "i": 0.5, "u1": 3, "u2": 6}}, {"title": "求电流", "eq": "I = U/R总 = 9/18 = 0.5 A", "text": "串联电流处处相等。", "scene": {"k": "seriesR", "stage": 2, "u": 9, "r1": 6, "r2": 12, "i": 0.5, "u1": 3, "u2": 6}}, {"title": "检验", "eq": "U₁ = 3 V，U₂ = 6 V，和为 9 V", "text": "分压之和等于电源电压 ✓", "scene": {"k": "seriesR", "stage": 3, "u": 9, "r1": 6, "r2": 12, "i": 0.5, "u1": 3, "u2": 6}}]}, {"n": 7, "s": "17.4", "title": "并联求支路电流", "q": "R₁ = 12 Ω 与 R₂ = 24 Ω 并联接在 12 V 电源上，求干路电流。", "d": "1", "steps": [{"title": "依据", "eq": "并联各支路电压均为 12 V", "text": "各支路独立工作。", "scene": {"k": "parallelR", "stage": 0, "u": 12, "r1": 12, "r2": 24, "i1": 1, "i2": 0.5, "i": 1.5}}, {"title": "代入", "eq": "I₁ = 12/12 = 1 A，I₂ = 12/24 = 0.5 A", "text": "支路电流与电阻成反比。", "scene": {"k": "parallelR", "stage": 1, "u": 12, "r1": 12, "r2": 24, "i1": 1, "i2": 0.5, "i": 1.5}}, {"title": "求干路", "eq": "I = I₁ + I₂ = 1 + 0.5 = 1.5 A", "text": "节点流入等于流出。", "scene": {"k": "parallelR", "stage": 2, "u": 12, "r1": 12, "r2": 24, "i1": 1, "i2": 0.5, "i": 1.5}}, {"title": "检验", "eq": "R总 = 12/1.5 = 8 Ω < 12 Ω", "text": "并联总电阻小于最小支路电阻 ✓", "scene": {"k": "parallelR", "stage": 3, "u": 12, "r1": 12, "r2": 24, "i1": 1, "i2": 0.5, "i": 1.5}}]}, {"n": 8, "s": "17.3", "title": "电表接法辨析", "q": "连接伏安法测电阻电路时，电流表与电压表应如何接入？若接反会怎样？", "d": "1", "steps": [{"title": "依据", "eq": "电流表串联、电压表并联", "text": "先画电路再核对每个节点。", "scene": {"k": "connectCheck", "stage": 0, "case": "correct"}}, {"title": "代入与推理", "eq": "电压表串联 → 内阻极大，电路几乎无电流", "text": "电流表示数接近 0，灯不亮。", "scene": {"k": "connectCheck", "stage": 1, "case": "voltSeries"}}, {"title": "故障分析", "eq": "电流表并联在 Rx 两端 → Rx 被短路", "text": "电流过大，可能烧坏电流表或电源。", "scene": {"k": "connectCheck", "stage": 2, "case": "ammParallel"}}, {"title": "结论", "eq": "电流表串联、电压表并联，正负接线柱不接反", "text": "闭合前滑变调最大阻值。", "scene": {"k": "connectCheck", "stage": 3, "case": "correct"}}]}, {"n": 9, "s": "17.2", "title": "单位换算与欧姆定律", "q": "一盏小灯泡正常工作时电流为 300 mA，电压为 6 V，求正常工作时灯丝电阻。", "d": "2", "steps": [{"title": "依据", "eq": "先换算：300 mA = 0.3 A", "text": "代入公式必须用国际单位。", "scene": {"k": "calcCard", "stage": 0, "top": "I = 300 mA = 0.3 A", "mid": "U = 6 V", "bot": "求 R = U/I"}}, {"title": "代入", "eq": "R = U/I = 6 / 0.3 = 20 Ω", "text": "注意 6÷0.3 = 20，不是 2。", "scene": {"k": "calcCard", "stage": 1, "top": "R = 6 / 0.3", "mid": "= 20 Ω", "bot": "灯丝正常发光时的热态电阻"}}, {"title": "辨析", "eq": "灯丝冷态电阻小于 20 Ω", "text": "金属电阻随温度升高而增大。", "scene": {"k": "calcCard", "stage": 2, "top": "冷态 R < 热态 R", "mid": "正常工作电阻 20 Ω", "bot": "不能把不同状态的 R 混用"}}, {"title": "检验", "eq": "U = IR = 0.3 × 20 = 6 V ✓", "text": "三量对应正常工作时刻。", "scene": {"k": "calcCard", "stage": 3, "top": "验算 U = 0.3×20 = 6 V", "mid": "结果合理", "bot": "R = 20 Ω"}}]}, {"n": 10, "s": "17.4", "title": "串联分压求电压", "q": "R₁ = 8 Ω、R₂ = 12 Ω 串联，电源电压为 10 V，求 R₂ 两端电压。", "d": "2", "steps": [{"title": "依据", "eq": "串联分压 U₁:U₂ = R₁:R₂", "text": "也可用 U₂ = U·R₂/(R₁+R₂)。", "scene": {"k": "seriesR", "stage": 0, "u": 10, "r1": 8, "r2": 12, "i": 0.5, "u1": 4, "u2": 6}}, {"title": "代入", "eq": "I = 10/(8+12) = 0.5 A", "text": "先求总电阻 20 Ω。", "scene": {"k": "seriesR", "stage": 1, "u": 10, "r1": 8, "r2": 12, "i": 0.5, "u1": 4, "u2": 6}}, {"title": "求分压", "eq": "U₂ = IR₂ = 0.5 × 12 = 6 V", "text": "电阻越大分得电压越多。", "scene": {"k": "seriesR", "stage": 2, "u": 10, "r1": 8, "r2": 12, "i": 0.5, "u1": 4, "u2": 6}}, {"title": "检验", "eq": "U₁ = 4 V，4 + 6 = 10 V ✓", "text": "直接分压式：10×12/20 = 6 V。", "scene": {"k": "seriesR", "stage": 3, "u": 10, "r1": 8, "r2": 12, "i": 0.5, "u1": 4, "u2": 6}}]}, {"n": 11, "s": "17.4", "title": "并联分流求电阻", "q": "某并联电路两端电压为 6 V，干路电流 0.5 A，已知 R₁ = 20 Ω，求 R₂。", "d": "2", "steps": [{"title": "依据", "eq": "并联各支路电压均为 6 V", "text": "I₁ = U/R₁ = 6/20 = 0.3 A。", "scene": {"k": "parallelR", "stage": 0, "u": 6, "r1": 20, "r2": 30, "i1": 0.3, "i2": 0.2, "i": 0.5}}, {"title": "代入与推理", "eq": "I₂ = I总 − I₁ = 0.5 − 0.3 = 0.2 A", "text": "干路电流等于支路电流之和。", "scene": {"k": "parallelR", "stage": 1, "u": 6, "r1": 20, "r2": 30, "i1": 0.3, "i2": 0.2, "i": 0.5}}, {"title": "求 R₂", "eq": "R₂ = U/I₂ = 6/0.2 = 30 Ω", "text": "也可由 I₁:I₂ = R₂:R₁ 得 3:2。", "scene": {"k": "parallelR", "stage": 2, "u": 6, "r1": 20, "r2": 30, "i1": 0.3, "i2": 0.2, "i": 0.5}}, {"title": "检验", "eq": "R总 = 6/0.5 = 12 Ω；20×30/50 = 12 Ω ✓", "text": "两种算法一致。", "scene": {"k": "parallelR", "stage": 3, "u": 6, "r1": 20, "r2": 30, "i1": 0.3, "i2": 0.2, "i": 0.5}}]}, {"n": 12, "s": "17.3", "title": "伏安法多次测量", "q": "测 10 Ω 定值电阻时，三次测得 (1.0 V, 0.10 A)、(2.0 V, 0.19 A)、(3.0 V, 0.31 A)，求电阻测量值。", "d": "2", "steps": [{"title": "依据", "eq": "分别用 R = U/I 求三次结果", "text": "读数有误差，逐次计算。", "scene": {"k": "avgR", "stage": 0, "vals": [10, 10.53, 9.68]}}, {"title": "代入与推理", "eq": "R₁ = 10.0 Ω，R₂ ≈ 10.53 Ω，R₃ ≈ 9.68 Ω", "text": "保留合适有效数字。", "scene": {"k": "avgR", "stage": 1, "vals": [10, 10.53, 9.68]}}, {"title": "取平均", "eq": "R̄ = (10.0 + 10.53 + 9.68)/3 ≈ 10.1 Ω", "text": "多次测量取平均减小误差。", "scene": {"k": "avgR", "stage": 2, "vals": [10, 10.53, 9.68]}}, {"title": "检验", "eq": "三次结果均接近 10 Ω，无异常粗大误差", "text": "若某次偏差很大应重测，不能硬平均。", "scene": {"k": "avgR", "stage": 3, "vals": [10, 10.53, 9.68]}}]}, {"n": 13, "s": "17.4", "title": "滑动变阻器动态分析", "q": "电源电压恒为 12 V，定值电阻 R = 20 Ω 与滑变串联。滑变接入阻值由 10 Ω 调大到 40 Ω，电流如何变化？", "d": "2", "steps": [{"title": "依据", "eq": "串联总电阻 R总 = R + R滑", "text": "定值电阻不变，滑变接入变大。", "scene": {"k": "dynamic", "stage": 0, "u": 12, "r": 20, "rp": 10, "mode": "normal"}}, {"title": "代入与推理", "eq": "R总：30 Ω → 60 Ω；I：12/30 = 0.4 A → 12/60 = 0.2 A", "text": "总电阻变为 2 倍，电流减半。", "scene": {"k": "dynamic", "stage": 1, "u": 12, "r": 20, "rp": 40, "mode": "normal"}}, {"title": "电压变化", "eq": "U_R：0.4×20 = 8 V → 0.2×20 = 4 V；U滑：4 V → 8 V", "text": "滑变阻值变大，分得电压变多。", "scene": {"k": "dynamic", "stage": 2, "u": 12, "r": 20, "rp": 40, "mode": "normal"}}, {"title": "检验", "eq": "U_R + U滑 始终等于 12 V ✓", "text": "串联分压正比于电阻。", "scene": {"k": "dynamic", "stage": 3, "u": 12, "r": 20, "rp": 40, "mode": "normal"}}]}, {"n": 14, "s": "17.4", "title": "串联电路故障判断", "q": "如图所示串联电路中，闭合开关后电流表示数为 0，电压表（并联在 R₁ 两端）示数接近电源电压，可能故障是什么？", "d": "2", "steps": [{"title": "依据", "eq": "电流表为 0 → 电路存在断路", "text": "先排除短路（短路时电流通常很大）。", "scene": {"k": "dynamic", "stage": 0, "u": 6, "r": 10, "rp": 10, "mode": "normal"}}, {"title": "代入与推理", "eq": "电压表有明显示数 → 电压表两接线柱能连到电源两极", "text": "说明 R₁ 之外的电路是通的。", "scene": {"k": "faultCheck", "stage": 1, "case": "r1Open"}}, {"title": "定位", "eq": "若 R₁ 断路：电流绕经电压表（内阻极大），I≈0，U₁≈电源电压", "text": "若 R₂ 断路则电压表示数≈0。", "scene": {"k": "faultCheck", "stage": 2, "case": "r1Open"}}, {"title": "检验", "eq": "结论：R₁ 断路（或 R₁ 处接触不良）", "text": "检修前必须断开开关。", "scene": {"k": "faultCheck", "stage": 3, "case": "r1Open"}}]}, {"n": 15, "s": "17.1", "title": "图像信息读取", "q": "某定值电阻的 U-I 图像经过点 (3 V, 0.2 A)，当电压为 6 V 时电流为多少？该电阻阻值是多少？", "d": "2", "steps": [{"title": "依据", "eq": "过原点的直线表示 R 一定，I ∝ U", "text": "U 加倍则 I 加倍。", "scene": {"k": "ivGraph", "stage": 0, "r": 15, "u": 3}}, {"title": "代入与推理", "eq": "U = 6 V 时 I = 0.4 A", "text": "3 V→6 V 为 2 倍，0.2 A→0.4 A。", "scene": {"k": "ivGraph", "stage": 1, "r": 15, "u": 6}}, {"title": "求电阻", "eq": "R = U/I = 3 / 0.2 = 15 Ω；6 / 0.4 = 15 Ω", "text": "直线上任一点比值相同。", "scene": {"k": "ivGraph", "stage": 2, "r": 15, "u": 6}}, {"title": "检验", "eq": "图像斜率为 I/U = 1/15，越大说明 R 越小", "text": "斜率与电阻互为倒数 ✓", "scene": {"k": "ivGraph", "stage": 3, "r": 15, "u": 6}}]}, {"n": 16, "s": "17.4", "title": "混联电路分步计算", "q": "R₁ = 6 Ω 与 R₂ = 12 Ω 并联后，再与 R₃ = 4 Ω 串联，接在 12 V 电源上。求干路电流与 R₃ 两端电压。", "d": "3", "steps": [{"title": "依据", "eq": "先算并联部分：R并 = 6×12/(6+12) = 4 Ω", "text": "混联按「先并后串」化简。", "scene": {"k": "mixCalc", "stage": 0, "u": 12, "r1": 6, "r2": 12, "r3": 4, "rp": 4, "rt": 8, "i": 1.5, "u3": 6}}, {"title": "代入与推理", "eq": "R总 = R并 + R₃ = 4 + 4 = 8 Ω", "text": "再算总电流 I = 12/8 = 1.5 A。", "scene": {"k": "mixCalc", "stage": 1, "u": 12, "r1": 6, "r2": 12, "r3": 4, "rp": 4, "rt": 8, "i": 1.5, "u3": 6}}, {"title": "求分压", "eq": "U₃ = I·R₃ = 1.5 × 4 = 6 V；并联部分 U并 = 6 V", "text": "串联的两部分各分得 6 V。", "scene": {"k": "mixCalc", "stage": 2, "u": 12, "r1": 6, "r2": 12, "r3": 4, "rp": 4, "rt": 8, "i": 1.5, "u3": 6}}, {"title": "检验", "eq": "并联支路 I₁ = 6/6 = 1 A，I₂ = 6/12 = 0.5 A，和为 1.5 A ✓", "text": "全电路电流、电压均自洽。", "scene": {"k": "mixCalc", "stage": 3, "u": 12, "r1": 6, "r2": 12, "r3": 4, "rp": 4, "rt": 8, "i": 1.5, "u3": 6}}]}, {"n": 17, "s": "17.3", "title": "电表量程与测量范围", "q": "电源 6 V，待测电阻约 15 Ω，电流表有 0～0.6 A 与 0～3 A 两个量程，电压表有 0～3 V 与 0～15 V 两个量程，如何选量程？", "d": "2", "steps": [{"title": "依据", "eq": "估算最大电流 I ≈ 6/15 = 0.4 A", "text": "选量程原则：不超过量程且尽量用小量程提高精度。", "scene": {"k": "rangeSelect", "stage": 0, "u": 6, "r": 15, "i": 0.4}}, {"title": "代入与推理", "eq": "0.4 A < 0.6 A → 电流表选 0～0.6 A", "text": "分度值 0.02 A，读数更精确。", "scene": {"k": "rangeSelect", "stage": 1, "u": 6, "r": 15, "i": 0.4}}, {"title": "电压表量程", "eq": "电源电压 6 V > 3 V → 电压表必须选 0～15 V", "text": "若选 0～3 V 会超量程损坏电表。", "scene": {"k": "rangeSelect", "stage": 2, "u": 6, "r": 15, "i": 0.4}}, {"title": "检验", "eq": "闭合前滑变置最大阻值端，试触后调整", "text": "先大后小，确保安全。", "scene": {"k": "rangeSelect", "stage": 3, "u": 6, "r": 15, "i": 0.4}}]}, {"n": 18, "s": "17.4", "title": "滑变取值范围", "q": "电源 6 V，定值电阻 R = 10 Ω，电流表量程 0～0.6 A，滑动变阻器「20 Ω 1 A」，为保证电表安全，滑变接入的最小阻值是多少？", "d": "3", "steps": [{"title": "依据", "eq": "电流最大不超过 0.6 A", "text": "I = U/(R + R滑) ≤ 0.6 A。", "scene": {"k": "dynamic", "stage": 0, "u": 6, "r": 10, "rp": 20, "mode": "normal"}}, {"title": "代入与推理", "eq": "总电阻至少 R总 = U/I最大 = 6/0.6 = 10 Ω", "text": "注意 R 本身已是 10 Ω。", "scene": {"k": "rangeSelect", "stage": 1, "u": 6, "r": 10, "i": 0.6}}, {"title": "求最小接入", "eq": "R滑最小 = 10 − 10 = 0 Ω；此时 I = 0.6 A 恰不超量程", "text": "滑变允许电流 1 A > 0.6 A，也满足。", "scene": {"k": "rangeSelect", "stage": 2, "u": 6, "r": 10, "i": 0.6}}, {"title": "检验", "eq": "接入范围 0～20 Ω 均安全", "text": "若电流表量程改为 0～0.3 A，则 R滑最小 = 6/0.3 − 10 = 10 Ω。", "scene": {"k": "rangeSelect", "stage": 3, "u": 6, "r": 10, "i": 0.6}}]}, {"n": 19, "s": "17.4", "title": "两只电阻串并联比较", "q": "R₁ = 4 Ω、R₂ = 12 Ω，求它们串联与并联时的总电阻之比，以及接同一 12 V 电源时干路电流之比。", "d": "3", "steps": [{"title": "依据", "eq": "串联 R串 = R₁ + R₂；并联 R并 = R₁R₂/(R₁+R₂)", "text": "分别求出两个总电阻。", "scene": {"k": "mixCompare", "stage": 0, "r1": 4, "r2": 12, "rs": 16, "rp": 3, "is": 0.75, "ip": 4}}, {"title": "代入与推理", "eq": "R串 = 4 + 12 = 16 Ω；R并 = 4×12/16 = 3 Ω", "text": "串联比任一大，并联比任一小。", "scene": {"k": "mixCompare", "stage": 1, "r1": 4, "r2": 12, "rs": 16, "rp": 3, "is": 0.75, "ip": 4}}, {"title": "求电流比", "eq": "I串 = 12/16 = 0.75 A；I并 = 12/3 = 4 A", "text": "同一电压下 I 与 R总 成反比。", "scene": {"k": "mixCompare", "stage": 2, "r1": 4, "r2": 12, "rs": 16, "rp": 3, "is": 0.75, "ip": 4}}, {"title": "检验", "eq": "R串:R并 = 16:3，I串:I并 = 3:16", "text": "互为反比 ✓", "scene": {"k": "mixCompare", "stage": 3, "r1": 4, "r2": 12, "rs": 16, "rp": 3, "is": 0.75, "ip": 4}}]}, {"n": 20, "s": "17.3", "title": "测电阻实验综合", "q": "小明用伏安法测未知电阻 Rx：电源 4.5 V，滑变「20 Ω 2 A」。闭合后电压表示数 1.5 V、电流表示数 0.15 A；调滑变后得 2.5 V、0.25 A。求 Rx 及第二次测量时滑变接入电阻。", "d": "3", "steps": [{"title": "依据", "eq": "第一次：Rx = U₁/I₁ = 1.5/0.15 = 10 Ω", "text": "电压表并联 Rx、电流表串联。", "scene": {"k": "voltAmp", "stage": 0, "u": 1.5, "i": 0.15, "r": 10, "tmax": 0}}, {"title": "代入与推理", "eq": "第二次：Rx = 2.5/0.25 = 10 Ω，与第一次一致", "text": "取平均仍为 10 Ω。", "scene": {"k": "voltAmp", "stage": 1, "u": 2.5, "i": 0.25, "r": 10, "tmax": 2}}, {"title": "求滑变接入", "eq": "滑变两端电压 U滑 = 4.5 − 2.5 = 2.0 V；R滑 = 2.0/0.25 = 8 Ω", "text": "串联电流同为 0.25 A。", "scene": {"k": "mixCalc", "stage": 2, "u": 4.5, "r1": 10, "r2": 8, "r3": 0, "rp": 8, "rt": 18, "i": 0.25, "u3": 2}}, {"title": "检验", "eq": "8 Ω ≤ 20 Ω，0.25 A ≤ 2 A，均在允许范围 ✓", "text": "实验操作安全可行。", "scene": {"k": "mixCalc", "stage": 3, "u": 4.5, "r1": 10, "r2": 8, "r3": 0, "rp": 8, "rt": 18, "i": 0.25, "u3": 2}}]}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="物理原理动画">'+SC+inner+(note?tc(300,325,note,12,'#60717a'):'')+'</svg>'}
+function tempTube(x,T,label){const yTop=230-Math.max(0,Math.min(100,T));return '<rect x="'+(x-7)+'" y="105" width="14" height="130" rx="7" fill="#fff" stroke="#60717a" stroke-width="2"/><rect x="'+(x-4)+'" y="'+yTop+'" width="8" height="'+(230-yTop)+'" rx="4" fill="#cd6637"/><circle cx="'+x+'" cy="236" r="10" fill="#cd6637"/>'+tc(x,95,label+' '+fmt(T)+' ℃',13)}
+function sceneFlow(a,b,t){
+ let A=a.a,B=a.b,ar=a.arrows,eq=a.equal;
+ if(b&&b.k===a.k){A=mix(b.a,a.a,t);B=mix(b.b,a.b,t)}
+ const out='<rect x="55" y="105" width="190" height="155" rx="12" fill="'+(a.equal?'#f4f5ef':'#fff0ce')+'" stroke="#cd6637" stroke-width="2"/>'+
+ '<rect x="355" y="105" width="190" height="155" rx="12" fill="'+(a.equal?'#f4f5ef':'#e6f3eb')+'" stroke="#126a5c" stroke-width="2"/>'+
+ tempTube(150,A,a.la||'物体A')+tempTube(450,B,a.lb||'物体B');
+ let mid='';
+ if(eq)mid=tc(300,185,'温度相同',16,'#126a5c')+tc(300,210,'热传递停止',12,'#60717a');
+ else if(ar>0){const dir=A>B?1:-1,x1=dir>0?265:335,x2=dir>0?335:265;
+  mid=ARROW(x1,165,x2,165,'#cd6637',3.5)+ARROW(x1,195,x2,195,'#cd6637',3.5)+tc(300,148,'热量 Q',13,'#cd6637');}
+ return frame(out+mid,a.note||(eq?'高温→低温，直至温度相等':'热量从高温物体传向低温物体'));
+}
+function sceneHeater(a,b,t){
+ let TA=a.ta,TB=a.tb,tm=a.time;
+ if(b&&b.k===a.k){TA=mix(b.ta,a.ta,t);TB=mix(b.tb,a.tb,t);tm=mix(b.time||0,a.time,t)}
+ const beaker=(x,nm,T,c)=>'<rect x="'+x+'" y="105" width="140" height="130" rx="8" fill="#fff" stroke="#60717a" stroke-width="2"/><rect x="'+(x+4)+'" y="140" width="132" height="91" fill="'+c+'" opacity=".35"/>'+tempTube(x+70,T,nm)+'<rect x="'+(x+25)+'" y="242" width="90" height="26" rx="6" fill="#fff0ce" stroke="#cd6637" stroke-width="2"/><path d="M'+(x+35)+' 255 h70" stroke="#cd6637" stroke-width="3" stroke-dasharray="8 5"/>';
+ const out=beaker(80,a.na,TA,'#126a5c')+beaker(380,a.nb,TB,'#cd6637')+
+ tc(300,284,'相同电加热器 · 加热时间 '+fmt(tm)+' min → 吸热相同',12,'#172d38')+
+ '<rect x="110" y="292" width="380" height="16" rx="8" fill="#e6f3eb" stroke="#b7cbbd"/><rect x="110" y="292" width="'+(380*Math.min(1,tm/6))+'" height="16" rx="8" fill="#126a5c" opacity=".75"/>'+
+ (a.result?tc(300,68,'水升温少 → 吸热能力强',15,'#126a5c'):'');
+ return frame(out,a.note||'控制变量：质量、初温、加热器相同');
+}
+function sceneBars(a,b,t){
+ const items=a.items||[],u=t,scale=340/4.2;
+ let out=TXT(50,45,a.formula?'c = Q / (m·Δt)　单位：J/(kg·℃)':'比热容 c / [×10³ J/(kg·℃)]',' font-size="15" fill="#126a5c" font-weight="700"');
+ items.forEach((it,i)=>{const y=72+i*48,w=it[1]*scale*u,hi=it[0]===a.hi;
+  out+=tl(55,y+22,it[0],14,hi?'#cd6637':'#172d38')+'<rect x="165" y="'+y+'" width="380" height="30" rx="6" fill="#f4f5ef"/>'+
+  '<rect x="165" y="'+y+'" width="'+Math.max(2,w)+'" height="30" rx="6" fill="'+(hi?'#cd6637':'#126a5c')+'" opacity="'+(hi?'.9':'.72')+'"/>'+
+  tl(175+Math.max(2,w),y+21,it[1]?fmt(it[1]):'?',13,hi?'#cd6637':'#172d38');});
+ if(a.apply)out+=tc(300,322,'同 Q、m 时 Δt=Q/(cm)：水温度变化最小',12,'#126a5c');
+ return frame(out,a.note||'c 只与物质种类和状态有关');
+}
+function sceneQcalc(a,b,t){
+ const Y=T=>270-(T/120)*215;
+ const cur=mix(a.t0,a.t,t),show=a.delta&&t>.45,q=a.q&&t>.72;
+ let out='<line x1="105" y1="45" x2="105" y2="275" stroke="#60717a" stroke-width="2"/>'+ARROW(105,275,105,40,'#60717a',2);
+ for(let T=0;T<=120;T+=20)out+='<line x1="99" y1="'+Y(T)+'" x2="111" y2="'+Y(T)+'" stroke="#60717a"/>'+tl(72,Y(T)+5,T+'℃',12);
+ out+='<circle cx="105" cy="'+Y(a.t0)+'" r="5" fill="#60717a"/>'+tl(122,Y(a.t0)+5,'初温 '+a.t0+' ℃',12);
+ out+='<circle cx="105" cy="'+Y(cur)+'" r="6" fill="#cd6637"/>'+tl(122,Y(cur)+4,'当前 '+fmt(cur)+' ℃',12,'#cd6637');
+ if(show){const y1=Y(Math.min(a.t0,a.t)),y2=Y(Math.max(a.t0,a.t));
+  out+='<line x1="265" y1="'+y1+'" x2="265" y2="'+y2+'" stroke="#126a5c" stroke-width="2"/><line x1="258" y1="'+y1+'" x2="272" y2="'+y1+'" stroke="#126a5c"/><line x1="258" y1="'+y2+'" x2="272" y2="'+y2+'" stroke="#126a5c"/>'+
+  tc(265,(y1+y2)/2,'Δt='+Math.abs(a.t-a.t0)+'℃',12,'#126a5c');}
+ out+='<rect x="320" y="70" width="245" height="195" rx="12" fill="#fff" stroke="#dce4df" stroke-width="2"/>'+
+ TXT(338,102,'m = '+a.m+' kg',14,' font-weight="600" fill="#172d38"')+
+ TXT(338,132,'c = '+(a.c/1000)+'×10³ J/(kg·℃)',13,' fill="#172d38"')+
+ TXT(338,162,'Δt = '+Math.abs(a.t-a.t0)+' ℃',14,' font-weight="600" fill="#172d38"')+
+ TXT(338,202,(a.mode==='cool'?'Q放 = ':'Q吸 = ')+'cmΔt',15,' font-weight="700" fill="#126a5c"')+
+ (q?TXT(338,240,'= '+a.q,17,' font-weight="700" fill="#cd6637"'):TXT(338,240,'先算 Δt，再代入',12,' fill="#60717a"'));
+ return frame(out,a.note||(a.mode==='balance'?'不计热损失：Q放 = Q吸':'Q = cmΔt'));
+}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function sceneMix(a,b,t){
+ const u=mix(b&&b.k===a.k?b.u:0,a.u,t);
+ if(a.mode==='volume'){
+  const cyl=(x,vol,label,col)=>{const h=(vol/100)*180,y=250-h;return '<rect x="'+x+'" y="70" width="76" height="180" rx="8" fill="#fff" stroke="#60717a" stroke-width="2"/><rect x="'+(x+4)+'" y="'+y+'" width="68" height="'+h+'" fill="'+col+'" opacity=".55"/>'+[20,40,60,80,100].map(v=>'<line x1="'+(x+56)+'" y1="'+(250-(v/100)*180)+'" x2="'+(x+76)+'" y2="'+(250-(v/100)*180)+'" stroke="#60717a"/>'+tl(x+82,254-(v/100)*180,v,10)).join('')+tc(x+38,62,label,13)};
+  let out=cyl(60,a.v1,'水 '+a.v1+' mL','#3577ad')+TXT(155,175,'＋',' font-size="24" fill="#60717a"')+cyl(185,a.v2,'酒精 '+a.v2+' mL','#cd6637')+TXT(280,175,'→',' font-size="24" fill="#60717a"')+cyl(330,a.vmix?mix(100,a.vmix,u):100,'混合后 '+(a.vmix?fmt(mix(100,a.vmix,u)):100)+' mL','#126a5c');
+  if(a.vmix&&u>.85)out+=tc(450,150,'< 100 mL：分子间有空隙',13,'#cd6637').replace('<','&lt;');
+  if(a.explain){for(let i=0;i<14;i++)out+='<circle cx="'+(338+pseed(i*3+1)*64).toFixed(1)+'" cy="'+(262-(a.vmix/100)*180+pseed(i*3+2)*((a.vmix/100)*180-12)).toFixed(1)+'" r="3.2" fill="'+(i%2?'#3577ad':'#cd6637')+'"/>';
+   out+=tc(450,200,'分子大小不变',13,'#126a5c')+tc(450,220,'只是进入彼此空隙',12,'#60717a');}
+  return frame(out,a.note||'混合后体积变小，说明分子间有空隙');
+ }
+ const box=(x,T,label,u2)=>{let s='<rect x="'+x+'" y="70" width="210" height="190" rx="10" fill="#fff" stroke="#60717a" stroke-width="2"/><line x1="'+(x+105)+'" y1="70" x2="'+(x+105)+'" y2="260" stroke="#cbd5e1" stroke-dasharray="5 4"/>';
+  for(let i=0;i<24;i++){const r=pseed(i*2),rr=pseed(i*2+1),left=i<12;
+   const sx=left?x+14+r*78:x+118+r*78,tx=x+12+pseed(i*7+3)*186;
+   const sy=82+rr*166,ty=82+pseed(i*11+5)*166,px=mix(sx,tx,u2),py=mix(sy,ty,u2);
+   s+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="4.5" fill="'+(left?'#cd6637':'#3577ad')+'"/>';}
+  return s+tc(x+105,58,label+' '+T+' ℃',13);};
+ let out;
+ if(a.mode==='compare')out=box(55,a.tc,'冷水',u*.55)+box(335,a.th,'热水',u)+tc(300,300,'温度越高，扩散越快',14,'#cd6637');
+ else out=box(55,a.tc,'接触前（分区）',0)+box(335,a.th,'扩散后（混合）',u)+tc(300,300,'分子不停做无规则运动，且分子间有空隙',13,'#126a5c');
+ return frame(out,a.note||'扩散现象');
+}
+function sceneForce(a,b,t){
+ const d=mix(b&&b.k===a.k?b.d:90,a.d,t),x1=300-d/2,x2=300+d/2;
+ const dom=a.dom,f=Math.min(1,t+.15);
+ let out='<line x1="60" y1="160" x2="540" y2="160" stroke="#e6ece8" stroke-width="2"/>'+
+ '<circle cx="'+x1+'" cy="160" r="18" fill="#e6f3eb" stroke="#126a5c" stroke-width="2"/><circle cx="'+x2+'" cy="160" r="18" fill="#fff0ce" stroke="#cd6637" stroke-width="2"/>'+
+ tc(x1,165,'分子A',11)+tc(x2,165,'分子B',11);
+ if(dom==='intro'){
+  out+='<line x1="'+(x1-22)+'" y1="115" x2="'+(x1-22+34)+'" y2="115" stroke="#126a5c" stroke-width="2" stroke-dasharray="5 4"/>'+
+  '<line x1="'+(x2+22)+'" y1="115" x2="'+(x2+22-34)+'" y2="115" stroke="#126a5c" stroke-width="2" stroke-dasharray="5 4"/>'+
+  '<line x1="'+(x1-22)+'" y1="210" x2="'+(x1-22-34)+'" y2="210" stroke="#cd6637" stroke-width="2" stroke-dasharray="5 4"/>'+
+  '<line x1="'+(x2+22)+'" y1="210" x2="'+(x2+22+34)+'" y2="210" stroke="#cd6637" stroke-width="2" stroke-dasharray="5 4"/>'+
+  tl(60,108,'引力 F引',12,'#126a5c')+tl(60,220,'斥力 F斥',12,'#cd6637')+tc(300,300,'两种力同时存在',13,'#60717a');
+ }else if(dom!=='none'){
+  const Lr=dom==='repel'?58:dom==='attract'?20:34,La=dom==='attract'?58:dom==='repel'?20:34;
+  if(Lr*f>4){out+=ARROW(x1-22,210,x1-22-Lr*f,210,'#cd6637',3)+ARROW(x2+22,210,x2+22+Lr*f,210,'#cd6637',3);}
+  if(La*f>4){out+=ARROW(x1-22,115,x1-22+La*f,115,'#126a5c',3)+ARROW(x2+22,115,x2+22-La*f,115,'#126a5c',3);}
+  out+=tl(60,108,'引力 F引',12,'#126a5c')+tl(60,220,'斥力 F斥',12,'#cd6637');
+ }else out+=tc(300,110,'距离很大 → 引力与斥力均可忽略',13,'#60717a');
+ if(a.balance)out+='<rect x="230" y="228" width="140" height="28" rx="8" fill="#e6f3eb" stroke="#126a5c"/>'+tc(300,247,'F引 = F斥，合力为 0',12,'#126a5c');
+ out+='<line x1="'+x1+'" y1="275" x2="'+x2+'" y2="275" stroke="#60717a" stroke-width="1.6"/><line x1="'+x1+'" y1="268" x2="'+x1+'" y2="282" stroke="#60717a"/><line x1="'+x2+'" y1="268" x2="'+x2+'" y2="282" stroke="#60717a"/>'+tc(300,300,'分子间距 d = '+Math.round(d)+' 单位（r₀ 约为 90）',12,'#60717a');
+ return frame(out,a.note||'分子间引力与斥力同时存在');
+}
+function sceneInternal(a,b,t){
+ const T=mix(b&&b.k===a.k?b.T:15,a.T,t),n=mix(b&&b.k===a.k?b.n:12,a.n,t),ek=mix(b&&b.k===a.k?b.ek:28,a.ek,t),ep=mix(b&&b.k===a.k?b.ep:40,a.ep,t);
+ let out='<rect x="45" y="70" width="255" height="190" rx="10" fill="#fff" stroke="#60717a" stroke-width="2"/>'+tc(172,58,a.tag||'物体内部分子',13);
+ const count=Math.round(n);
+ for(let i=0;i<count;i++){const px=60+pseed(i*3+1)*225,py=85+pseed(i*3+2)*160,v=(T/100)*20,ang=pseed(i*13+7)*6.283;
+  out+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="4" fill="'+(a.state==='solid'?'#126a5c':'#3577ad')+'"/>'+
+  '<line x1="'+px.toFixed(1)+'" y1="'+py.toFixed(1)+'" x2="'+(px+v*Math.cos(ang)).toFixed(1)+'" y2="'+(py+v*Math.sin(ang)).toFixed(1)+'" stroke="#cd6637" stroke-width="1.6"/>';}
+ const bar=(y,val,label,col)=>tl(330,y+19,label,13,'#172d38')+'<rect x="410" y="'+y+'" width="150" height="26" rx="6" fill="#f4f5ef"/><rect x="410" y="'+y+'" width="'+(val*1.5)+'" height="26" rx="6" fill="'+col+'" opacity=".85"/>'+tl(565,y+18,Math.round(val),12);
+ out+=bar(95,ek,'分子动能','#cd6637')+bar(145,ep,'分子势能','#126a5c')+
+ '<rect x="330" y="195" width="230" height="58" rx="10" fill="#fff0ce" stroke="#cd6637"/>'+tc(445,218,'内能 = 动能 + 势能',13)+tc(445,240,'≈ '+Math.round(ek+ep)+'（相对示意）',12,'#cd6637');
+ return frame(out,a.note||'一切物体都有内能');
+}
+function sceneWork(a,t){
+ const mode=a.mode,u=t;
+ let out='';
+ if(mode==='classify'){
+  out+='<rect x="55" y="80" width="205" height="180" rx="10" fill="#fff" stroke="#cd6637" stroke-width="2" stroke-dasharray="6 4"/>'+
+  '<rect x="95" y="'+(130+40*u)+'" width="125" height="14" fill="#60717a"/>'+tc(157,62,'A 打磨 / C 锤击 / E 打气',12,'#cd6637')+tc(157,290,'有外力做功？',13,'#cd6637')+
+  '<rect x="340" y="80" width="205" height="180" rx="10" fill="#fff" stroke="#126a5c" stroke-width="2" stroke-dasharray="6 4"/>'+
+  '<rect x="380" y="130" width="125" height="110" rx="8" fill="#e6f3eb" stroke="#60717a"/>'+tc(442,62,'B 热水袋 / D 晒太阳',12,'#126a5c')+tc(442,290,'有温度差？',13,'#126a5c')+
+  tc(300,180,'？',26,'#60717a');
+  return frame(out,a.note||'先按「做功」还是「热传递」分类');
+ }
+ if(mode==='compress'||mode==='expand'||mode==='equivalent'){
+  const p=mode==='compress'?mix(100,185,u):mode==='expand'?mix(185,100,u):mix(100,170,u);
+  out+='<rect x="60" y="80" width="170" height="180" rx="8" fill="#fff" stroke="#60717a" stroke-width="2"/>'+
+  '<rect x="60" y="'+p+'" width="170" height="14" fill="#60717a"/><line x1="145" y1="'+(p-45)+'" x2="145" y2="'+p+'" stroke="#cd6637" stroke-width="4" marker-end="url(#ar)"/>'+
+  tc(145,62,mode==='expand'?'气体对外做功':'外界对气体做功',13,'#cd6637');
+  for(let i=0;i<12;i++)out+='<circle cx="'+(76+pseed(i*5+1)*138).toFixed(1)+'" cy="'+(p+25+pseed(i*5+2)*(250-p-30)).toFixed(1)+'" r="4" fill="#126a5c"/>';
+  out+=tc(145,295,mode==='expand'?'内能 → 机械能':'机械能 → 内能',13,'#126a5c');
+ }
+ if(mode==='heat'||mode==='equivalent'){
+  const x=mode==='equivalent'?360:225;
+  out+='<rect x="'+x+'" y="110" width="150" height="130" rx="8" fill="#fff" stroke="#60717a" stroke-width="2"/><rect x="'+(x+4)+'" y="145" width="142" height="91" fill="#3577ad" opacity=".28"/>'+
+  '<path d="M'+(x+55)+' 270 q15 -30 20 -15 q10 -25 25 0 q15 -15 20 15 z" fill="#cd6637" opacity=".85"/>'+
+  ARROW(x+75,250,x+75,225,'#cd6637',3)+tc(x+75,95,'热传递：内能转移',13,'#126a5c')+tc(x+75,295,'高温 → 低温',12,'#60717a');
+ }
+ if(mode==='equivalent')out+=tc(300,180,'≡',26,'#cd6637')+tc(300,318,'做功与热传递改变内能等效',12,'#126a5c');
+ return frame(out,a.note||'改变内能的两种方式');
+}
+
+const WIRE=(x1,y1,x2,y2)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#1e3a5f" stroke-width="3"/>';
+const LAMP=(x,y,on)=>'<circle cx="'+x+'" cy="'+y+'" r="18" fill="'+(on?'#fff0ce':'#f4f5ef')+'" stroke="#1e3a5f" stroke-width="2.5"/><path d="M'+(x-11)+' '+(y-11)+' L'+(x+11)+' '+(y+11)+' M'+(x+11)+' '+(y-11)+' L'+(x-11)+' '+(y+11)+'" stroke="'+(on?'#cd6637':'#60717a')+'" stroke-width="2"/>';
+const BAT=(x,y)=>'<line x1="'+(x-22)+'" y1="'+(y-8)+'" x2="'+(x+22)+'" y2="'+(y-8)+'" stroke="#1e3a5f" stroke-width="4"/>'+
+'<line x1="'+(x-14)+'" y1="'+(y+8)+'" x2="'+(x+14)+'" y2="'+(y+8)+'" stroke="#1e3a5f" stroke-width="4"/>'+
+tc(x+32,y-5,'＋',13,'#cd6637')+tc(x+26,y+22,'−',13,'#60717a');
+const SW=(x,y,closed)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#1e3a5f"/><circle cx="'+(x+45)+'" cy="'+y+'" r="4" fill="#1e3a5f"/>'+'<line x1="'+x+'" y1="'+y+'" x2="'+(x+45)+'" y2="'+(closed?y:y-22)+'" stroke="'+(closed?'#126a5c':'#cd6637')+'" stroke-width="3"/>';
+const RES=(x,y,label)=>'<rect x="'+(x-20)+'" y="'+(y-12)+'" width="40" height="24" rx="4" fill="#fff" stroke="#cd6637" stroke-width="2.5"/>'+
+ (label?tc(x,y-22,label,12,'#cd6637'):'');
+const AMM=(x,y,val)=>'<circle cx="'+x+'" cy="'+y+'" r="18" fill="#fff" stroke="#126a5c" stroke-width="2.5"/>'+tc(x,y+5,'Ⓐ',15,'#126a5c')+
+ (val!==undefined&&val!==null?tc(x,y+34,val,12,'#cd6637'):'');
+const VOLT=(x,y,val)=>'<circle cx="'+x+'" cy="'+y+'" r="17" fill="#fff" stroke="#126a5c" stroke-width="2.5"/>'+tc(x,y+5,'Ⓥ',14,'#126a5c')+
+ (val!==undefined&&val!==null?tc(x,y+33,val,12,'#cd6637'):'');
+const FUSE=(x,y)=>'<rect x="'+(x-20)+'" y="'+(y-11)+'" width="40" height="22" rx="4" fill="#fff" stroke="#cd6637" stroke-width="2.5"/>'+
+ '<line x1="'+(x-14)+'" y1="'+y+'" x2="'+(x+14)+'" y2="'+y+'" stroke="#cd6637" stroke-width="2"/>';
+/* 主回路框架：电池在左(80,175)，上边 y=70，下边 y=280，右边 x=520；上边留空供元件串接 */
+const LOOP=BAT(80,175)+WIRE(80,167,80,70)+WIRE(80,183,80,280)+WIRE(80,280,520,280)+WIRE(520,280,520,70);
+/* 在上边 y=70 的 a、b 两点之间并联一只电压表（竖直支路到 y=vy） */
+const VOLTPARA=(a,b,vy,val)=>{
+ const cx=(a+b)/2,r=17;
+ return WIRE(a,70,a,vy)+WIRE(a,vy,cx-r,vy)+VOLT(cx,vy,val)+WIRE(cx+r,vy,b,vy)+WIRE(b,vy,b,70);
+};
+/* 图示坐标系：x 轴标签与 y 轴标签 */
+const AXES=(xlab,ylab)=>'<line x1="105" y1="275" x2="525" y2="275" stroke="#60717a" stroke-width="2" marker-end="url(#ar)"/>'+
+ '<line x1="105" y1="275" x2="105" y2="45" stroke="#60717a" stroke-width="2" marker-end="url(#ar)"/>'+
+ tc(530,268,xlab,13,'#172d38')+tc(105,34,ylab,13,'#172d38')+tc(65,275,'O',12,'#60717a');
+
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'ivGraph':{
+   const st=a.stage,R=a.r,U=a.u,maxU=6,maxI=0.6;
+   const X=u=>105+u/maxU*400,Y=i=>275-i/maxI*220;
+   let out=AXES('U / V','I / A');
+   for(let u=1;u<=6;u++)out+='<line x1="'+X(u)+'" y1="275" x2="'+X(u)+'" y2="269" stroke="#60717a"/>'+tc(X(u),292,u,11,'#60717a');
+   for(let i=0.1;i<=0.6;i+=0.1)out+='<line x1="99" y1="'+Y(i)+'" x2="105" y2="'+Y(i)+'" stroke="#60717a"/>'+tc(76,Y(i)+4,i.toFixed(1),11,'#60717a');
+   if(st>=2){out+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(6)+'" y2="'+Y(6/R)+'" stroke="#cd6637" stroke-width="3"/>';
+    for(let u=1;u<=5;u++)out+='<circle cx="'+X(u)+'" cy="'+Y(u/R)+'" r="4" fill="#126a5c"/>';}
+   if(st>=1){out+='<line x1="105" y1="'+Y(U/R)+'" x2="'+X(U)+'" y2="'+Y(U/R)+'" stroke="#126a5c" stroke-width="1.6" stroke-dasharray="5 4"/>'+
+    '<line x1="'+X(U)+'" y1="275" x2="'+X(U)+'" y2="'+Y(U/R)+'" stroke="#126a5c" stroke-width="1.6" stroke-dasharray="5 4"/>'+
+    '<circle cx="'+X(U)+'" cy="'+Y(U/R)+'" r="7" fill="#cd6637"/>'+
+    tc(X(U)+50,Y(U/R)-12,'('+fmt(U)+' V, '+fmt(U/R)+' A)',12,'#cd6637');}
+   if(st===0)out+='<rect x="160" y="55" width="280" height="30" rx="7" fill="#e6f3eb"/>'+tc(300,75,'控制 R = '+R+' Ω 不变，调滑变改变 U',12,'#126a5c');
+   if(st===3)out+='<rect x="150" y="305" width="300" height="26" rx="7" fill="#fff0ce"/>'+tc(300,323,'R 一定：I ∝ U（过原点的直线）',13,'#cd6637');
+   return frame(out,'电阻一定时，电流与电压成正比');
+  }
+  case 'irGraph':{
+   const st=a.stage,U=a.u,R=a.r,maxR=25,maxI=Math.max(0.6,U/5);
+   const X=r=>105+(r-5)/20*400,Y=i=>275-i/maxI*220;
+   let out=AXES('R / Ω','I / A');
+   [5,10,15,20,25].forEach(r=>out+='<line x1="'+X(r)+'" y1="275" x2="'+X(r)+'" y2="269" stroke="#60717a"/>'+tc(X(r),292,r,11,'#60717a'));
+   if(st>=2){let d='M'+X(5)+' '+Y(U/5);for(let r=5.5;r<=25;r+=0.5)d+=' L'+X(r).toFixed(1)+' '+Y(U/r).toFixed(1);
+    out+='<path d="'+d+'" fill="none" stroke="#cd6637" stroke-width="3"/>';
+    [5,10,15,20,25].forEach(r=>out+='<circle cx="'+X(r)+'" cy="'+Y(U/r)+'" r="4" fill="#126a5c"/>');}
+   if(st>=1){out+='<circle cx="'+X(R)+'" cy="'+Y(U/R)+'" r="7" fill="#cd6637"/>'+
+    '<line x1="105" y1="'+Y(U/R)+'" x2="'+X(R)+'" y2="'+Y(U/R)+'" stroke="#126a5c" stroke-width="1.6" stroke-dasharray="5 4"/>'+
+    tc(X(R)+50,Y(U/R)-12,'('+R+' Ω, '+fmt(U/R)+' A)',12,'#cd6637');}
+   if(st===0)out+='<rect x="145" y="45" width="310" height="30" rx="7" fill="#e6f3eb"/>'+tc(300,65,'控制 U = '+U+' V 不变，换电阻后调滑变',12,'#126a5c');
+   if(st===3)out+='<rect x="150" y="305" width="300" height="26" rx="7" fill="#fff0ce"/>'+tc(300,323,'U 一定：I ∝ 1/R（反比例曲线）',13,'#cd6637');
+   return frame(out,'电压一定时，电流与电阻成反比');
+  }
+  case 'ohmLaw':{
+   const st=a.stage,u=a.u,r=a.r,i=a.i;
+   let out=LOOP+WIRE(80,70,140,70)+SW(140,70,true)+WIRE(185,70,222,70)+AMM(240,70,fmt(i)+' A')+WIRE(258,70,320,70)+RES(340,70,'R='+r+' Ω')+WIRE(360,70,520,70)+
+    VOLTPARA(305,375,155,fmt(u)+' V');
+   out+='<rect x="400" y="120" width="160" height="115" rx="10" fill="#fff" stroke="#dce4df"/>';
+   if(st>=1)out+=tc(480,150,'I = U / R',18,'#cd6637');
+   if(st>=2)out+=tc(480,180,'U = I R',14,'#126a5c')+tc(480,205,'R = U / I',14,'#126a5c');
+   if(st===3)out+='<rect x="150" y="300" width="300" height="26" rx="7" fill="#e6f3eb"/>'+tc(300,318,'同体 · 同时 · 同段电路',13,'#126a5c');
+   else out+=tc(480,225,'A / V / Ω',12,'#60717a');
+   return frame(out,'欧姆定律：三量必须对应同一导体');
+  }
+  case 'ohmCalc':{
+   const st=a.stage,u=a.u,r=a.r,i=a.i;
+   let out='<rect x="60" y="55" width="480" height="220" rx="12" fill="#fff" stroke="#dce4df"/>';
+   out+=TXT(90,100,'已知：U = '+u+' V　　R = '+r+' Ω',' font-size="16" fill="#172d38" font-weight="700"')+
+    TXT(90,150,'求：I = U / R',' font-size="17" fill="#126a5c" font-weight="700"');
+   if(st>=1)out+=TXT(90,200,'= '+u+' / '+r+' = '+fmt(i)+' A',' font-size="22" fill="#cd6637" font-weight="800"');
+   if(st>=2)out+='<rect x="90" y="220" width="420" height="38" rx="7" fill="#e6f3eb"/>'+tc(300,245,'变形：U = IR = '+fmt(i)+'×'+r+' = '+u+' V',13,'#126a5c');
+   if(st===3)out+='<rect x="90" y="220" width="420" height="38" rx="7" fill="#fff0ce"/>'+tc(300,245,'检验：R = U/I = '+u+'/'+fmt(i)+' = '+r+' Ω ✓',13,'#cd6637');
+   if(st===0)out+=tc(300,315,'先审题、画图、标注对应量',12,'#60717a');
+   return frame(out,'先对应、再代入、后检验');
+  }
+  case 'voltAmp':{
+   const st=a.stage,u=a.u,i=a.i,r=a.r;
+   let out=LOOP+WIRE(80,70,140,70)+SW(140,70,st>0)+WIRE(185,70,222,70)+AMM(240,70,fmt(i)+' A')+
+    WIRE(258,70,275,70)+'<rect x="275" y="50" width="90" height="40" rx="6" fill="#fff" stroke="#cd6637" stroke-width="2.5"/>'+
+    '<line x1="290" y1="62" x2="'+(290+60*(st===0?1:st===3?0.35:0.65))+'" y2="62" stroke="#cd6637" stroke-width="3"/>'+tc(320,82,'滑变',11,'#cd6637')+
+    WIRE(365,70,410,70)+RES(430,70,'Rx')+WIRE(450,70,520,70)+VOLTPARA(395,465,155,fmt(u)+' V');
+   if(st===0)out+='<rect x="150" y="295" width="300" height="26" rx="7" fill="#e6f3eb"/>'+tc(300,313,'连接时开关断开，滑变置最大阻值',12,'#126a5c');
+   if(st===1)out+='<rect x="150" y="295" width="300" height="26" rx="7" fill="#fff0ce"/>'+tc(300,313,'闭合后读数：R = '+fmt(u)+' / '+fmt(i)+' = '+fmt(r)+' Ω',13,'#cd6637');
+   if(st===2)out+='<rect x="150" y="295" width="300" height="26" rx="7" fill="#fff0ce"/>'+tc(300,313,'调滑变多测几组：U、I 同比变化',12,'#cd6637');
+   if(st===3)out+='<rect x="150" y="295" width="300" height="26" rx="7" fill="#e6f3eb"/>'+tc(300,313,'定值电阻多次测量取平均减小误差',12,'#126a5c');
+   return frame(out,'伏安法：电流表串联，电压表并联');
+  }
+  case 'seriesR':{
+   const st=a.stage,u=a.u,r1=a.r1,r2=a.r2,i=a.i,u1=a.u1,u2=a.u2;
+   let out=LOOP+WIRE(80,70,140,70)+SW(140,70,true)+WIRE(185,70,222,70)+AMM(240,70,fmt(i)+' A')+
+    WIRE(258,70,300,70)+RES(320,70,'R₁='+r1+' Ω')+WIRE(340,70,400,70)+RES(420,70,'R₂='+r2+' Ω')+WIRE(440,70,520,70)+
+    VOLTPARA(295,345,155,fmt(u1)+' V')+VOLTPARA(395,445,155,fmt(u2)+' V');
+   out+='<rect x="135" y="205" width="330" height="60" rx="10" fill="'+(st>=1?'#fff0ce':'#fff')+'" stroke="#dce4df"/>'+
+    tc(300,228,'R总 = '+r1+' + '+r2+' = '+(r1+r2)+' Ω',14,'#cd6637')+
+    tc(300,252,st>=2?'U₁:U₂ = '+r1+':'+r2+' = '+fmt(u1)+' V : '+fmt(u2)+' V':'I = '+u+' / '+(r1+r2)+' = '+fmt(i)+' A',12,'#126a5c');
+   if(st===3)out+='<rect x="150" y="295" width="300" height="26" rx="7" fill="#e6f3eb"/>'+tc(300,313,'检验：U₁ + U₂ = '+fmt(u1+u2)+' V = 总电压',12,'#126a5c');
+   return frame(out,'串联分压：电压与电阻成正比');
+  }
+  case 'parallelR':{
+   const st=a.stage,u=a.u,r1=a.r1,r2=a.r2,i1=a.i1,i2=a.i2,i=a.i;
+   let out=LOOP+WIRE(80,70,140,70)+SW(140,70,true)+WIRE(185,70,222,70)+AMM(240,70,fmt(i)+' A')+WIRE(258,70,350,70)+
+    RES(370,70,'R₁='+r1+' Ω')+WIRE(390,70,520,70)+
+    WIRE(260,225,350,225)+RES(370,225,'R₂='+r2+' Ω')+WIRE(390,225,432,225)+AMM(450,225,fmt(i2)+' A')+WIRE(468,225,520,225)+
+    WIRE(260,70,260,280)+WIRE(520,70,520,280)+VOLTPARA(260,520,150,fmt(u)+' V');
+   out+='<rect x="130" y="292" width="340" height="26" rx="7" fill="#fff0ce"/>'+
+    tc(300,310,st>=2?'R总 = '+fmt(u/i)+' Ω（小于任一支路）':st===1?'I₁='+fmt(i1)+' A，I₂='+fmt(i2)+' A':'各支路电压均 = '+fmt(u)+' V',12,'#cd6637');
+   if(st===3)out+='<rect x="130" y="30" width="340" height="26" rx="7" fill="#e6f3eb"/>'+tc(300,48,'I₁+I₂ = '+fmt(i1+i2)+' A = I总；I₁:I₂ = R₂:R₁',12,'#126a5c');
+   return frame(out,'并联分流：电流与电阻成反比');
+  }
+  case 'dynamic':{
+   const st=a.stage,u=a.u,r=a.r,rp=a.rp,fault=a.mode==='fault';
+   const rt=r+rp,I=fault?0:u/rt,ur=fault?u:I*r,up=fault?0:I*rp;
+   let out=LOOP+WIRE(80,70,140,70)+SW(140,70,!fault)+WIRE(185,70,222,70)+AMM(240,70,fmt(I)+' A')+
+    WIRE(258,70,300,70)+RES(320,70,'R='+r+' Ω')+WIRE(340,70,380,70)+
+    '<rect x="380" y="50" width="100" height="40" rx="6" fill="#fff" stroke="#cd6637" stroke-width="2.5"/>'+
+    '<line x1="390" y1="62" x2="'+(390+80*(rp/40))+'" y2="62" stroke="#cd6637" stroke-width="3"/>'+tc(430,82,'R滑='+rp+' Ω',11,'#cd6637')+
+    WIRE(480,70,520,70)+VOLTPARA(295,345,155,fmt(ur)+' V');
+   if(st===1)out+='<rect x="140" y="205" width="320" height="32" rx="7" fill="#fff0ce"/>'+tc(300,226,'R滑 减小 → R总 减小 → I 增大',13,'#cd6637');
+   if(st===2)out+='<rect x="140" y="205" width="320" height="32" rx="7" fill="#e6f3eb"/>'+tc(300,226,'U_R = '+fmt(ur)+' V，U滑 = '+fmt(up)+' V（和恒为 '+u+' V）',12,'#126a5c');
+   if(fault)out+='<rect x="140" y="205" width="320" height="42" rx="7" fill="#fff5f5" stroke="#bf4c46"/>'+tc(300,225,'R 断路：I ≈ 0',13,'#bf4c46')+tc(300,242,'电压表 ≈ 电源电压 '+u+' V',12,'#bf4c46');
+   return frame(out,fault?'串联断路故障特征':'动态电路：局部→整体→局部');
+  }
+  case 'calcCard':{
+   const st=a.stage;
+   let out='<rect x="60" y="60" width="480" height="215" rx="12" fill="#fff" stroke="#dce4df"/>'+
+    TXT(90,115,a.top,' font-size="19" font-weight="700" fill="#172d38"')+
+    TXT(90,175,a.mid,' font-size="22" font-weight="800" fill="'+(st>=1?'#126a5c':'#60717a')+'"')+
+    TXT(90,235,a.bot,' font-size="16" font-weight="600" fill="'+(st>=2?'#cd6637':'#60717a')+'"')+
+    '<circle cx="510" cy="95" r="14" fill="'+(st>=3?'#e6f3eb':'#f4f5ef')+'" stroke="#126a5c"/>'+tc(510,100,st+1,12,'#126a5c');
+   return frame(out,'按「依据 → 代入 → 求解 → 检验」推进');
+  }
+  case 'avgR':{
+   const st=a.stage,v=a.vals,avg=(v[0]+v[1]+v[2])/3;
+   let out='<rect x="55" y="65" width="490" height="205" rx="12" fill="#fff" stroke="#dce4df"/>'+
+    tc(300,95,'三次测量 R = U / I',15,'#126a5c');
+   v.forEach((x,j)=>{const y=125+j*40;
+    out+=tl(100,y+5,'第'+(j+1)+'次',13)+'<rect x="175" y="'+(y-12)+'" width="'+(x*18)+'" height="24" rx="6" fill="'+(st>=1?'#126a5c':'#cbd5e1')+'" opacity=".75"/>'+tl(190+x*18,y+5,fmt(x)+' Ω',13,st>=1?'#cd6637':'#60717a');});
+   if(st>=2)out+='<rect x="150" y="250" width="300" height="28" rx="7" fill="#fff0ce"/>'+tc(300,269,'平均 R̄ ≈ '+fmt(avg)+' Ω',14,'#cd6637');
+   if(st===3)out+=tc(300,315,'多次测量取平均 → 减小读数误差',12,'#126a5c');
+   return frame(out,'定值电阻取平均；小灯泡不可取平均');
+  }
+  case 'connectCheck':{
+   const st=a.stage,c=a.case,norm=c==='correct';
+   let out=LOOP+WIRE(80,70,140,70)+SW(140,70,true)+WIRE(185,70,222,70);
+   if(c==='voltSeries'){
+    out+='<circle cx="240" cy="70" r="18" fill="#fff" stroke="#126a5c" stroke-width="2.5"/>'+tc(240,75,'Ⓥ',14,'#126a5c')+WIRE(258,70,410,70)+RES(430,70,'Rx')+WIRE(450,70,520,70)+
+     '<rect x="150" y="200" width="300" height="42" rx="8" fill="#fff5f5" stroke="#bf4c46"/>'+tc(300,220,'电压表串联：I ≈ 0，灯不亮',13,'#bf4c46')+tc(300,237,'但电压表不会损坏',11,'#bf4c46');
+   }else if(c==='ammParallel'){
+    out+=AMM(240,70)+WIRE(258,70,410,70)+RES(430,70,'Rx')+WIRE(450,70,520,70)+
+     WIRE(395,70,395,155)+WIRE(395,155,422,155)+AMM(440,155)+WIRE(458,155,465,155)+WIRE(465,155,465,70)+
+     '<rect x="150" y="220" width="300" height="42" rx="8" fill="#fff5f5" stroke="#bf4c46"/>'+tc(300,240,'电流表并联 Rx：Rx 被短路',13,'#bf4c46')+tc(300,257,'电流极大，可能烧坏电表',11,'#bf4c46');
+   }else{
+    out+=AMM(240,70)+WIRE(258,70,410,70)+RES(430,70,'Rx')+WIRE(450,70,520,70)+VOLTPARA(395,465,155);
+    out+='<rect x="150" y="215" width="300" height="38" rx="8" fill="#e6f3eb" stroke="#126a5c"/>'+tc(300,239,'电流表串联 ✓　电压表并联 Rx ✓',13,'#126a5c');
+   }
+   if(st===3)out+=tc(300,310,'正负接线柱：电流从「＋」流入、「−」流出',12,'#cd6637');
+   return frame(out,'电表接法辨析');
+  }
+  case 'faultCheck':{
+   const st=a.stage,c=a.case;
+   let out='<rect x="60" y="55" width="480" height="220" rx="12" fill="#fff" stroke="#dce4df"/>'+
+    tc(300,95,'故障推理链',15,'#126a5c')+
+    TXT(95,140,'电流表 = 0 A → 存在断路',' font-size="15" fill="#cd6637" font-weight="700"')+
+    TXT(95,185,'电压表有示数 ≈ 电源电压',' font-size="15" fill="'+(st>=1?'#126a5c':'#60717a')+'" font-weight="700"')+
+    TXT(95,230,st>=2?'⇒ 与电压表并联的 R₁ 断路':'⇒ 继续定位断点位置',' font-size="18" fill="'+(st>=2?'#cd6637':'#60717a')+'" font-weight="800"');
+   if(st===3)out+='<rect x="95" y="245" width="410" height="26" rx="6" fill="#fff0ce"/>'+tc(300,263,'先断开开关再检修，禁止带电拆接',12,'#cd6637');
+   return frame(out,'断路位置判定：电压表跨接在断点两端');
+  }
+  case 'mixCalc':{
+   const st=a.stage,u=a.u,r1=a.r1,r2=a.r2,r3=a.r3,rp=a.rp,rt=a.rt,i=a.i,u3=a.u3;
+   let out='<rect x="60" y="55" width="480" height="225" rx="12" fill="#fff" stroke="#dce4df"/>'+
+    tc(300,90,'混联电路分步化简',15,'#126a5c')+
+    TXT(90,135,st>=1?'① R并 = '+r1+'×'+r2+'/('+r1+'+'+r2+') = '+fmt(rp)+' Ω':'① 先算并联部分 R₁ ∥ R₂',' font-size="15" fill="'+(st>=1?'#126a5c':'#60717a')+'"')+
+    TXT(90,180,st>=2?'② R总 = '+fmt(rp)+' + '+r3+' = '+fmt(rt)+' Ω；I = '+u+'/'+fmt(rt)+' = '+fmt(i)+' A':'② 再与 R₃ 串联求总电阻',' font-size="14" fill="'+(st>=2?'#126a5c':'#60717a')+'"')+
+    TXT(90,225,st>=3?'③ U₃ = '+fmt(i)+'×'+r3+' = '+fmt(u3)+' V；支路电流回代检验 ✓':'③ 由总电流求分压与支路电流',' font-size="14" fill="'+(st>=3?'#cd6637':'#60717a')+'"');
+   return frame(out,'先并后串：逐步化简，勿跳步');
+  }
+  case 'rangeSelect':{
+   const st=a.stage,u=a.u,r=a.r,i=a.i;
+   let out='<rect x="60" y="60" width="480" height="215" rx="12" fill="#fff" stroke="#dce4df"/>'+
+    tc(300,95,'量程选择：安全优先，兼顾精度',15,'#126a5c')+
+    TXT(95,145,'估算 I ≈ '+u+'/'+r+' = '+fmt(i)+' A',' font-size="16" fill="#172d38" font-weight="700"')+
+    TXT(95,190,st>=1?'电流表：'+(i<=0.6?'选 0～0.6 A（分度值 0.02 A）':'选 0～3 A'):'比较估算值与两个量程',' font-size="15" fill="'+(st>=1?'#126a5c':'#60717a')+'"')+
+    TXT(95,235,st>=2?'电压表：'+(u<=3?'可选 0～3 V':'必须选 0～15 V（电源 '+u+' V）'):'电压表量程须大于电源电压',' font-size="15" fill="'+(st>=2?'#cd6637':'#60717a')+'"');
+   if(st===3)out+='<rect x="95" y="250" width="410" height="26" rx="6" fill="#e6f3eb"/>'+tc(300,268,'闭合前滑变置最大阻值，试触后微调',12,'#126a5c');
+   return frame(out,'先估算，再选量程，最后试触');
+  }
+  case 'mixCompare':{
+   const st=a.stage,r1=a.r1,r2=a.r2,rs=a.rs,rp=a.rp,is=a.is,ip=a.ip;
+   let out='<rect x="45" y="65" width="245" height="195" rx="10" fill="#fff" stroke="#126a5c" stroke-width="2"/>'+
+    tc(167,100,'串联',16,'#126a5c')+tc(167,145,'R串 = '+r1+' + '+r2+' = '+rs+' Ω',14)+
+    tc(167,190,'I串 = 12/'+rs+' = '+fmt(is)+' A',14,'#cd6637')+
+    '<rect x="310" y="65" width="245" height="195" rx="10" fill="#fff" stroke="#cd6637" stroke-width="2"/>'+
+    tc(432,100,'并联',16,'#cd6637')+tc(432,145,'R并 = '+r1+'×'+r2+'/'+(r1+r2)+' = '+rp+' Ω',14)+
+    tc(432,190,'I并 = 12/'+rp+' = '+fmt(ip)+' A',14,'#cd6637');
+   if(st>=1)out+='<rect x="150" y="275" width="300" height="28" rx="7" fill="#fff0ce"/>'+tc(300,294,'R串 : R并 = '+rs+' : '+rp+' = 16 : 3',13,'#cd6637');
+   if(st>=2)out+='<rect x="150" y="275" width="300" height="28" rx="7" fill="#e6f3eb"/>'+tc(300,294,'同一电压下 I串 : I并 = '+fmt(is)+' : '+fmt(ip)+' = 3 : 16',12,'#126a5c');
+   if(st===3)out+=tc(300,320,'互为反比：R串:R并 = 16:3，I串:I并 = 3:16',12,'#cd6637');
+   return frame(out,'串并联总电阻与电流互为反比');
+  }
+  default:return frame('');
+ }
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步推导">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='physics-2027-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>
