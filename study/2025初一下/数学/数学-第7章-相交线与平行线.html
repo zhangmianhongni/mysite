@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第7章 相交线与平行线 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){.wrap.hero{padding-left:20px;padding-right:20px}}
+@media(max-width:420px){.wrap.hero{padding-left:16px;padding-right:16px}}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html#/2025初一下/数学">← 返回2025初一下 · 数学章节</a><a href="../../index.html">全部学期</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">MATH LAB / 动画讲义 7</div>
+<h1><small>人教版 · 七年级下册 · 数学</small>第7章<br>相交线与平行线</h1>
+<p>从两直线相交的对顶角、垂线段最短出发，认识三线八角，掌握平行线的判定与性质、命题与平移。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道分层例题</span><span>离线可用</span></div>
+<div class="chapter-nav" aria-label="数学章节切换"><a href="数学-第7章-相交线与平行线.html" aria-current="page">第7章 相交线与平行线</a><a href="数学-第8章-实数.html">第8章 实数</a><a href="数学-第9章-平面直角坐标系.html">第9章 平面直角坐标系</a><a href="数学-第10章-二元一次方程组.html">第10章 二元一次方程组</a><a href="数学-第11章-不等式与不等式组.html">第11章 不等式与不等式组</a><a href="数学-第12章-数据的收集、整理与描述.html">第12章 数据的收集、整理与描述</a></div>
+</div></header>
+<nav class="nav" aria-label="本章导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道例题</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>7.1 相交线 · 7.2 平行线 · 7.3 定义、命题、定理 · 7.4 平移 · 数学活动</strong><p>先看动画、复述条件和结论，再独立解题。几何示意图标注“结构示意”时，计算以题目条件为准。</p></div><div class="route">① 看演示 → ② 背结论 → ③ 分步解题</div></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把知识看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一章</h2><p>必须背★ · 先说条件，再说结论</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 对顶角与邻补角</b><p>对顶角相等；邻补角和为 180°。</p></div>
+<div class="cheat"><b>必须背★ / 垂线段最短</b><p>直线外一点到直线的所有线段中，垂线段最短；距离是垂线段的长度。</p></div>
+<div class="cheat"><b>必须背★ / 三线八角</b><p>同位角 F 形、内错角 Z 形、同旁内角 U 形，只看位置，不看大小。</p></div>
+<div class="cheat"><b>必须背★ / 平行判定</b><p>同位角相等 / 内错角相等 / 同旁内角互补 / 同垂直于一直线 ⇒ 两直线平行。</p></div>
+<div class="cheat"><b>必须背★ / 平行性质</b><p>两直线平行 ⇒ 同位角相等、内错角相等、同旁内角互补。</p></div>
+<div class="cheat"><b>必须背★ / 判定与性质方向</b><p>由角推线用判定；由线推角用性质。</p></div>
+<div class="cheat"><b>必须背★ / 命题与反例</b><p>命题含题设与结论；真假命题可举一个反例推翻假命题。</p></div>
+<div class="cheat"><b>必须背★ / 平移</b><p>对应点连线平行且相等，对应线段平行且相等，形状大小不变。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道例题·一步一步推</h2><p>基础8道 / 中档8道 / 综合4道</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">先独立尝试，再点“播放解题动画”。第1步先显示依据，后续逐步展示推理、代入与检验。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>第7章《相交线与平行线》· 动画讲义<br>人教版七年级下册 · 2025初一下</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="../../index.html#/2025初一下/数学">返回本学期数学章节</a><a href="数学-第8章-实数.html">第8章 实数</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){
+    try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
+  });
+  sync();
+})();
+</script>
+<script>
+'use strict';
+const chapter={"number": 7, "name": "相交线与平行线", "lessons": [{"id": "m1", "sec": "7.1.1", "title": "对顶角与邻补角", "core": "两条直线相交形成四个角：有公共顶点且两边互为反向延长线的两个角互为对顶角，对顶角相等；有公共顶点、一条公共边，另一边互为反向延长线的两个角互为邻补角，和为 180°。", "memory": "对顶角相等；邻补角互补（和为 180°）。", "note": "先找「公共顶点」，再看「两边是否互为反向延长线」。", "pitfall": "「有公共顶点且和为 180°」不一定是邻补角，还须有公共边；对顶角不一定相等（须两直线相交）。", "steps": [{"title": "依据", "text": "先标出交点与四条射线。", "visual": {"type": "intersect", "step": 0, "params": {"th": 55}}}, {"title": "构造与推理", "text": "位置关系先看两边方向。", "visual": {"type": "intersect", "step": 1, "params": {"th": 55}}}, {"title": "代入与推理", "text": "邻补角互补、对顶角相等。", "visual": {"type": "intersect", "step": 2, "params": {"th": 55}}}, {"title": "结论验证", "text": "四角绕交点一周。", "visual": {"type": "intersect", "step": 3, "params": {"th": 55}}}]}, {"id": "m2", "sec": "7.1.2", "title": "垂线与点到直线的距离", "core": "两条直线相交成直角时互相垂直，交点叫垂足；过一点有且只有一条直线与已知直线垂直；直线外一点到这条直线的垂线段的长度叫点到直线的距离，垂线段最短。", "memory": "垂线段最短；「距离」是垂线段的长度，不是垂线段本身。", "note": "作垂线 → 找垂足 → 量垂线段长度。", "pitfall": "「垂线」是直线，「垂线段」是线段，「距离」是数（长度），三者不可混用。", "steps": [{"title": "依据", "text": "先确定垂足 H。", "visual": {"type": "perp", "step": 0, "params": {}}}, {"title": "构造与推理", "text": "比较斜线段与垂线段。", "visual": {"type": "perp", "step": 1, "params": {}}}, {"title": "代入与推理", "text": "垂线段最短。", "visual": {"type": "perp", "step": 2, "params": {}}}, {"title": "结论验证", "text": "距离是长度（数），不是线段。", "visual": {"type": "perp", "step": 3, "params": {}}}]}, {"id": "m3", "sec": "7.1.3", "title": "同位角、内错角、同旁内角", "core": "两条直线被第三条直线所截：在两线同一方、截线同侧的是同位角；在两线之间、截线两侧的是内错角；在两线之间、截线同侧的是同旁内角。", "memory": "先找「截线」，再看「两线之间 / 同一方」与「截线同侧 / 异侧」。", "note": "这三个名称只描述位置关系，与两直线是否平行无关。", "pitfall": "「同位角相等」不是定义，只有两直线平行时才成立。", "steps": [{"title": "依据", "text": "先认出截线 t 与被截两线。", "visual": {"type": "eight", "step": 0, "params": {"mode": "all"}}}, {"title": "构造与推理", "text": "位置配对，不看大小。", "visual": {"type": "eight", "step": 1, "params": {"mode": "all"}}}, {"title": "代入与推理", "text": "三组位置仔细区分。", "visual": {"type": "eight", "step": 2, "params": {"mode": "all"}}}, {"title": "结论验证", "text": "对号入座，不重不漏。", "visual": {"type": "eight", "step": 3, "params": {"mode": "all"}}}]}, {"id": "m4", "sec": "7.2.1", "title": "平行线的概念", "core": "在同一平面内，不相交的两条直线叫平行线，记作 a∥b；同一平面内，两条直线的位置关系只有相交与平行两种；过直线外一点有且只有一条直线与已知直线平行。", "memory": "同一平面内：不相交 ⇔ 平行；平行具有传递性：a∥b，b∥c ⇒ a∥c。", "note": "必须强调「同一平面内」这一前提。", "pitfall": "「不相交的两条直线叫平行线」漏了「同一平面内」，在空间中是错的（异面直线）。", "steps": [{"title": "依据", "text": "先看是否共面、是否相交。", "visual": {"type": "parallel", "step": 0, "params": {"mode": "concept"}}}, {"title": "构造与推理", "text": "唯一性。", "visual": {"type": "parallel", "step": 1, "params": {"mode": "concept"}}}, {"title": "代入与推理", "text": "平行线的传递性。", "visual": {"type": "parallel", "step": 2, "params": {"mode": "concept"}}}, {"title": "结论验证", "text": "垂直是相交的特殊情形。", "visual": {"type": "parallel", "step": 3, "params": {"mode": "concept"}}}]}, {"id": "m5", "sec": "7.2.2", "title": "平行线的判定", "core": "同位角相等，两直线平行；内错角相等，两直线平行；同旁内角互补，两直线平行；同一平面内垂直于同一直线的两直线平行。", "memory": "判定由「角的关系」推出「线的平行」。", "note": "先找准截线与被截两线，再判断角属于哪一类。", "pitfall": "「同旁内角相等」不能判定平行，必须是互补（和为 180°）。", "steps": [{"title": "依据", "text": "条件：角相等。", "visual": {"type": "criteria", "step": 0, "params": {"mode": "cp"}}}, {"title": "代入与推理", "text": "判定定理 1。", "visual": {"type": "criteria", "step": 1, "params": {"mode": "cp"}}}, {"title": "构造与推理", "text": "判定定理 2、3。", "visual": {"type": "criteria", "step": 2, "params": {"mode": "alt"}}}, {"title": "结论验证", "text": "判定定理 4。", "visual": {"type": "criteria", "step": 3, "params": {"mode": "perp"}}}]}, {"id": "m6", "sec": "7.2.3", "title": "平行线的性质", "core": "两直线平行，同位角相等；两直线平行，内错角相等；两直线平行，同旁内角互补。", "memory": "性质由「线的平行」推出「角的关系」，与判定互为逆过程。", "note": "使用性质前必须先有「两直线平行」这一条件。", "pitfall": "判定与性质不要混写：由角推线用判定，由线推角用性质。", "steps": [{"title": "依据", "text": "先确认平行前提。", "visual": {"type": "prop", "step": 0, "params": {"mode": "cp"}}}, {"title": "代入与推理", "text": "性质 1。", "visual": {"type": "prop", "step": 1, "params": {"mode": "cp"}}}, {"title": "继续推理", "text": "性质 2。", "visual": {"type": "prop", "step": 2, "params": {"mode": "alt"}}}, {"title": "结论验证", "text": "性质 3，三组一致。", "visual": {"type": "prop", "step": 3, "params": {"mode": "same"}}}]}, {"id": "m7", "sec": "7.3", "title": "定义、命题、定理与证明", "core": "对名称和术语的含义作明确规定的句子叫定义；判断一件事情的语句叫命题，由题设（条件）和结论两部分组成；正确的命题叫真命题，错误的叫假命题；经过推理证实的真命题叫定理。", "memory": "命题可写成「如果……那么……」；说明假命题只需举出一个反例。", "note": "「对顶角相等」是真命题；它的逆命题「相等的两个角是对顶角」是假命题。", "pitfall": "「画一条直线」不是命题（不是判断句）；定理一定是真命题，真命题不一定是定理。", "steps": [{"title": "依据", "text": "拆出条件与结论。", "visual": {"type": "proposition", "step": 0, "params": {}}}, {"title": "构造与推理", "text": "逆命题需另证。", "visual": {"type": "proposition", "step": 1, "params": {}}}, {"title": "代入与推理", "text": "一个反例即可否定假命题。", "visual": {"type": "proposition", "step": 2, "params": {}}}, {"title": "结论验证", "text": "证明的每一步都要有理由。", "visual": {"type": "proposition", "step": 3, "params": {}}}]}, {"id": "m8", "sec": "7.4", "title": "平移", "core": "把一个图形整体沿某一方向移动一定距离叫平移；平移后对应点所连线段平行（或在同一直线上）且相等，对应线段平行且相等，对应角相等；平移不改变图形的形状和大小。", "memory": "平移由「方向」和「距离」两个要素决定；图形上每一点移动的方向与距离都相同。", "note": "先找对应点，再连对应点线段，检查平行且相等。", "pitfall": "平移不是旋转，「沿折线移动」不是平移；平移前后图形全等。", "steps": [{"title": "依据", "text": "方向与距离相同。", "visual": {"type": "translate", "step": 0, "params": {}}}, {"title": "构造与推理", "text": "对应点连线平行且相等。", "visual": {"type": "translate", "step": 1, "params": {}}}, {"title": "代入与推理", "text": "对应线段、对应角关系。", "visual": {"type": "translate", "step": 2, "params": {}}}, {"title": "结论验证", "text": "数学活动：平移图案。", "visual": {"type": "translate", "step": 3, "params": {}}}]}], "questions": [{"n": 1, "s": "7.1.1", "title": "对顶角与邻补角求角", "q": "两直线相交，若 ∠1 = 38°，求 ∠2、∠3、∠4 的度数。", "d": "1", "steps": [{"title": "依据", "text": "先判定角的位置关系。", "visual": {"type": "intersect", "step": 0, "params": {"th": 38}}}, {"title": "代入与推理", "text": "邻补角互补。", "visual": {"type": "intersect", "step": 1, "params": {"th": 38}}}, {"title": "继续推理", "text": "对顶角相等。", "visual": {"type": "intersect", "step": 2, "params": {"th": 38}}}, {"title": "检验", "text": "四角之和为一周角。", "visual": {"type": "intersect", "step": 3, "params": {"th": 38}}}]}, {"n": 2, "s": "7.1.1", "title": "邻补角平分", "q": "直线 AB 上一点 O，射线 OC 把平角分成 ∠AOC = 112°，OD 平分 ∠BOC，求 ∠COD。", "d": "1", "steps": [{"title": "依据", "text": "邻补角互补。", "visual": {"type": "intersect", "step": 0, "params": {"th": 68}}}, {"title": "代入与推理", "text": "先求邻补角。", "visual": {"type": "intersect", "step": 1, "params": {"th": 68}}}, {"title": "求解", "text": "角平分线平分角。", "visual": {"type": "intersect", "step": 2, "params": {"th": 68}}}, {"title": "检验", "text": "平角完整。", "visual": {"type": "intersect", "step": 3, "params": {"th": 68}}}]}, {"n": 3, "s": "7.1.2", "title": "垂线求角", "q": "直线 AB⊥CD 于 O，射线 OE 在 ∠BOD 内，若 ∠BOE = 28°，求 ∠DOE。", "d": "1", "steps": [{"title": "依据", "text": "垂直定义。", "visual": {"type": "perpAngle", "step": 0, "params": {"th": 28}}}, {"title": "代入与推理", "text": "角的和差。", "visual": {"type": "perpAngle", "step": 1, "params": {"th": 28}}}, {"title": "求解", "text": "计算得结果。", "visual": {"type": "perpAngle", "step": 2, "params": {"th": 28}}}, {"title": "检验", "text": "两部分合成直角。", "visual": {"type": "perpAngle", "step": 3, "params": {"th": 28}}}]}, {"n": 4, "s": "7.1.2", "title": "点到直线距离辨析", "q": "点 P 到直线 l 的垂线段 PH = 4 cm，Q 是 l 上另一点，PQ = 5 cm，判断：① 点 P 到 l 的距离是 4 cm；② 点 P 到 l 的距离是 PH。", "d": "1", "steps": [{"title": "依据", "text": "区分线段与长度。", "visual": {"type": "perp", "step": 0, "params": {}}}, {"title": "代入与推理", "text": "① 正确。", "visual": {"type": "perp", "step": 1, "params": {}}}, {"title": "辨析", "text": "② 错误。", "visual": {"type": "perp", "step": 2, "params": {}}}, {"title": "检验", "text": "斜线段更长。", "visual": {"type": "perp", "step": 3, "params": {}}}]}, {"n": 5, "s": "7.1.3", "title": "识别三线八角", "q": "如图，直线 a、b 被 c 所截，指出与 ∠1 构成同位角、内错角、同旁内角的角。", "d": "1", "steps": [{"title": "依据", "text": "位置关系只看「三线」。", "visual": {"type": "eight", "step": 0, "params": {"mode": "cp"}}}, {"title": "代入与推理", "text": "F 形。", "visual": {"type": "eight", "step": 1, "params": {"mode": "cp"}}}, {"title": "继续判断", "text": "Z 形 / U 形。", "visual": {"type": "eight", "step": 2, "params": {"mode": "all"}}}, {"title": "检验", "text": "避免误认。", "visual": {"type": "eight", "step": 3, "params": {"mode": "all"}}}]}, {"n": 6, "s": "7.2.2", "title": "同位角判定平行", "q": "直线 a、b 被 c 所截，∠1 = 65°，∠5 = 65°，判断 a 与 b 的位置关系并说明理由。", "d": "1", "steps": [{"title": "依据", "text": "确认角的类型。", "visual": {"type": "criteria", "step": 0, "params": {"mode": "cp"}}}, {"title": "代入与推理", "text": "角的数量关系。", "visual": {"type": "criteria", "step": 1, "params": {"mode": "cp"}}}, {"title": "求解", "text": "由角推线用判定。", "visual": {"type": "criteria", "step": 2, "params": {"mode": "cp"}}}, {"title": "检验", "text": "判定与性质一致。", "visual": {"type": "prop", "step": 3, "params": {"mode": "cp"}}}]}, {"n": 7, "s": "7.2.3", "title": "平行线性质求角", "q": "a∥b，被 c 所截，若 ∠4 = 50°，求与它同旁内角的 ∠5 及 ∠6（内错角）。", "d": "1", "steps": [{"title": "依据", "text": "由线推角。", "visual": {"type": "prop", "step": 0, "params": {"mode": "same"}}}, {"title": "代入与推理", "text": "性质 3。", "visual": {"type": "prop", "step": 1, "params": {"mode": "same"}}}, {"title": "继续推理", "text": "性质 2。", "visual": {"type": "prop", "step": 2, "params": {"mode": "alt"}}}, {"title": "检验", "text": "图形自洽。", "visual": {"type": "prop", "step": 3, "params": {"mode": "same"}}}]}, {"n": 8, "s": "7.4", "title": "平移的基本性质", "q": "将线段 AB 沿正右方平移 5 cm 得到 A′B′，写出 AA′ 与 BB′、AB 与 A′B′ 的关系。", "d": "1", "steps": [{"title": "依据", "text": "每一点移动相同。", "visual": {"type": "translate", "step": 0, "params": {}}}, {"title": "代入与推理", "text": "对应点连线。", "visual": {"type": "translate", "step": 1, "params": {}}}, {"title": "继续推理", "text": "对应线段。", "visual": {"type": "translate", "step": 2, "params": {}}}, {"title": "检验", "text": "平移不改变长度。", "visual": {"type": "translate", "step": 3, "params": {}}}]}, {"n": 9, "s": "7.2.2", "title": "内错角判定与平行传递", "q": "∠1 = ∠2（内错角），∠2 = ∠3，且 ∠1 与 ∠3 是直线 a、b 被不同截线所成的同位角，说明能否判定 a∥b。", "d": "2", "steps": [{"title": "依据", "text": "先判定第一组。", "visual": {"type": "criteria", "step": 0, "params": {"mode": "alt"}}}, {"title": "代入与推理", "text": "判定定理 2。", "visual": {"type": "criteria", "step": 1, "params": {"mode": "alt"}}}, {"title": "继续推理", "text": "判定定理 1。", "visual": {"type": "criteria", "step": 2, "params": {"mode": "cp"}}}, {"title": "检验", "text": "传递性。", "visual": {"type": "parallel", "step": 3, "params": {"mode": "trans"}}}]}, {"n": 10, "s": "7.2.2", "title": "同旁内角互补判定", "q": "直线 a、b 被 c 所截，∠4 = 118°，∠5 = 62°，判断 a、b 是否平行。", "d": "2", "steps": [{"title": "依据", "text": "同旁内角。", "visual": {"type": "eight", "step": 0, "params": {"mode": "same"}}}, {"title": "代入与推理", "text": "互补。", "visual": {"type": "criteria", "step": 1, "params": {"mode": "same"}}}, {"title": "求解", "text": "判定定理 3。", "visual": {"type": "criteria", "step": 2, "params": {"mode": "same"}}}, {"title": "检验", "text": "与性质互证。", "visual": {"type": "prop", "step": 3, "params": {"mode": "alt"}}}]}, {"n": 11, "s": "7.2.3", "title": "平行线与角平分线", "q": "a∥b，∠1 = 110°，射线平分与 ∠1 同旁内角的角，求平分后每个角的度数。", "d": "2", "steps": [{"title": "依据", "text": "平行线性质。", "visual": {"type": "prop", "step": 0, "params": {"mode": "same"}}}, {"title": "代入与推理", "text": "先求同旁内角。", "visual": {"type": "prop", "step": 1, "params": {"mode": "same"}}}, {"title": "求解", "text": "角平分线。", "visual": {"type": "perpAngle", "step": 2, "params": {"th": 35}}}, {"title": "检验", "text": "同旁内角整体互补。", "visual": {"type": "prop", "step": 3, "params": {"mode": "same"}}}]}, {"n": 12, "s": "7.2.3", "title": "平行线间折线角", "q": "a∥b，折线 MPN 中 PM 与 a 交、PN 与 b 交，过 P 作 c∥a，若 ∠1 = 40°、∠2 = 35°，求 ∠MPN。", "d": "2", "steps": [{"title": "依据", "text": "平行线传递性。", "visual": {"type": "zigzag", "step": 0, "params": {}}}, {"title": "代入与推理", "text": "性质 2。", "visual": {"type": "zigzag", "step": 1, "params": {}}}, {"title": "继续推理", "text": "性质 2。", "visual": {"type": "zigzag", "step": 2, "params": {}}}, {"title": "检验", "text": "两角相加得折线角。", "visual": {"type": "zigzag", "step": 3, "params": {}}}]}, {"n": 13, "s": "7.3", "title": "命题与逆命题", "q": "写出命题「如果 a∥b、b∥c，那么 a∥c」的逆命题，并判断原命题与逆命题的真假。", "d": "2", "steps": [{"title": "依据", "text": "先拆分条件与结论。", "visual": {"type": "proposition", "step": 0, "params": {}}}, {"title": "代入与推理", "text": "交换题设与结论。", "visual": {"type": "proposition", "step": 1, "params": {}}}, {"title": "辨析", "text": "反例：a∥c 但 b 与 a 相交。", "visual": {"type": "proposition", "step": 2, "params": {}}}, {"title": "检验", "text": "原命题真不能保证逆命题真。", "visual": {"type": "proposition", "step": 3, "params": {}}}]}, {"n": 14, "s": "7.1.2", "title": "垂线段最短的应用", "q": "要从河边 l 向村庄 P 修一条最短水渠，应如何选点？若量得垂线段 PH = 90 m，水渠至少多长？", "d": "2", "steps": [{"title": "依据", "text": "几何依据：垂线段最短。", "visual": {"type": "perp", "step": 0, "params": {}}}, {"title": "构造与推理", "text": "唯一垂线。", "visual": {"type": "perp", "step": 1, "params": {}}}, {"title": "代入与推理", "text": "最短长度即点到直线距离。", "visual": {"type": "perp", "step": 2, "params": {}}}, {"title": "检验", "text": "斜线段必更长。", "visual": {"type": "perp", "step": 3, "params": {}}}]}, {"n": 15, "s": "7.4", "title": "平移与面积", "q": "把边长 4 的正方形沿向量 (3, −2) 平移，求平移后正方形的边长与面积，并说明对应点连线长度。", "d": "2", "steps": [{"title": "依据", "text": "全等变换。", "visual": {"type": "translate", "step": 0, "params": {}}}, {"title": "代入与推理", "text": "面积守恒。", "visual": {"type": "translate", "step": 2, "params": {}}}, {"title": "继续推理", "text": "平移向量长度。", "visual": {"type": "translate", "step": 1, "params": {}}}, {"title": "检验", "text": "平移要素一致。", "visual": {"type": "translate", "step": 3, "params": {}}}]}, {"n": 16, "s": "7.2.2", "title": "垂直与平行综合", "q": "a⊥c，b⊥c，又 ∠1 = 35° 是 a 与截线 t 的夹角，求 t 与 b 的对应同位角。", "d": "2", "steps": [{"title": "依据", "text": "同垂直于一直线的两直线平行。", "visual": {"type": "criteria", "step": 3, "params": {"mode": "perp"}}}, {"title": "代入与推理", "text": "平行线性质。", "visual": {"type": "prop", "step": 1, "params": {"mode": "cp"}}}, {"title": "求解", "text": "角相等。", "visual": {"type": "prop", "step": 2, "params": {"mode": "cp"}}}, {"title": "检验", "text": "性质一致。", "visual": {"type": "prop", "step": 3, "params": {"mode": "same"}}}]}, {"n": 17, "s": "7.2", "title": "综合推理填理由", "q": "已知 ∠1 = ∠2，∠2 + ∠3 = 180°，求证 a∥b（写出每一步依据）。", "d": "3", "steps": [{"title": "依据", "text": "由角相等先判定第一组平行。", "visual": {"type": "criteria", "step": 1, "params": {"mode": "cp"}}}, {"title": "代入与推理", "text": "判定定理 3。", "visual": {"type": "criteria", "step": 2, "params": {"mode": "same"}}}, {"title": "继续推理", "text": "平行于同一直线。", "visual": {"type": "parallel", "step": 2, "params": {"mode": "trans"}}}, {"title": "检验", "text": "证明要有据。", "visual": {"type": "parallel", "step": 3, "params": {"mode": "concept"}}}]}, {"n": 18, "s": "7.2.3", "title": "M 型角关系探究", "q": "a∥b，点 P 在两线之间，∠1 = 65°、∠2 = 45°，求 ∠APB（开口朝左的 M 型）。", "d": "3", "steps": [{"title": "依据", "text": "辅助线把折角拆成两角。", "visual": {"type": "zigzag", "step": 0, "params": {}}}, {"title": "代入与推理", "text": "性质 3。", "visual": {"type": "zigzag", "step": 1, "params": {}}}, {"title": "继续推理", "text": "性质 3。", "visual": {"type": "zigzag", "step": 2, "params": {}}}, {"title": "检验", "text": "另一种 M 型： ∠APB = ∠1 + ∠2。", "visual": {"type": "zigzag", "step": 3, "params": {}}}]}, {"n": 19, "s": "7.4", "title": "平移探究与图案", "q": "将 △ABC 先向右平移 3 格、再向下平移 2 格，与直接沿向量 (3, −2) 平移相比，最终位置是否相同？说明理由。", "d": "3", "steps": [{"title": "依据", "text": "平移的方向与距离可叠加。", "visual": {"type": "translate", "step": 0, "params": {}}}, {"title": "代入与推理", "text": "向量加法。", "visual": {"type": "translate", "step": 1, "params": {}}}, {"title": "继续推理", "text": "每一点移动一致。", "visual": {"type": "translate", "step": 2, "params": {}}}, {"title": "检验", "text": "数学活动：用平移设计图案。", "visual": {"type": "translate", "step": 3, "params": {}}}]}, {"n": 20, "s": "数学活动", "title": "平行线与平移设计", "q": "用一块含 30° 角的直角三角尺与直尺，在已知直线 l 外一点 P 作 l 的平行线，并说明依据。", "d": "3", "steps": [{"title": "依据", "text": "保持同位角 30° 不变。", "visual": {"type": "criteria", "step": 0, "params": {"mode": "cp"}}}, {"title": "构造与推理", "text": "同位角始终相等。", "visual": {"type": "criteria", "step": 1, "params": {"mode": "cp"}}}, {"title": "代入与推理", "text": "同位角相等。", "visual": {"type": "criteria", "step": 2, "params": {"mode": "cp"}}}, {"title": "检验", "text": "尺规作平行线的原理。", "visual": {"type": "criteria", "step": 3, "params": {"mode": "cp"}}}]}]},lessons=chapter.lessons,qs=chapter.questions;const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const players=new Map();let active=null;
+// Chapter 30: derive contacts, centers, and radii before mapping to the SVG.
+function geometry30(type,step,params,label){
+ const k=step,m=Array.isArray(params)?{}:params||{},green='#126a5c',orange='#cd6637',blue='#3477a4',red='#bf4c46';
+ const length=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+ let scale=1,fit=p=>p;
+ const setup=pts=>{const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);scale=Math.min(390/Math.max(x1-x0,1),185/Math.max(y1-y0,1),42);fit=p=>[300+(p[0]-(x0+x1)/2)*scale,169-(p[1]-(y0+y1)/2)*scale]};
+ const text=(x,y,s,c=green,size=14,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+c+'" font-size="'+size+'">'+esc(s)+'</text>';
+ const title=s=>text(300,25,s),footer=s=>text(300,321,s);
+ const dot=(p,name,c=green,onCircle=false,dx=14,dy=-12)=>{const q=fit(p),center=/^O[₁₂]?$/.test(name)||name==='I';return '<circle data-point="'+name+'"'+(onCircle?' data-on-circle="true"':'')+' cx="'+q[0]+'" cy="'+q[1]+'" r="4.5" fill="'+c+'"/>'+text(q[0]+(name==='I'?-20:center?-14:dx),q[1]+(name==='I'?5:center?21:dy),center?(name==='I'?'内心 I':'圆心 '+name):name,c,14,center?'end':dx<0?'end':'start')};
+ const line=(a,b,c=green,role='',dash=false)=>{const p=fit(a),q=fit(b);return '<line data-role="'+role+'" x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="2.5"'+(dash?' stroke-dasharray="5 5"':'')+'/>'};
+ const circle=(o,r,role='main-circle',fill='#eef7ef')=>{const p=fit(o);return '<circle data-role="'+role+'" data-radius="'+r+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r*scale)+'" fill="'+fill+'" stroke="'+orange+'" stroke-width="2.5"/>'};
+ const polygon=(ps,c=green,role='polygon')=>'<polygon data-role="'+role+'" points="'+ps.map(p=>fit(p).join(',')).join(' ')+'" fill="'+c+'12" stroke="'+c+'" stroke-width="2.5"/>';
+ const right=(v,u,w)=>{const q=fit(v),a=fit(u),b=fit(w),unit=p=>{const d=length(p,q);return [(p[0]-q[0])/d*8,(p[1]-q[1])/d*8]},x=unit(a),y=unit(b);return '<path data-role="right-angle" d="M '+[q[0]+x[0],q[1]+x[1]].join(' ')+' L '+[q[0]+x[0]+y[0],q[1]+x[1]+y[1]].join(' ')+' L '+[q[0]+y[0],q[1]+y[1]].join(' ')+'" fill="none" stroke="'+blue+'" stroke-width="2"/>'};
+ const angle=(a,v,b,c=orange)=>{const p=fit(a),q=fit(v),w=fit(b),start=Math.atan2(p[1]-q[1],p[0]-q[0]),end=Math.atan2(w[1]-q[1],w[0]-q[0]),d=Math.atan2(Math.sin(end-start),Math.cos(end-start)),r=23,A=[q[0]+r*Math.cos(start),q[1]+r*Math.sin(start)],B=[q[0]+r*Math.cos(start+d),q[1]+r*Math.sin(start+d)];return '<path data-role="angle-mark" data-degrees="'+Math.abs(d*180/Math.PI)+'" d="M '+A.join(' ')+' A '+r+' '+r+' 0 0 '+(d>0?1:0)+' '+B.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2"/>'};
+ const tick=(a,b)=>{const p=fit(a),q=fit(b),v=mid(p,q),len=length(p,q),dx=-(q[1]-p[1])/len*5,dy=(q[0]-p[0])/len*5;return '<path d="M '+[v[0]-dx,v[1]-dy].join(' ')+' L '+[v[0]+dx,v[1]+dy].join(' ')+'" stroke="'+orange+'" stroke-width="2"/>'};
+ const projection=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy);return [a[0]+t*dx,a[1]+t*dy]};
+ const O=[0,0];let body='';
+ if(type==='position'||type==='optimize'){
+  const r=m.radius||5,compare=m.kind==='compareRoads',demo=!m.kind&&type==='position',ds=compare?[8,3]:[demo?[7,5,2][k]:m.distance??8],maxD=demo?7:Math.max(...ds);
+  setup([[-2*r,-r],[2*r,Math.max(r,maxD)]]);body=title(compare?'路线筛选：道路不得穿过花坛内部':type==='optimize'?'道路与圆形花坛的位置关系':'比较圆心到直线的距离d与半径r')+circle(O,r)+dot(O,'O');
+  ds.forEach((d,i)=>{const H=[0,d],a=[-2*r,d],b=[2*r,d],color=compare?(i===0?blue:red):green;body+=line(a,b,color,compare?'road':'position-line');const p=fit(b);body+=text(p[0]+12,p[1]-6,compare?(i===0?'方案A':'方案B'):'l',color,13,'start');
+   if(k>=1||compare){body+=line(O,H,blue,'distance',true)+right(H,O,b)+dot(H,compare?(i===0?'H₁':'H₂'):'H',blue,Math.abs(d-r)<1e-9,12,-10)}
+   if(k===2&&d<r){const x=Math.sqrt(r*r-d*d);body+=dot([-x,d],compare?'P₂':'P',orange,true,-14,-12)+dot([x,d],compare?'Q₂':'Q',orange,true,12,21)}
+  });
+  const d=ds[0],relation=d>r?'相离，无公共点':d===r?'相切，1个公共点':'相交，2个公共点';
+  body+=footer(compare?'r=5：方案A的d=8不穿花坛；方案B的d=3穿过花坛':demo?'r=5，d='+d+'：'+relation:m.kind==='radiusUnknown'?(k===0?'已知相切，圆心到直线距离d=9':k===1?'相切时d=r':'r=d=9'):type==='optimize'?(k===0?'花坛半径r=5，道路到圆心距离d=8':k===1?'d=8>r=5，直线与圆相离':'此道路与花坛无交点，不会穿过花坛内部'):(k===0?'已知r='+r+'，d='+d:k===1?'比较：d'+(d>r?'>':d===r?'=':'<')+'r':relation));
+  return svgWrap(body,label);
+ }
+ if(type==='tangent'){
+  const r=5,T=[0,r],left=[-2*r,r],rightEnd=[2*r,r];setup([[-2*r,-r],[2*r,r]]);
+  body=title('切线经过圆上点T，并垂直于半径OT')+circle(O,r)+line(left,rightEnd,green,'tangent')+dot(O,'O')+dot(T,'T',orange,true,13,-17);const end=fit(rightEnd);body+=text(end[0]+14,end[1]+4,'l',green,14,'start');
+  if(k>=1)body+=line(O,T,blue,'radius');if(k===2)body+=right(T,O,rightEnd);
+  body+=footer(k===0?'T在圆O上，直线l经过T':k===1?'连接半径OT，核对与l的垂直关系':'OT⊥l，夹角为90°；l是圆O在T处的切线');return svgWrap(body,label);
+ }
+ if(type==='tangentlen'){
+  const r=m.radius||5,d=m.kind==='angle'?r/Math.sin(m.angle*Math.PI/360):m.distance??Math.sqrt(r*r+(m.length??8)**2),P=[d,0],x=r*r/d,y=r*Math.sqrt(1-r*r/(d*d)),A=[x,y],B=[x,-y],single=m.kind==='lengthFromOP',demo=!m.kind;
+  setup([[-r,-r],[Math.max(d,r),r]]);body=title(m.kind==='angle'?'两切线夹角与两半径夹角':single?'半径垂直切线，用勾股定理求切线长':'同一圆外点向同一圆引出的切线段')+circle(O,r)+dot(O,'O')+dot(P,'P',blue,false,15,5)+line(P,A,green,'tangent-segment')+dot(A,'A',green,true,8,-15);
+  if(!single&&(!demo||k>=1))body+=line(P,B,green,'tangent-segment')+dot(B,'B',green,true,8,22);
+  if(single||k>=1)body+=line(O,P,blue,'center-distance',true);
+  if(k>=1){body+=line(O,A,orange,'radius')+right(A,O,P);if(!single)body+=line(O,B,orange,'radius')+right(B,O,P)}
+  if(m.kind==='angle'){body+=angle(A,P,B,blue);if(k===2)body+=angle(A,O,B,orange)}
+  if(k===2&&!single)body+=tick(P,A)+tick(P,B);
+  body+=footer(m.kind==='lengthFromOP'?(k===0?'已知PO=13，r=5，PA为切线':k===1?'∠OAP=90°，PA²=PO²−OA²':'PA=√(13²−5²)=12'):m.kind==='equalLengths'?(k===0?'结构示意：PA=11，求PB':k===1?'OA⊥PA，OB⊥PB；两切线段从同一外点P引出':'PA=PB=11'):m.kind==='angle'?(k===0?'已知∠APB=70°':k===1?'∠OAP=∠OBP=90°':'∠AOB=360°−90°−90°−70°=110°'):k===0?'P在圆外，PA为切线段':k===1?'再作切线PB，连接两条半径':'PA=PB，切线段端点A、B均为切点');return svgWrap(body,label);
+ }
+ if(type==='incircle'){
+  let pts=m.kind==='equilateral'?[[0,3*Math.sqrt(3)],[-3,0],[3,0]]:m.kind==='sides556'?[[0,4],[-3,0],[3,0]]:[[0,6],[-4,0],[5,0]];
+  const compute=ps=>{const [A,B,C]=ps,a=length(B,C),b=length(C,A),c=length(A,B),per=a+b+c,I=[(a*A[0]+b*B[0]+c*C[0])/per,(a*A[1]+b*B[1]+c*C[1])/per],area=Math.abs((B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]))/2;return {I,r:2*area/per}};
+  let data=compute(pts);if(m.kind==='area'){const factor=m.radius/data.r;pts=pts.map(p=>p.map(v=>v*factor));data=compute(pts)}
+  const [A,B,C]=pts,{I,r}=data,sides=[[B,C],[C,A],[A,B]],feet=sides.map(([a,b])=>projection(I,a,b)),knownCircle=m.kind==='area';setup(pts);
+  body=title(m.kind==='sides556'?'三边5、5、6的三角形内切圆':m.kind==='equilateral'?'等边三角形边长6与内切圆':'内心由角平分线决定，半径为到三边的距离')+polygon(pts,green,'triangle');
+  if(k===2||knownCircle)body+=circle(I,r,'incircle',k===2?'#ffe0b7':'none');
+  if(k>=1)pts.forEach(p=>body+=line(p,I,blue,'bisector',true));
+  if(k>=1||knownCircle)body+=dot(I,'I',blue);
+  if(m.kind==='equilateral'&&k>=1)body+=line(A,feet[0],blue,'altitude',true);
+  if(k===2||knownCircle){const indexes=k>=1?[0,1,2]:[0];indexes.forEach(i=>{body+=line(I,feet[i],orange,'inradius')+right(feet[i],I,sides[i][0])+dot(feet[i],['H','E','F'][i],orange,true,i===2?-12:12,i===0?21:-10)})}
+  pts.forEach((p,i)=>body+=dot(p,['A','B','C'][i],green,false,i===1?-12:12,i===0?-14:22));
+  body+=footer(m.kind==='equilateral'?(k===0?'等边三角形边长为6':k===1?'高h=√(6²−3²)=3√3，内切半径为h/3':'r=h/3=√3，圆与三边分别相切'):m.kind==='sides556'?(k===0?'AB=AC=5，BC=6；半周长s=8，面积12':k===1?'连接内心与顶点：S=½r(a+b+c)=rs':'r=S/s=12/8=3/2，三个切点到内心距离均为r'):m.kind==='area'?(k===0?'已知内切圆半径r=3':k===1?'半径平方，使用圆面积公式S=πr²':'S=π×3²=9π'):k===0?'先确定三角形ABC':k===1?'三个内角的平分线交于内心I':'IH=IE=IF=r，三个切点H、E、F均在三角形边上');return svgWrap(body,label);
+ }
+ if(type==='polygon'){
+  const compare=m.kind==='comparePlans',count=m.sides||6,r=m.kind==='area'?Math.sqrt(2*m.triangleArea/Math.sin(2*Math.PI/count)):m.radius||5;
+  const draw=(n,r,cx=300,cy=168,R=92,name='O')=>{scale=R/r;fit=p=>[cx+p[0]*scale,cy-p[1]*scale];const ps=Array.from({length:n},(_,i)=>[r*Math.cos(Math.PI/2-i*2*Math.PI/n),r*Math.sin(Math.PI/2-i*2*Math.PI/n)]);let b=circle(O,r);
+   if(!compare||k>=1)b+=polygon(ps,green,'regular-polygon');
+   b+=dot(O,name,blue);
+   if(k>=1||compare){b+=line(O,ps[0],orange,'radius')+line(O,ps[1],orange,'radius')+angle(ps[0],O,ps[1],orange)}
+   if(!compare){ps.forEach((p,i)=>b+=dot(p,String.fromCharCode(65+i),green,true,p[0]<-1e-8?-10:10,p[1]>0?-10:20));if(m.kind==='lesson'&&k>=1){const M=mid(ps[0],ps[1]),rho=length(O,M);b+=circle(O,rho,'polygon-incircle','none').replace('stroke="'+orange+'"','stroke="'+blue+'"')+line(O,M,blue,'apothem')+right(M,O,ps[0])+dot(M,'M',blue,true,12,14)}if(m.kind==='area'&&k>=1){for(let i=2;i<n;i++)b+=line(O,ps[i],orange,'radius');b+=polygon([O,ps[0],ps[1]],orange,'unit-triangle')}}
+   return b};
+  body=title(compare?'用中心角复核两个正多边形方案':m.kind==='area'?'把正六边形分成6个全等的中心三角形':'正多边形的顶点均在同一个外接圆上');
+  if(compare){body+=draw(8,5,175,165,70,'O₁')+draw(5,5,425,165,70,'O₂')+text(175,281,'方案A：中心角45°')+text(425,281,'方案B：中心角72°');body+=footer(k===0?'分别观察已知中心角':k===1?'n=360°÷中心角': '方案A为正八边形；方案B为正五边形');}
+  else{body+=draw(count,r);body+=footer(m.kind==='sideLength'?(k===0?'已知外接圆半径R=8':k===1?'中心角60°，OA=OB，△OAB为等边三角形':'边长AB=OA=OB=R=8'):m.kind==='area'?(k===0?'每个中心三角形面积为10':k===1?'连接圆心与全部顶点，得到6个全等三角形':'S=6×10=60'):k===0?'正'+count+'边形与其外接圆':k===1?(m.kind==='lesson'?'外圈为外接圆；内圈与各边相切，半径为边心距OM':'圆心连向相邻顶点，观察中心角'): '中心角=360°÷'+count+'='+360/count+'°');}
+  return svgWrap(body,label);
+ }
+ throw new Error('Unsupported chapter 30 geometry: '+type);
+}
+
+
+function geometry7(type,step,params,label){
+ const k=step,m=Array.isArray(params)?{}:params||{},green='#126a5c',orange='#cd6637',blue='#3477a4',red='#bf4c46',G='#687b71';
+ const rad=d=>d*Math.PI/180;
+ const text=(x,y,s,c=green,size=14,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+c+'" font-size="'+size+'">'+esc(s)+'</text>';
+ const title=s=>text(300,24,s),footer=s=>text(300,325,s);
+ const line=(a,b,c=green,w=2.4,dash=false)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="6 5"':'')+'/>';
+ const dot=(p,c=green,r=5)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'"/>';
+ const rect=(x,y,w,h,c=green,fill='none',lw=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+lw+'"/>';
+ const arc=(O,d1,d2,r,c=orange,w=2.4)=>{let d='';const n=Math.max(6,Math.ceil(Math.abs(d2-d1)/6));
+  for(let i=0;i<=n;i++){const a=rad(d1+(d2-d1)*i/n),x=O[0]+r*Math.cos(a),y=O[1]-r*Math.sin(a);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
+  return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';};
+ const S=(body,cap)=>'<svg viewBox="0 0 600 340" role="img" aria-label="'+esc(label)+'"><rect width="600" height="340" fill="#f3f8f4"/>'+title(cap)+body+(m.note?footer(m.note):'')+'</svg>';
+ const polyline=(pts,c=green,w=2.4,dash=false)=>{let d='';pts.forEach((p,i)=>{d+=(i?'L':'M')+p[0]+' '+p[1];});
+  return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="6 5"':'')+'/>';};
+
+ if(type==='intersect'){
+  const th=m.th||55,O=[300,175],u=[Math.cos(rad(th)),-Math.sin(rad(th))];
+  const A=[O[0]-170*u[0],O[1]-170*u[1]],B=[O[0]+170*u[0],O[1]+170*u[1]];
+  let b=line([70,175],[530,175],green,2.6)+line(A,B,blue,2.6)+dot(O,red,5);
+  b+=text(520,162,'A',green,13)+text(95,162,'B',green,13)+text(B[0]+12,B[1],'C',blue,13)+text(A[0]-12,A[1],'D',blue,13)+text(O[0]+10,O[1]+18,'O',red,13);
+  if(k>=1){b+=arc(O,0,th,34,orange)+arc(O,180,180+th,34,orange)+text(300+52*Math.cos(rad(th/2)),175-52*Math.sin(rad(th/2)),'∠1='+th+'°',orange,12)
+   +text(300-62*Math.cos(rad(th/2)),175+62*Math.sin(rad(th/2)),'∠3='+th+'°',orange,12);}
+  if(k>=2){b+=arc(O,th,180,44,blue)+arc(O,180+th,360,44,blue)
+   +text(300-66*Math.cos(rad(th/2)),175-66*Math.sin(rad(th/2)),'∠2='+(180-th)+'°',blue,12)
+   +text(300+66*Math.cos(rad(th/2)),175+66*Math.sin(rad(th/2)),'∠4='+(180-th)+'°',blue,12);}
+  if(k>=3)b+=rect(90,272,420,34,'#cbd5e1','#fff',1.5)+text(300,294,'对顶角相等：∠1=∠3；邻补角互补：∠1+∠2=180°',red,13);
+  return S(b,'两直线相交：对顶角与邻补角');
+ }
+ if(type==='perpAngle'){
+  const th=m.th||28,O=[300,190],u=[Math.cos(rad(th)),-Math.sin(rad(th))];
+  const E=[O[0]+180*u[0],O[1]+180*u[1]];
+  let b=line([80,190],[520,190],green,2.6)+line([300,50],[300,310],blue,2.6)+dot(O,red,5)
+   +text(310,66,'C',blue,13)+text(300,335,'O',red,12);
+  b+='<rect x="300" y="174" width="16" height="16" fill="none" stroke="'+red+'" stroke-width="2"/>';
+  if(k>=1)b+=line(O,E,orange,2.6)+text(E[0]+10,E[1],'E',orange,13)+arc(O,0,th,42,orange)+text(300+62*Math.cos(rad(th/2)),190-62*Math.sin(rad(th/2)),th+'°',orange,12);
+  if(k>=2)b+=arc(O,th,90,58,blue)+text(300+30,190-76,(90-th)+'°',blue,13);
+  if(k>=3)b+=rect(90,272,420,34,'#cbd5e1','#fff',1.5)+text(300,294,th+'° + '+(90-th)+'° = 90°（垂直）',red,13);
+  return S(b,'垂直与角的和差');
+ }
+ if(type==='perp'){
+  const l1=[80,210],l2=[520,210],P=[300,90],H=[300,210],Q=[380,210];
+  let b=line(l1,l2,green,2.6)+dot(P,red,6)+dot(H,blue,5)+text(310,82,'P',red,14)+text(288,232,'H',blue,13)+text(525,215,'l',green,13);
+  if(k>=1){b+=line(P,H,blue,2.6)+'<rect x="300" y="194" width="16" height="16" fill="none" stroke="'+red+'" stroke-width="2"/>'+text(278,155,'PH⊥l',blue,12);}
+  if(k>=2)b+=line(P,Q,orange,2.2)+dot(Q,orange,5)+text(390,230,'Q',orange,13)+text(355,145,'PQ≈144.2',orange,12)+text(280,155,'120',blue,12);
+  if(k>=3)b+=rect(90,272,420,34,'#cbd5e1','#fff',1.5)+text(300,294,'垂线段最短：PH = 120 < PQ ≈ 144.2，距离为 120',red,13);
+  return S(b,'垂线段最短与点到直线的距离');
+ }
+ if(type==='eight'){
+  const A=[230,100],B=[370,240],l1=[[80,100],[520,100]],l2=[[80,240],[520,240]],t=[[180,50],[420,290]];
+  const mode=m.mode||'cp';
+  let b=line(l1[0],l1[1],green,2.4)+line(l2[0],l2[1],green,2.4)+line(t[0],t[1],blue,2.6)+dot(A,red,4)+dot(B,red,4);
+  b+=text(525,95,'a',green,13)+text(525,235,'b',green,13)+text(175,45,'c',blue,13)+text(215,88,'A',red,12)+text(355,228,'B',red,12);
+  const pair=(dA1,dA2,dB1,dB2,c)=>arc(A,dA1,dA2,30,c)+arc(B,dB1,dB2,30,c);
+  if(k>=1&&(mode==='cp'||mode==='all'))b+=arc( A,0,135,30,orange)+arc(A,180,315,30,orange)+arc(B,0,135,30,orange)+arc(B,180,315,30,orange)+text(300,60,'同位角（F 形）：上右 / 下左',orange,12);
+  if(k>=2&&(mode==='alt'||mode==='all'))b+=pair(315,360,135,180,blue)+pair(180,315,0,135,blue)+text(300,178,'内错角（Z 形）：两线之间、截线异侧',blue,12);
+  if(k>=3&&(mode==='same'||mode==='all'))b+=pair(315,360,0,135,red)+pair(180,315,135,180,red)+text(300,300,'同旁内角（U 形）：两线之间、截线同侧',red,12);
+  return S(b,'三线八角：同位角 · 内错角 · 同旁内角');
+ }
+ if(type==='parallel'){
+  const mode=m.mode||'concept';
+  if(mode==='concept'){
+   let b=line([80,110],[520,110],green,2.6)+line([80,230],[520,230],green,2.6)+text(525,105,'a',green,13)+text(525,225,'b',green,13);
+   b+=text(300,55,'同一平面内：a 与 b 不相交',green,14);
+   if(k>=1)b+=dot([300,170],red,6)+line([300,170],[440,80],orange,2.4)+text(452,76,'过 P 只有一条平行线',orange,12)+text(288,162,'P',red,13);
+   if(k>=2)b+=line([80,290],[520,290],blue,2.6)+text(525,285,'c',blue,13)+text(300,272,'a∥b，b∥c ⇒ a∥c',blue,13);
+   if(k>=3)b+=rect(90,300,420,24,'#cbd5e1','#fff',1.3)+text(300,317,'必带前提：同一平面内',red,12);
+   return S(b,'平行线的概念与传递性');
+  }
+ }
+ const Y1=100,Y2=240,A=[230,100],B=[370,240],t=[[180,50],[420,290]];
+ const base=(mode)=>{
+  let b=line([80,Y1],[520,Y1],green,2.6)+line([80,Y2],[520,Y2],green,2.6)+line(t[0],t[1],blue,2.6)+dot(A,red,4)+dot(B,red,4);
+  b+=text(525,Y1-5,'a',green,13)+text(525,Y2-5,'b',green,13)+text(175,45,'c',blue,13);
+  return b;
+ };
+ if(type==='criteria'){
+  const mode=m.mode||'cp';let b=base(mode);
+  if(mode==='cp'){
+   if(k>=1)b+=arc(A,0,135,32,orange)+arc(B,0,135,32,orange)+text(300,58,'∠1 = ∠5 = 135°（同位角）',orange,12);
+   if(k>=2)b+=text(300,185,'同位角相等 ⇒ a∥b',red,15);
+   if(k>=3)b+=rect(90,272,420,34,'#cbd5e1','#fff',1.5)+text(300,294,'判定 1：同位角相等，两直线平行',red,13);
+  }else if(mode==='alt'){
+   if(k>=1)b+=arc(A,315,360,32,orange)+arc(B,135,180,32,orange)+text(300,58,'∠4 = ∠6 = 45°（内错角）',orange,12);
+   if(k>=2)b+=text(300,185,'内错角相等 ⇒ a∥b',red,15);
+   if(k>=3)b+=rect(90,272,420,34,'#cbd5e1','#fff',1.5)+text(300,294,'判定 2：内错角相等，两直线平行',red,13);
+  }else if(mode==='same'){
+   if(k>=1)b+=arc(A,315,360,32,orange)+arc(B,0,135,32,orange)+text(300,58,'∠4 + ∠5 = 45° + 135° = 180°',orange,12);
+   if(k>=2)b+=text(300,185,'同旁内角互补 ⇒ a∥b',red,15);
+   if(k>=3)b+=rect(90,272,420,34,'#cbd5e1','#fff',1.5)+text(300,294,'判定 3：同旁内角互补，两直线平行',red,13);
+  }else{
+   b+=line([110,70],[110,270],blue,2.6)+text(110,60,'c',blue,13)
+     +'<rect x="110" y="100" width="14" height="14" fill="none" stroke="'+red+'" stroke-width="2"/>'
+     +'<rect x="110" y="226" width="14" height="14" fill="none" stroke="'+red+'" stroke-width="2"/>';
+   if(k>=1)b+=text(300,58,'a⊥c，b⊥c（同一条直线 c）',orange,12);
+   if(k>=2)b+=text(300,185,'a∥b',red,16);
+   if(k>=3)b+=rect(90,272,420,34,'#cbd5e1','#fff',1.5)+text(300,294,'判定 4：同垂直于一条直线的两直线平行',red,12);
+  }
+  return S(b,'平行线的判定：由角推线');
+ }
+ if(type==='prop'){
+  const mode=m.mode||'cp';let b=base(mode);
+  b+=text(300,58,'已知：a∥b（性质前提）',green,13);
+  if(mode==='cp'){
+   if(k>=1)b+=arc(A,0,135,32,orange)+arc(B,0,135,32,orange)+text(300,185,'∠1 = ∠5 = 135°',orange,14);
+   if(k>=2)b+=arc(A,315,360,42,blue)+arc(B,315,360,42,blue)+text(300,215,'∠4 = ∠6 = 45°',blue,13);
+   if(k>=3)b+=rect(90,272,420,34,'#cbd5e1','#fff',1.5)+text(300,294,'同位角相等 · 内错角相等 · 同旁内角互补',red,12);
+  }else if(mode==='alt'){
+   if(k>=1)b+=arc(A,315,360,32,orange)+arc(B,135,180,32,orange)+text(300,185,'∠4 = ∠6 = 45°（内错角相等）',orange,14);
+   if(k>=2)b+=text(300,215,'∠1 = ∠5 = 135°（同位角相等）',blue,13);
+   if(k>=3)b+=rect(90,272,420,34,'#cbd5e1','#fff',1.5)+text(300,294,'由平行推角相等，勿与判定混淆',red,12);
+  }else{
+   if(k>=1)b+=arc(A,315,360,32,orange)+arc(B,0,135,32,orange)+text(300,185,'∠4 = 45°，∠5 = 135°',orange,14);
+   if(k>=2)b+=text(300,215,'∠4 + ∠5 = 180°（同旁内角互补）',blue,13);
+   if(k>=3)b+=rect(90,272,420,34,'#cbd5e1','#fff',1.5)+text(300,294,'性质 3：两直线平行，同旁内角互补',red,12);
+  }
+  return S(b,'平行线的性质：由线推角');
+ }
+ if(type==='proposition'){
+  let b=rect(60,70,210,66,green,'rgba(18,106,92,.08)')+text(165,96,'题设（条件）',green,13)+text(165,122,'如果 两直线平行',green,12)
+   +rect(330,70,210,66,orange,'rgba(205,102,55,.08)')+text(435,96,'结论',orange,13)+text(435,122,'那么 同位角相等',orange,12)
+   +line([270,103],[330,103],red,2.6)+text(300,95,'⇒',red,16);
+  if(k>=1)b+=rect(60,165,480,52,blue,'#fff',1.6)+text(300,188,'逆命题：如果同位角相等，那么两直线平行',blue,13)+text(300,208,'（交换题设与结论，真假需另证）',G,11);
+  if(k>=2)b+=rect(60,232,480,42,'#bf4c46','#fff5f5',1.4)+text(300,252,'反例：两个 30° 的角不相等于对顶角的位置，仍可相等',red,11)+text(300,268,'一个反例就能说明假命题',red,11);
+  if(k>=3)b+=text(300,305,'定义 / 公理 / 已证定理 → 可作为证明每一步的依据',green,12);
+  return S(b,'命题结构、逆命题与反例');
+ }
+ if(type==='translate'){
+  const dx=130,dy=-60,A=[110,245],B=[230,245],C=[150,140];
+  const T=p=>[p[0]+dx,p[1]+dy],A2=T(A),B2=T(B),C2=T(C);
+  let b=polyline([A,B,C,A],green,2.6)+polyline([A2,B2,C2,A2],orange,2.6);
+  b+=dot(A,green,4)+dot(B,green,4)+dot(C,green,4)+dot(A2,orange,4)+dot(B2,orange,4)+dot(C2,orange,4);
+  b+=text(A[0]-14,A[1]+16,'A',green,12)+text(B[0]+10,B[1]+16,'B',green,12)+text(C[0]-14,C[1]-6,'C',green,12);
+  b+=text(A2[0]-14,A2[1]+16,'A′',orange,12)+text(B2[0]+10,B2[1]+16,'B′',orange,12)+text(C2[0]-14,C2[1]-6,'C′',orange,12);
+  if(k>=1)b+=line(A,A2,blue,2,true)+line(B,B2,blue,2,true)+line(C,C2,blue,2,true)+text(360,120,'AA′∥BB′∥CC′ 且相等',blue,12);
+  if(k>=2)b+=text(300,290,'AB = A′B′；∠A = ∠A′；形状大小不变',green,12);
+  if(k>=3)b+=rect(90,302,420,26,'#cbd5e1','#fff',1.3)+text(300,320,'平移要素：方向 + 距离（每一点位移相同）',red,12);
+  return S(b,'平移：对应点连线平行且相等');
+ }
+ if(type==='zigzag'){
+  const A=[80,105],B=[520,105],C=[80,245],D=[520,245],P=[300,175],Q=[300,105],R=[300,245];
+  let b=line(A,B,green,2.4)+line(C,D,green,2.4)+text(525,100,'a',green,13)+text(525,240,'b',green,13)
+   +polyline([[165,105],P,[435,245]],orange,2.8)+dot(P,red,5)+text(310,162,'P',red,13);
+  if(k>=1)b+=line(Q,R,blue,2,true)+text(312,135,'c∥a∥b',blue,12)+arc([165,105],315,360,26,blue)+text(165,82,'∠1=40°',blue,12);
+  if(k>=2)b+=arc([435,245],135,180,26,blue)+text(435,278,'∠2=35°',blue,12)+text(300,205,'40° + 35° = 75°',orange,13);
+  if(k>=3)b+=rect(90,290,420,30,'#cbd5e1','#fff',1.5)+text(300,310,'辅助线法：把折线角拆成两组平行线内错角',red,12);
+  return S(b,'平行线间的折线角：辅助线法');
+ }
+ return S(text(300,170,'图形演示'),label);
+}
+
+function svgWrap(body,label){return '<svg viewBox="0 0 600 340" role="img" aria-label="'+esc(label)+'"><rect width="600" height="340" fill="#f3f8f4"/>'+body+'</svg>'}
+const tx=(x,y,v,c='#405c54',s=14)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="'+s+'">'+esc(v)+'</text>';const ln=(x1,y1,x2,y2,c='#126a5c',dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="3"'+(dash?' stroke-dasharray="6 5"':'')+'/><circle cx="'+x1+'" cy="'+y1+'" r="3" fill="'+c+'"/><circle cx="'+x2+'" cy="'+y2+'" r="3" fill="'+c+'"/>';
+function visual(type,step,m,label){
+ if(chapter.number===7)return geometry7(type,step,m,label);
+ const S=svgWrap,st=step+1,A='#126a5c',B='#cd6637',C='#3477a4',G='#687b71';
+ const point=(x,y,t,c=A)=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+c+'"/>'+tx(x+13,y-8,t,c);
+ const line=(x1,y1,x2,y2,c=A,d='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="3"'+(d?' stroke-dasharray="6 5"':'')+'/>';
+ if(type==='angles')type='angle';if(type==='concept'){const cx=300,cy=175,R=95;let b='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#eef7ef" stroke="#126a5c" stroke-width="3"/>'+point(cx,cy,'O');if(st>=2)b+=line(cx,cy,cx+R*.7,cy-R*.7,'#cd6637')+point(cx+R*.7,cy-R*.7,'A','#cd6637');if(st>=3)b+=line(cx-R,cy,cx+R,cy,'#3477a4')+tx(300,320,'直径是过圆心的弦',A,15);return S(b,label)}if(type==='property'){let b=line(185,240,335,150,A)+line(265,275,415,185,B)+point(185,240,'A',A)+point(335,150,'B',A)+point(265,275,'A′',B)+point(415,185,'B′',B);if(st>=2)b+=line(185,240,265,275,C,'d')+line(335,150,415,185,C,'d');if(st>=3)b+=tx(300,320,'对应线段相等，对应角相等',A,15);return S(b,label)}if(chapter.number===28){
+  const cx=300,cy=175, isCenter=type==='center', isPoly=type==='polygon', isArc=type==='arc';
+  if(isPoly){const n=Math.max(3,Number(m&&m[0])||3),R=105,pts=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a)])}let b='<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="#e4f0fa" stroke="'+A+'" stroke-width="3"/>'+point(cx,cy,'O',A);if(st>=2)b+=line(cx,cy,pts[0][0],pts[0][1],B)+line(cx,cy,pts[1][0],pts[1][1],B);if(st>=3)b+=tx(300,320,'正'+(n===3?'三':n===4?'方':'')+'形旋转对称，最小角='+Math.round(360/n)+'°',A,14);return S(b,label)}
+  const ang=isCenter?180*(st/3):isArc?(Number(m&&m[1])||90)*(st/3):(type==='rotate'?(Number(m&&m[2])??90)*(st/3):60*(st/3));
+  let px=370,py=140,qx=300+(px-cx)*Math.cos(ang*Math.PI/180)-(py-cy)*Math.sin(ang*Math.PI/180),qy=cy+(px-cx)*Math.sin(ang*Math.PI/180)+(py-cy)*Math.cos(ang*Math.PI/180);let ox=cx,oy=cy;
+  if(isCenter&&m&&m.length>=4){if(String(label).includes('关于C')){px=cx+(Number(m[0])||0)*28;py=cy-(Number(m[1])||0)*28;ox=cx+(Number(m[2])||0)*28;oy=cy-(Number(m[3])||0)*28;qx=2*ox-px;qy=2*oy-py}else{px=cx+(Number(m[0])||0)*28;py=cy-(Number(m[1])||0)*28;qx=cx+(Number(m[2])||0)*28;qy=cy-(Number(m[3])||0)*28;ox=(px+qx)/2;oy=(py+qy)/2}}
+  if(type==='coordinate'){px=370;py=110;qx=230;qy=240;}
+  let b=line(70,cy,540,cy,G)+line(cx,35,cx,310,G)+point(ox,oy,isCenter?'C':'O',A);if(st>=1)b+=point(px,py,type==='coordinate'?'P':'A',A);if(st>=2){b+=line(ox,oy,px,py,C,'d');if(type==='coordinate'||isCenter)b+=line(ox,oy,qx,qy,C,'d');else b+='<path d="M '+px+' '+py+' A '+Math.hypot(px-ox,py-oy)+' '+Math.hypot(px-ox,py-oy)+' 0 0 1 '+qx+' '+qy+'" fill="none" stroke="'+B+'" stroke-width="3"/>'}if(st>=3){b+=point(qx,qy,type==='coordinate'?'P′':'A′',B);if(type==='coordinate')b+=tx(300,28,'P(x,y)→P′(−x,−y)',A,14);else if(isCenter)b+=tx(300,28,'对应点连线被中心平分',A,14);else if(type==='property')b+=tx(300,28,'对应线段和对应角相等',A,14);else if(type==='distance')b+=tx(300,28,'OA=OA′',A,14);else if(type==='angle')b+=tx(300,28,'对应角相等',A,14);else if(type==='shape')b+=tx(300,28,'面积或周长保持不变',A,14);else b+=tx(300,28,'中心O、方向、角度='+Math.round(ang)+'°',A,14)}return S(b,label)
+ }
+ if(chapter.number===29){
+  const cx=300,cy=175,R=Math.min(125,Math.max(70,(Number(m&&m[0])||6)*12));let b='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#eef7ef" stroke="'+A+'" stroke-width="3"/>'+point(cx,cy,'O',A);
+  if(type==='point'){const rr=Math.min(R,Math.max(20,(Number(m&&m[1])||Number(m&&m[0])||6)*12));const p=[cx,cy-R];if(st>=2)b+=line(cx,cy,p[0],p[1],B)+point(p[0],p[1],'P',B);if(st>=3)b+=tx(300,320,'OP=r，P在圆上',A,15);return S(b,label)}
+  if(type==='three'){const pts=[[cx-70,cy-45],[cx+70,cy-45],[cx,cy+75]];if(st>=2)b+=pts.map((p,i)=>point(p[0],p[1],String.fromCharCode(65+i),B)).join('')+line(cx,cy,pts[0][0],pts[0][1],C,'d')+line(cx,cy,pts[1][0],pts[1][1],C,'d');if(st>=3)b+=tx(300,320,'三点不共线，垂直平分线交于外心O',A,15);return S(b,label)}
+  if(type==='chord'||type==='perpendicular'){const title=String(label),half=title.includes('弦长')?((Number(m&&m[1])||10)/2):Math.min(8,Number(m&&m[1])||5), d=title.includes('垂径求弦长')?Math.sqrt(Math.max(1,(Number(m&&m[0])||5)**2-(Number(m&&m[1])||3)**2)):Math.sqrt(Math.max(1,(Number(m&&m[0])||8)**2-half*half));const sx=half*10,yy=cy-d*10;b+=line(cx-sx,yy,cx+sx,yy,C)+point(cx,yy,'M',B);if(st>=2)b+=line(cx,cy,cx,yy,B,'d');if(st>=3)b+=tx(300,320,'OM⊥AB，M平分弦AB',A,15);return S(b,label)}
+  if(type==='diameter'){const left=[cx-R,cy],right=[cx+R,cy],top=[cx,cy-R];b+=line(left[0],left[1],right[0],right[1],C);if(st>=2)b+=line(top[0],top[1],left[0],left[1],B)+line(top[0],top[1],right[0],right[1],B)+point(top[0],top[1],'C',B);if(st>=3)b+=tx(300,320,'AB为直径，∠ACB=90°',A,15);return S(b,label)}
+  if(type==='angle'){const a=(Number(m&&m[0])||70)*Math.PI/180,A1=[cx+R,cy],B1=[cx+R*Math.cos(Math.PI-a),cy+R*Math.sin(Math.PI-a)],V=[cx,cy-R];b+=line(cx,cy,A1[0],A1[1],C)+line(cx,cy,B1[0],B1[1],C)+line(V[0],V[1],A1[0],A1[1],B)+line(V[0],V[1],B1[0],B1[1],B)+point(V[0],V[1],'C',B);if(st>=3)b+=tx(300,320,'圆周角顶点在圆上，同弧关系成立',A,15);return S(b,label)}
+  if(type==='sector'){const r=Math.min(125,Math.max(70,(Number(m&&m[0])||6)*12)),a=(Number(m&&m[1])||90)*st/3*Math.PI/180,x=cx+r*Math.cos(-Math.PI/2+a),y=cy+r*Math.sin(-Math.PI/2+a);b='<path d="M '+cx+' '+cy+' L '+cx+' '+(cy-r)+' A '+r+' '+r+' 0 0 1 '+x+' '+y+' Z" fill="#ffe0b7" stroke="'+B+'" stroke-width="3"/>'+tx(300,320,'r='+((Number(m&&m[0])||6))+'，圆心角='+Math.round(a*180/Math.PI)+'°',A,15);return S(b,label)}return S(b+tx(300,320,'圆的几何关系',A,15),label)
+ }
+ if(chapter.number===30){
+  const cx=300,cy=180,r=Math.max(4,Number(m&&m[0])||5),scale=11,R=r*scale;let b='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#eef7ef" stroke="'+A+'" stroke-width="3"/>'+point(cx,cy,'O',A);
+  if(type==='position'||type==='optimize'){const d=Number(m&&m[1])||8,y=cy-d*scale;b+=line(60,y,540,y,B)+line(cx,cy,cx,y,C,'d');if(st>=2)b+=point(cx,y,'H',C)+tx(300,28,'比较d与r',A,15);if(st>=3&&d<r){const dx=R*Math.sqrt(1-(d/r)**2);b+=point(cx-dx,y,'P',B)+point(cx+dx,y,'Q',B)}if(st>=3)b+=tx(300,320,d>r?'相离：0个交点':d===r?'相切：1个切点':'相交：2个交点',A,15);return S(b,label)}
+  if(type==='tangent'||type==='tangentlen'){const title=String(label),ang=title.includes('夹角')?Number(m&&m[0])||70:0;let rr=title.includes('切线段综合')?5:5,R2=rr*11;const O=[300,180],T=[O[0]+R2*.6,O[1]-R2*.8],T2=[O[0]+R2*.6,O[1]+R2*.8],P=[O[0]+R2*1.7,O[1]+(ang?0:R2*.2)];b='<circle cx="'+O[0]+'" cy="'+O[1]+'" r="'+R2+'" fill="#eef7ef" stroke="'+A+'" stroke-width="3"/>'+point(O[0],O[1],'O',A);if(title.includes('切线长')||title.includes('切线段综合')||title.includes('夹角'))b+=point(P[0],P[1],'P',B);if(st>=2){b+=point(T[0],T[1],'A',B)+line(O[0],O[1],T[0],T[1],C);if(title.includes('切线长')||title.includes('切线段综合')||title.includes('夹角'))b+=point(T2[0],T2[1],'B',B)+line(O[0],O[1],T2[0],T2[1],C)}if(st>=3){b+=line(P[0],P[1],T[0],T[1],B);if(title.includes('切线长')||title.includes('切线段综合')||title.includes('夹角'))b+=line(P[0],P[1],T2[0],T2[1],B);b+=tx(300,320,title.includes('夹角')?'∠APB='+ang+'°，∠AOB='+String(180-ang)+'°':title.includes('切线段综合')?'PO=13，OA=5，PA=12':'PA=PB，切线垂直半径',A,15)}return S(b,label)}
+  if(type==='incircle'){const A1=[300,45],B1=[150,275],C1=[480,275];b='<polygon points="'+A1+' '+B1+' '+C1+'" fill="#eef7ef" stroke="'+A+'" stroke-width="3"/>';if(st>=2)b+=line(A1[0],A1[1],300,190,C,'d')+line(B1[0],B1[1],300,190,C,'d')+line(C1[0],C1[1],300,190,C,'d');if(st>=3)b+='<circle cx="300" cy="190" r="52" fill="#ffe0b7" stroke="'+B+'" stroke-width="3"/>'+point(300,190,'I',B)+tx(300,320,'内心到三边距离相等，圆与三边相切',A,15);return S(b,label)}
+  if(type==='polygon'){const title=String(label);if(title.includes('方案复核')){const draw=(cx2,n,txt)=>{const rr=65,ps=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;ps.push((cx2+rr*Math.cos(a))+','+(cy+rr*Math.sin(a)))}return '<circle cx="'+cx2+'" cy="'+cy+'" r="'+rr+'" fill="none" stroke="'+A+'" stroke-width="2"/><polygon points="'+ps.join(' ')+'" fill="#e4f0fa" stroke="'+A+'" stroke-width="3"/>'+tx(cx2,320,txt,A,13)};return S((st>=1?draw(190,8,'方案A：45°→8边形'):'')+(st>=2?draw(410,5,'方案B：72°→5边形'):'')+(st>=3?tx(300,40,'n=360°÷θ，分别得到8和5',A,14):''),label)}const n=Math.max(3,Math.round(Number(m&&m[0])||6)),R3=Math.min(115,Math.max(70,Number(m&&m[1])?Number(m[1])*10:85)),pts=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;pts.push([cx+R3*Math.cos(a),cy+R3*Math.sin(a)])}b+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R3+'" fill="none" stroke="'+A+'" stroke-width="2"/><polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="#e4f0fa" stroke="'+A+'" stroke-width="3"/>';if(st>=2)b+=line(cx,cy,pts[0][0],pts[0][1],B)+line(cx,cy,pts[1][0],pts[1][1],B);if(st>=3)b+=tx(300,320,'外接圆已显示，中心角=360°/'+n,A,15);return S(b,label)}return S(b+tx(300,320,'直线与圆的几何关系',A,15),label)
+ }
+ return S(tx(300,170,'步骤图',A,15),label);
+}
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+function render(p){const s=p.steps[p.pos];p.root.querySelector('.visual').innerHTML=visual(s.visual.type,p.pos,s.visual.params,p.title);p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;p.root.querySelector('[data-act="prev"]').disabled=p.pos===0;p.root.querySelector('[data-act="next"]').disabled=p.pos===p.steps.length-1;p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':'播放'}function stop(p){p.running=false;if(p.timer)clearInterval(p.timer);p.timer=0;if(active===p)active=null;render(p)}function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,timer:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='play'){if(p.running){stop(p);return}stopAll(p);p.running=true;render(p);p.timer=setInterval(()=>{if(p.pos<p.steps.length-1){p.pos++;render(p)}else stop(p)},+$('#speed').value);return}stop(p);if(a==='next')p.pos=Math.min(p.steps.length-1,p.pos+1);if(a==='prev')p.pos=Math.max(0,p.pos-1);if(a==='reset')p.pos=0;render(p)})}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+esc(l.id)+'"><div class="lesson-top"><span class="pill">'+esc(l.sec)+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+esc(l.id)+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="qsec">'+esc(q.s)+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{const a=document.getElementById('question-'+q.n),p=init('q'+q.n,q);a.addEventListener('toggle',()=>{if(!a.open)stop(p)})});let mastered=new Set(),filter=0;const key='math-2027-'+chapter.number;try{mastered=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}function apply(){qs.forEach(q=>{const e=$('#question-'+q.n);e.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(e.hidden)stop(players.get('q'+q.n))})}document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());progress();apply();
+</script></body></html>

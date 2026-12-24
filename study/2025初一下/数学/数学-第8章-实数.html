@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第8章 实数 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){.wrap.hero{padding-left:20px;padding-right:20px}}
+@media(max-width:420px){.wrap.hero{padding-left:16px;padding-right:16px}}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html#/2025初一下/数学">← 返回2025初一下 · 数学章节</a><a href="../../index.html">全部学期</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">MATH LAB / 动画讲义 8</div>
+<h1><small>人教版 · 七年级下册 · 数学</small>第8章<br>实数</h1>
+<p>从平方根、算术平方根到立方根，认识无理数与实数分类，掌握估算、数轴定位与含根式的化简。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道分层例题</span><span>离线可用</span></div>
+<div class="chapter-nav" aria-label="数学章节切换"><a href="数学-第7章-相交线与平行线.html">第7章 相交线与平行线</a><a href="数学-第8章-实数.html" aria-current="page">第8章 实数</a><a href="数学-第9章-平面直角坐标系.html">第9章 平面直角坐标系</a><a href="数学-第10章-二元一次方程组.html">第10章 二元一次方程组</a><a href="数学-第11章-不等式与不等式组.html">第11章 不等式与不等式组</a><a href="数学-第12章-数据的收集、整理与描述.html">第12章 数据的收集、整理与描述</a></div>
+</div></header>
+<nav class="nav" aria-label="本章导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道例题</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>8.1 平方根 · 8.2 立方根 · 8.3 实数及其简单运算 · 数学活动</strong><p>先看动画、复述条件和结论，再独立解题。几何示意图标注“结构示意”时，计算以题目条件为准。</p></div><div class="route">① 看演示 → ② 背结论 → ③ 分步解题</div></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把知识看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一章</h2><p>必须背★ · 先说条件，再说结论</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 平方根</b><p>正数有两个平方根 ±√a（互为相反数）；0 的平方根是 0；负数无平方根。</p></div>
+<div class="cheat"><b>必须背★ / 算术平方根</b><p>√a ≥ 0 且 a ≥ 0；(√a)² = a（a≥0）；√(a²) = |a|。</p></div>
+<div class="cheat"><b>必须背★ / 立方根</b><p>任何实数有且只有一个立方根 ∛a；∛(−a) = −∛a。</p></div>
+<div class="cheat"><b>必须背★ / 无理数</b><p>无限不循环小数；√2、π 是无理数，但 √4 = 2、22/7 是有理数。</p></div>
+<div class="cheat"><b>必须背★ / 实数分类</b><p>实数 = 有理数 + 无理数 = 正实数 + 0 + 负实数。</p></div>
+<div class="cheat"><b>必须背★ / 数轴一一对应</b><p>数轴上的点与实数一一对应；两点距离 = |b − a|。</p></div>
+<div class="cheat"><b>必须背★ / 绝对值化简</b><p>先判符号：负数的绝对值是它的相反数；|1−√2| = √2−1。</p></div>
+<div class="cheat"><b>必须背★ / 估算方法</b><p>平方夹逼：m² < a < n² ⇒ m < √a < n，结果用 ≈。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道例题·一步一步推</h2><p>基础8道 / 中档8道 / 综合4道</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">先独立尝试，再点“播放解题动画”。第1步先显示依据，后续逐步展示推理、代入与检验。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>第8章《实数》· 动画讲义<br>人教版七年级下册 · 2025初一下</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="数学-第7章-相交线与平行线.html">← 第7章 相交线与平行线</a><a href="../../index.html#/2025初一下/数学">返回本学期数学章节</a><a href="数学-第9章-平面直角坐标系.html">第9章 平面直角坐标系</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){
+    try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
+  });
+  sync();
+})();
+</script>
+<script>
+'use strict';
+const chapter={"number": 8, "name": "实数", "lessons": [{"id": "m1", "sec": "8.1", "title": "平方根", "core": "一般地，如果一个数的平方等于 a，那么这个数叫 a 的平方根（也叫二次方根），记作 ±√a；一个正数有两个平方根，它们互为相反数；0 的平方根是 0；负数没有平方根。", "memory": "正数 a 的平方根是 ±√a（两个，互为相反数）；0 的平方根是 0；负数无平方根。", "note": "由 x² = a 反求 x，注意正负两解（除 0）。", "pitfall": "「√9 = ±3」错误：√9 只表示算术平方根 3；9 的平方根才是 ±3。", "steps": [{"title": "依据", "text": "由平方反求底数。", "visual": {"type": "sqrt", "step": 0, "params": {"a": 9}}}, {"title": "构造与推理", "text": "正数有两个相反数解。", "visual": {"type": "sqrt", "step": 1, "params": {"a": 9}}}, {"title": "代入与推理", "text": "0 唯一，负数无解。", "visual": {"type": "sqrt", "step": 2, "params": {"a": 0}}}, {"title": "结论验证", "text": "区分符号含义。", "visual": {"type": "sqrt", "step": 3, "params": {"a": 9}}}]}, {"id": "m2", "sec": "8.1", "title": "算术平方根与双重非负性", "core": "正数 a 的正的平方根叫 a 的算术平方根，记作 √a；0 的算术平方根是 0。双重非负性：a ≥ 0 且 √a ≥ 0；并且 (√a)² = a（a ≥ 0），√(a²) = |a|。", "memory": "√a ≥ 0 且 a ≥ 0；(√a)² = a（a≥0）；√(a²) = |a|。", "note": "先确认被开方数非负，再算算术平方根。", "pitfall": "√( (−5)² ) = |−5| = 5，不是 −5；(√(−3))² 在实数范围内无意义。", "steps": [{"title": "依据", "text": "结果永远 ≥ 0。", "visual": {"type": "arith", "step": 0, "params": {"a": 16}}}, {"title": "构造与推理", "text": "几何意义：边长。", "visual": {"type": "arith", "step": 1, "params": {"a": 16}}}, {"title": "代入与推理", "text": "两条恒等式。", "visual": {"type": "arith", "step": 2, "params": {"a": 16}}}, {"title": "结论验证", "text": "先判意义再计算。", "visual": {"type": "arith", "step": 3, "params": {"a": 16}}}]}, {"id": "m3", "sec": "8.1", "title": "用夹逼法估算平方根", "core": "无理数的平方根可用「平方夹逼」估算：若 m² < a < n²，则 m < √a < n；逐位试探可得到任意精度的近似值。", "memory": "平方夹逼：1.4² = 1.96 < 2 < 2.25 = 1.5² ⇒ 1.4 < √2 < 1.5。", "note": "先找相邻整数平方，再逐步细分十分位、百分位。", "pitfall": "√2 ≈ 1.414 是近似值，不是精确值；不能写成 √2 = 1.414。", "steps": [{"title": "依据", "text": "先锁定整数范围 1<√2<2。", "visual": {"type": "estimate", "step": 0, "params": {"a": 2}}}, {"title": "构造与推理", "text": "细分到十分位。", "visual": {"type": "estimate", "step": 1, "params": {"a": 2}}}, {"title": "代入与推理", "text": "细分到百分位。", "visual": {"type": "estimate", "step": 2, "params": {"a": 2}}}, {"title": "结论验证", "text": "精度可继续提高。", "visual": {"type": "estimate", "step": 3, "params": {"a": 2}}}]}, {"id": "m4", "sec": "8.2", "title": "立方根", "core": "如果一个数的立方等于 a，这个数叫 a 的立方根（三次方根），记作 ∛a；任何实数都有且只有一个立方根，且 ∛(−a) = −∛a。", "memory": "任意实数 a 都有唯一立方根 ∛a；负数的立方根是负数。", "note": "由 x³ = a 求唯一 x；注意与平方根「两个 / 无」的区别。", "pitfall": "「−8 没有立方根」错误：∛(−8) = −2；「∛64 = ±4」错误：立方根唯一为 4。", "steps": [{"title": "依据", "text": "由立方反求底数。", "visual": {"type": "cube", "step": 0, "params": {"a": 8}}}, {"title": "构造与推理", "text": "几何意义：棱长。", "visual": {"type": "cube", "step": 1, "params": {"a": 8}}}, {"title": "代入与推理", "text": "负数也有唯一立方根。", "visual": {"type": "cube", "step": 2, "params": {"a": -8}}}, {"title": "结论验证", "text": "与平方根对比记忆。", "visual": {"type": "cube", "step": 3, "params": {"a": -8}}}]}, {"id": "m5", "sec": "8.3", "title": "无理数", "core": "无限不循环小数叫无理数；常见无理数：开方开不尽的数（如 √2、√3、∛5）、π、构造的无限不循环小数（如 0.1010010001…）。", "memory": "无理数 = 无限不循环小数；不能写成分数形式。", "note": "先判断是否为无限不循环小数，勿凭「带根号」一刀切。", "pitfall": "√4 = 2 是有理数；22/7、0.333…、π/2 中 22/7 与 0.333… 是有理数，π/2 是无理数。", "steps": [{"title": "依据", "text": "与有限小数、无限循环小数区分。", "visual": {"type": "classify", "step": 0, "params": {}}}, {"title": "构造与推理", "text": "并非所有带根号的数都是无理数。", "visual": {"type": "classify", "step": 1, "params": {}}}, {"title": "代入与推理", "text": "化简后再分类。", "visual": {"type": "classify", "step": 2, "params": {}}}, {"title": "结论验证", "text": "有规律 ≠ 循环。", "visual": {"type": "classify", "step": 3, "params": {}}}]}, {"id": "m6", "sec": "8.3", "title": "实数的概念与分类", "core": "有理数和无理数统称实数；按定义分：实数 = 有理数（整数、分数）+ 无理数；按符号分：正实数、0、负实数。实数与数轴上的点一一对应。", "memory": "实数 = 有理数 ∪ 无理数；数轴上的点与实数一一对应。", "note": "分类不重不漏，0 单独成类。", "pitfall": "「数轴上的点与有理数一一对应」错误：数轴上还有无理数点。", "steps": [{"title": "依据", "text": "先按定义分两大类。", "visual": {"type": "classify", "step": 0, "params": {"mode": "real"}}}, {"title": "构造与推理", "text": "逐层展开。", "visual": {"type": "classify", "step": 1, "params": {"mode": "real"}}}, {"title": "代入与推理", "text": "0 既非正也非负。", "visual": {"type": "classify", "step": 2, "params": {"mode": "real"}}}, {"title": "结论验证", "text": "一一对应。", "visual": {"type": "realLine", "step": 3, "params": {}}}]}, {"id": "m7", "sec": "8.3", "title": "实数的性质与运算", "core": "实数 a 的相反数是 −a；若 a ≠ 0，倒数是 1/a；|a| = a (a≥0)，−a (a<0)。有理数的运算法则、运算律在实数范围内同样成立，运算结果仍为实数。", "memory": "|a| 分段化简；有理数运算法则对实数同样适用。", "note": "先判断符号再去绝对值；含根式先化简再合并。", "pitfall": "「|1−√2| = 1−√2」错误：因 √2>1，1−√2<0，故 |1−√2| = √2−1。", "steps": [{"title": "依据", "text": "先判断 a 的符号。", "visual": {"type": "absExpr", "step": 0, "params": {}}}, {"title": "构造与推理", "text": "比较大小定符号。", "visual": {"type": "absExpr", "step": 1, "params": {}}}, {"title": "代入与推理", "text": "负数的绝对值是它的相反数。", "visual": {"type": "absExpr", "step": 2, "params": {}}}, {"title": "结论验证", "text": "运算律适用但不可乱合并。", "visual": {"type": "absExpr", "step": 3, "params": {}}}]}, {"id": "m8", "sec": "8.3", "title": "实数与数轴 · 数学活动", "core": "数轴上两点距离 = |b − a|；用平方夹逼可在数轴上定位 √2、√5 等无理数点，进一步比较含根式的数的大小。", "memory": "数轴上两点距离 = |b − a|；右点表示的数总大于左点。", "note": "估算无理数近似值后描点，或用作图法构造长度。", "pitfall": "比较 √5 与 2.2：平方比较 5 与 4.84，得 √5 > 2.2，勿凭小数直觉。", "steps": [{"title": "依据", "text": "距离取绝对值。", "visual": {"type": "realLine", "step": 0, "params": {}}}, {"title": "构造与推理", "text": "−√2≈−1.414，√2≈1.414，π≈3.14。", "visual": {"type": "realLine", "step": 1, "params": {}}}, {"title": "代入与推理", "text": "正数平方大者原数大。", "visual": {"type": "realLine", "step": 2, "params": {}}}, {"title": "结论验证", "text": "数形结合定位无理数。", "visual": {"type": "realLine", "step": 3, "params": {}}}]}], "questions": [{"n": 1, "s": "8.1", "title": "求平方根", "q": "求 64、0.25、(−7)² 的平方根。", "d": "1", "steps": [{"title": "依据", "text": "正数有两个平方根。", "visual": {"type": "sqrt", "step": 0, "params": {"a": 64}}}, {"title": "代入与推理", "text": "8² = (−8)² = 64。", "visual": {"type": "sqrt", "step": 1, "params": {"a": 64}}}, {"title": "继续推理", "text": "先算 (−7)² = 49。", "visual": {"type": "sqrt", "step": 2, "params": {"a": 49}}}, {"title": "检验", "text": "全部平方还原。", "visual": {"type": "sqrt", "step": 3, "params": {"a": 49}}}]}, {"n": 2, "s": "8.1", "title": "算术平方根辨析", "q": "计算 √81、√(1/16)、√( (−9)² )，并说明 √81 与 81 的平方根有何区别。", "d": "1", "steps": [{"title": "依据", "text": "结果 ≥ 0。", "visual": {"type": "arith", "step": 0, "params": {"a": 81}}}, {"title": "代入与推理", "text": "只取正值。", "visual": {"type": "arith", "step": 1, "params": {"a": 81}}}, {"title": "继续推理", "text": "√(a²) = |a|。", "visual": {"type": "arith", "step": 2, "params": {"a": 81}}}, {"title": "检验", "text": "一个 vs 两个。", "visual": {"type": "arith", "step": 3, "params": {"a": 81}}}]}, {"n": 3, "s": "8.1", "title": "平方根有意义的条件", "q": "当 x 取何值时 √(x−3) 在实数范围内有意义？", "d": "1", "steps": [{"title": "依据", "text": "被开方数非负。", "visual": {"type": "arith", "step": 0, "params": {"a": 16}}}, {"title": "代入与推理", "text": "列不等式。", "visual": {"type": "arith", "step": 1, "params": {"a": 16}}}, {"title": "求解", "text": "移项得解集。", "visual": {"type": "arith", "step": 2, "params": {"a": 16}}}, {"title": "检验", "text": "边界含等号。", "visual": {"type": "arith", "step": 3, "params": {"a": 16}}}]}, {"n": 4, "s": "8.2", "title": "立方根计算", "q": "求 27、−0.001、0、∛(−64) 的值。", "d": "1", "steps": [{"title": "依据", "text": "立方根唯一。", "visual": {"type": "cube", "step": 0, "params": {"a": 27}}}, {"title": "代入与推理", "text": "3³=27，(−0.1)³=−0.001。", "visual": {"type": "cube", "step": 1, "params": {"a": 27}}}, {"title": "继续推理", "text": "负数的立方根为负。", "visual": {"type": "cube", "step": 2, "params": {"a": -64}}}, {"title": "检验", "text": "立方还原。", "visual": {"type": "cube", "step": 3, "params": {"a": -64}}}]}, {"n": 5, "s": "8.2", "title": "平方根与立方根对比", "q": "分别求 16 的平方根与立方根，并说明个数差异。", "d": "1", "steps": [{"title": "依据", "text": "对比两类根。", "visual": {"type": "compareRoot", "step": 0, "params": {}}}, {"title": "代入与推理", "text": "(±4)² = 16。", "visual": {"type": "compareRoot", "step": 1, "params": {}}}, {"title": "继续推理", "text": "2³=8<16<27=3³。", "visual": {"type": "compareRoot", "step": 2, "params": {}}}, {"title": "检验", "text": "关键差异。", "visual": {"type": "compareRoot", "step": 3, "params": {}}}]}, {"n": 6, "s": "8.3", "title": "无理数识别", "q": "在 −3、22/7、√5、π、0.3030030003…（相邻 3 之间 0 递增）、√16 中，指出无理数。", "d": "1", "steps": [{"title": "依据", "text": "先化简带根号的数。", "visual": {"type": "classify", "step": 0, "params": {}}}, {"title": "代入与推理", "text": "三项。", "visual": {"type": "classify", "step": 1, "params": {}}}, {"title": "辨析", "text": "分数与整数均为有理数。", "visual": {"type": "classify", "step": 2, "params": {}}}, {"title": "检验", "text": "不重不漏。", "visual": {"type": "classify", "step": 3, "params": {}}}]}, {"n": 7, "s": "8.3", "title": "实数分类", "q": "把 −√3、0、3.14、√9、π/2、−1/3 填入「有理数 / 无理数」两类。", "d": "1", "steps": [{"title": "依据", "text": "先化简 √9 = 3。", "visual": {"type": "classify", "step": 0, "params": {"mode": "real"}}}, {"title": "代入与推理", "text": "化为整数或分数。", "visual": {"type": "classify", "step": 1, "params": {"mode": "real"}}}, {"title": "继续推理", "text": "开方不尽与含 π。", "visual": {"type": "classify", "step": 2, "params": {"mode": "real"}}}, {"title": "检验", "text": "不重不漏。", "visual": {"type": "classify", "step": 3, "params": {"mode": "real"}}}]}, {"n": 8, "s": "8.1", "title": "估算无理数", "q": "估计 √10 在哪两个相邻整数之间，并判断 √10 与 3.2 的大小。", "d": "1", "steps": [{"title": "依据", "text": "先夹逼整数。", "visual": {"type": "estimate", "step": 0, "params": {"a": 10}}}, {"title": "代入与推理", "text": "整数范围。", "visual": {"type": "estimate", "step": 1, "params": {"a": 10}}}, {"title": "继续推理", "text": "正数平方比较。", "visual": {"type": "estimate", "step": 2, "params": {"a": 10}}}, {"title": "检验", "text": "与计算器一致。", "visual": {"type": "estimate", "step": 3, "params": {"a": 10}}}]}, {"n": 9, "s": "8.1", "title": "夹逼精度", "q": "用平方夹逼确定 √3 的十分位（即 1.x 中的 x），并写出近似值（保留两位小数）。", "d": "2", "steps": [{"title": "依据", "text": "整数范围 1<√3<2。", "visual": {"type": "estimate", "step": 0, "params": {"a": 3}}}, {"title": "代入与推理", "text": "十分位为 7。", "visual": {"type": "estimate", "step": 1, "params": {"a": 3}}}, {"title": "继续推理", "text": "百分位为 3。", "visual": {"type": "estimate", "step": 2, "params": {"a": 3}}}, {"title": "检验", "text": "四舍五入到百分位。", "visual": {"type": "estimate", "step": 3, "params": {"a": 3}}}]}, {"n": 10, "s": "8.1", "title": "平方根方程", "q": "解方程：① x² = 49；② (x−1)² = 25。", "d": "2", "steps": [{"title": "依据", "text": "正负两解。", "visual": {"type": "sqrt", "step": 0, "params": {"a": 49}}}, {"title": "代入与推理", "text": "两解 7 与 −7。", "visual": {"type": "sqrt", "step": 2, "params": {"a": 49}}}, {"title": "继续推理", "text": "整体看作平方的底数。", "visual": {"type": "sqrt", "step": 3, "params": {"a": 25}}}, {"title": "检验", "text": "逐根代回。", "visual": {"type": "arith", "step": 3, "params": {"a": 25}}}]}, {"n": 11, "s": "8.2", "title": "立方根方程", "q": "解方程：① x³ = −125；② 2x³ = 54。", "d": "2", "steps": [{"title": "依据", "text": "立方根唯一。", "visual": {"type": "cube", "step": 0, "params": {"a": -125}}}, {"title": "代入与推理", "text": "(−5)³ = −125。", "visual": {"type": "cube", "step": 2, "params": {"a": -125}}}, {"title": "继续推理", "text": "先两边同除以 2。", "visual": {"type": "cube", "step": 1, "params": {"a": 27}}}, {"title": "检验", "text": "代回成立。", "visual": {"type": "cube", "step": 3, "params": {"a": 27}}}]}, {"n": 12, "s": "8.1", "title": "算术平方根与非负性", "q": "若 √(2x−1) + |y−3| = 0，求 x、y 的值。", "d": "2", "steps": [{"title": "依据", "text": "非负性关键。", "visual": {"type": "arith", "step": 0, "params": {"a": 36}}}, {"title": "代入与推理", "text": "分别令其为 0。", "visual": {"type": "arith", "step": 2, "params": {"a": 36}}}, {"title": "求解", "text": "求解并检验有意义。", "visual": {"type": "arith", "step": 3, "params": {"a": 36}}}, {"title": "检验", "text": "被开方数非负。", "visual": {"type": "sqrt", "step": 3, "params": {"a": 0}}}]}, {"n": 13, "s": "8.3", "title": "绝对值化简", "q": "计算 |1−√2| + |√2−√3| − |√3−2|。", "d": "2", "steps": [{"title": "依据", "text": "排序定符号。", "visual": {"type": "absExpr", "step": 0, "params": {}}}, {"title": "代入与推理", "text": "三个差均为负。", "visual": {"type": "absExpr", "step": 1, "params": {}}}, {"title": "去绝对值", "text": "负数的绝对值取相反数。", "visual": {"type": "absExpr", "step": 2, "params": {}}}, {"title": "检验", "text": "估算复核。", "visual": {"type": "absExpr", "step": 3, "params": {}}}]}, {"n": 14, "s": "8.3", "title": "实数与数轴", "q": "数轴上点 A 表示 −√2，点 B 表示 3，求 AB 的长；并在数轴上比较 −√5 与 −2 的大小。", "d": "2", "steps": [{"title": "依据", "text": "距离公式。", "visual": {"type": "realLine", "step": 0, "params": {}}}, {"title": "代入与推理", "text": "去绝对值。", "visual": {"type": "realLine", "step": 1, "params": {}}}, {"title": "继续推理", "text": "两负数比较。", "visual": {"type": "realLine", "step": 2, "params": {}}}, {"title": "检验", "text": "数形验证。", "visual": {"type": "realLine", "step": 3, "params": {}}}]}, {"n": 15, "s": "8.2", "title": "平方根与立方根综合", "q": "已知一个正数的两个平方根是 2a−1 与 a+4，求这个正数及其立方根的近似范围。", "d": "2", "steps": [{"title": "依据", "text": "关键性质。", "visual": {"type": "compareRoot", "step": 0, "params": {}}}, {"title": "代入与推理", "text": "解方程。", "visual": {"type": "compareRoot", "step": 1, "params": {}}}, {"title": "继续推理", "text": "平方还原。", "visual": {"type": "compareRoot", "step": 2, "params": {}}}, {"title": "检验", "text": "双重验证。", "visual": {"type": "cube", "step": 3, "params": {"a": 9}}}]}, {"n": 16, "s": "8.3", "title": "二次根式化简", "q": "化简：① √50；② √(12/25)；③ √( (−6)² )。", "d": "2", "steps": [{"title": "依据", "text": "被开方数分解完全平方。", "visual": {"type": "simplify", "step": 0, "params": {}}}, {"title": "代入与推理", "text": "提取 25。", "visual": {"type": "simplify", "step": 1, "params": {}}}, {"title": "继续推理", "text": "分母开方与绝对值。", "visual": {"type": "simplify", "step": 2, "params": {}}}, {"title": "检验", "text": "平方还原。", "visual": {"type": "simplify", "step": 3, "params": {}}}]}, {"n": 17, "s": "8.1", "title": "数形结合求面积", "q": "一个正方形花坛面积为 18 m²，求边长（保留两位小数）；若沿边走一圈，路程约多少米？", "d": "3", "steps": [{"title": "依据", "text": "算术平方根的几何意义。", "visual": {"type": "arith", "step": 0, "params": {"a": 18}}}, {"title": "代入与推理", "text": "整数夹逼。", "visual": {"type": "estimate", "step": 1, "params": {"a": 18}}}, {"title": "继续推理", "text": "保留两位小数。", "visual": {"type": "estimate", "step": 2, "params": {"a": 18}}}, {"title": "检验", "text": "边长 × 4。", "visual": {"type": "arith", "step": 3, "params": {"a": 18}}}]}, {"n": 18, "s": "8.3", "title": "无理数证明思路", "q": "简述「√2 不是有理数」的反证思路（设 √2 = p/q，p、q 为互质正整数）。", "d": "3", "steps": [{"title": "依据", "text": "反证法起点。", "visual": {"type": "irrationalProof", "step": 0, "params": {}}}, {"title": "代入与推理", "text": "奇偶性传递。", "visual": {"type": "irrationalProof", "step": 1, "params": {}}}, {"title": "继续推理", "text": "矛盾出现。", "visual": {"type": "irrationalProof", "step": 2, "params": {}}}, {"title": "检验", "text": "反证法完成。", "visual": {"type": "irrationalProof", "step": 3, "params": {}}}]}, {"n": 19, "s": "8.3", "title": "实数估算与大小比较", "q": "比较 √7 + 1 与 3.6 的大小，并求 |√7 − 2.5| 的精确化简结果。", "d": "3", "steps": [{"title": "依据", "text": "夹逼 √7。", "visual": {"type": "estimate", "step": 0, "params": {"a": 7}}}, {"title": "代入与推理", "text": "比较大小。", "visual": {"type": "estimate", "step": 2, "params": {"a": 7}}}, {"title": "继续推理", "text": "判符号去绝对值。", "visual": {"type": "absExpr", "step": 2, "params": {}}}, {"title": "检验", "text": "数值复核。", "visual": {"type": "absExpr", "step": 3, "params": {}}}]}, {"n": 20, "s": "数学活动", "title": "数轴上作出 √5", "q": "只用直尺和圆规，如何在数轴上作出表示 √5 的点？说明理由。", "d": "3", "steps": [{"title": "依据", "text": "勾股定理（可作图为据）。", "visual": {"type": "construct", "step": 0, "params": {}}}, {"title": "构造与推理", "text": "构造直角三角形。", "visual": {"type": "construct", "step": 1, "params": {}}}, {"title": "代入与推理", "text": "圆规截取相等长度。", "visual": {"type": "construct", "step": 2, "params": {}}}, {"title": "检验", "text": "数形结合。", "visual": {"type": "construct", "step": 3, "params": {}}}]}]},lessons=chapter.lessons,qs=chapter.questions;const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const players=new Map();let active=null;
+// Chapter 30: derive contacts, centers, and radii before mapping to the SVG.
+function geometry30(type,step,params,label){
+ const k=step,m=Array.isArray(params)?{}:params||{},green='#126a5c',orange='#cd6637',blue='#3477a4',red='#bf4c46';
+ const length=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+ let scale=1,fit=p=>p;
+ const setup=pts=>{const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);scale=Math.min(390/Math.max(x1-x0,1),185/Math.max(y1-y0,1),42);fit=p=>[300+(p[0]-(x0+x1)/2)*scale,169-(p[1]-(y0+y1)/2)*scale]};
+ const text=(x,y,s,c=green,size=14,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+c+'" font-size="'+size+'">'+esc(s)+'</text>';
+ const title=s=>text(300,25,s),footer=s=>text(300,321,s);
+ const dot=(p,name,c=green,onCircle=false,dx=14,dy=-12)=>{const q=fit(p),center=/^O[₁₂]?$/.test(name)||name==='I';return '<circle data-point="'+name+'"'+(onCircle?' data-on-circle="true"':'')+' cx="'+q[0]+'" cy="'+q[1]+'" r="4.5" fill="'+c+'"/>'+text(q[0]+(name==='I'?-20:center?-14:dx),q[1]+(name==='I'?5:center?21:dy),center?(name==='I'?'内心 I':'圆心 '+name):name,c,14,center?'end':dx<0?'end':'start')};
+ const line=(a,b,c=green,role='',dash=false)=>{const p=fit(a),q=fit(b);return '<line data-role="'+role+'" x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="2.5"'+(dash?' stroke-dasharray="5 5"':'')+'/>'};
+ const circle=(o,r,role='main-circle',fill='#eef7ef')=>{const p=fit(o);return '<circle data-role="'+role+'" data-radius="'+r+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r*scale)+'" fill="'+fill+'" stroke="'+orange+'" stroke-width="2.5"/>'};
+ const polygon=(ps,c=green,role='polygon')=>'<polygon data-role="'+role+'" points="'+ps.map(p=>fit(p).join(',')).join(' ')+'" fill="'+c+'12" stroke="'+c+'" stroke-width="2.5"/>';
+ const right=(v,u,w)=>{const q=fit(v),a=fit(u),b=fit(w),unit=p=>{const d=length(p,q);return [(p[0]-q[0])/d*8,(p[1]-q[1])/d*8]},x=unit(a),y=unit(b);return '<path data-role="right-angle" d="M '+[q[0]+x[0],q[1]+x[1]].join(' ')+' L '+[q[0]+x[0]+y[0],q[1]+x[1]+y[1]].join(' ')+' L '+[q[0]+y[0],q[1]+y[1]].join(' ')+'" fill="none" stroke="'+blue+'" stroke-width="2"/>'};
+ const angle=(a,v,b,c=orange)=>{const p=fit(a),q=fit(v),w=fit(b),start=Math.atan2(p[1]-q[1],p[0]-q[0]),end=Math.atan2(w[1]-q[1],w[0]-q[0]),d=Math.atan2(Math.sin(end-start),Math.cos(end-start)),r=23,A=[q[0]+r*Math.cos(start),q[1]+r*Math.sin(start)],B=[q[0]+r*Math.cos(start+d),q[1]+r*Math.sin(start+d)];return '<path data-role="angle-mark" data-degrees="'+Math.abs(d*180/Math.PI)+'" d="M '+A.join(' ')+' A '+r+' '+r+' 0 0 '+(d>0?1:0)+' '+B.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2"/>'};
+ const tick=(a,b)=>{const p=fit(a),q=fit(b),v=mid(p,q),len=length(p,q),dx=-(q[1]-p[1])/len*5,dy=(q[0]-p[0])/len*5;return '<path d="M '+[v[0]-dx,v[1]-dy].join(' ')+' L '+[v[0]+dx,v[1]+dy].join(' ')+'" stroke="'+orange+'" stroke-width="2"/>'};
+ const projection=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy);return [a[0]+t*dx,a[1]+t*dy]};
+ const O=[0,0];let body='';
+ if(type==='position'||type==='optimize'){
+  const r=m.radius||5,compare=m.kind==='compareRoads',demo=!m.kind&&type==='position',ds=compare?[8,3]:[demo?[7,5,2][k]:m.distance??8],maxD=demo?7:Math.max(...ds);
+  setup([[-2*r,-r],[2*r,Math.max(r,maxD)]]);body=title(compare?'路线筛选：道路不得穿过花坛内部':type==='optimize'?'道路与圆形花坛的位置关系':'比较圆心到直线的距离d与半径r')+circle(O,r)+dot(O,'O');
+  ds.forEach((d,i)=>{const H=[0,d],a=[-2*r,d],b=[2*r,d],color=compare?(i===0?blue:red):green;body+=line(a,b,color,compare?'road':'position-line');const p=fit(b);body+=text(p[0]+12,p[1]-6,compare?(i===0?'方案A':'方案B'):'l',color,13,'start');
+   if(k>=1||compare){body+=line(O,H,blue,'distance',true)+right(H,O,b)+dot(H,compare?(i===0?'H₁':'H₂'):'H',blue,Math.abs(d-r)<1e-9,12,-10)}
+   if(k===2&&d<r){const x=Math.sqrt(r*r-d*d);body+=dot([-x,d],compare?'P₂':'P',orange,true,-14,-12)+dot([x,d],compare?'Q₂':'Q',orange,true,12,21)}
+  });
+  const d=ds[0],relation=d>r?'相离，无公共点':d===r?'相切，1个公共点':'相交，2个公共点';
+  body+=footer(compare?'r=5：方案A的d=8不穿花坛；方案B的d=3穿过花坛':demo?'r=5，d='+d+'：'+relation:m.kind==='radiusUnknown'?(k===0?'已知相切，圆心到直线距离d=9':k===1?'相切时d=r':'r=d=9'):type==='optimize'?(k===0?'花坛半径r=5，道路到圆心距离d=8':k===1?'d=8>r=5，直线与圆相离':'此道路与花坛无交点，不会穿过花坛内部'):(k===0?'已知r='+r+'，d='+d:k===1?'比较：d'+(d>r?'>':d===r?'=':'<')+'r':relation));
+  return svgWrap(body,label);
+ }
+ if(type==='tangent'){
+  const r=5,T=[0,r],left=[-2*r,r],rightEnd=[2*r,r];setup([[-2*r,-r],[2*r,r]]);
+  body=title('切线经过圆上点T，并垂直于半径OT')+circle(O,r)+line(left,rightEnd,green,'tangent')+dot(O,'O')+dot(T,'T',orange,true,13,-17);const end=fit(rightEnd);body+=text(end[0]+14,end[1]+4,'l',green,14,'start');
+  if(k>=1)body+=line(O,T,blue,'radius');if(k===2)body+=right(T,O,rightEnd);
+  body+=footer(k===0?'T在圆O上，直线l经过T':k===1?'连接半径OT，核对与l的垂直关系':'OT⊥l，夹角为90°；l是圆O在T处的切线');return svgWrap(body,label);
+ }
+ if(type==='tangentlen'){
+  const r=m.radius||5,d=m.kind==='angle'?r/Math.sin(m.angle*Math.PI/360):m.distance??Math.sqrt(r*r+(m.length??8)**2),P=[d,0],x=r*r/d,y=r*Math.sqrt(1-r*r/(d*d)),A=[x,y],B=[x,-y],single=m.kind==='lengthFromOP',demo=!m.kind;
+  setup([[-r,-r],[Math.max(d,r),r]]);body=title(m.kind==='angle'?'两切线夹角与两半径夹角':single?'半径垂直切线，用勾股定理求切线长':'同一圆外点向同一圆引出的切线段')+circle(O,r)+dot(O,'O')+dot(P,'P',blue,false,15,5)+line(P,A,green,'tangent-segment')+dot(A,'A',green,true,8,-15);
+  if(!single&&(!demo||k>=1))body+=line(P,B,green,'tangent-segment')+dot(B,'B',green,true,8,22);
+  if(single||k>=1)body+=line(O,P,blue,'center-distance',true);
+  if(k>=1){body+=line(O,A,orange,'radius')+right(A,O,P);if(!single)body+=line(O,B,orange,'radius')+right(B,O,P)}
+  if(m.kind==='angle'){body+=angle(A,P,B,blue);if(k===2)body+=angle(A,O,B,orange)}
+  if(k===2&&!single)body+=tick(P,A)+tick(P,B);
+  body+=footer(m.kind==='lengthFromOP'?(k===0?'已知PO=13，r=5，PA为切线':k===1?'∠OAP=90°，PA²=PO²−OA²':'PA=√(13²−5²)=12'):m.kind==='equalLengths'?(k===0?'结构示意：PA=11，求PB':k===1?'OA⊥PA，OB⊥PB；两切线段从同一外点P引出':'PA=PB=11'):m.kind==='angle'?(k===0?'已知∠APB=70°':k===1?'∠OAP=∠OBP=90°':'∠AOB=360°−90°−90°−70°=110°'):k===0?'P在圆外，PA为切线段':k===1?'再作切线PB，连接两条半径':'PA=PB，切线段端点A、B均为切点');return svgWrap(body,label);
+ }
+ if(type==='incircle'){
+  let pts=m.kind==='equilateral'?[[0,3*Math.sqrt(3)],[-3,0],[3,0]]:m.kind==='sides556'?[[0,4],[-3,0],[3,0]]:[[0,6],[-4,0],[5,0]];
+  const compute=ps=>{const [A,B,C]=ps,a=length(B,C),b=length(C,A),c=length(A,B),per=a+b+c,I=[(a*A[0]+b*B[0]+c*C[0])/per,(a*A[1]+b*B[1]+c*C[1])/per],area=Math.abs((B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]))/2;return {I,r:2*area/per}};
+  let data=compute(pts);if(m.kind==='area'){const factor=m.radius/data.r;pts=pts.map(p=>p.map(v=>v*factor));data=compute(pts)}
+  const [A,B,C]=pts,{I,r}=data,sides=[[B,C],[C,A],[A,B]],feet=sides.map(([a,b])=>projection(I,a,b)),knownCircle=m.kind==='area';setup(pts);
+  body=title(m.kind==='sides556'?'三边5、5、6的三角形内切圆':m.kind==='equilateral'?'等边三角形边长6与内切圆':'内心由角平分线决定，半径为到三边的距离')+polygon(pts,green,'triangle');
+  if(k===2||knownCircle)body+=circle(I,r,'incircle',k===2?'#ffe0b7':'none');
+  if(k>=1)pts.forEach(p=>body+=line(p,I,blue,'bisector',true));
+  if(k>=1||knownCircle)body+=dot(I,'I',blue);
+  if(m.kind==='equilateral'&&k>=1)body+=line(A,feet[0],blue,'altitude',true);
+  if(k===2||knownCircle){const indexes=k>=1?[0,1,2]:[0];indexes.forEach(i=>{body+=line(I,feet[i],orange,'inradius')+right(feet[i],I,sides[i][0])+dot(feet[i],['H','E','F'][i],orange,true,i===2?-12:12,i===0?21:-10)})}
+  pts.forEach((p,i)=>body+=dot(p,['A','B','C'][i],green,false,i===1?-12:12,i===0?-14:22));
+  body+=footer(m.kind==='equilateral'?(k===0?'等边三角形边长为6':k===1?'高h=√(6²−3²)=3√3，内切半径为h/3':'r=h/3=√3，圆与三边分别相切'):m.kind==='sides556'?(k===0?'AB=AC=5，BC=6；半周长s=8，面积12':k===1?'连接内心与顶点：S=½r(a+b+c)=rs':'r=S/s=12/8=3/2，三个切点到内心距离均为r'):m.kind==='area'?(k===0?'已知内切圆半径r=3':k===1?'半径平方，使用圆面积公式S=πr²':'S=π×3²=9π'):k===0?'先确定三角形ABC':k===1?'三个内角的平分线交于内心I':'IH=IE=IF=r，三个切点H、E、F均在三角形边上');return svgWrap(body,label);
+ }
+ if(type==='polygon'){
+  const compare=m.kind==='comparePlans',count=m.sides||6,r=m.kind==='area'?Math.sqrt(2*m.triangleArea/Math.sin(2*Math.PI/count)):m.radius||5;
+  const draw=(n,r,cx=300,cy=168,R=92,name='O')=>{scale=R/r;fit=p=>[cx+p[0]*scale,cy-p[1]*scale];const ps=Array.from({length:n},(_,i)=>[r*Math.cos(Math.PI/2-i*2*Math.PI/n),r*Math.sin(Math.PI/2-i*2*Math.PI/n)]);let b=circle(O,r);
+   if(!compare||k>=1)b+=polygon(ps,green,'regular-polygon');
+   b+=dot(O,name,blue);
+   if(k>=1||compare){b+=line(O,ps[0],orange,'radius')+line(O,ps[1],orange,'radius')+angle(ps[0],O,ps[1],orange)}
+   if(!compare){ps.forEach((p,i)=>b+=dot(p,String.fromCharCode(65+i),green,true,p[0]<-1e-8?-10:10,p[1]>0?-10:20));if(m.kind==='lesson'&&k>=1){const M=mid(ps[0],ps[1]),rho=length(O,M);b+=circle(O,rho,'polygon-incircle','none').replace('stroke="'+orange+'"','stroke="'+blue+'"')+line(O,M,blue,'apothem')+right(M,O,ps[0])+dot(M,'M',blue,true,12,14)}if(m.kind==='area'&&k>=1){for(let i=2;i<n;i++)b+=line(O,ps[i],orange,'radius');b+=polygon([O,ps[0],ps[1]],orange,'unit-triangle')}}
+   return b};
+  body=title(compare?'用中心角复核两个正多边形方案':m.kind==='area'?'把正六边形分成6个全等的中心三角形':'正多边形的顶点均在同一个外接圆上');
+  if(compare){body+=draw(8,5,175,165,70,'O₁')+draw(5,5,425,165,70,'O₂')+text(175,281,'方案A：中心角45°')+text(425,281,'方案B：中心角72°');body+=footer(k===0?'分别观察已知中心角':k===1?'n=360°÷中心角': '方案A为正八边形；方案B为正五边形');}
+  else{body+=draw(count,r);body+=footer(m.kind==='sideLength'?(k===0?'已知外接圆半径R=8':k===1?'中心角60°，OA=OB，△OAB为等边三角形':'边长AB=OA=OB=R=8'):m.kind==='area'?(k===0?'每个中心三角形面积为10':k===1?'连接圆心与全部顶点，得到6个全等三角形':'S=6×10=60'):k===0?'正'+count+'边形与其外接圆':k===1?(m.kind==='lesson'?'外圈为外接圆；内圈与各边相切，半径为边心距OM':'圆心连向相邻顶点，观察中心角'): '中心角=360°÷'+count+'='+360/count+'°');}
+  return svgWrap(body,label);
+ }
+ throw new Error('Unsupported chapter 30 geometry: '+type);
+}
+
+
+function geometry8(type,step,params,label){
+ const k=step,m=Array.isArray(params)?{}:params||{},green='#126a5c',orange='#cd6637',blue='#3477a4',red='#bf4c46',G='#687b71';
+ const rad=d=>d*Math.PI/180;
+ const text=(x,y,s,c=green,size=14,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+c+'" font-size="'+size+'">'+esc(s)+'</text>';
+ const title=s=>text(300,24,s),footer=s=>text(300,325,s);
+ const line=(a,b,c=green,w=2.4,dash=false)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="6 5"':'')+'/>';
+ const dot=(p,c=green,r=5)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'"/>';
+ const rect=(x,y,w,h,c=green,fill='none',lw=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+lw+'"/>';
+ const polyline=(pts,c=green,w=2.4,dash=false)=>{let d='';pts.forEach((p,i)=>{d+=(i?'L':'M')+p[0]+' '+p[1];});
+  return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="6 5"':'')+'/>';};
+ const S=(body,cap)=>'<svg viewBox="0 0 600 340" role="img" aria-label="'+esc(label)+'"><rect width="600" height="340" fill="#f3f8f4"/>'+title(cap)+body+(m.note?footer(m.note):'')+'</svg>';
+ const ax=(x0=300,sc=52,cy=185)=>({X:v=>x0+v*sc,Y:cy,sc,cy});
+
+ if(type==='sqrt'){
+  const a=m.a===undefined?9:m.a;
+  let b='';
+  if(a>0){
+   const r=Math.sqrt(a),side=Math.min(120,60+r*14),x=300-side/2,y=75;
+   b+=rect(x,y,side,side,green,'rgba(18,106,92,.08)')+text(300,y+side/2+5,'面积 a = '+a,green,14)
+     +text(300,y-12,'边长 x 满足 x² = '+a,blue,13);
+   if(k>=1)b+=text(300,225,'x = '+r+' 或 x = −'+r+'（因为 (±'+r+')² = '+a+'）',orange,13);
+   if(k>=2){const A=ax(300,36,278);b+=line([A.X(-r-1),A.Y],[A.X(r+1),A.Y],green,2)
+     +dot([A.X(-r),A.Y],orange,5)+dot([A.X(r),A.Y],orange,5)+text(A.X(-r),A.Y+18,'−'+r,orange,12)+text(A.X(r),A.Y+18,r,orange,12)
+     +text(300,312,'正数有两个平方根，互为相反数',blue,12);}
+   if(k>=3)b+=text(300,245,'±√'+a+' = ±'+r+'；而 √'+a+' = '+r+'（仅正的一个）',red,13);
+  }else if(a===0){
+   b+=text(300,140,'0² = 0 ⇒ 0 的平方根是 0（唯一）',green,15);
+   if(k>=1)b+=text(300,200,'√0 = 0，且 ±√0 = 0',orange,13);
+   if(k>=2)b+=rect(90,240,420,36,'#cbd5e1','#fff',1.5)+text(300,263,'0 既不是正数也不是负数，平方根只有它本身',blue,12);
+   if(k>=3)b+=text(300,310,'负数在实数范围内没有平方根',red,13);
+  }else{
+   b+=text(300,140,'a = '+a+' < 0',red,18);
+   if(k>=1)b+=text(300,195,'任何实数的平方都 ≥ 0，不可能等于 '+a,blue,13);
+   if(k>=2)b+=rect(90,235,420,36,'#bf4c46','#fff5f5',1.5)+text(300,258,'结论：负数没有平方根',red,14);
+   if(k>=3)b+=text(300,310,'但负数有立方根（见 8.2）',green,12);
+  }
+  return S(b,'平方根：由平方反求底数');
+ }
+ if(type==='arith'){
+  const a=m.a===undefined?16:m.a,r=Math.sqrt(a),side=Math.min(130,45+r*7),x=300-side/2,y=70;
+  let b=rect(x,y,side,side,green,'rgba(18,106,92,.08)',2.4)+text(300,y+side/2+5,'S = '+a,green,14);
+  if(k>=1)b+=text(300,y+side+32,'边长 = √'+a+' = '+r+'（取正值）',orange,14);
+  if(k>=2)b+=rect(70,240,460,44,'#cbd5e1','#fff',1.5)+text(300,261,'('+'√'+a+')² = '+a+'　　√[('+'−'+r+')²] = |−'+r+'| = '+r,blue,13);
+  if(k>=3)b+=text(300,310,'双重非负性：a ≥ 0 且 √a ≥ 0；√(a²) = |a|',red,13);
+  return S(b,'算术平方根与双重非负性');
+ }
+ if(type==='estimate'){
+  const a=m.a===undefined?2:m.a,lo=Math.floor(Math.sqrt(a)),hi=lo+1;
+  let b=text(300,65,'估算 √'+a+'：寻找平方夹逼',green,14)
+   +rect(60,95,220,60,green,'rgba(18,106,92,.07)')+text(170,120,lo+'² = '+(lo*lo),green,14)+text(170,143,lo*lo<(a)?'< '+a:'',blue,12)
+   +rect(320,95,220,60,orange,'rgba(205,102,55,.07)')+text(430,120,hi+'² = '+(hi*hi),orange,14)+text(430,143,a<hi*hi?'< '+hi*hi:'',blue,12);
+  if(k>=1)b+=text(300,185,lo+' < √'+a+' < '+hi+'（整数范围）',blue,14);
+  if(k>=2){const d1=(lo+0.4).toFixed(1),d2=(lo+0.5).toFixed(1);
+   b+=rect(90,210,420,44,'#cd6637','#fff0ce',1.4)+text(300,232,d1+'² = '+(+d1*+d1).toFixed(4)+' < '+a+' < '+(+d2*+d2).toFixed(4)+' = '+d2+'²',orange,12)
+     +text(300,270,d1+' < √'+a+' < '+d2,red,13);}
+  if(k>=3)b+=text(300,310,'√'+a+' ≈ '+Math.sqrt(a).toFixed(4)+'…（用 ≈，无限不循环）',green,12);
+  return S(b,'平方夹逼估算平方根');
+ }
+ if(type==='cube'){
+  const a=m.a===undefined?8:m.a,neg=a<0,v=Math.cbrt(a),side=Math.min(105,45+Math.abs(v)*18),x=300-side/2,y=68;
+  let b=rect(x,y,side,side,green,'rgba(18,106,92,.08)')+rect(x+18,y-18,side,side,blue,'rgba(52,119,164,.06)')
+   +polyline([[x,y],[x+18,y-18],[x+side+18,y-18],[x+side,y]],green,2)
+   +polyline([[x+side,y],[x+side+18,y-18],[x+side+18,y+side-18],[x+side,y+side]],blue,2)
+   +polyline([[x,y+side],[x+side,y+side],[x+side+18,y+side-18]],green,2)
+   +text(300,250,'体积 V = '+a+'，棱长 x 满足 x³ = '+a,green,13);
+  if(k>=1)b+=text(300,282,'x = ∛'+a+' = '+v,orange,15);
+  if(k>=2)b+=text(300,305,neg?'∛('+a+') = '+v+' = −∛'+Math.abs(a):'∛'+a+' = '+v+'（唯一）',blue,12);
+  if(k>=3)b+=rect(90,308,420,24,'#cbd5e1','#fff',1.2)+text(300,325,'任意实数有且只有一个立方根，∛(−a) = −∛a',red,11);
+  return S(b,'立方根：由立方反求底数');
+ }
+ if(type==='compareRoot'){
+  let b=rect(60,75,220,70,green,'rgba(18,106,92,.07)')+text(170,103,'16 的平方根',green,14)+text(170,132,'±4（两个）',orange,16)
+   +rect(320,75,220,70,blue,'rgba(52,119,164,.07)')+text(430,103,'16 的立方根',blue,14)+text(430,132,'∛16 ≈ 2.52（唯一）',orange,14);
+  if(k>=1)b+=text(300,195,'(±4)² = 16；2³ = 8 < 16 < 27 = 3³',green,13);
+  if(k>=2)b+=rect(80,220,440,46,'#cd6637','#fff0ce',1.4)+text(300,242,'正数：2 个平方根、1 个立方根',orange,13)+text(300,260,'负数：0 个平方根、1 个立方根',orange,12);
+  if(k>=3)b+=text(300,305,'正数的两个平方根互为相反数，和为 0',red,13);
+  return S(b,'平方根与立方根对比');
+ }
+ if(type==='classify'){
+  const real=m.mode==='real';
+  let b=rect(220,55,160,40,green,'rgba(18,106,92,.12)')+text(300,81,real?'实数':'数',green,16)
+   +line([300,95],[170,125],green,2)+line([300,95],[430,125],orange,2)
+   +rect(95,125,150,40,green,'#fff')+text(170,151,real?'有理数':'有理数',green,14)
+   +rect(355,125,150,40,orange,'#fff')+text(430,151,'无理数',orange,14);
+  if(k>=1)b+=text(170,195,real?'整数 · 分数':'整数 · 分数',green,12)+text(430,195,'开方不尽 · π · 构造不循环',orange,11);
+  if(k>=2)b+=rect(60,220,480,44,'#cbd5e1','#fff',1.4)+text(300,242,real?'例：0、3.14、√9、−1/3 为有理数':'例：√4=2、22/7 为有理数',green,12)
+    +text(300,260,real?'例：−√3、π/2 为无理数':'例：√5、π、0.1010010001… 为无理数',orange,12);
+  if(k>=3)b+=text(300,305,real?'实数与数轴上的点一一对应':'先化简，再按「无限不循环」判断',red,13);
+  return S(b,real?'实数的分类':'有理数与无理数');
+ }
+ if(type==='realLine'){
+  const A=ax(300,52,175),vals=[-2.4,-Math.sqrt(2),0,1,Math.SQRT2,Math.PI];
+  let b=line([A.X(-3.2),A.Y],[A.X(3.6),A.Y],green,2.6)+line([A.X(3.6)-8,A.Y-5],[A.X(3.6),A.Y],green,2)+line([A.X(3.6)-8,A.Y+5],[A.X(3.6),A.Y],green,2);
+  for(let i=-3;i<=3;i++){b+=line([A.X(i),A.Y-5],[A.X(i),A.Y+5],green,1.5)+text(A.X(i),A.Y+20,String(i),G,11);}
+  b+=dot([A.X(0),A.Y],green,5)+text(A.X(0),A.Y-14,'0',green,12);
+  if(k>=1){b+=dot([A.X(-Math.SQRT2),A.Y],orange,5)+dot([A.X(Math.SQRT2),A.Y],orange,5)
+   +text(A.X(-Math.SQRT2),A.Y-14,'−√2',orange,12)+text(A.X(Math.SQRT2),A.Y-14,'√2',orange,12)
+   +dot([A.X(Math.PI),A.Y],blue,5)+text(A.X(Math.PI),A.Y-14,'π',blue,12);}
+  if(k>=2)b+=rect(80,225,440,42,'#cd6637','#fff0ce',1.4)+text(300,245,'AB = |b − a|；正数平方大者原数大，负数则相反',orange,12)
+   +text(300,262,'√5 > 2.2（因 5 > 4.84）⇒ −√5 < −2',blue,12);
+  if(k>=3)b+=text(300,305,'数轴上的点与实数一一对应：有理数、无理数都在轴上',red,13);
+  return S(b,'实数与数轴');
+ }
+ if(type==='absExpr'){
+  let b=text(300,70,'先排序：1 < √2 < √3 < 2',green,14)
+   +rect(70,100,460,38,'#cbd5e1','#fff',1.4)+text(300,125,'|a| = a（a ≥ 0）；|a| = −a（a < 0）',blue,13);
+  if(k>=1)b+=text(300,180,'1 − √2 < 0　　√2 − √3 < 0　　√3 − 2 < 0',orange,13);
+  if(k>=2)b+=rect(70,205,460,54,'#cd6637','#fff0ce',1.4)+text(300,226,'|1−√2| = √2−1；|√2−√3| = √3−√2',orange,12)
+   +text(300,248,'|√3−2| = 2−√3；原式 = 2√3 − 3',red,13);
+  if(k>=3)b+=text(300,300,'注意：√2 + √3 ≠ √5（非同类二次根式不能合并）',green,12);
+  return S(b,'含根式的绝对值化简');
+ }
+ if(type==='simplify'){
+  const rows=[['√50','√(25×2)','5√2'],['√(12/25)','√12 / √25','2√3 / 5'],['√[(−6)²]','|−6|','6']];
+  let b='';rows.forEach((r,i)=>{if(k>=i){b+=rect(70,70+i*68,460,52,'#cbd5e1','#fff',1.4)
+   +text(155,102+i*68,r[0],green,15)+text(300,102+i*68,'= '+r[1],blue,13)+text(460,102+i*68,'= '+r[2],orange,15);}});
+  if(k>=3)b+=text(300,300,'规律：√(a²) = |a|；提取完全平方因子须验算',red,12);
+  return S(b,'二次根式化简');
+ }
+ if(type==='irrationalProof'){
+  let b=rect(60,65,480,46,green,'rgba(18,106,92,.07)')+text(300,94,'反证假设：√2 = p/q（p、q 为互质正整数）',green,14);
+  if(k>=1)b+=rect(60,125,480,46,blue,'rgba(52,119,164,.07)')+text(300,154,'p² = 2q² ⇒ p² 偶 ⇒ p 偶 ⇒ p = 2k ⇒ q² = 2k²',blue,13);
+  if(k>=2)b+=rect(60,185,480,46,'#bf4c46','#fff5f5',1.4)+text(300,214,'q² 偶 ⇒ q 偶；p、q 同为偶数，与「互质」矛盾！',red,13);
+  if(k>=3)b+=text(300,285,'假设不成立 ⇒ √2 不是有理数，是无理数',orange,15)+text(300,312,'同理可证 √3、√5、∛2 等均无理',G,11);
+  return S(b,'反证法：为什么 √2 不是有理数');
+ }
+ if(type==='construct'){
+  const O=[160,250],A=[340,250],B=[340,160],sc=90,R=sc*Math.sqrt(5),P=[O[0]+R,250];
+  let b=line([60,250],[540,250],green,2.4)+text(540,240,'数轴',green,12);
+  for(let i=0;i<=5;i++)b+=line([O[0]+i*sc,245],[O[0]+i*sc,255],green,1.4)+text(O[0]+i*sc,272,String(i),G,11);
+  if(k>=1)b+=line(O,A,green,2.6)+line(A,B,blue,2.6)+line(O,B,orange,2.8)
+   +'<rect x="326" y="236" width="14" height="14" fill="none" stroke="'+red+'" stroke-width="2"/>'
+   +text(250,242,'2',green,12)+text(352,205,'1',blue,12)+text(240,188,'斜边 = √5',orange,13);
+  if(k>=2){let d='';const ang=Math.atan2(250-B[1],B[0]-O[0])*180/Math.PI;
+   for(let i=0;i<=20;i++){const t=ang*(1-i/20)*Math.PI/180,x=O[0]+R*Math.cos(t),y=O[1]-R*Math.sin(t);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
+   b+='<path d="'+d+'" fill="none" stroke="'+red+'" stroke-width="2" stroke-dasharray="5 4"/>'
+   +dot(P,red,6)+text(P[0]+22,236,'√5',red,13);}
+  if(k>=3)b+=rect(90,290,420,32,'#cbd5e1','#fff',1.4)+text(300,311,'OP² = 2² + 1² = 5 ⇒ OP = √5 ✓',red,13);
+  return S(b,'在数轴上作出 √5');
+ }
+ return S(text(300,170,'图形演示'),label);
+}
+
+function svgWrap(body,label){return '<svg viewBox="0 0 600 340" role="img" aria-label="'+esc(label)+'"><rect width="600" height="340" fill="#f3f8f4"/>'+body+'</svg>'}
+const tx=(x,y,v,c='#405c54',s=14)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="'+s+'">'+esc(v)+'</text>';const ln=(x1,y1,x2,y2,c='#126a5c',dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="3"'+(dash?' stroke-dasharray="6 5"':'')+'/><circle cx="'+x1+'" cy="'+y1+'" r="3" fill="'+c+'"/><circle cx="'+x2+'" cy="'+y2+'" r="3" fill="'+c+'"/>';
+function visual(type,step,m,label){
+ if(chapter.number===8)return geometry8(type,step,m,label);
+ const S=svgWrap,st=step+1,A='#126a5c',B='#cd6637',C='#3477a4',G='#687b71';
+ const point=(x,y,t,c=A)=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+c+'"/>'+tx(x+13,y-8,t,c);
+ const line=(x1,y1,x2,y2,c=A,d='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="3"'+(d?' stroke-dasharray="6 5"':'')+'/>';
+ if(type==='angles')type='angle';if(type==='concept'){const cx=300,cy=175,R=95;let b='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#eef7ef" stroke="#126a5c" stroke-width="3"/>'+point(cx,cy,'O');if(st>=2)b+=line(cx,cy,cx+R*.7,cy-R*.7,'#cd6637')+point(cx+R*.7,cy-R*.7,'A','#cd6637');if(st>=3)b+=line(cx-R,cy,cx+R,cy,'#3477a4')+tx(300,320,'直径是过圆心的弦',A,15);return S(b,label)}if(type==='property'){let b=line(185,240,335,150,A)+line(265,275,415,185,B)+point(185,240,'A',A)+point(335,150,'B',A)+point(265,275,'A′',B)+point(415,185,'B′',B);if(st>=2)b+=line(185,240,265,275,C,'d')+line(335,150,415,185,C,'d');if(st>=3)b+=tx(300,320,'对应线段相等，对应角相等',A,15);return S(b,label)}if(chapter.number===28){
+  const cx=300,cy=175, isCenter=type==='center', isPoly=type==='polygon', isArc=type==='arc';
+  if(isPoly){const n=Math.max(3,Number(m&&m[0])||3),R=105,pts=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a)])}let b='<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="#e4f0fa" stroke="'+A+'" stroke-width="3"/>'+point(cx,cy,'O',A);if(st>=2)b+=line(cx,cy,pts[0][0],pts[0][1],B)+line(cx,cy,pts[1][0],pts[1][1],B);if(st>=3)b+=tx(300,320,'正'+(n===3?'三':n===4?'方':'')+'形旋转对称，最小角='+Math.round(360/n)+'°',A,14);return S(b,label)}
+  const ang=isCenter?180*(st/3):isArc?(Number(m&&m[1])||90)*(st/3):(type==='rotate'?(Number(m&&m[2])??90)*(st/3):60*(st/3));
+  let px=370,py=140,qx=300+(px-cx)*Math.cos(ang*Math.PI/180)-(py-cy)*Math.sin(ang*Math.PI/180),qy=cy+(px-cx)*Math.sin(ang*Math.PI/180)+(py-cy)*Math.cos(ang*Math.PI/180);let ox=cx,oy=cy;
+  if(isCenter&&m&&m.length>=4){if(String(label).includes('关于C')){px=cx+(Number(m[0])||0)*28;py=cy-(Number(m[1])||0)*28;ox=cx+(Number(m[2])||0)*28;oy=cy-(Number(m[3])||0)*28;qx=2*ox-px;qy=2*oy-py}else{px=cx+(Number(m[0])||0)*28;py=cy-(Number(m[1])||0)*28;qx=cx+(Number(m[2])||0)*28;qy=cy-(Number(m[3])||0)*28;ox=(px+qx)/2;oy=(py+qy)/2}}
+  if(type==='coordinate'){px=370;py=110;qx=230;qy=240;}
+  let b=line(70,cy,540,cy,G)+line(cx,35,cx,310,G)+point(ox,oy,isCenter?'C':'O',A);if(st>=1)b+=point(px,py,type==='coordinate'?'P':'A',A);if(st>=2){b+=line(ox,oy,px,py,C,'d');if(type==='coordinate'||isCenter)b+=line(ox,oy,qx,qy,C,'d');else b+='<path d="M '+px+' '+py+' A '+Math.hypot(px-ox,py-oy)+' '+Math.hypot(px-ox,py-oy)+' 0 0 1 '+qx+' '+qy+'" fill="none" stroke="'+B+'" stroke-width="3"/>'}if(st>=3){b+=point(qx,qy,type==='coordinate'?'P′':'A′',B);if(type==='coordinate')b+=tx(300,28,'P(x,y)→P′(−x,−y)',A,14);else if(isCenter)b+=tx(300,28,'对应点连线被中心平分',A,14);else if(type==='property')b+=tx(300,28,'对应线段和对应角相等',A,14);else if(type==='distance')b+=tx(300,28,'OA=OA′',A,14);else if(type==='angle')b+=tx(300,28,'对应角相等',A,14);else if(type==='shape')b+=tx(300,28,'面积或周长保持不变',A,14);else b+=tx(300,28,'中心O、方向、角度='+Math.round(ang)+'°',A,14)}return S(b,label)
+ }
+ if(chapter.number===29){
+  const cx=300,cy=175,R=Math.min(125,Math.max(70,(Number(m&&m[0])||6)*12));let b='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#eef7ef" stroke="'+A+'" stroke-width="3"/>'+point(cx,cy,'O',A);
+  if(type==='point'){const rr=Math.min(R,Math.max(20,(Number(m&&m[1])||Number(m&&m[0])||6)*12));const p=[cx,cy-R];if(st>=2)b+=line(cx,cy,p[0],p[1],B)+point(p[0],p[1],'P',B);if(st>=3)b+=tx(300,320,'OP=r，P在圆上',A,15);return S(b,label)}
+  if(type==='three'){const pts=[[cx-70,cy-45],[cx+70,cy-45],[cx,cy+75]];if(st>=2)b+=pts.map((p,i)=>point(p[0],p[1],String.fromCharCode(65+i),B)).join('')+line(cx,cy,pts[0][0],pts[0][1],C,'d')+line(cx,cy,pts[1][0],pts[1][1],C,'d');if(st>=3)b+=tx(300,320,'三点不共线，垂直平分线交于外心O',A,15);return S(b,label)}
+  if(type==='chord'||type==='perpendicular'){const title=String(label),half=title.includes('弦长')?((Number(m&&m[1])||10)/2):Math.min(8,Number(m&&m[1])||5), d=title.includes('垂径求弦长')?Math.sqrt(Math.max(1,(Number(m&&m[0])||5)**2-(Number(m&&m[1])||3)**2)):Math.sqrt(Math.max(1,(Number(m&&m[0])||8)**2-half*half));const sx=half*10,yy=cy-d*10;b+=line(cx-sx,yy,cx+sx,yy,C)+point(cx,yy,'M',B);if(st>=2)b+=line(cx,cy,cx,yy,B,'d');if(st>=3)b+=tx(300,320,'OM⊥AB，M平分弦AB',A,15);return S(b,label)}
+  if(type==='diameter'){const left=[cx-R,cy],right=[cx+R,cy],top=[cx,cy-R];b+=line(left[0],left[1],right[0],right[1],C);if(st>=2)b+=line(top[0],top[1],left[0],left[1],B)+line(top[0],top[1],right[0],right[1],B)+point(top[0],top[1],'C',B);if(st>=3)b+=tx(300,320,'AB为直径，∠ACB=90°',A,15);return S(b,label)}
+  if(type==='angle'){const a=(Number(m&&m[0])||70)*Math.PI/180,A1=[cx+R,cy],B1=[cx+R*Math.cos(Math.PI-a),cy+R*Math.sin(Math.PI-a)],V=[cx,cy-R];b+=line(cx,cy,A1[0],A1[1],C)+line(cx,cy,B1[0],B1[1],C)+line(V[0],V[1],A1[0],A1[1],B)+line(V[0],V[1],B1[0],B1[1],B)+point(V[0],V[1],'C',B);if(st>=3)b+=tx(300,320,'圆周角顶点在圆上，同弧关系成立',A,15);return S(b,label)}
+  if(type==='sector'){const r=Math.min(125,Math.max(70,(Number(m&&m[0])||6)*12)),a=(Number(m&&m[1])||90)*st/3*Math.PI/180,x=cx+r*Math.cos(-Math.PI/2+a),y=cy+r*Math.sin(-Math.PI/2+a);b='<path d="M '+cx+' '+cy+' L '+cx+' '+(cy-r)+' A '+r+' '+r+' 0 0 1 '+x+' '+y+' Z" fill="#ffe0b7" stroke="'+B+'" stroke-width="3"/>'+tx(300,320,'r='+((Number(m&&m[0])||6))+'，圆心角='+Math.round(a*180/Math.PI)+'°',A,15);return S(b,label)}return S(b+tx(300,320,'圆的几何关系',A,15),label)
+ }
+ if(chapter.number===30){
+  const cx=300,cy=180,r=Math.max(4,Number(m&&m[0])||5),scale=11,R=r*scale;let b='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#eef7ef" stroke="'+A+'" stroke-width="3"/>'+point(cx,cy,'O',A);
+  if(type==='position'||type==='optimize'){const d=Number(m&&m[1])||8,y=cy-d*scale;b+=line(60,y,540,y,B)+line(cx,cy,cx,y,C,'d');if(st>=2)b+=point(cx,y,'H',C)+tx(300,28,'比较d与r',A,15);if(st>=3&&d<r){const dx=R*Math.sqrt(1-(d/r)**2);b+=point(cx-dx,y,'P',B)+point(cx+dx,y,'Q',B)}if(st>=3)b+=tx(300,320,d>r?'相离：0个交点':d===r?'相切：1个切点':'相交：2个交点',A,15);return S(b,label)}
+  if(type==='tangent'||type==='tangentlen'){const title=String(label),ang=title.includes('夹角')?Number(m&&m[0])||70:0;let rr=title.includes('切线段综合')?5:5,R2=rr*11;const O=[300,180],T=[O[0]+R2*.6,O[1]-R2*.8],T2=[O[0]+R2*.6,O[1]+R2*.8],P=[O[0]+R2*1.7,O[1]+(ang?0:R2*.2)];b='<circle cx="'+O[0]+'" cy="'+O[1]+'" r="'+R2+'" fill="#eef7ef" stroke="'+A+'" stroke-width="3"/>'+point(O[0],O[1],'O',A);if(title.includes('切线长')||title.includes('切线段综合')||title.includes('夹角'))b+=point(P[0],P[1],'P',B);if(st>=2){b+=point(T[0],T[1],'A',B)+line(O[0],O[1],T[0],T[1],C);if(title.includes('切线长')||title.includes('切线段综合')||title.includes('夹角'))b+=point(T2[0],T2[1],'B',B)+line(O[0],O[1],T2[0],T2[1],C)}if(st>=3){b+=line(P[0],P[1],T[0],T[1],B);if(title.includes('切线长')||title.includes('切线段综合')||title.includes('夹角'))b+=line(P[0],P[1],T2[0],T2[1],B);b+=tx(300,320,title.includes('夹角')?'∠APB='+ang+'°，∠AOB='+String(180-ang)+'°':title.includes('切线段综合')?'PO=13，OA=5，PA=12':'PA=PB，切线垂直半径',A,15)}return S(b,label)}
+  if(type==='incircle'){const A1=[300,45],B1=[150,275],C1=[480,275];b='<polygon points="'+A1+' '+B1+' '+C1+'" fill="#eef7ef" stroke="'+A+'" stroke-width="3"/>';if(st>=2)b+=line(A1[0],A1[1],300,190,C,'d')+line(B1[0],B1[1],300,190,C,'d')+line(C1[0],C1[1],300,190,C,'d');if(st>=3)b+='<circle cx="300" cy="190" r="52" fill="#ffe0b7" stroke="'+B+'" stroke-width="3"/>'+point(300,190,'I',B)+tx(300,320,'内心到三边距离相等，圆与三边相切',A,15);return S(b,label)}
+  if(type==='polygon'){const title=String(label);if(title.includes('方案复核')){const draw=(cx2,n,txt)=>{const rr=65,ps=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;ps.push((cx2+rr*Math.cos(a))+','+(cy+rr*Math.sin(a)))}return '<circle cx="'+cx2+'" cy="'+cy+'" r="'+rr+'" fill="none" stroke="'+A+'" stroke-width="2"/><polygon points="'+ps.join(' ')+'" fill="#e4f0fa" stroke="'+A+'" stroke-width="3"/>'+tx(cx2,320,txt,A,13)};return S((st>=1?draw(190,8,'方案A：45°→8边形'):'')+(st>=2?draw(410,5,'方案B：72°→5边形'):'')+(st>=3?tx(300,40,'n=360°÷θ，分别得到8和5',A,14):''),label)}const n=Math.max(3,Math.round(Number(m&&m[0])||6)),R3=Math.min(115,Math.max(70,Number(m&&m[1])?Number(m[1])*10:85)),pts=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;pts.push([cx+R3*Math.cos(a),cy+R3*Math.sin(a)])}b+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R3+'" fill="none" stroke="'+A+'" stroke-width="2"/><polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="#e4f0fa" stroke="'+A+'" stroke-width="3"/>';if(st>=2)b+=line(cx,cy,pts[0][0],pts[0][1],B)+line(cx,cy,pts[1][0],pts[1][1],B);if(st>=3)b+=tx(300,320,'外接圆已显示，中心角=360°/'+n,A,15);return S(b,label)}return S(b+tx(300,320,'直线与圆的几何关系',A,15),label)
+ }
+ return S(tx(300,170,'步骤图',A,15),label);
+}
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+function render(p){const s=p.steps[p.pos];p.root.querySelector('.visual').innerHTML=visual(s.visual.type,p.pos,s.visual.params,p.title);p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;p.root.querySelector('[data-act="prev"]').disabled=p.pos===0;p.root.querySelector('[data-act="next"]').disabled=p.pos===p.steps.length-1;p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':'播放'}function stop(p){p.running=false;if(p.timer)clearInterval(p.timer);p.timer=0;if(active===p)active=null;render(p)}function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,timer:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='play'){if(p.running){stop(p);return}stopAll(p);p.running=true;render(p);p.timer=setInterval(()=>{if(p.pos<p.steps.length-1){p.pos++;render(p)}else stop(p)},+$('#speed').value);return}stop(p);if(a==='next')p.pos=Math.min(p.steps.length-1,p.pos+1);if(a==='prev')p.pos=Math.max(0,p.pos-1);if(a==='reset')p.pos=0;render(p)})}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+esc(l.id)+'"><div class="lesson-top"><span class="pill">'+esc(l.sec)+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+esc(l.id)+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="qsec">'+esc(q.s)+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{const a=document.getElementById('question-'+q.n),p=init('q'+q.n,q);a.addEventListener('toggle',()=>{if(!a.open)stop(p)})});let mastered=new Set(),filter=0;const key='math-2027-'+chapter.number;try{mastered=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}function apply(){qs.forEach(q=>{const e=$('#question-'+q.n);e.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(e.hidden)stop(players.get('q'+q.n))})}document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());progress();apply();
+</script></body></html>
