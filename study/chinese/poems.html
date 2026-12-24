@@ -6,31 +6,218 @@
 <meta name="color-scheme" content="light">
 <title>初中语文全诗歌背诵 · 初中语文专题</title>
 <link rel="stylesheet" href="assets/style.css">
+<style>
+.poem-card{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:#fff;cursor:pointer;transition:.16s}
+.poem-card:hover{border-color:var(--green);background:var(--mint)}
+.poem-card.on{border-color:var(--green);box-shadow:0 0 0 2px rgba(18,106,92,.16)}
+.poem-card h3{font-size:16px;margin:0}
+.poem-card .pm{font-size:11.5px;color:var(--muted)}
+.poem-card .pt{font-size:11px;padding:1px 7px;border-radius:6px;background:var(--mint);color:var(--green);display:inline-block}
+.poem-card .pt.ext{background:#fdf0e7;color:#a34b1c}
+.poem-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;max-height:420px;overflow-y:auto;padding:2px}
+.poem-detail h2{font-size:24px;margin:0 0 4px}
+.poem-line{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line);align-items:start}
+.poem-line:last-child{border-bottom:0}
+.poem-line .pl{font-size:15px;line-height:1.9}
+.poem-line .pr{font-size:13px;color:var(--muted);line-height:1.8}
+.kw{color:var(--orange);font-weight:700;border-bottom:2px solid var(--orange);cursor:pointer;padding:0 1px}
+.word-chip{display:inline-flex;flex-direction:column;gap:1px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;min-width:110px}
+.word-chip:hover,.word-chip.on{border-color:var(--green);background:var(--mint)}
+.word-chip b{font-size:14px}
+.word-chip i{font-style:normal;font-size:11px;color:var(--muted)}
+.word-def{margin-top:10px;padding:10px 13px;border-radius:9px;background:var(--mint);font-size:13px;color:var(--green)}
+.blank-line{font-size:16px;line-height:2.2;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.blank{display:inline-block;min-width:110px;border-bottom:2px solid var(--orange);text-align:center;color:var(--orange);font-weight:700;margin:0 4px}
+.ans-input{width:min(520px,100%);padding:11px 14px;border:2px solid var(--line);border-radius:10px;font-size:16px;text-align:center;outline:none;background:#fff}
+.ans-input:focus{border-color:var(--green)}
+@media(max-width:640px){.poem-line{grid-template-columns:1fr;gap:2px}.poem-list{grid-template-columns:1fr 1fr;max-height:300px}.poem-detail h2{font-size:20px}.blank-line{font-size:14px;padding:10px}}
+</style>
 </head>
 <body data-page="poems">
 <div class="topbar">
   <span class="brand"><span class="dot"></span>初中语文专题 · 跨学期</span>
   <a href="../index.html">← 栏目导览</a>
-  <a href="index.html">← 专题导览</a><a href="classical.html" data-nav="classical">文言多义</a><a href="poems.html" data-nav="poems">诗歌背诵</a><a href="words.html" data-nav="words">易错字词</a><a href="idioms.html" data-nav="idioms">四字词语</a>
+  <a href="index.html">← 专题导览</a>
+  <a href="classical.html" data-nav="classical">文言多义</a>
+  <a href="poems.html" data-nav="poems">诗歌背诵</a>
+  <a href="words.html" data-nav="words">易错字词</a>
+  <a href="idioms.html" data-nav="idioms">四字词语</a>
 </div>
 <main class="wrap">
   <header class="hero">
     <div class="eyebrow">POEMS · 2024 EDITION</div>
     <h1><small>广州 2025—2027 · 统编人教版（2024 修订版）</small>初中语文全诗歌背诵</h1>
-    <p class="lead">教材内课内诗歌与「课外古诗词诵读」全收录，另可叠加常考课外扩展篇目；查看与默写默认只看课内，课外与扩展均可一键过滤。</p>
-    <div class="badges" id="statBadges"><span>规划中 · 题库按批次扩充</span><span>仅限 2024 修订版教材</span><span>离线可用</span></div>
+    <p class="lead">课内诗歌与「课外古诗词诵读」全收录，另可叠加常考课外扩展；查看与默写默认<strong>只看课内</strong>，课外与扩展均可一键过滤。</p>
+    <div class="badges" id="statBadges"></div>
   </header>
-  <div class="section-head"><h2>已定规格</h2><p>交互与题型按此实现，后续扩充不影响既有功能</p></div>
-  <div class="card"><div class="table-wrap"><table><thead><tr><th style="width:180px">功能</th><th>规则</th></tr></thead><tbody><tr><td><b>背诵模式</b></td><td>逐首展示原文、写作背景、作者小传、每句具体释义；诗中重点词汇高亮标记，点击或悬停显示读音、释义与所在句。</td></tr><tr><td><b>填空模式 · 范围与数量</b></td><td>可选「本学期 / 全初中」与「课内 / 含课外 / 含扩展」，在范围内随机抽选指定首数；默认仅课内。</td></tr><tr><td><b>填空模式 · 随机 4 选 2</b></td><td>从诗中取连续四句（或完整两联），随机展示其中两句，填写另外两句；判分严格汉字、容错标点。</td></tr><tr><td><b>填空模式 · 固定前后</b></td><td>固定展示上句填下句（或下句填上句），即时判分并计入本地错词本。</td></tr></tbody></table></div></div>
-  <div class="section-head"><h2>题库进度</h2><p>数据与页面分离，逐批核对教材后入库</p></div>
-  <div class="card">
-    <p style="margin:0;font-size:13.5px;color:var(--muted)">本模块题库尚未入库。所有条目将依据<strong>统编人教版（2024 修订版）</strong>六册教材逐条核对原文、出处、拼音与释义后分批加入，不收录旧版或其他版本独有篇目。</p>
-    <div class="controls"><a class="btn ghost" href="index.html">← 返回专题导览</a><a class="btn" href="classical.html">先看已开放的「文言多义」样板 →</a></div>
+  <div class="pill-row" id="modeTabs">
+    <button type="button" class="pill on" data-mode="recite">背诵模式</button>
+    <button type="button" class="pill" data-mode="blank">填空模式</button>
+    <button type="button" class="pill" id="wrongTab" style="margin-left:auto">错题本 <span id="wrongCount"></span></button>
   </div>
+
+  <section id="reciteView" style="margin-top:16px">
+    <div class="card">
+      <div class="setup-grid">
+        <div class="field"><label>学期</label><select id="rSem"></select></div>
+        <div class="field"><label>范围</label><select id="rScope"><option value="课内">仅课内（默认）</option><option value="含课外">课内 + 课外诵读</option><option value="全部">课内 + 课外 + 常考扩展</option></select></div>
+        <div class="field"><label>搜索篇名 / 作者</label><input id="rSearch" type="search" placeholder="如：观沧海、李白" autocomplete="off"></div>
+      </div>
+      <div class="controls"><span class="mini muted" id="rCount"></span></div>
+    </div>
+    <div class="section-head"><h2>篇目列表</h2><p>点击任意一首查看背景、作者、逐句释义与重点词</p></div>
+    <div id="poemList" class="poem-list"></div>
+    <div id="poemDetail" class="hidden" style="margin-top:16px"></div>
+  </section>
+
+  <section id="blankView" class="hidden" style="margin-top:16px">
+    <div class="card" id="blankSetup">
+      <div class="setup-grid">
+        <div class="field"><label>学期范围</label><select id="bSem"></select></div>
+        <div class="field"><label>篇目范围</label><select id="bScope"><option value="课内">仅课内（默认）</option><option value="含课外">课内 + 课外诵读</option><option value="全部">课内 + 课外 + 常考扩展</option></select></div>
+        <div class="field"><label>抽选首数</label><input id="bNum" type="number" min="1" max="60" value="5"></div>
+        <div class="field"><label>填空题型</label><select id="bType"><option value="random4">随机：4 句展示 2 句，填另外 2 句</option><option value="fixed">固定前后：给上句填下句</option></select></div>
+      </div>
+      <div class="controls"><button type="button" class="btn" id="bStart">开始填空</button><button type="button" class="btn ghost" id="bWrongStart" disabled>重练错题</button><span class="mini muted" id="bInfo"></span></div>
+      <div class="note">判分严格汉字（忽略标点与多余空格）；课内与课外切换后立即生效，默认仅课内。</div>
+    </div>
+    <div id="blankRun" class="hidden">
+      <div class="card">
+        <div class="quiz-head"><strong id="qTitle"></strong><span class="mini muted" id="qScore"></span></div>
+        <div class="progress"><div id="qBar"></div></div>
+        <div class="mini muted" id="qMeta"></div>
+        <div class="blank-line" id="qPrompt" style="margin-top:10px"></div>
+        <div class="controls"><input class="ans-input" id="ansIn" autocomplete="off" spellcheck="false" placeholder="输入所缺诗句，多句用分号或逗号隔开"><button type="button" class="btn" id="checkBtn">检查</button></div>
+        <div class="fb hidden" id="qFb"></div>
+        <div class="controls"><button type="button" class="btn" id="nextBtn" disabled>下一首 →</button><button type="button" class="btn ghost" id="quitBtn">返回设置</button></div>
+      </div>
+    </div>
+    <div id="blankResult" class="hidden"><div class="card"><div class="section-head" style="margin-top:0"><h2>练习结果</h2><p id="resSummary"></p></div><div id="resWrong"></div><div class="controls"><button type="button" class="btn" id="againBtn">再练一组</button><button type="button" class="btn ghost" id="backBtn">返回设置</button></div></div></div>
+  </section>
+
+  <section id="wrongView" class="hidden" style="margin-top:16px"><div class="card"><div class="section-head" style="margin-top:0"><h2>本地错题本</h2><p id="wrongHint"></p></div><div id="wrongList"></div><div class="controls"><button type="button" class="btn" id="wrongQuizBtn">重练全部错题</button><button type="button" class="btn ghost" id="clearWrongBtn">清空错题本</button></div></div></section>
 </main>
-<footer><div class="wrap footer-inner"><span>初中语文专题 · 统编人教版（2024 修订版）</span><span><a href="../index.html">← 返回动画讲义总入口</a></span></div></footer>
+<footer><div class="wrap footer-inner"><span>初中语文专题 · 统编人教版（2024 修订版）</span><span><a href="index.html">← 返回专题导览</a> · <a href="../index.html">← 动画讲义总入口</a></span></div></footer>
+<script src="assets/catalog.js"></script>
 <script src="assets/engine.js"></script>
-<script src="assets/catalog.js"></script><script>(function(){var C=window.CH_CATALOG||[];var p=C.filter(function(r){return r[1]==="课内"&&r[5]==="poem"}).length,o=C.filter(function(r){return r[1]==="课外"&&r[5]==="poem"}).length;document.getElementById("statBadges").innerHTML="<span>课内诗歌 "+p+" 首</span><span>课外诵读 "+o+" 首</span><span>默认仅课内</span><span>离线可用</span>";})();</script><!-- back-to-top (non-invasive) -->
+<script src="assets/data-poems.js"></script>
+<script>
+(function(){
+  var P=window.CH_POEMS||[],S=window.CH_SEMESTERS||[];
+  var $=function(id){return document.getElementById(id);};
+  var q='',selTitle='',mode='recite',queue=[],idx=0,ok=0,err=0,answered=false,wrongNow=[],wrongPool=null,curAns=[];
+  var optSem='<option value="all">全部学期</option>'+S.map(function(s){return '<option value="'+s+'">'+s+'</option>';}).join('');
+  $('rSem').innerHTML=optSem;$('bSem').innerHTML=optSem;
+  function scopeList(sc){return P.filter(function(x){return sc==='课内'?x.c==='课内':(sc==='含课外'?x.c!=='扩展':true);});}
+  function norm(s){return String(s||'').replace(/[\s，。！？；：、,.!?;:"'‘’“”（）()《》]/g,'');}
+  function refreshWrong(){var w=CH.getWrong('poems');$('wrongCount').textContent=w.length?'('+w.length+')':'';$('bWrongStart').disabled=!w.length;$('wrongQuizBtn').disabled=!w.length;}
+  function badge(p){return '<span class="pt'+(p.c==='扩展'?' ext':'')+'">'+CH.esc(p.c)+'</span>';}
+  function filterRecite(){var sc=$('rScope').value,sem=$('rSem').value,kw=q.trim().toLowerCase();
+    return scopeList(sc).filter(function(p){return (sem==='all'||p.s===sem)&&(!kw||(p.t+p.a).toLowerCase().indexOf(kw)>=0);});}
+  function renderList(){
+    var list=filterRecite();$('rCount').textContent='共 '+list.length+' 首 · 默认仅课内，可切换范围';
+    $('poemList').innerHTML=list.length?list.map(function(p){return '<div class="poem-card'+(p.t===selTitle?' on':'')+'" data-t="'+CH.esc(p.t)+'" data-s="'+CH.esc(p.s)+'">'+
+      badge(p)+'<h3>'+CH.esc(p.t)+'</h3><div class="pm">'+CH.esc(p.d)+' · '+CH.esc(p.a)+' · '+CH.esc(p.s)+'</div></div>';}).join(''):'<div class="muted">没有匹配的篇目，请调整筛选。</div>';
+    if(selTitle){var p=P.filter(function(x){return x.t===selTitle&&x.s===$('rSem').value;})[0]||P.filter(function(x){return x.t===selTitle;})[0];if(p)renderDetail(p);}
+  }
+  function highlight(line,words){
+    var out=CH.esc(line);
+    (words||[]).forEach(function(w){if(!w[0])return;out=out.split(CH.esc(w[0])).join('<span class="kw" data-w="'+CH.esc(w[0])+'">'+CH.esc(w[0])+'</span>');});
+    return out;
+  }
+  function renderDetail(p){
+    $('poemDetail').classList.remove('hidden');
+    $('poemDetail').innerHTML='<div class="card poem-detail">'+
+      '<div class="controls" style="margin-top:0;justify-content:space-between"><div>'+badge(p)+' <span class="mini muted">'+CH.esc(p.s)+'</span><h2>'+CH.esc(p.t)+'</h2><div class="mini muted">'+CH.esc(p.d)+' · '+CH.esc(p.a)+'</div></div><button type="button" class="btn ghost" id="closeDetail">收起</button></div>'+
+      '<div class="ig-h"><b>写作背景</b><span>'+CH.esc(p.bg)+'</span></div>'+
+      '<div class="ig-h"><b>作者简介</b><span>'+CH.esc(p.ai)+'</span></div>'+
+      '<div class="section-head" style="margin:18px 0 8px"><h2 style="font-size:16px">逐句对照</h2><p>橙色词为考点词，点击查看解释</p></div>'+
+      '<div class="table-wrap resp-cards"><table><thead><tr><th style="width:48%">原句</th><th>释义</th></tr></thead><tbody>'+
+      p.ls.map(function(l){return '<tr><td>'+highlight(l[0],p.ws)+'</td><td class="muted">'+CH.esc(l[1])+'</td></tr>';}).join('')+'</tbody></table></div>'+
+      '<div class="section-head" style="margin:18px 0 8px"><h2 style="font-size:16px">重点词汇</h2><p>带拼音与释义</p></div>'+
+      '<div class="pill-row" id="wordChips">'+p.ws.map(function(w){return '<button type="button" class="word-chip" data-w="'+CH.esc(w[0])+'"><b>'+CH.esc(w[0])+'</b><i>'+CH.esc(w[1])+'</i></button>';}).join('')+'</div>'+
+      '<div class="word-def hidden" id="wordDef"></div></div>';
+    $('closeDetail').onclick=function(){$('poemDetail').classList.add('hidden');selTitle='';renderList();};
+    $('wordChips').onclick=function(e){
+      var b=e.target.closest('[data-w]');if(!b)return;
+      var w=p.ws.filter(function(x){return x[0]===b.getAttribute('data-w');})[0];if(!w)return;
+      Array.prototype.forEach.call($('wordChips').querySelectorAll('.word-chip'),function(x){x.classList.toggle('on',x===b);});
+      $('wordDef').classList.remove('hidden');$('wordDef').innerHTML='<b>'+CH.esc(w[0])+'</b>（'+CH.esc(w[1])+'）：'+CH.esc(w[2]);
+    };
+  }
+  $('poemList').onclick=function(e){var c=e.target.closest('[data-t]');if(!c)return;selTitle=c.getAttribute('data-t');renderList();$('poemDetail').scrollIntoView({block:'nearest'});};
+  $('rSem').addEventListener('change',function(){selTitle='';$('poemDetail').classList.add('hidden');renderList();});
+  $('rScope').addEventListener('change',function(){renderList();});
+  $('rSearch').addEventListener('input',function(e){q=e.target.value;renderList();});
+  function switchMode(m){mode=m;
+    $('reciteView').classList.toggle('hidden',m!=='recite');$('blankView').classList.toggle('hidden',m!=='blank');$('wrongView').classList.toggle('hidden',m!=='wrong');
+    Array.prototype.forEach.call($('modeTabs').querySelectorAll('[data-mode]'),function(b){b.classList.toggle('on',b.getAttribute('data-mode')===m);});
+    $('wrongTab').classList.toggle('on',m==='wrong');if(m==='wrong')renderWrong();}
+  $('modeTabs').addEventListener('click',function(e){var b=e.target.closest('[data-mode]');if(b)switchMode(b.getAttribute('data-mode'));});
+  $('wrongTab').addEventListener('click',function(){switchMode('wrong');});
+  function pool(){var sem=$('bSem').value,sc=$('bScope').value;return scopeList(sc).filter(function(p){return sem==='all'||p.s===sem;});}
+  function updInfo(){var n=pool().length;$('bInfo').textContent='范围内 '+n+' 首，将随机抽 '+Math.min(n,Math.max(1,+$('bNum').value||5))+' 首';}
+  $('bSem').addEventListener('change',function(){wrongPool=null;updInfo();});$('bScope').addEventListener('change',function(){wrongPool=null;updInfo();});$('bNum').addEventListener('input',updInfo);
+  function makeQ(p,type){
+    var ans=[],prompt='',lines=p.ls.map(function(x){return x[0];});
+    if(type==='random4'){
+      var start=Math.max(0,Math.floor(Math.random()*Math.max(1,lines.length-3)));
+      var four=lines.slice(start,start+4);if(four.length<4)four=lines.slice(-4);
+      var hidden=[0,1,2,3].sort(function(){return Math.random()-.5;}).slice(0,2).sort(function(a,b){return a-b;});
+      ans=hidden.map(function(i){return four[i];});
+      prompt=four.map(function(l,i){return hidden.indexOf(i)>=0?'<span class="blank">（'+(hidden.indexOf(i)+1)+'）</span>':CH.esc(l);}).join(' ');
+    }else{
+      var i=Math.max(0,Math.floor(Math.random()*Math.max(1,lines.length-1)));
+      ans=[lines[i+1]];prompt=CH.esc(lines[i])+' <span class="blank">________</span>';
+    }
+    return {p:p,ans:ans,prompt:prompt,key:p.t+'|'+p.s+'|'+type+'|'+ans.join('|')};
+  }
+  function start(list){
+    wrongPool=null;queue=list.map(function(p){return makeQ(p,$('bType').value);});if(!queue.length)return;
+    idx=0;ok=0;err=0;wrongNow=[];$('blankSetup').classList.add('hidden');$('blankResult').classList.add('hidden');$('blankRun').classList.remove('hidden');renderQ();}
+  $('bStart').addEventListener('click',function(){var p=pool();start(CH.shuffle(p).slice(0,Math.min(p.length,Math.max(1,+$('bNum').value||5))));});
+  function startWrong(){var w=CH.getWrong('poems');var recover=w.map(function(x){return P.filter(function(p){return p.t===x.t&&p.s===x.s;})[0];}).filter(Boolean);if(!recover.length){alert('暂无可重练的错题');return;}wrongPool=recover;start(recover);}
+  $('bWrongStart').addEventListener('click',startWrong);$('wrongQuizBtn').addEventListener('click',function(){switchMode('blank');startWrong();});
+  $('clearWrongBtn').addEventListener('click',function(){if(!confirm('确定清空诗歌错题本？'))return;CH.save('wrong_poems',[]);refreshWrong();renderWrong();});
+  function renderQ(){
+    var it=queue[idx];answered=false;curAns=it.ans;
+    $('qTitle').textContent='第 '+(idx+1)+' / '+queue.length+' 题 · '+it.p.t;
+    $('qScore').textContent='正确 '+ok+' · 待改进 '+err;
+    $('qBar').style.width=(idx/queue.length*100)+'%';
+    $('qMeta').textContent='出处：'+it.p.s+' · '+CH.esc(it.p.c)+' · 请补全空缺诗句';
+    $('qPrompt').innerHTML=it.prompt;
+    $('ansIn').value='';$('ansIn').disabled=false;$('ansIn').focus();
+    $('qFb').className='fb hidden';$('nextBtn').disabled=true;$('nextBtn').textContent=(idx+1>=queue.length)?'查看结果 →':'下一首 →';
+  }
+  function doCheck(){
+    if(answered)return;answered=true;var it=queue[idx];
+    var got=norm($('ansIn').value),want=norm(it.ans.join(''));
+    var right=got.length>0&&got===want;
+    if(right)ok++;else{err++;wrongNow.push(it);CH.addWrong('poems',{key:it.key,t:it.p.t,s:it.p.s,ans:it.ans});}
+    $('ansIn').disabled=true;$('qScore').textContent='正确 '+ok+' · 待改进 '+err;
+    $('qFb').className='fb '+(right?'ok':'no');
+    $('qFb').innerHTML=(right?'<b>填写正确</b>':'<b>填写有误</b>')+' · 正确答案：'+CH.esc(it.ans.join('；'))+'<br><span class="muted">《'+CH.esc(it.p.t)+'》'+CH.esc(it.p.a)+' · '+CH.esc(it.p.s)+'</span>';
+    $('nextBtn').disabled=false;try{$('qFb').scrollIntoView({block:'nearest'});}catch(e){}
+    refreshWrong();
+  }
+  $('checkBtn').addEventListener('click',doCheck);
+  $('ansIn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();answered?next():doCheck();}});
+  function next(){idx++;if(idx>=queue.length)finish();else renderQ();}
+  function finish(){wrongPool=null;$('blankRun').classList.add('hidden');$('blankResult').classList.remove('hidden');
+    $('resSummary').textContent='共 '+queue.length+' 首，正确 '+ok+' 首，待改进 '+err+' 首。';
+    $('resWrong').innerHTML=wrongNow.length?'<div class="table-wrap"><table><thead><tr><th>篇目</th><th>正确答案</th></tr></thead><tbody>'+wrongNow.map(function(it){return '<tr><td>《'+CH.esc(it.p.t)+'》<span class="muted"> '+CH.esc(it.p.s)+'</span></td><td>'+CH.esc(it.ans.join('；'))+'</td></tr>';}).join('')+'</tbody></table></div>':'<div class="note">全部正确，太棒了！</div>';}
+  $('nextBtn').addEventListener('click',next);
+  $('quitBtn').addEventListener('click',function(){$('blankRun').classList.add('hidden');$('blankSetup').classList.remove('hidden');updInfo();});
+  $('againBtn').addEventListener('click',function(){var p=pool();start(CH.shuffle(p).slice(0,Math.min(p.length,Math.max(1,+$('bNum').value||5))));});
+  $('backBtn').addEventListener('click',function(){$('blankResult').classList.add('hidden');$('blankSetup').classList.remove('hidden');updInfo();});
+  function renderWrong(){var w=CH.getWrong('poems');$('wrongHint').textContent=w.length?'共 '+w.length+' 题':'暂无错题';
+    $('wrongList').innerHTML=w.length?'<div class="table-wrap"><table><thead><tr><th>篇目</th><th>学期 / 范围</th><th>正确答案</th></tr></thead><tbody>'+w.map(function(x){return '<tr><td>《'+CH.esc(x.t)+'》</td><td class="muted">'+CH.esc(x.s)+'</td><td>'+CH.esc((x.ans||[]).join('；'))+'</td></tr>';}).join('')+'</tbody></table></div>':'<div class="note">目前没有错题，继续加油。</div>';}
+  var inN=P.filter(function(x){return x.c==='课内';}).length,outN=P.filter(function(x){return x.c==='课外';}).length,extN=P.filter(function(x){return x.c==='扩展';}).length;
+  $('statBadges').innerHTML='<span>课内 '+inN+' 首</span><span>课外诵读 '+outN+' 首</span><span>常考扩展 '+extN+' 首</span><span>默认仅课内</span><span>离线可用</span>';
+  renderList();updInfo();refreshWrong();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
 <style id="wbBackTopStyle">
 .wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
 .wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
