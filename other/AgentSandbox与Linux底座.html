@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从零设计一个 Agent Sandbox：沙箱背后的 Linux 底层知识 · mysite</title>
+<meta name="description" content="从 Mount 挂载、两扇门与 tmpfs，到 Namespace 克隆视野与四种隔离 ID，讲透 Agent Sandbox 与 Docker 共用的 Linux 底座。">
+<style>
+:root{
+  --bg:#f8f9fd;--bg2:#eff2fa;--panel:rgba(255,255,255,.88);--line:rgba(30,41,80,.12);
+  --text:#1b2540;--muted:#5d6986;--ink:#1e3a5f;--blue:#2563eb;--teal:#0d9488;--amber:#d97706;--rose:#e11d48;
+  --radius:18px;--shadow:0 14px 36px rgba(30,41,80,.075);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{background:var(--bg);color:var(--text);line-height:1.85;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:16px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:radial-gradient(50vw 40vh at 8% 0%,rgba(99,102,241,.18),transparent 62%),
+             radial-gradient(48vw 40vh at 92% 12%,rgba(56,189,248,.16),transparent 62%),
+             radial-gradient(48vw 40vh at 50% 100%,rgba(13,148,136,.10),transparent 65%),
+             linear-gradient(180deg,var(--bg),var(--bg2))}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(30,41,80,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(30,41,80,.035) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:linear-gradient(180deg,rgba(0,0,0,.72),transparent 85%)}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px 90px}
+
+.topbar{position:sticky;top:12px;z-index:60;max-width:980px;width:calc(100% - 48px);margin:18px auto 30px;padding:10px 18px;
+  border:1px solid rgba(30,41,80,.10);border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);
+  box-shadow:0 10px 30px rgba(30,41,80,.07);display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px rgba(37,99,235,.7)}
+.topnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{padding:6px 11px;border-radius:999px;font-size:13px;color:var(--muted);white-space:nowrap}
+.topnav a:hover{background:rgba(37,99,235,.09);color:var(--ink);text-decoration:none}
+.back{font-size:12px;color:#0891b2;border:1px solid rgba(8,145,178,.32);background:rgba(8,145,178,.08);
+  border-radius:999px;padding:5px 13px;white-space:nowrap;transition:.2s}
+.back:hover{background:rgba(8,145,178,.16);text-decoration:none}
+.progress{position:absolute;left:18px;right:18px;bottom:0;height:2px;overflow:hidden;border-radius:2px}
+.progress::before{content:"";display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,var(--blue),var(--teal));transition:width .12s}
+
+.hero{padding:16px 0 26px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.16em;color:var(--blue);font-weight:700;margin-bottom:12px}
+.kicker::before{content:"";width:24px;height:1px;background:var(--blue)}
+h1{font-size:clamp(25px,4.2vw,41px);line-height:1.25;letter-spacing:-.015em;margin-bottom:12px;
+  background:linear-gradient(100deg,#1b2540 10%,#1e3a5f 42%,#2563eb 78%,#7c3aed 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lead{font-size:16px;color:var(--ink);max-width:780px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:14px}
+.source-link{font-size:13px;color:var(--muted);margin-top:6px;word-break:break-all}
+.reprint{font-size:12px;color:var(--muted);margin-top:2px}
+
+.banner{margin:24px 0 20px;padding:38px 24px;border-radius:18px;text-align:center;
+  background:linear-gradient(120deg,rgba(255,255,255,.92),rgba(224,242,254,.85) 32%,rgba(254,243,226,.75) 62%,rgba(224,247,244,.85));
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+.banner-title{font-size:clamp(19px,3vw,28px);font-weight:800;color:var(--ink)}
+.banner-sub{font-size:13px;color:var(--muted);margin-top:8px}
+
+.section-head{display:flex;align-items:baseline;gap:12px;margin:42px 0 16px}
+.section-head h2{font-size:22px;color:var(--ink)}
+.section-head .en{font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.section-head::after{content:"";flex:1;height:1px;background:var(--line)}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.sum-card{padding:19px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.sum-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--teal))}
+.sum-card .sc-tag{font-size:11px;letter-spacing:.1em;color:var(--blue);font-weight:700}
+.sum-card h3{font-size:16px;color:var(--ink);margin:6px 0 8px}
+.sum-card p{font-size:13.5px;color:var(--muted);line-height:1.72}
+.core-quote{margin-top:18px;padding:17px 21px;border-left:4px solid var(--blue);border-radius:0 14px 14px 0;
+  background:linear-gradient(90deg,rgba(37,99,235,.07),rgba(255,255,255,.6));font-size:15.5px;color:var(--ink)}
+
+.article{margin-top:30px}
+.article p{margin:0 0 1.05em;color:#24314c}
+.chapter{padding:22px 0 18px;border-bottom:1px dashed var(--line)}
+.chapter h2{font-size:clamp(20px,2.7vw,25px);color:var(--ink);margin-bottom:16px}
+.chapter h3{font-size:18px;color:var(--ink);margin:24px 0 10px}
+.callout{font-weight:700;color:var(--ink);margin:20px 0 12px;padding-left:12px;border-left:3px solid var(--teal)}
+.bullets,.num-list{margin:0 0 1.15em;padding-left:24px}
+.bullets li,.num-list li{margin:7px 0;color:#24314c}
+pre{margin:14px 0 18px;padding:15px 18px;border-radius:12px;overflow-x:auto;
+  background:#16233b;color:#e2e8f0;font:13px/1.75 "SFMono-Regular",Consolas,"Liberation Mono",monospace;box-shadow:0 8px 22px rgba(15,23,42,.12)}
+code{font-family:"SFMono-Regular",Consolas,monospace;background:rgba(37,99,235,.08);color:#1d4ed8;padding:1px 5px;border-radius:4px;font-size:.9em}
+pre code{background:transparent;color:inherit;padding:0;font-size:inherit}
+
+/* 原理图 */
+.diag{margin:24px 0 30px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.diag-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:15px 20px;border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(37,99,235,.07),rgba(13,148,136,.05))}
+.diag-badge{font-size:11px;font-weight:700;letter-spacing:.05em;color:#fff;background:var(--ink);padding:3px 9px;border-radius:6px}
+.diag-head h3{font-size:17px;color:var(--ink);line-height:1.45}
+.diag-body{padding:16px 20px 18px;display:flex;flex-direction:column;gap:12px}
+.diag figcaption{padding:10px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:rgba(239,246,255,.5)}
+.fig-scroll{overflow-x:auto;padding:10px 10px 2px}
+.fig-scroll svg{display:block;width:100%;height:auto;min-width:540px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.node-tag{display:block;font-size:10px;letter-spacing:.07em;font-weight:700;color:var(--blue);margin-bottom:3px}
+
+.house{border:1.5px solid #94a3b8;border-radius:14px;padding:12px;background:#f8fafc}
+.house-title{font-size:14px;font-weight:700;color:var(--ink);display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.house-title span{font-size:11px;font-weight:400;color:var(--muted)}
+.house-inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.butler{border:1px solid rgba(37,99,235,.35);border-radius:11px;padding:12px;background:#eff6ff;align-self:start}
+.butler strong{font-size:13px;color:var(--ink)}
+.butler p{font-size:11.5px;color:var(--muted);margin:5px 0 0;line-height:1.6}
+.glass{border:2px dashed rgba(13,148,136,.55);border-radius:12px;padding:11px;background:rgba(13,148,136,.04)}
+.glass-title{font-size:13px;font-weight:700;color:#0f766e;margin-bottom:8px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}
+.door{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff}
+.door-ro{border-color:rgba(225,29,72,.32);background:#fff7f8}
+.door-rw{border-color:rgba(13,148,136,.35);background:#f4fefb}
+.door-tmp{border-color:rgba(217,119,6,.35);background:#fffbf2}
+.door strong{font-size:12.5px;color:var(--ink)}
+.door p{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.55}
+.fd-flow{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#f8fafc}
+.fd-steps{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.fd-steps span{border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 8px}
+.fd-steps b{color:var(--blue)}
+.fd-steps .fd-stop{border-color:rgba(225,29,72,.4);background:#fff1f2;color:#be123c;font-weight:700}
+.risk{padding:10px 13px;border-radius:10px;background:#fff7ed;border:1px solid rgba(217,119,6,.35);font-size:13px;color:#9a3412}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.cmp{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
+.cmp-light{border-color:rgba(13,148,136,.35);background:#f6fefc}
+.cmp-heavy{border-color:rgba(37,99,235,.3);background:#f6faff}
+.cmp h4{font-size:15px;color:var(--ink);margin:4px 0 8px}
+.cmp ul{padding-left:18px;font-size:12px;color:var(--muted)}
+.cmp li{margin:6px 0}
+.cmp strong{color:var(--ink)}
+.ns-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.ns{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.ns-mount{border-color:rgba(37,99,235,.3);background:#f7faff}
+.ns-pid{border-color:rgba(13,148,136,.3);background:#f6fefc}
+.ns-net{border-color:rgba(225,29,72,.28);background:#fff7f8}
+.ns-user{border-color:rgba(217,119,6,.32);background:#fffbf4}
+.ns h4{font-size:14px;color:var(--ink);margin:4px 0 6px}
+.ns>p{font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.65}
+.ns-eg{margin-top:8px;padding:7px 9px;border-radius:8px;background:rgba(30,58,95,.05);font-size:11px;color:var(--ink)}
+.base-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.base-card{flex:1 1 240px;border:1px solid var(--line);border-radius:11px;padding:12px;background:#f8fafc}
+.base-card strong{display:block;font-size:14px;color:var(--ink);margin:4px 0}
+.base-card p{font-size:11.5px;color:var(--muted);margin:0}
+.base-row>b{display:flex;align-items:center;font-size:20px;color:var(--blue)}
+.ladder{display:flex;flex-direction:column;gap:8px}
+.lad{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.lad>span{flex:0 0 24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700}
+.lad strong{font-size:13px;color:var(--ink)}
+.lad p{font-size:11.5px;color:var(--muted);margin:3px 0 0;line-height:1.6}
+.ladder-warn{border-color:rgba(217,119,6,.35);background:#fffbf3}
+.ladder-next{border-color:rgba(13,148,136,.35);background:#f4fefb}
+
+.end-card{margin-top:40px;padding:24px 26px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+.end-card h3{font-size:18px;color:var(--ink);margin-bottom:8px}
+.end-card p{font-size:14px;color:var(--muted)}
+.footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+@media (max-width:640px){
+  .wrap{padding:0 14px 70px}
+  .topbar{top:8px;width:calc(100% - 28px);margin:12px auto 22px;padding:8px 12px;gap:8px}
+  .progress{left:12px;right:12px}
+  .brand span.txt{display:none}
+  .diag-body,.diag-head{padding:12px}
+  .fig-scroll svg{min-width:500px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="dot"></span><span class="txt">Agent Sandbox</span></div>
+  <nav class="topnav" aria-label="页面导航">
+    <a href="#summary">核心速览</a>
+    <a href="#s1">为什么需要</a>
+    <a href="#s2">Mount 挂载</a>
+    <a href="#s3">两扇门</a>
+    <a href="#s4">Namespace</a>
+    <a href="#s5">小结与下一步</a>
+  </nav>
+  <a class="back" href="./index.html">← other</a>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">AGENT SANDBOX · LINUX 底层</div>
+    <h1>从零设计一个 Agent Sandbox：沙箱背后的 Linux 底层知识</h1>
+    <p class="hero-lead">--ro-bind / /、--tmpfs /tmp、--unshare-net 到底在做什么？扒开之后没有黑科技，全是轻量级复用 Linux 原本就有的 Mount 与 Namespace。</p>
+    <div class="meta"><span>纳米AI · X · @antiAIvo · 2026-12-10 22:15</span></div>
+    <div class="source-link">🔗 原文链接：<a href="https://waytoagi.feishu.cn/wiki/JYYcwGiXWi0yGKkACNUchgY2nGf" target="_blank" rel="noopener">https://x.com/antiAIvo/status/2131029999...（飞书转载页）</a></div>
+    <div class="reprint">📌 本文为转载，版权归原作者所有，全文以原文链接为准</div>
+    <div class="banner"><div class="banner-title">Agent Sandbox（沙箱）设计与实现</div><div class="banner-sub">沙箱背后的 Linux 底层知识 · 纳米AI @antiAIvo</div></div>
+  </section>
+
+  <div class="section-head" id="summary"><h2>核心速览</h2><span class="en">Mental Model</span></div>
+  <section class="summary-grid">
+    <div class="sum-card"><div class="sc-tag">一句话理解挂载</div><h3>把目录树「嫁接」到 / 上</h3><p>Linux 只有唯一一棵 / 多叉树。绑定挂载只新建极小指针结构体，贴好权限标签，不拷贝任何字节。</p></div>
+    <div class="sum-card"><div class="sc-tag">三层结构</div><h3>大房子 · 管家 · 玻璃间</h3><p>管家（Agent 本体）住在沙箱外，持 API Key 联网；只在跑高风险脚本时临时隔出玻璃沙箱关进子进程。</p></div>
+    <div class="sum-card"><div class="sc-tag">两种挂载玩法</div><h3>两扇门 + 内存帐篷</h3><p>只读锁门 <code>--ro-bind / /</code>、可写共享门 <code>/my-project</code>、内存盘 <code>--tmpfs /tmp</code>。</p></div>
+    <div class="sum-card"><div class="sc-tag">Namespace 本质</div><h3>多租户 ID · 克隆再收紧</h3><p>不是从零建空世界，而是先克隆宿主机视野副本，再逐项换新编号。只管视野，配额归 Cgroups。</p></div>
+  </section>
+  <div class="core-quote"><strong>底层结论：</strong>无论是本地轻量沙箱 bwrap，还是 Docker，底座都是同一套——<strong>Mount 划定目录门锁和内存空间，Namespace 把视野克隆并关进透明玻璃墙</strong>。</div>
+
+  <article class="article">
+<div class="banner"><div class="banner-title">Agent Sandbox（沙箱）设计与实现</div><div class="banner-sub">沙箱背后的 Linux 底层知识 · 纳米AI @antiAIvo</div></div>
+<section class="chapter" id="s1"><h2>一、 写到“文件边界隔离”，绕不开 Linux 底层了</h2>
+<p>前三篇里，我们先把沙箱的 6 项目标立了起来，又用进程组防住了子进程“往外跑”，用环境变量清洗挡住了内存里的 API Key。</p>
+<p>但紧接着走到第四步：怎么防止 AI 跑一个 python fix.py 时，在脚本里顺手执行 rm -rf ~/Desktop 或者 cat ~/.zshrc？</p>
+<p>对单文件工具（如 read_file、write_file），你还能在应用层代码里校验一下路径；但一旦把控制权交给 bash / sh 子进程，子进程里可以跑任何脚本、二进制甚至软链接，应用层代码根本拦不住，更不可能去修改宿主机文件夹本身的 chmod 权限。</p>
+<p>想要按单条命令把文件读写死死锁住，必须依赖操作系统本身提供的隔离原语。在 Linux 上，很多框架（包括 DeepSeek Harness）首选的是一个叫 bwrap（Bubblewrap）的轻量级沙箱工具：不用后台守护进程，也不用打镜像，一条命令就能把单个子进程关进隔离环境。</p>
+<p>但刚接触 bwrap 时，参数里的 --ro-bind / /、--tmpfs /tmp、--unshare-net 很容易让人看晕。其实扒开之后会发现：沙箱底层没有任何神秘黑科技，全是在轻量级地复用 Linux 原本就有的特性。</p>
+<p>这一篇我们先不急着啃源码，专门把沙箱和容器最核心的两块 Linux 底座，也就是挂载（Mount）和 Namespace（命名空间），彻底讲透。</p>
+<p>在拆底层概念之前，先花十几秒看一段直观演示，把“大房子、管家与玻璃隔离间”的整体画面立起来：</p>
+<section class="chapter" id="s2"><h2>二、 到底什么是 Linux 的“挂载（Mount）”？</h2>
+<h3>1. 先说词源：mount 跟“山”没关系</h3>
+<p>很多人看到 mount 第一反应是“山”，其实计算机里用的是它的动词原意：“装上去、架上去”（比如把镜头装到相机机身上叫 mount a lens）。早年 Unix 每次接入新磁盘，都要在系统里把它“架接”到目录树里，中文翻成“挂载”，非常形象。</p>
+<h3>2. 单一多叉树与 U 盘嫁接</h3>
+<p>想一秒看懂挂载，只要对比 Windows 和 Linux 的结构差异：</p>
+<ul class="bullets"><li>Windows 是多棵树：C 盘一棵树、D 盘一棵树，插个 U 盘就多出一个 E 盘。</li><li>Linux 只有唯一一棵多叉树：整台电脑的所有文件都必须挂在唯一一个根目录 / 下面，所有文件夹都是这棵大树的树枝。</li></ul>
+<p>打个比方，你在 Linux 上插一个 U 盘（它里面也有自己的一套目录树）：Linux 不会给它新起一个“D 盘”，也不会把里面的文件全复制过来，而是直接在主树上找一个空目录节点（比如 /mnt/usb），把 U 盘的根目录直接“嫁接”上去。</p>
+<p>挂上去之后，/mnt/usb 就等价于 U 盘自己的根目录，访问 /mnt/usb/a.txt，摸到的就是 U 盘里的 a.txt。要是同时插两个 U 盘，无非就是再找另一根空树枝 /mnt/usb2 挂上去。</p>
+<p>一句话总结：挂载，就是把另一块空间的目录树，“挂”到 Linux 这棵大树的某个树枝上。</p>
+<figure class="diag">
+  <div class="diag-head"><span class="diag-badge">原理图 1</span><h3>挂载：把另一块空间的目录树「嫁接」到 Linux 唯一 / 树的空树枝上</h3></div>
+  <div class="fig-scroll"><svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="挂载：把另一块空间的目录树「嫁接」到 Linux 唯一 / 树的空树枝上">
+    <defs>
+      <pattern id="hatch1" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="9" stroke="#cbd5e1" stroke-width="1.6"/></pattern>
+      <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1e3a5f"/></marker>
+    </defs>
+  <rect x="30" y="30" width="340" height="270" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="200" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">Windows：多棵树（多个盘符）</text>
+  <g stroke="#1e3a5f" stroke-width="2" fill="#fff">
+    <rect x="60" y="95" width="80" height="34" rx="7"/><rect x="160" y="95" width="80" height="34" rx="7"/><rect x="260" y="95" width="80" height="34" rx="7" stroke-dasharray="6 4"/>
+  </g>
+  <g font-size="17" fill="#1e3a5f" text-anchor="middle">
+    <text x="100" y="118">C:\</text><text x="200" y="118">D:\</text><text x="300" y="118">E:\ (U盘)</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.6"><path d="M100 129 v28 M100 157 h-28 M100 157 h28"/><path d="M200 129 v28 M200 157 h-28 M200 157 h28"/><path d="M300 129 v28 M300 157 h-28 M300 157 h28"/></g>
+  <g font-size="13" fill="#64748b" text-anchor="middle"><text x="72" y="180">文件夹</text><text x="228" y="180">文件夹</text><text x="328" y="180">U盘文件</text></g>
+  <text x="200" y="245" text-anchor="middle" font-size="15" fill="#64748b">插个 U 盘 → 多出一个独立盘符</text>
+
+  <rect x="430" y="30" width="345" height="270" rx="16" fill="#f0f9f8" stroke="#0d9488" stroke-width="2"/>
+  <text x="602" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="#0f766e">Linux：唯一一棵多叉树</text>
+  <rect x="570" y="86" width="64" height="34" rx="7" fill="#1e3a5f"/>
+  <text x="602" y="109" text-anchor="middle" font-size="18" fill="#fff">/</text>
+  <path d="M602 120 v26 M495 146 h214 M495 146 v28 M602 146 v28 M709 146 v28" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+  <g stroke="#1e3a5f" stroke-width="2" fill="#fff"><rect x="465" y="174" width="60" height="30" rx="6"/><rect x="572" y="174" width="60" height="30" rx="6"/><rect x="679" y="174" width="60" height="30" rx="6"/></g>
+  <g font-size="14" fill="#1e3a5f" text-anchor="middle"><text x="495" y="194">/bin</text><text x="602" y="194">/home</text><text x="709" y="194">/mnt</text></g>
+  <path d="M709 204 v22" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="655" y="226" width="108" height="56" rx="8" fill="url(#hatch1)" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="709" y="249" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">/mnt/usb</text>
+  <text x="709" y="270" text-anchor="middle" font-size="12" fill="#0f766e">U盘根目录嫁接于此</text>
+  <text x="602" y="315" text-anchor="middle" font-size="14" fill="#0f766e">访问 /mnt/usb/a.txt → 摸到 U 盘里的 a.txt</text>
+</svg></div>
+  <figcaption>Windows 多根 vs Linux 单根；不复制文件，只挂接指针</figcaption>
+</figure>
+<section class="chapter" id="s3"><h2>三、 大房子、管家与玻璃隔离间：沙箱里的两种挂载玩法</h2>
+<p>理清了“挂载”是树枝嫁接，现在对照开头那段演示，看看沙箱怎么在不买新硬盘、也不复制几十 GB 系统文件的前提下，划出读写边界。</p>
+<p>很多朋友容易把关系搞反：以为整个 Agent 都跑在沙箱里。其实本地 Coding Agent 是三层结构，分别是大房子（你的电脑）、管家（Agent 本体）、玻璃隔离间（沙箱）：</p>
+<ol class="num-list"><li>整栋大房子是你的真实电脑（宿主机）：装好了 Python、Node、Git，放着你的私人桌面文件，也放着你正在开发的项目文件夹。</li><li>Agent 本体像管家一样住在沙箱外面：拿着你的 API Key 连网调大模型，拥有房子里的正常权限；只有要执行一条高风险脚本时，才在屋里临时隔出一间“玻璃沙箱”，把这一条脚本（子进程）关进去。</li></ol>
+<p>在这间玻璃隔离间里，沙箱主要靠两种特殊挂载来定规矩：</p>
+<h3>1. 绑定挂载（Bind Mount）：同一个房间，开两扇不同权限的门</h3>
+<p>沙箱里跑代码，肯定需要用到宿主机里的 Python 和 Git，但不可能每次执行命令都把几十 GB 的系统文件复制一份。</p>
+<p>于是 Linux 用绑定挂载（Bind Mount）在内核里新建了一个极小的结构体，里面只放一个指针直接指向宿主机原有的目录，并在入口上贴好权限标签，完全没有拷贝任何字节的数据：</p>
+<ul class="bullets"><li>门 1（只读锁门）：通向系统根目录 /，门上贴着 readOnly: true。沙箱里的脚本可以借用客厅里的 Python、Node、Git，但只要试图删改私人书桌（比如 rm -rf ~/Desktop），内核在门口就当场拦截报错。</li><li>门 2（可写共享门）：只连通你当前正在开发的项目文件夹（/my-project）。AI 在沙箱里改完代码，直接落进这个共享房间，你本地的代码编辑器立刻就能同步看见。</li></ul>
+<p>你可能会好奇：既然底层是同一个房间，内核怎么分清你是从“只读门”还是“可写门”进来的？</p>
+<p>这就依赖操作系统发给程序的句柄（Handle，Linux 里叫文件描述符 fd）。你可以把句柄理解成内核发给进程的一个“局部资源 ID”。当你通过只读门打开一个文件或目录拿到编号时，内核会在自己内部的档案里死死记下“这个编号来自只读门”的标签。哪怕脚本先 cd 进目录再用相对路径写入，只要拿着这个句柄去操作，内核一查标签就照样拦截。</p>
+<h3>2. 内存挂载（tmpfs）：给沙箱单独辟一间内存小帐篷</h3>
+<p>跑命令总得有个放临时文件的地方（比如 /tmp）。如果直接把宿主机自己的 /tmp 放进沙箱，脚本就能偷看宿主机其他软件的临时文件，甚至把 /tmp 写爆。</p>
+<p>于是沙箱用 tmpfs（内存挂载），直接从内存里划出一小块空间，伪装成一个全新的 /tmp 挂在玻璃隔离间里：</p>
+<ul class="bullets"><li>对沙箱里的脚本来说，它就是一个普通文件夹，照常读写；</li><li>对宿主机来说，数据全在内存里不落硬盘，宿主机普通程序看不到也碰不到；一旦脚本跑完退出沙箱，这块内存直接回收，硬盘零残留。</li></ul>
+<figure class="diag">
+  <div class="diag-head"><span class="diag-badge">原理图 · 三层结构</span><h3>大房子、管家与玻璃隔离间：两扇门 + 内存小帐篷</h3></div>
+  <div class="diag-body">
+  <div class="house">
+    <div class="house-title">🏠 整栋大房子：真实电脑（宿主机）<span>Python / Node / Git · ~/Desktop · ~/.zshrc · /my-project</span></div>
+    <div class="house-inner">
+      <div class="butler">
+        <div class="node-tag">AGENT 本体 · 住在沙箱外（管家）</div>
+        <strong>持 API Key · 连网调大模型 · 拥有正常权限</strong>
+        <p>只在执行高风险脚本时，临时隔出一间玻璃沙箱，把这一条子进程关进去</p>
+      </div>
+      <div class="glass">
+        <div class="glass-title">🔒 玻璃隔离间（沙箱子进程：bash / sh / python）</div>
+        <div class="doors">
+          <div class="door door-ro"><span class="node-tag">门 1 · 只读锁门</span><strong>--ro-bind / /</strong><p>门上贴着 <code>readOnly: true</code>：可借用系统 Python / Node / Git，但 <code>rm -rf ~/Desktop</code> 在门口就被内核拦截</p></div>
+          <div class="door door-rw"><span class="node-tag">门 2 · 可写共享门</span><strong>/my-project</strong><p>只连通当前开发项目：AI 改完代码直接落盘，你本地编辑器立刻同步可见</p></div>
+          <div class="door door-tmp"><span class="node-tag">内存小帐篷</span><strong>--tmpfs /tmp</strong><p>从内存划出全新 /tmp：脚本照常读写，宿主机看不见；沙箱退出内存回收，硬盘零残留</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fd-flow"><span class="node-tag">内核怎么分清从哪扇门进来？→ 句柄（文件描述符 fd）</span>
+    <div class="fd-steps"><span>通过只读门打开 → 拿到 fd 编号</span><b>→</b><span>内核档案死死记下「来自只读门」标签</span><b>→</b><span>即使先 cd 再用相对路径写入</span><b>→</b><span class="fd-stop">内核查标签，照样拦截</span></div>
+  </div>
+</div>
+  <figcaption>示意：不复制几十 GB 系统文件，只靠内核指针与权限标签划定读写边界</figcaption>
+</figure>
+<h3>3. 一个现实取舍：如果脚本把项目文件全删光怎么办？</h3>
+<p>画完“大房子与两扇门”的图，很容易反应过来一个尖锐的问题：既然“门 2”允许沙箱写当前项目文件夹，那 AI 失控跑一句 rm -rf ./* 不还是能把项目删光吗？</p>
+<p>这正是轻量级沙箱和重量级沙箱的分水岭：</p>
+<ul class="bullets"><li>轻量级本地沙箱（bwrap / Landlock）：追求毫秒级启动以及和本地编辑器无缝同步。它保的是“当前项目之外的整台电脑”：哪怕脚本在里面敲 rm -rf /，只要跨出项目目录一步，内核立刻拦截，你电脑上其他 99.9% 的私人数据和系统文件毫发无损（项目内部主要靠 git 兜底，或者只在查代码时把门 2 也锁成只读）。</li><li>重量级沙箱（容器 / 写时复制 OverlayFS / 云端虚拟机）：如果连“当前项目被误删”都要绝对防止、做到一键还原，那就需要把项目本身也放进沙箱的写时复制层或快照里，代价就是架构和生命周期管理会重得多。</li></ul>
+<figure class="diag">
+  <div class="diag-head"><span class="diag-badge">原理图 · 现实取舍</span><h3>如果脚本把项目文件全删光？轻量与重量沙箱的分水岭</h3></div>
+  <div class="diag-body">
+  <div class="risk">⚠️ 尖锐问题：门 2 允许写当前项目，AI 失控跑一句 <code>rm -rf ./*</code> 不还是能把项目删光吗？</div>
+  <div class="compare">
+    <div class="cmp cmp-light"><div class="node-tag">轻量级本地沙箱</div><h4>bwrap / Landlock</h4>
+      <ul><li>追求<strong>毫秒级启动</strong>与本地编辑器无缝同步</li><li>保住「当前项目之外的整台电脑」：敲 <code>rm -rf /</code> 只要跨出项目目录一步，内核立刻拦截，其他 99.9% 私人数据与系统文件毫发无损</li><li>项目内部主要靠 <strong>git 兜底</strong>，或只在查代码时把门 2 也锁成只读</li></ul>
+    </div>
+    <div class="cmp cmp-heavy"><div class="node-tag">重量级沙箱</div><h4>容器 / 写时复制 OverlayFS / 云端虚拟机</h4>
+      <ul><li>连「当前项目被误删」都要绝对防止、做到<strong>一键还原</strong></li><li>把项目本身也放进沙箱的写时复制层或快照里</li><li>代价：架构和生命周期管理会重得多</li></ul>
+    </div>
+  </div>
+</div>
+  <figcaption>轻量保住电脑其余部分；重量把项目本身也纳入可回滚层</figcaption>
+</figure>
+<section class="chapter" id="s4"><h2>四、 这堵“透明玻璃墙”怎么竖起来？Namespace（命名空间）</h2>
+<p>理解了挂载之后，马上会撞上最后一个核心问题：</p>
+<p>前面我们说 Linux 只有唯一一棵 / 目录树，绑定挂载和 tmpfs 也只是在树上改指针。那按理说，沙箱一旦把 / 改成只读指针、把 /tmp 改成内存指针，宿主机上我自己的终端和编辑器不就全跟着变了吗？</p>
+<p>之所以宿主机完全不受影响，正是因为先用 Namespace（命名空间）竖起了那堵“透明玻璃墙”。</p>
+<p>在 Linux 里，并没有一条叫 namespace 的 Shell 命令，它是内核一套“资源视图隔离机制”的概念统称。和写代码时两个互不相干的 namespace 不同，Linux 的 Namespace 不是从零建一个空世界，而是先从宿主机 A 克隆/继承一份当前视野的副本变成 B，然后再在 B 这份副本上逐项收紧限制。</p>
+<div class="callout">用后端思维反推：Namespace 本质上就是“多租户 ID”</div>
+<p>哪怕没看过 Linux 内核源码，顺着后端开发的思维也能一眼想明白它的实现逻辑：</p>
+<p>Linux 本质上是一台机器、一块大磁盘，为了在上面划出互不干扰的区域干不同的事，怎么把共用同一套内核的进程隔开？最直接的办法就是像数据库多租户（或分库分表）一样，给不同区域的任务归属不同的隔离 ID。</p>
+<p>如果你在 Linux 终端里敲一句 ls -l /proc/$$/ns，就能亲眼看到每个进程身上真的挂着一组按功能拆开的编号：</p>
+<ul class="bullets"><li>mnt:[4026531840]（挂载表 ID）</li><li>pid:[4026531836]（进程表 ID）</li><li>net:[4026531992]（网络表 ID）</li></ul>
+<p>理解这套设计有 3 个关键直觉：</p>
+<ol class="num-list"><li>一个命名空间不是“单人牢房”，而是一间“群组房间”：宿主机上你开的终端、浏览器、编辑器全挂在默认编号下面；沙箱里哪怕 sh 拉起了 python、gcc、node 好几个进程，它们也会自动继承并待在同一个沙箱编号下，内部互相配合，对外统一受限。</li><li>按功能拆成多个独立 ID，方便按需组合：挂载、进程、网络、用户各自有一张独立的隔离表。如果沙箱只想隔开文件不想断网，就只换 mnt 的编号、net 继续共用宿主机的；想全隔就全部换新编号。</li><li>Namespace 划的是“视野分组”，不管硬件配额：它决定进程能看到哪些目录、哪些进程、哪些网络；至于限制 CPU 和内存用量，那是后面 Cgroups 的工作。</li></ol>
+<figure class="diag">
+  <div class="diag-head"><span class="diag-badge">原理图 2</span><h3>Namespace = 内核里的「多租户 ID」：先克隆一份视野副本，再逐项换新编号收紧</h3></div>
+  <div class="fig-scroll"><svg viewBox="0 0 800 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Namespace = 内核里的「多租户 ID」：先克隆一份视野副本，再逐项换新编号收紧">
+    <defs>
+      <pattern id="hatch2" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="9" stroke="#cbd5e1" stroke-width="1.6"/></pattern>
+      <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1e3a5f"/></marker>
+    </defs>
+  <rect x="25" y="35" width="230" height="185" rx="14" fill="#f8fafc" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="140" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a5f">宿主机 A · 默认视野</text>
+  <g font-size="13" fill="#334155" text-anchor="middle">
+    <rect x="42" y="88" width="196" height="28" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="140" y="107">mnt:[4026531840]</text>
+    <rect x="42" y="124" width="196" height="28" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="140" y="143">pid:[4026531836]</text>
+    <rect x="42" y="160" width="196" height="28" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="140" y="179">net:[4026531992]</text>
+  </g>
+  <text x="140" y="208" text-anchor="middle" font-size="12" fill="#64748b">终端 / 浏览器 / 编辑器 同挂默认编号</text>
+
+  <path d="M255 128 L345 128" stroke="#1e3a5f" stroke-width="2.4" marker-end="url(#arr2)"/>
+  <text x="300" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#0d9488">克隆 / 继承</text>
+  <text x="300" y="150" text-anchor="middle" font-size="11" fill="#64748b">不是从零建空世界</text>
+
+  <rect x="355" y="35" width="420" height="185" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="565" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="#0f766e">副本 B · 沙箱「透明玻璃墙」逐项收紧</text>
+  <g font-size="13" fill="#0f766e" text-anchor="middle">
+    <rect x="375" y="88" width="180" height="28" rx="6" fill="#fff" stroke="#5eead4"/><text x="465" y="107">mnt:[新编号] 换表</text>
+    <rect x="575" y="88" width="180" height="28" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="665" y="107">net: 可继续共用宿主</text>
+    <rect x="375" y="124" width="180" height="28" rx="6" fill="#fff" stroke="#5eead4"/><text x="465" y="143">pid:[新编号] 换表</text>
+    <rect x="575" y="124" width="180" height="28" rx="6" fill="#fff" stroke="#5eead4"/><text x="665" y="143">user:[新编号] 换表</text>
+  </g>
+  <text x="565" y="180" text-anchor="middle" font-size="13" fill="#0f766e">沙箱内 sh → python / gcc / node 自动继承同一组沙箱编号</text>
+  <text x="565" y="204" text-anchor="middle" font-size="12" fill="#64748b">一间「群组房间」，内部互相配合，对外统一受限</text>
+
+  <rect x="25" y="240" width="750" height="95" rx="12" fill="url(#hatch2)" stroke="#1e3a5f" stroke-width="1.8"/>
+  <text x="45" y="268" font-size="15" font-weight="700" fill="#1e3a5f">三个关键直觉：</text>
+  <text x="45" y="294" font-size="13.5" fill="#334155">① 群组房间而非单人牢房　② 按功能拆成独立 ID，按需组合（只隔文件不断网 / 全隔）</text>
+  <text x="45" y="320" font-size="13.5" fill="#334155">③ 只管「视野分组」，不管硬件配额：CPU / 内存用量是后面 Cgroups 的工作</text>
+</svg></div>
+  <figcaption>可用 ls -l /proc/$$/ns 亲眼查看进程挂载的隔离编号</figcaption>
+</figure>
+<div class="callout">具体到沙箱和容器（包括 Docker）里，最核心的就是下面这 4 种 Namespace：</div>
+<h3>1. Mount Namespace（挂载命名空间）：改挂载不影响宿主机</h3>
+<p>开启它之后，内核会把宿主机的挂载表单独给沙箱复制出一份私有副本。之后沙箱在里面执行 --ro-bind / /、--tmpfs /tmp，改的全是自己手里那份副本表格；玻璃墙外面的宿主机纹丝不动。</p>
+<p>用 Linux 自带的 unshare 命令就能亲手验证这件事：</p>
+<pre><code># 1. 开启独立的 Mount Namespace 拉起一个子 shell
+unshare --mount --fork /bin/sh
+
+# 2. 在沙箱 shell 里给 /tmp/box 挂一块内存盘并写文件
+mount -t tmpfs none /tmp/box
+echo "hello" &gt; /tmp/box/a.txt
+ls /tmp/box   # 能看到 a.txt</code></pre>
+<p>此时如果你在宿主机另开一个终端敲 ls /tmp/box，会发现里面空空如也；一旦你在沙箱 shell 里敲 exit，挂载和文件瞬间消失。</p>
+<h3>2. PID Namespace（进程命名空间）：看不见宿主进程，顺带防逃逸</h3>
+<p>加上 --unshare-pid 后，沙箱里的脚本如果敲一句 ps aux，只能看到自己和自己派生的子进程（而且它自己变成了 PID 1），完全看不到宿主机上运行的其他软件和外面的 Agent 管家。同时一旦这个房间的 PID 1 退出，内核会自动清理整间房的所有子孙进程。</p>
+<h3>3. Network Namespace（网络命名空间）：彻底断网防泄密</h3>
+<p>加上 --unshare-net 后，沙箱分到一套空白的网络栈（没有宿主机网卡）。只要不特意接虚拟网线，脚本里想偷偷 curl 把代码发到外网，直接报错 Network is unreachable；而玻璃墙外面的 Agent 管家照常连网调大模型。</p>
+<h3>4. User Namespace（用户命名空间）：为什么不用 sudo 也能搭沙箱</h3>
+<p>平时执行 mount 需要 root 权限。User Namespace 允许普通用户拉起的沙箱子进程，在自己的玻璃墙里面“假装”自己是 root（从而有权限拼装只读门和 /tmp）；但只要跨出玻璃墙看宿主机，它在内核眼里依然是个毫无特权的普通用户。bwrap 不需要你输 sudo 密码就能跑起来，靠的就是它。</p>
+<figure class="diag">
+  <div class="diag-head"><span class="diag-badge">原理图 · 四种核心 Namespace</span><h3>沙箱与容器最常用的四种隔离 ID</h3></div>
+  <div class="diag-body">
+  <div class="ns-grid">
+    <div class="ns ns-mount"><div class="node-tag">1 · MOUNT NAMESPACE</div><h4>挂载命名空间</h4><code>unshare --mount --fork /bin/sh</code>
+      <p>内核给沙箱复制一份私有挂载表。<code>--ro-bind / /</code>、<code>--tmpfs /tmp</code> 改的都是副本；玻璃墙外宿主机纹丝不动。</p>
+      <div class="ns-eg">验证：沙箱内 <code>ls /tmp/box</code> 见 a.txt；宿主机 <code>ls /tmp/box</code> 空空如也；<code>exit</code> 后瞬间消失</div></div>
+    <div class="ns ns-pid"><div class="node-tag">2 · PID NAMESPACE</div><h4>进程命名空间</h4><code>--unshare-pid</code>
+      <p><code>ps aux</code> 只能看到自己和派生的子进程，且自己变成 <strong>PID 1</strong>；完全看不到宿主机其他软件与外面的 Agent 管家。</p>
+      <div class="ns-eg">防逃逸：房间的 PID 1 一退出，内核自动清理整间房的所有子孙进程</div></div>
+    <div class="ns ns-net"><div class="node-tag">3 · NETWORK NAMESPACE</div><h4>网络命名空间</h4><code>--unshare-net</code>
+      <p>分到一套空白网络栈（没有宿主机网卡）。不接虚拟网线时，脚本偷跑 <code>curl</code> 外传代码直接报错。</p>
+      <div class="ns-eg"><code>Network is unreachable</code>；而玻璃墙外的 Agent 管家照常连网调大模型</div></div>
+    <div class="ns ns-user"><div class="node-tag">4 · USER NAMESPACE</div><h4>用户命名空间</h4><code>--unshare-user</code>
+      <p>普通用户拉起的沙箱子进程，可在自己墙内「假装」是 root，从而有权限拼装只读门和 /tmp。</p>
+      <div class="ns-eg">跨出玻璃墙看宿主机，它在内核眼里仍是无特权普通用户 → <code>bwrap</code> 无需 sudo</div></div>
+  </div>
+</div>
+  <figcaption>bwrap 不需要 sudo 的奥秘就在 User Namespace：墙内 root，墙外普通人</figcaption>
+</figure>
+<section class="chapter" id="s5"><h2>五、 小结与下一步</h2>
+<p>把这一篇的内容串起来，你会发现一个很踏实的事实：</p>
+<p>无论是本地轻量沙箱 bwrap，还是大家平时觉得很重的 Docker，底层用的都是同一套 Linux 底座：无非是挂载（Mount）负责划定目录门锁和内存空间，Namespace 负责把这套视野克隆并关进透明玻璃墙里。</p>
+<p>但工程上还有一个真实且棘手的边界情况： 很多时候我们的 Agent 本身就跑在 Docker 容器或受限的云主机里。出于安全考虑，这些环境往往直接禁用了 User Namespace，结果就是 bwrap 这堵玻璃墙根本建不起来，直接报错退出。</p>
+<p>当连 bwrap 都跑不起来时，沙箱还能靠什么兜底？</p>
+<p>下一篇，我们就正式回到 DeepSeek Harness 的源码实战：看看在 Linux 上，框架怎么把 bwrap 和内核 5.13+ 原生的 Landlock 串成一条自动降级的梯子，并用 Fail-Closed 探针守住“沙箱起不来就绝不裸跑”的底线。</p>
+<figure class="diag">
+  <div class="diag-head"><span class="diag-badge">原理图 · 总结与下一步</span><h3>同一套 Linux 底座，以及 bwrap 起不来时的降级梯子</h3></div>
+  <div class="diag-body">
+  <div class="base-row">
+    <div class="base-card"><span class="node-tag">底座一 · MOUNT</span><strong>划定目录门锁与内存空间</strong><p>绑定挂载两扇门（只读 / 可写）＋ tmpfs 内存盘</p></div>
+    <b>＋</b>
+    <div class="base-card"><span class="node-tag">底座二 · NAMESPACE</span><strong>克隆视野，关进透明玻璃墙</strong><p>Mount / PID / Network / User 按需组合独立 ID</p></div>
+  </div>
+  <div class="ladder">
+    <div class="lad"><span>1</span><div><strong>优先：bwrap（Bubblewrap）</strong><p>无守护进程、不打镜像，一条命令把单个子进程关进隔离环境</p></div></div>
+    <div class="lad ladder-warn"><span>2</span><div><strong>边界情况：Agent 本身跑在 Docker / 受限云主机</strong><p>出于安全考虑，这些环境往往直接禁用 User Namespace → bwrap 玻璃墙建不起来，直接报错退出</p></div></div>
+    <div class="lad ladder-next"><span>3</span><div><strong>兜底：自动降级梯子（下一篇源码实战）</strong><p>把 bwrap 和 Linux 5.13+ 原生 <strong>Landlock</strong> 串成一条自动降级梯子，并用 <strong>Fail-Closed 探针</strong>守住「沙箱起不来就绝不裸跑」的底线</p></div></div>
+  </div>
+</div>
+  <figcaption>bwrap 与 Docker 同源：都是 Mount 定权限 + Namespace 定视野</figcaption>
+</figure>
+</section>
+  </article>
+
+  <section class="end-card">
+    <h3>下一篇</h3>
+    <p>回到 DeepSeek Harness 源码实战：看框架如何把 bwrap 与 Linux 5.13+ 原生 Landlock 串成自动降级梯子，并用 Fail-Closed 探针守住「沙箱起不来就绝不裸跑」的底线。</p>
+  </section>
+
+  <footer>
+    <span>原文：纳米AI（@antiAIvo）· Agent Sandbox 设计与实现系列 · 中文转载整理</span>
+    <a href="./index.html">← 返回 other 导览</a>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function upd(){var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.setProperty('--p',(h>0?Math.min(100,window.scrollY/h*100):0)+'%');}
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){
+    try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
