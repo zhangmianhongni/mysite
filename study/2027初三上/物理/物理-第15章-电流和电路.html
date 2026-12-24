@@ -368,4 +368,4 @@ document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
 $('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
 $('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
-</script></body></html>
+</script>

@@ -130,11 +130,11 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding:24px 0;color:var
  <a href="英语-单词背诵.html" class="active">单词背诵</a>
  <a href="英语-动词时态.html" >动词时态</a>
 </div><header><div class="wrap hero"><div class="eyebrow">OXFORD ENGLISH 8A · 沪教牛津版 2024</div><h1><small>2026初二上 · 英语 · 沪教牛津版</small>英语单词背诵</h1><p class="lead">自由设置背诵数量（可一键选本学期全部）与出题方向：出中文填英文、或出英文填中文；即时判分并自动记录错词。</p><div class="badges"><span>8 个单元</span><span>203 个单词</span><span>65 条单元短语</span><span>45 个动词</span><span>离线可用</span></div></div></header><main class="wrap">
-<div class="section-head"><span class="no">01</span><h2>背诵设置</h2><p>先定范围、数量与出题方向，再开始</p></div>
+<div class="section-head"><span class="no">01</span><h2>背诵设置</h2><p>先定范围与出题方向，再开始（选定单元默认该单元全部）</p></div>
 <div class="card" id="setup">
  <div class="setup-grid">
   <div class="field"><label>单元范围</label><select id="uSel"><option value="0">本学期全部（8 单元）</option></select></div>
-  <div class="field"><label>背诵数量</label><input id="numIn" type="number" min="1" max="203" value="20"></div>
+  <div class="field" id="numField"><label>背诵数量</label><input id="numIn" type="number" min="1" max="203" value="20"></div>
   <div class="field"><label>出题方向</label><div class="radio-row">
    <label><input type="radio" name="dir" value="zh2en" checked> 出中文填英文</label>
    <label><input type="radio" name="dir" value="en2zh"> 出英文填中文</label>
@@ -209,13 +209,14 @@ uSel.innerHTML='<option value="0">本学期全部（8 单元）</option>'+
  Object.keys(UNITS).map(u=>'<option value="'+u+'">Unit '+u+' · '+esc(UNITS[u])+'（'+WORDS.filter(w=>w.u===+u).length+' 词）</option>').join('');
 let queue=[],idx=0,ok=0,err=0,wrong=[],checked=false,dir='zh2en';
 function pool(){const u=+uSel.value;return WORDS.filter(w=>!u||w.u===u);}
-function info(){const p=pool();document.getElementById('poolInfo').textContent='范围内共 '+p.length+' 个单词';
- const ws=loadWrong();document.getElementById('wrongInfo').textContent=ws.length?('本地错词本已保存 '+ws.length+' 个词，可随时在设置中加大数量重练。'):'';}
+function info(){const p=pool(),u=+uSel.value;document.getElementById('numField').classList.toggle('hidden',!!u);
+ document.getElementById('poolInfo').textContent=u?('Unit '+u+' 共 '+p.length+' 个单词 · 默认全部背诵'):('范围内共 '+p.length+' 个单词');
+ const ws=loadWrong();document.getElementById('wrongInfo').textContent=ws.length?('本地错词本已保存 '+ws.length+' 个词，可随时在设置中调整范围或数量重练。'):'';}
 function loadWrong(){try{return JSON.parse(localStorage.getItem('en7a_wrong_words')||'[]')}catch(e){return []}}
 function saveWrong(arr){try{localStorage.setItem('en7a_wrong_words',JSON.stringify(arr))}catch(e){}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-uSel.addEventListener('change',()=>{document.getElementById('numIn').value=Math.min(+document.getElementById('numIn').value||20,pool().length);info();});
-document.getElementById('allBtn').addEventListener('click',()=>{document.getElementById('numIn').value=pool().length;info();});
+uSel.addEventListener('change',info);
+document.getElementById('allBtn').addEventListener('click',()=>{uSel.value='0';document.getElementById('numIn').value=pool().length;info();});
 info();
 function begin(list){
  queue=list;idx=0;ok=0;err=0;wrong=[];
@@ -225,7 +226,7 @@ function begin(list){
  render();
 }
 document.getElementById('startBtn').addEventListener('click',()=>{
- const p=shuffle(pool().slice());const n=Math.max(1,Math.min(+document.getElementById('numIn').value||20,p.length));
+ const p=shuffle(pool().slice()),u=+uSel.value;const n=u?p.length:Math.max(1,Math.min(+document.getElementById('numIn').value||20,p.length));
  dir=document.querySelector('[name=dir]:checked').value;begin(p.slice(0,n));});
 function render(){
  checked=false;const w=queue[idx];if(!w){finish();return;}
