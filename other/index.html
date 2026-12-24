@@ -72,6 +72,14 @@ body::after{
   background:rgba(8,145,178,.09);color:var(--cyan);
   font-variant-numeric:tabular-nums;
 }
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.backBtn{
+  display:inline-flex;align-items:center;gap:5px;text-decoration:none;
+  padding:5px 13px;border-radius:999px;font-size:12px;color:var(--cyan);
+  border:1px solid rgba(8,145,178,.32);background:rgba(8,145,178,.08);
+  transition:.2s;white-space:nowrap;
+}
+.backBtn:hover{background:rgba(8,145,178,.16);border-color:var(--cyan);text-decoration:none}
 .hero{margin-bottom:52px;position:relative}
 .kicker{
   display:inline-flex;align-items:center;gap:8px;
@@ -161,6 +169,7 @@ footer a:hover{text-decoration:underline}
 @media (max-width:640px){
   .wrap{padding:40px 18px 64px}
   .topbar{margin-bottom:36px}
+  .topbar-actions .badge{display:none}
   .hero{margin-bottom:36px}
   .card{min-height:220px;padding:22px}
 }
@@ -170,7 +179,10 @@ footer a:hover{text-decoration:underline}
 <div class="wrap">
   <div class="topbar">
     <span class="brand"><span class="dot"></span>other / 页面导览</span>
-    <span class="badge" id="count">0 个页面</span>
+    <div class="topbar-actions">
+      <span class="badge" id="count">0 个页面</span>
+      <a class="backBtn" href="../">← 返回总导航</a>
+    </div>
   </div>
 
   <header class="hero">
