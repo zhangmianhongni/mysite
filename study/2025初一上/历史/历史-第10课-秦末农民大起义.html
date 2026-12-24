@@ -1,0 +1,404 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第10课 秦末农民大起义 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+
+.chapter-nav span{color:#8aa79a;border:1px solid #ffffff1c;border-radius:7px;padding:5px 10px;font-size:12px;opacity:.55}
+.source-card{background:#fffaf0;border:1px solid #efd7a5;border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;margin:14px 0;color:#5b432a}
+.source-card b{display:block;color:var(--orange);font-size:13px;margin-bottom:6px}
+.source-card p{margin:0;font-size:14px;line-height:1.8}
+.hist-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.hist-link{display:block;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none;transition:.2s}
+.hist-link:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+.hist-link b{display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.hist-link span{font-size:12px;color:var(--muted)}
+.qtype{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--mint);color:var(--green);margin-right:6px;font-weight:600}
+.qtype.subj{background:#fff0ce;color:#a15a1c}
+.score{font-size:11px;color:var(--muted);margin-left:6px}
+.zoom-btn{display:none}
+@media(max-width:640px){
+  .source-card{padding:12px}
+  .hist-links{grid-template-columns:1fr}
+  .visual{overflow:visible}
+  .visual svg{min-width:0!important;width:100%!important;height:auto!important}
+  .zoom-btn{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--green)}
+  .zoomed .visual{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .zoomed .visual svg{min-width:460px!important;width:460px!important}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html">← 栏目导览</a><a href="../../index.html#/2025初一上/历史">返回2025初一上 · 历史课程</a><a href="../../../history/index.html">全局历史库</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">HISTORY LAB / 动画讲义 10</div>
+<h1><small>统编人教版（2024）· 七年级上册 · 第三单元 秦汉时期：统一多民族封建国家的建立和巩固 · 第10课</small>秦末农民大起义</h1>
+<p>从繁重徭役与严刑峻法到大泽乡一声呐喊，沿陈胜吴广、巨鹿之战与楚汉之争，理解「得民心者得天下」。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道混合分层题</span><span>28 个分步演示</span><span>8 个全局库入口</span></div>
+<div class="chapter-nav" aria-label="本册课程切换（仅试点课可打开）"><span title="待制作">第1课 远古时期的人类活动</span><span title="待制作">第2课 原始农业与史前社会</span><span title="待制作">第3课 中华文明的起源</span><span title="待制作">第4课 夏商西周王朝的更替</span><span title="待制作">第5课 动荡变化中的春秋时期</span><span title="待制作">第6课 战国时期的社会变革</span><span title="待制作">第7课 百家争鸣</span><span title="待制作">第8课 夏商周时期的科技与文化</span><span title="待制作">第9课 秦统一中国</span><a href="历史-第10课-秦末农民大起义.html" aria-current="page">第10课 秦末农民大起义</a><span title="待制作">第11课 西汉建立和“文景之治”</span><span title="待制作">第12课 大一统王朝的巩固</span><span title="待制作">第13课 东汉的兴衰</span><span title="待制作">第14课 丝绸之路的开通与经营西域</span><span title="待制作">第15课 秦汉时期的科技与文化</span><span title="待制作">第16课 三国鼎立</span><span title="待制作">第17课 西晋的短暂统一和北方各族的内迁</span><span title="待制作">第18课 东晋南朝政治和江南地区开发</span><span title="待制作">第19课 北朝政治和北方民族大交融</span><span title="待制作">第20课 三国两晋南北朝时期的科技与文化</span><span title="待制作">第21课 活动课 从考古发现看中华文明的起源</span></div>
+</div></header>
+<nav class="nav" aria-label="本课导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道分层例题</a><a href="#global">全局历史库</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>第三单元 秦汉时期：统一多民族封建国家的建立和巩固 · 第10课</strong><p>先定时空，再看因果与史料，最后用采分点规范作答；地图与形势图均为历史结构示意，非现代行政区划或国界。</p></div><div class="route">① 定时空 → ② 读史料 → ③ 分层练 → ④ 全局查</div></div>
+<div class="source-card"><b>史料一 · 秦的暴政</b><p>秦始皇征发繁重徭役修长城、阿房宫、骊山陵，赋税沉重、刑法严苛，焚书坑儒；秦二世更加残暴，民不聊生。<br><small>设问提示：秦暴政中哪一项最直接引发大泽乡起义？</small></p></div>
+<div class="source-card"><b>史料二 · 陈胜吴广起义</b><p>公元前 209 年，陈胜、吴广等九百余人戍守渔阳，途中遇大雨误期，按律当斩，遂在大泽乡起义，提出「王侯将相宁有种乎」，建立张楚政权。<br><small>设问提示：为什么说它是「中国历史上第一次农民大起义」？</small></p></div>
+<div class="source-card"><b>史料三 · 楚汉之争</b><p>秦朝灭亡后，项羽与刘邦为争夺帝位展开四年楚汉之争；刘邦约法三章、善用人、得民心，最终前 202 年获胜建立西汉。<br><small>设问提示：项羽兵强却败亡，关键原因是什么？</small></p></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把这一课看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一课</h2><p>必须背★ · 先说时间与主体，再说因果与影响</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 秦暴政表现</b><p>徭役繁重（长城、阿房宫、骊山陵、驰道）、赋税沉重（收获物大半上缴）、刑法严苛（连坐、肉刑）、焚书坑儒，秦二世统治更加残暴。</p></div>
+<div class="cheat"><b>必须背★ / 陈胜吴广起义</b><p>前209年大泽乡起义，遇雨误期按律当斩为直接原因；提出「王侯将相宁有种乎」，攻占陈县建立「张楚」政权，后在秦军镇压下失败。</p></div>
+<div class="cheat"><b>必须背★ / 起义历史地位</b><p>中国历史上第一次农民大起义，沉重打击秦朝统治，鼓舞后世劳动人民反抗压迫，其首创精神永载史册。</p></div>
+<div class="cheat"><b>必须背★ / 项羽与巨鹿之战</b><p>前207年项羽率军在巨鹿「破釜沉舟」，以少胜多大败秦军主力，加速秦朝灭亡。</p></div>
+<div class="cheat"><b>必须背★ / 秦朝灭亡</b><p>前207年刘邦率军进抵咸阳，秦王子婴投降，秦朝灭亡；刘邦入关中「约法三章」，废除秦苛法，赢得民心。</p></div>
+<div class="cheat"><b>必须背★ / 楚汉之争</b><p>前206—前202年项羽（西楚霸王）与刘邦争帝；刘邦善纳贤才（萧何、韩信、张良）、约法三章得民心、以关中为后方；项羽刚愎自用、烧杀失民心，垓下自刎。</p></div>
+<div class="cheat"><b>必须背★ / 西汉建立</b><p>前202年刘邦称帝建立汉朝，定都长安，史称西汉，刘邦即汉高祖。</p></div>
+<div class="cheat"><b>必须背★ / 易错辨析</b><p>大泽乡起义「直接原因」是遇雨误期按律当斩，「根本原因」是秦的暴政；灭秦主力是项羽（巨鹿），首先入咸阳的是刘邦；楚汉之争不是农民起义，而是统治集团争夺帝位。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道混合分层题·一步一步推</h2><p>基础8（选择6+简答2）/ 中档8（材料4+简答4）/ 综合4（探究·论述）</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">选择题按「审设问→提信息→辨干扰→定结论」推进；主观题按「审设问→读材料/定范围→分点列采分点→规范自检」推进，开放题不设唯一答案。</p></section>
+<section id="global"><div class="section-head"><span class="no">04</span><h2>联动顶层全局历史库</h2><p>从这一课直达通史年表、条约速查、人物档案与易错辨析</p></div>
+<div class="hist-links"><a class="hist-link" href="../../../history/dynasties.html#chensheng"><b>陈胜 · 人物档案</b><span>大泽乡起义与秦末形势</span></a>
+<a class="hist-link" href="../../../history/dynasties.html#liubang"><b>刘邦 · 人物档案</b><span>楚汉之争与西汉建立</span></a>
+<a class="hist-link" href="../../../history/dynasties.html#exam-hub"><b>通史中考考点速查</b><span>71 政权、461 君主、294 节点的中考高频线索</span></a>
+<a class="hist-link" href="../../../history/themes.html"><b>历代制度专题</b><span>政治、经济、军事、思想文化跨朝代对照</span></a>
+<a class="hist-link" href="../../../history/era-lookup.html"><b>年号与纪年互查</b><span>公元前用负数，并立政权当年并存，统一纪年口径</span></a>
+<a class="hist-link" href="../../../history/xia-shang-chronology.html"><b>夏商周纪年考据</b><span>早期王朝年代与考古证据的对照与争议</span></a></div>
+<p class="note">顶层 <a href="../../../history/index.html">history/ 全局历史栏目</a> 是跨年级通史资料库；本讲义为教材同步课内训练，二者口径一致、互为补充。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>七年级上册 · 第三单元 秦汉时期：统一多民族封建国家的建立和巩固 · 第10课《秦末农民大起义》<br>统编人教版（2024）· 2025初一上</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="../../index.html#/2025初一上/历史">返回本学期历史课程</a><a href="../../../history/index.html">全局历史库</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=10;
+const lessons=[{"id": "10·时空-timeline-9", "sec": "10·时空", "title": "时空定位：秦亡汉兴关键年", "core": "把前209年至前202年的转折排成线。", "memory": "前209年大泽乡起义→前207年巨鹿之战、秦亡→前206年楚汉之争开始→前202年刘邦建西汉。", "note": "年代很密，注意「前209起义、前207亡秦、前202建汉」三个节点。", "pitfall": "把「前202年」误作秦朝灭亡年份。", "steps": [{"title": "起义", "eq": "前209年陈胜吴广大泽乡起义", "text": "第一次农民大起义。", "scene": {"title": "秦末汉初时间轴", "evs": [["前209年", "大泽乡起义"], ["前207年", "巨鹿·秦亡"], ["前206年", "楚汉之争"], ["前202年", "西汉建立"], ["此后", "休养生息"]], "sum": "暴政→起义→亡秦→楚汉→西汉", "k": "timeline", "note": "年代很密，注意「前209起义、前207亡秦、前202建汉」三个节点。", "stage": 0}}, {"title": "决战与亡秦", "eq": "前207年巨鹿之战；刘邦入咸阳，秦亡", "text": "项羽破秦主力，刘邦先入关。", "scene": {"title": "秦末汉初时间轴", "evs": [["前209年", "大泽乡起义"], ["前207年", "巨鹿·秦亡"], ["前206年", "楚汉之争"], ["前202年", "西汉建立"], ["此后", "休养生息"]], "sum": "暴政→起义→亡秦→楚汉→西汉", "k": "timeline", "note": "年代很密，注意「前209起义、前207亡秦、前202建汉」三个节点。", "stage": 1}}, {"title": "楚汉之争", "eq": "前206—前202年刘项争帝", "text": "统治集团内部争权。", "scene": {"title": "秦末汉初时间轴", "evs": [["前209年", "大泽乡起义"], ["前207年", "巨鹿·秦亡"], ["前206年", "楚汉之争"], ["前202年", "西汉建立"], ["此后", "休养生息"]], "sum": "暴政→起义→亡秦→楚汉→西汉", "k": "timeline", "note": "年代很密，注意「前209起义、前207亡秦、前202建汉」三个节点。", "stage": 2}}, {"title": "西汉建立", "eq": "前202年刘邦称帝，定都长安", "text": "汉高祖休养生息。", "scene": {"title": "秦末汉初时间轴", "evs": [["前209年", "大泽乡起义"], ["前207年", "巨鹿·秦亡"], ["前206年", "楚汉之争"], ["前202年", "西汉建立"], ["此后", "休养生息"]], "sum": "暴政→起义→亡秦→楚汉→西汉", "k": "timeline", "note": "年代很密，注意「前209起义、前207亡秦、前202建汉」三个节点。", "stage": 3}}]}, {"id": "10·暴政-chain-10", "sec": "10·暴政", "title": "秦暴政如何推向起义", "core": "从徭役、赋税、刑法到民怨爆发。", "memory": "大兴土木→徭役赋税沉重→刑法严苛→民生崩溃→大泽乡起义。", "note": "起义的直接原因是遇雨误期，根本原因是秦的暴政，二者不可混写。", "pitfall": "把「遇雨误期」说成起义的根本原因。", "steps": [{"title": "徭役", "eq": "修长城、阿房宫、骊山陵，征发数百万人", "text": "脱离农业生产。", "scene": {"title": "秦暴政到起义的因果链", "items": [["徭役", "长城|阿房宫|骊山陵"], ["赋税", "重敛|民生困苦", "百姓失去生产积极性。"], ["刑法", "严苛|连坐|肉刑", "社会恐惧蔓延。"], ["导火线", "误期当斩|大泽乡", "直接引发起义。"]], "sum": "根本在暴政，直接是误期当斩", "k": "chain", "note": "起义的直接原因是遇雨误期，根本原因是秦的暴政，二者不可混写。", "stage": 0}}, {"title": "赋税", "eq": "收获大半上缴，百姓饥寒", "text": "经济负担极重。", "scene": {"title": "秦暴政到起义的因果链", "items": [["徭役", "长城|阿房宫|骊山陵"], ["赋税", "重敛|民生困苦", "百姓失去生产积极性。"], ["刑法", "严苛|连坐|肉刑", "社会恐惧蔓延。"], ["导火线", "误期当斩|大泽乡", "直接引发起义。"]], "sum": "根本在暴政，直接是误期当斩", "k": "chain", "note": "起义的直接原因是遇雨误期，根本原因是秦的暴政，二者不可混写。", "stage": 1}}, {"title": "刑法", "eq": "连坐、肉刑、死刑繁多", "text": "动辄获罪、人人自危。", "scene": {"title": "秦暴政到起义的因果链", "items": [["徭役", "长城|阿房宫|骊山陵"], ["赋税", "重敛|民生困苦", "百姓失去生产积极性。"], ["刑法", "严苛|连坐|肉刑", "社会恐惧蔓延。"], ["导火线", "误期当斩|大泽乡", "直接引发起义。"]], "sum": "根本在暴政，直接是误期当斩", "k": "chain", "note": "起义的直接原因是遇雨误期，根本原因是秦的暴政，二者不可混写。", "stage": 2}}, {"title": "爆发", "eq": "前209年遇雨误期，按律当斩", "text": "导火线引爆民怨。", "scene": {"title": "秦暴政到起义的因果链", "items": [["徭役", "长城|阿房宫|骊山陵"], ["赋税", "重敛|民生困苦", "百姓失去生产积极性。"], ["刑法", "严苛|连坐|肉刑", "社会恐惧蔓延。"], ["导火线", "误期当斩|大泽乡", "直接引发起义。"]], "sum": "根本在暴政，直接是误期当斩", "k": "chain", "note": "起义的直接原因是遇雨误期，根本原因是秦的暴政，二者不可混写。", "stage": 3}}]}, {"id": "10·史料-source-11", "sec": "10·史料", "title": "史料研读：「王侯将相宁有种乎」", "core": "从口号看起义性质与平等诉求。", "memory": "质疑世袭特权、主张反抗暴政；反映农民阶级的觉醒与首创精神。", "note": "口号体现反抗等级压迫的朴素平等观念，但不是现代民主思想。", "pitfall": "把这句话理解为「主张建立民主制度」。", "steps": [{"title": "读史料", "eq": "「王侯将相宁有种乎！」「且壮士不死即已，死即举大名耳」", "text": "先体会语气与对象。", "scene": {"title": "史料 ↔ 推论：大泽乡口号", "quote": ["陈胜、吴广召令徒属曰：", "「王侯将相宁有种乎！」「等死，死国可乎？」", "众人响应，遂揭竿而起。"], "yes": "反抗世袭与暴政的朴素平等精神", "no": "近代民主共和主张", "sum": "结合时代评价口号，不拔高也不贬低", "k": "source", "note": "口号体现反抗等级压迫的朴素平等观念，但不是现代民主思想。", "stage": 0}}, {"title": "能推出", "eq": "反抗世袭特权与暴政，具有朴素平等与斗争精神", "text": "中国历史上第一次农民大起义的呐喊。", "scene": {"title": "史料 ↔ 推论：大泽乡口号", "quote": ["陈胜、吴广召令徒属曰：", "「王侯将相宁有种乎！」「等死，死国可乎？」", "众人响应，遂揭竿而起。"], "yes": "反抗世袭与暴政的朴素平等精神", "no": "近代民主共和主张", "sum": "结合时代评价口号，不拔高也不贬低", "k": "source", "note": "口号体现反抗等级压迫的朴素平等观念，但不是现代民主思想。", "stage": 1}}, {"title": "不能推出", "eq": "不能推出「主张君主立宪或民主共和」", "text": "时代局限下仍指向改朝换代。", "scene": {"title": "史料 ↔ 推论：大泽乡口号", "quote": ["陈胜、吴广召令徒属曰：", "「王侯将相宁有种乎！」「等死，死国可乎？」", "众人响应，遂揭竿而起。"], "yes": "反抗世袭与暴政的朴素平等精神", "no": "近代民主共和主张", "sum": "结合时代评价口号，不拔高也不贬低", "k": "source", "note": "口号体现反抗等级压迫的朴素平等观念，但不是现代民主思想。", "stage": 2}}, {"title": "规范表述", "eq": "「据口号可知……」结合时代背景评价", "text": "不超时代拔高。", "scene": {"title": "史料 ↔ 推论：大泽乡口号", "quote": ["陈胜、吴广召令徒属曰：", "「王侯将相宁有种乎！」「等死，死国可乎？」", "众人响应，遂揭竿而起。"], "yes": "反抗世袭与暴政的朴素平等精神", "no": "近代民主共和主张", "sum": "结合时代评价口号，不拔高也不贬低", "k": "source", "note": "口号体现反抗等级压迫的朴素平等观念，但不是现代民主思想。", "stage": 3}}]}, {"id": "10·对照-compare-12", "sec": "10·对照", "title": "巨鹿之战与刘邦入关对照", "core": "同为灭秦关键，主角、战术与影响不同。", "memory": "项羽巨鹿破釜沉舟、歼秦主力；刘邦率军先入咸阳、约法三章收民心。", "note": "「项羽破秦主力、刘邦先入关灭秦」是常见易错点。", "pitfall": "把「先入咸阳」归给项羽。", "steps": [{"title": "主将", "eq": "项羽 vs 刘邦", "text": "两位反秦领袖。", "scene": {"title": "巨鹿之战 vs 刘邦入关", "cols": ["比较项", "项羽", "刘邦"], "rows": [["关键", "巨鹿之战(前207)", "先入咸阳(前207)"], ["战术", "破釜沉舟", "约法三章"], ["角色", "歼秦主力", "受降灭秦"], ["民心", "坑杀降卒失人心", "安民得民心"]], "sum": "军事胜负与民心得失共同决定楚汉走向", "k": "compare", "note": "「项羽破秦主力、刘邦先入关灭秦」是常见易错点。", "stage": 0}}, {"title": "关键行动", "eq": "巨鹿之战破釜沉舟、大败秦军主力 vs 率军直入关中、子婴投降", "text": "一为军事决战，一为受降灭秦。", "scene": {"title": "巨鹿之战 vs 刘邦入关", "cols": ["比较项", "项羽", "刘邦"], "rows": [["关键", "巨鹿之战(前207)", "先入咸阳(前207)"], ["战术", "破釜沉舟", "约法三章"], ["角色", "歼秦主力", "受降灭秦"], ["民心", "坑杀降卒失人心", "安民得民心"]], "sum": "军事胜负与民心得失共同决定楚汉走向", "k": "compare", "note": "「项羽破秦主力、刘邦先入关灭秦」是常见易错点。", "stage": 1}}, {"title": "政策", "eq": "项羽坑杀降卒、后烧阿房宫 vs 刘邦约法三章、废除苛法", "text": "民心向背分明。", "scene": {"title": "巨鹿之战 vs 刘邦入关", "cols": ["比较项", "项羽", "刘邦"], "rows": [["关键", "巨鹿之战(前207)", "先入咸阳(前207)"], ["战术", "破釜沉舟", "约法三章"], ["角色", "歼秦主力", "受降灭秦"], ["民心", "坑杀降卒失人心", "安民得民心"]], "sum": "军事胜负与民心得失共同决定楚汉走向", "k": "compare", "note": "「项羽破秦主力、刘邦先入关灭秦」是常见易错点。", "stage": 2}}, {"title": "影响", "eq": "项羽确立诸侯上将军地位 vs 刘邦占关中、得民心，为楚汉胜局奠基", "text": "政治后果不同。", "scene": {"title": "巨鹿之战 vs 刘邦入关", "cols": ["比较项", "项羽", "刘邦"], "rows": [["关键", "巨鹿之战(前207)", "先入咸阳(前207)"], ["战术", "破釜沉舟", "约法三章"], ["角色", "歼秦主力", "受降灭秦"], ["民心", "坑杀降卒失人心", "安民得民心"]], "sum": "军事胜负与民心得失共同决定楚汉走向", "k": "compare", "note": "「项羽破秦主力、刘邦先入关灭秦」是常见易错点。", "stage": 3}}]}, {"id": "10·流程-flow-13", "sec": "10·流程", "title": "楚汉之争的胜负逻辑", "core": "按用人、政策、后方与决战梳理。", "memory": "约法三章得民心＋关中后勤＋善用张良萧何韩信→垓下合围→项羽自刎→刘邦建汉。", "note": "楚汉之争的性质是统治集团争夺帝位，不是农民起义。", "pitfall": "把楚汉之争说成「农民起义的继续」。", "steps": [{"title": "民心", "eq": "刘邦约法三章、不扰百姓；项羽烧杀抢掠、失民心", "text": "得民心者得天下。", "scene": {"title": "楚汉之争胜负链", "items": [["民心", "约法三章|废苛法", "刘邦赢得关中百姓支持。"], ["用人", "萧何张良韩信|各尽其才", "项羽猜忌范增、人才流失。"], ["后方", "关中粮仓|后勤稳固", "萧何保障长期作战。"], ["垓下", "四面楚歌|项羽自刎", "前202年西汉建立。"]], "sum": "民心、用人、后勤决定楚汉胜负", "k": "flow", "note": "楚汉之争的性质是统治集团争夺帝位，不是农民起义。", "stage": 0}}, {"title": "用人", "eq": "刘邦用萧何、张良、韩信；项羽刚愎自用、范增遭疑", "text": "人才向背逆转实力。", "scene": {"title": "楚汉之争胜负链", "items": [["民心", "约法三章|废苛法", "刘邦赢得关中百姓支持。"], ["用人", "萧何张良韩信|各尽其才", "项羽猜忌范增、人才流失。"], ["后方", "关中粮仓|后勤稳固", "萧何保障长期作战。"], ["垓下", "四面楚歌|项羽自刎", "前202年西汉建立。"]], "sum": "民心、用人、后勤决定楚汉胜负", "k": "flow", "note": "楚汉之争的性质是统治集团争夺帝位，不是农民起义。", "stage": 1}}, {"title": "后方", "eq": "刘邦以关中为稳固后方，粮草兵源充足", "text": "萧何转漕关中、供给不绝。", "scene": {"title": "楚汉之争胜负链", "items": [["民心", "约法三章|废苛法", "刘邦赢得关中百姓支持。"], ["用人", "萧何张良韩信|各尽其才", "项羽猜忌范增、人才流失。"], ["后方", "关中粮仓|后勤稳固", "萧何保障长期作战。"], ["垓下", "四面楚歌|项羽自刎", "前202年西汉建立。"]], "sum": "民心、用人、后勤决定楚汉胜负", "k": "flow", "note": "楚汉之争的性质是统治集团争夺帝位，不是农民起义。", "stage": 2}}, {"title": "结局", "eq": "前202年垓下合围，项羽自刎，刘邦称帝建西汉", "text": "秦末战乱终告平定。", "scene": {"title": "楚汉之争胜负链", "items": [["民心", "约法三章|废苛法", "刘邦赢得关中百姓支持。"], ["用人", "萧何张良韩信|各尽其才", "项羽猜忌范增、人才流失。"], ["后方", "关中粮仓|后勤稳固", "萧何保障长期作战。"], ["垓下", "四面楚歌|项羽自刎", "前202年西汉建立。"]], "sum": "民心、用人、后勤决定楚汉胜负", "k": "flow", "note": "楚汉之争的性质是统治集团争夺帝位，不是农民起义。", "stage": 3}}]}, {"id": "10·评价-layers-14", "sec": "10·评价", "title": "陈胜吴广起义的历史地位", "core": "分「首创、打击、精神、局限」四层评价。", "memory": "第一次农民大起义→沉重打击秦朝→首创精神→最终失败、被秦军镇压。", "note": "评价农民起义既肯定历史功绩，也客观指出时代局限。", "pitfall": "说「陈胜吴广起义直接推翻了秦朝」。", "steps": [{"title": "首创", "eq": "中国历史上第一次农民大起义", "text": "「揭竿而起」成为反抗压迫的象征。", "scene": {"title": "陈胜吴广起义评价四层", "items": [["首创", "第一次农民大起义"], ["打击", "动摇秦统治"], ["精神", "反抗压迫·朴素平等"], ["局限", "纲领不足·最终失败"]], "sum": "首创功绩与历史局限并评，不夸大为直接灭秦", "k": "layers", "note": "评价农民起义既肯定历史功绩，也客观指出时代局限。", "stage": 0}}, {"title": "打击", "eq": "各地响应，沉重动摇秦朝统治", "text": "为反秦浪潮推开序幕。", "scene": {"title": "陈胜吴广起义评价四层", "items": [["首创", "第一次农民大起义"], ["打击", "动摇秦统治"], ["精神", "反抗压迫·朴素平等"], ["局限", "纲领不足·最终失败"]], "sum": "首创功绩与历史局限并评，不夸大为直接灭秦", "k": "layers", "note": "评价农民起义既肯定历史功绩，也客观指出时代局限。", "stage": 1}}, {"title": "精神", "eq": "「王侯将相宁有种乎」体现斗争与平等诉求", "text": "鼓舞后世。", "scene": {"title": "陈胜吴广起义评价四层", "items": [["首创", "第一次农民大起义"], ["打击", "动摇秦统治"], ["精神", "反抗压迫·朴素平等"], ["局限", "纲领不足·最终失败"]], "sum": "首创功绩与历史局限并评，不夸大为直接灭秦", "k": "layers", "note": "评价农民起义既肯定历史功绩，也客观指出时代局限。", "stage": 2}}, {"title": "局限", "eq": "缺乏成熟纲领与统一指挥，遭秦军镇压而失败", "text": "推翻秦朝的是后续反秦力量。", "scene": {"title": "陈胜吴广起义评价四层", "items": [["首创", "第一次农民大起义"], ["打击", "动摇秦统治"], ["精神", "反抗压迫·朴素平等"], ["局限", "纲领不足·最终失败"]], "sum": "首创功绩与历史局限并评，不夸大为直接灭秦", "k": "layers", "note": "评价农民起义既肯定历史功绩，也客观指出时代局限。", "stage": 3}}]}, {"id": "10·认识-matrix-15", "sec": "10·认识", "title": "民心与政权兴亡", "core": "把秦亡、汉兴放进同一历史逻辑。", "memory": "秦暴政失民心→陈胜吴广起义→秦亡；刘邦约法三章得民心→楚汉胜→西汉建立。", "note": "「得民心者得天下，失民心者失天下」须以秦亡汉兴的具体史实论证。", "pitfall": "把王朝更替单纯归因于「天命」或「个人运气」。", "steps": [{"title": "失民心", "eq": "繁徭重赋、严刑峻法、焚书坑儒", "text": "秦二世而亡。", "scene": {"title": "民心向背与秦汉更替", "center": "民心", "items": [["秦失", "暴政·重役·严刑"], ["民反", "大泽乡起义"], ["刘得", "约法三章"], ["汉兴", "休养生息"]], "sum": "以史实论证民心向背决定政权兴亡", "k": "matrix", "note": "「得民心者得天下，失民心者失天下」须以秦亡汉兴的具体史实论证。", "stage": 0}}, {"title": "反抗", "eq": "大泽乡起义、王侯将相宁有种乎", "text": "民众以行动反抗暴政。", "scene": {"title": "民心向背与秦汉更替", "center": "民心", "items": [["秦失", "暴政·重役·严刑"], ["民反", "大泽乡起义"], ["刘得", "约法三章"], ["汉兴", "休养生息"]], "sum": "以史实论证民心向背决定政权兴亡", "k": "matrix", "note": "「得民心者得天下，失民心者失天下」须以秦亡汉兴的具体史实论证。", "stage": 1}}, {"title": "得民心", "eq": "刘邦约法三章、废除秦苛法", "text": "关中百姓拥戴。", "scene": {"title": "民心向背与秦汉更替", "center": "民心", "items": [["秦失", "暴政·重役·严刑"], ["民反", "大泽乡起义"], ["刘得", "约法三章"], ["汉兴", "休养生息"]], "sum": "以史实论证民心向背决定政权兴亡", "k": "matrix", "note": "「得民心者得天下，失民心者失天下」须以秦亡汉兴的具体史实论证。", "stage": 2}}, {"title": "新局", "eq": "前202年西汉建立、休养生息", "text": "政策转向安民。", "scene": {"title": "民心向背与秦汉更替", "center": "民心", "items": [["秦失", "暴政·重役·严刑"], ["民反", "大泽乡起义"], ["刘得", "约法三章"], ["汉兴", "休养生息"]], "sum": "以史实论证民心向背决定政权兴亡", "k": "matrix", "note": "「得民心者得天下，失民心者失天下」须以秦亡汉兴的具体史实论证。", "stage": 3}}]}, {"id": "10·辨析-chain-16", "sec": "10·辨析", "title": "三组易混概念辨析", "core": "直接/根本原因、灭秦/亡秦、起义/争位。", "memory": "误期当斩是直接原因、暴政是根本；项羽破主力、刘邦先入关；陈吴起义是农民起义、楚汉之争是帝位之争。", "note": "历史题常见失分在「程度词」与「主体对应」，要有意识核对。", "pitfall": "把「巨鹿之战」与「垓下之战」交战双方混写。", "steps": [{"title": "原因层次", "eq": "误期当斩＝直接原因（导火线）；秦暴政＝根本原因", "text": "材料题常考。", "scene": {"title": "秦末三组易混点", "items": [["原因", "导火线 vs 根本原因"], ["灭秦", "项羽破主力 vs 刘邦受降"], ["性质", "农民起义 vs 帝位之争"], ["战役", "巨鹿 vs 垓下"]], "sum": "审题先定主体与层次，避免张冠李戴", "k": "chain", "note": "历史题常见失分在「程度词」与「主体对应」，要有意识核对。", "stage": 0}}, {"title": "灭秦主体", "eq": "项羽巨鹿歼秦主力；刘邦先入咸阳受降、秦亡", "text": "分工不同。", "scene": {"title": "秦末三组易混点", "items": [["原因", "导火线 vs 根本原因"], ["灭秦", "项羽破主力 vs 刘邦受降"], ["性质", "农民起义 vs 帝位之争"], ["战役", "巨鹿 vs 垓下"]], "sum": "审题先定主体与层次，避免张冠李戴", "k": "chain", "note": "历史题常见失分在「程度词」与「主体对应」，要有意识核对。", "stage": 1}}, {"title": "战争性质", "eq": "陈胜吴广＝农民起义；楚汉之争＝统治集团争帝", "text": "性质不可混。", "scene": {"title": "秦末三组易混点", "items": [["原因", "导火线 vs 根本原因"], ["灭秦", "项羽破主力 vs 刘邦受降"], ["性质", "农民起义 vs 帝位之争"], ["战役", "巨鹿 vs 垓下"]], "sum": "审题先定主体与层次，避免张冠李戴", "k": "chain", "note": "历史题常见失分在「程度词」与「主体对应」，要有意识核对。", "stage": 2}}, {"title": "战役对应", "eq": "巨鹿（项羽破秦）、垓下（刘邦灭项羽）", "text": "两战双方不同。", "scene": {"title": "秦末三组易混点", "items": [["原因", "导火线 vs 根本原因"], ["灭秦", "项羽破主力 vs 刘邦受降"], ["性质", "农民起义 vs 帝位之争"], ["战役", "巨鹿 vs 垓下"]], "sum": "审题先定主体与层次，避免张冠李戴", "k": "chain", "note": "历史题常见失分在「程度词」与「主体对应」，要有意识核对。", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "1·基础", "title": "大泽乡起义直接原因", "q": "陈胜、吴广起义的直接原因（导火线）是（　）\nA. 秦的暴政　B. 遇大雨误期、按律当斩　C. 项羽入关　D. 赋税沉重", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「误期当斩」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：误期当斩"}, {"title": "提信息", "eq": "九百余人戍守渔阳途中遇雨误期，按秦律当斩，被迫起义。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：九百余人戍守渔阳途中"}, {"title": "辨干扰", "eq": "秦暴政是根本原因|非直接导火线", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：秦暴政是根本原因|非"}, {"title": "定结论", "eq": "选 B（遇大雨误期、按律当斩）。九百余人戍守渔阳途中遇雨误期，按秦律当斩，被迫起义。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 2, "s": "1·基础", "title": "起义历史地位", "q": "陈胜、吴广起义的历史地位是（　）\nA. 推翻秦朝的起义　B. 中国历史上第一次农民大起义　C. 第一次奴婢起义　D. 建立西汉的起义", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「第一次农民大起义」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：第一次农民大起义"}, {"title": "提信息", "eq": "前209年大泽乡起义是中国历史上第一次农民大起义，首创精神可贵。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：前209年大泽乡起义"}, {"title": "辨干扰", "eq": "起义最终失败、并未直接灭秦", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：起义最终失败、并未直"}, {"title": "定结论", "eq": "选 B（中国历史上第一次农民大起义）。前209年大泽乡起义是中国历史上第一次农民大起义，首创精神可贵。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 3, "s": "1·基础", "title": "巨鹿之战", "q": "公元前 207 年「破釜沉舟」大败秦军主力的将领是（　）\nA. 刘邦　B. 项羽　C. 陈胜　D. 吴广", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「项羽巨鹿」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：项羽巨鹿"}, {"title": "提信息", "eq": "项羽在巨鹿之战破釜沉舟，歼灭秦军主力。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：项羽在巨鹿之战破釜沉"}, {"title": "辨干扰", "eq": "刘邦先入咸阳受降|陈吴起义在前", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：刘邦先入咸阳受降|陈"}, {"title": "定结论", "eq": "选 B（项羽）。项羽在巨鹿之战破釜沉舟，歼灭秦军主力。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 4, "s": "1·基础", "title": "首先入咸阳灭秦", "q": "公元前 207 年率军首先进入咸阳、接受秦王子婴投降的是（　）\nA. 项羽　B. 刘邦　C. 陈胜　D. 吴广", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「刘邦入咸阳」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：刘邦入咸阳"}, {"title": "提信息", "eq": "刘邦率军先入关中，子婴投降，秦朝灭亡；并约法三章安民。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：刘邦率军先入关中，子"}, {"title": "辨干扰", "eq": "项羽在巨鹿破秦主力、后入关", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：项羽在巨鹿破秦主力、"}, {"title": "定结论", "eq": "选 B（刘邦）。刘邦率军先入关中，子婴投降，秦朝灭亡；并约法三章安民。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 5, "s": "1·基础", "title": "楚汉之争性质", "q": "楚汉之争的性质是（　）\nA. 农民反抗暴政的起义　B. 统治集团争夺帝位的战争　C. 民族战争　D. 诸侯反周战争", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「帝位之争」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：帝位之争"}, {"title": "提信息", "eq": "秦亡后项羽与刘邦为争夺帝位而战，属统治集团内部争权。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：秦亡后项羽与刘邦为争"}, {"title": "辨干扰", "eq": "陈胜吴广才是农民起义", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：陈胜吴广才是农民起义"}, {"title": "定结论", "eq": "选 B（统治集团争夺帝位的战争）。秦亡后项羽与刘邦为争夺帝位而战，属统治集团内部争权。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 6, "s": "1·基础", "title": "西汉建立", "q": "公元前 202 年建立西汉、定都长安的是（　）\nA. 项羽　B. 刘邦　C. 陈胜　D. 秦王子婴", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「刘邦建西汉」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：刘邦建西汉"}, {"title": "提信息", "eq": "前202年刘邦胜楚汉之争，称帝建汉，定都长安，即汉高祖。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：前202年刘邦胜楚汉"}, {"title": "辨干扰", "eq": "项羽垓下败亡|子婴向刘邦投降", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：项羽垓下败亡|子婴向"}, {"title": "定结论", "eq": "选 B（刘邦）。前202年刘邦胜楚汉之争，称帝建汉，定都长安，即汉高祖。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 7, "s": "1·基础", "title": "秦暴政的表现", "q": "秦朝暴政主要表现在哪些方面？", "d": 1, "steps": [{"title": "审设问：表现", "eq": "从徭役、赋税、刑法、思想分点。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：表现"}, {"title": "据所学：徭役赋税", "eq": "征发繁重徭役修长城、阿房宫、骊山陵；赋税沉重，百姓收获大半上缴。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：徭役赋税"}, {"title": "据所学：刑法与思想", "eq": "刑法严苛、连坐肉刑繁多；焚书坑儒钳制思想，秦二世更加残暴。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：刑法与思想"}, {"title": "规范自检", "eq": "暴政是秦亡根本原因，遇雨误期只是导火线。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "简答题", "score": 4, "subj": true}, {"n": 8, "s": "1·基础", "title": "刘邦取胜原因", "q": "楚汉之争中刘邦最终取胜的原因有哪些？", "d": 1, "steps": [{"title": "审设问：原因", "eq": "从民心、用人、后方作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：原因"}, {"title": "据所学：民心", "eq": "入关中约法三章、废除秦苛法，不扰百姓，赢得民心。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：民心"}, {"title": "据所学：用人与后勤", "eq": "善用萧何、张良、韩信，以关中为稳固后方，粮草充足；项羽刚愎自用、失民心。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：用人与后勤"}, {"title": "规范自检", "eq": "注意与「巨鹿之战」区分，不把项羽写成「无能」，其军事能力强但政治失策。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "简答题", "score": 4, "subj": true}, {"n": 9, "s": "2·材料", "title": "大泽乡材料", "q": "史料：前 209 年，陈胜、吴广等九百余人赴渔阳戍边，途中遇大雨道路不通，估计已误期，按秦律当斩。陈胜说：「等死，死国可乎？」遂起义。据材料分析起义的直接原因与根本原因。", "d": 2, "steps": [{"title": "审设问：直接+根本", "eq": "两层原因分开作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：直接+根本"}, {"title": "据材料：直接", "eq": "遇大雨误期、按律当斩，是引爆起义的直接原因（导火线）。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：直接"}, {"title": "据所学：根本", "eq": "秦徭役赋税沉重、刑法严苛的暴政，使民怨早已积累，是根本原因。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：根本"}, {"title": "规范自检", "eq": "不把「失期」写成根本原因，层次分明。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 10, "s": "2·材料", "title": "约法三章材料", "q": "史料：刘邦入咸阳后，召集关中父老「约法三章：杀人者死，伤人及盗抵罪」，余悉除去秦法，百姓大喜，争持牛羊酒食献飨军士。据材料分析刘邦得民心的原因。", "d": 2, "steps": [{"title": "审设问：得民心原因", "eq": "从废除苛法与安定社会作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：得民心原因"}, {"title": "据材料：约法三章", "eq": "以简明法令取代秦严刑峻法，杀人偿命、伤盗抵罪，保护百姓生命财产。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：约法三章"}, {"title": "据所学：对照", "eq": "与项羽烧杀、坑杀降卒形成对照，关中父老拥护，为楚汉胜局奠基。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：对照"}, {"title": "规范自检", "eq": "不把「约法三章」写成「休养生息政策」（后者属西汉建立后）。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 11, "s": "2·材料", "title": "项羽垓下材料", "q": "史料：项羽自矜功伐，奋其私智而不师古，疑范增、逐韩信，终垓下败亡，自刎乌江。据此分析项羽失败的原因。", "d": 2, "steps": [{"title": "审设问：失败原因", "eq": "从用人、政策与民心作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：失败原因"}, {"title": "据材料：用人", "eq": "刚愎自用、猜忌谋士，范增离去、韩信陈平转投刘邦。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：用人"}, {"title": "据所学：政策", "eq": "坑杀降卒、烧杀掠夺，失民心；分封不公，诸侯离心。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：政策"}, {"title": "规范自检", "eq": "不把项羽失败简单归因于「军事无能」，巨鹿之战其军事才能突出。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 12, "s": "2·材料", "title": "秦亡汉兴材料", "q": "史料：秦二世而亡，刘邦建汉后废除秦苛法、减轻赋役、释放奴婢、让士兵还乡务农。据此说明秦汉之际治国政策的转变。", "d": 2, "steps": [{"title": "审设问：转变", "eq": "从「暴政敛民」到「安民养民」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：转变"}, {"title": "据所学：秦", "eq": "重徭役、重赋税、严刑法，以强力控制榨取民力。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：秦"}, {"title": "据所学：汉初", "eq": "吸取秦亡教训，休养生息、轻徭薄赋、以农为本，恢复社会经济。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：汉初"}, {"title": "规范自检", "eq": "转变根源在于对秦亡教训的总结与民心向背。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 13, "s": "2·比较", "title": "陈胜吴广与刘邦比较", "q": "比较陈胜吴广起义与刘邦起兵在性质、口号/政策与结局上的不同。", "d": 2, "steps": [{"title": "审设问：性质+政策+结局", "eq": "逐项对比。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：性质+政策+结局"}, {"title": "据所学：陈吴", "eq": "农民起义，以「王侯将相宁有种乎」反抗暴政，最终被秦军镇压失败。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：陈吴"}, {"title": "据所学：刘邦", "eq": "秦末反秦势力之一，约法三章、收揽民心，最终灭秦并胜楚汉建西汉。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：刘邦"}, {"title": "规范自检", "eq": "性质与结局不同，不把起义直接等同于「建立新朝」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 14, "s": "2·比较", "title": "巨鹿之战与垓下之战比较", "q": "比较巨鹿之战与垓下之战的时间、交战双方与结果。", "d": 2, "steps": [{"title": "审设问：时间+双方+结果", "eq": "逐项对应。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：时间+双方+结果"}, {"title": "据所学：巨鹿", "eq": "前207年项羽率楚军破釜沉舟，大败秦军主力。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：巨鹿"}, {"title": "据所学：垓下", "eq": "前202年刘邦联军围困项羽，项羽自刎，楚汉之争结束。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：垓下"}, {"title": "规范自检", "eq": "两战项羽一胜一败，对手分别是秦军与刘邦。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 15, "s": "2·比较", "title": "秦亡原因与汉初政策", "q": "比较秦朝速亡的原因与汉初休养生息政策，说明二者的因果关系。", "d": 2, "steps": [{"title": "审设问：原因+政策+因果", "eq": "三层组织。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：原因+政策+因果"}, {"title": "据所学：秦亡", "eq": "繁徭重赋、严刑峻法、焚书坑儒与二世残暴，失民心而速亡。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：秦亡"}, {"title": "据所学：汉初", "eq": "汉高祖吸取教训，解甲归田、释奴为民、轻徭薄赋、以农为本。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：汉初"}, {"title": "规范自检", "eq": "政策转向是对秦亡教训的直接回应。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 16, "s": "2·比较", "title": "直接原因与根本原因", "q": "以大泽乡起义为例，说明历史事件中「直接原因」与「根本原因」的区别。", "d": 2, "steps": [{"title": "审设问：区别", "eq": "先定义再举例。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：区别"}, {"title": "据所学：直接", "eq": "遇雨误期、按律当斩，是触发事件的具体导火线，时间贴近。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：直接"}, {"title": "据所学：根本", "eq": "秦的暴政长期积累民怨，决定起义必然发生，是深层原因。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：根本"}, {"title": "规范自检", "eq": "答题时按题目问法定位，问「根本」勿答「误期」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 17, "s": "3·综合", "title": "秦亡汉兴的历史启示", "q": "综合秦暴政、大泽乡起义与楚汉之争，探究「民心向背」如何决定政权兴亡。", "d": 3, "steps": [{"title": "审设问：如何决定", "eq": "按「失民心→反抗→亡国」与「得民心→支持→立国」双线推理。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：如何决定"}, {"title": "据所学：秦", "eq": "繁徭重赋、严刑峻法激化矛盾，大泽乡起义揭开反秦序幕，前207年秦亡。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：秦"}, {"title": "据所学：汉", "eq": "刘邦约法三章、废苛法得民心，楚汉胜出，西汉建立后转向休养生息。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：汉"}, {"title": "规范自检：认识", "eq": "以具体史实支撑「得民心者得天下」，不空喊口号。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检：认识"}], "type": "探究题", "score": 8, "subj": true}, {"n": 18, "s": "3·综合", "title": "农民起义历史作用论述", "q": "围绕「陈胜吴广起义具有伟大的首创意义」，结合至少两则史实论述。", "d": 3, "steps": [{"title": "审设问：观点+史实≥2", "eq": "观点—史实—论证—结论。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：观点+史实≥2"}, {"title": "示例一：首创", "eq": "前209年大泽乡起义是中国历史上第一次农民大起义，揭竿而起反抗暴政。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "示例一：首创"}, {"title": "示例二：影响", "eq": "「王侯将相宁有种乎」冲击世袭等级观念，各地响应、沉重打击秦朝并鼓舞后世。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "示例二：影响"}, {"title": "结论与量表", "eq": "史实准确、两则以上、结论回扣观点；合理表述均可给分。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论与量表"}], "type": "论述题", "score": 8, "subj": true}, {"n": 19, "s": "3·综合", "title": "约法三章材料探究", "q": "材料：刘邦入关中约法三章、除去秦法，关中百姓「唯恐沛公不为秦王」；项羽坑杀秦降卒、烧掠咸阳。探究楚汉之争中民心向背的作用。", "d": 3, "steps": [{"title": "审设问：作用", "eq": "从政策对比到胜负结果。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：作用"}, {"title": "据材料：对比", "eq": "刘邦以简法安民获拥戴；项羽以暴力掠民失支持。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：对比"}, {"title": "据所学：结果", "eq": "关中民心与后勤支撑刘邦长期作战，项羽众叛亲离、垓下败亡。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：结果"}, {"title": "规范自检", "eq": "把民心与用人、后勤结合，不单一归因。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "综合材料", "score": 8, "subj": true}, {"n": 20, "s": "3·综合", "title": "秦暴政与制度探究", "q": "材料：秦修长城、阿房宫、骊山陵征发民力数以百万计，刑徒遍地；二世仍大兴土木。探究秦朝中央集权制度为何反而加速了速亡。", "d": 3, "steps": [{"title": "审设问：为何", "eq": "从权力失控与民力透支作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：为何"}, {"title": "据所学：制度", "eq": "皇权高度集中且缺乏制约，君主意志可无限征发民力、推行严刑。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：制度"}, {"title": "据所学：后果", "eq": "徭役赋税与刑法超出社会承受力，民生崩溃引发大泽乡起义，二世而亡。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：后果"}, {"title": "规范自检", "eq": "制度本身有历史进步性，速亡源于暴政运用而非郡县制本身。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "探究题", "score": 8, "subj": true}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><button class="zoom-btn" data-act="zoom">放大看图</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="历史知识动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'历史题引导 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st,unlocked=i<=st;
+  if(unlocked){
+   out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+tc(70,y+23,String(i+1),11,'#fff')+
+    TX(90,y+24,p.steps[i].hint||p.steps[i].eq,12,C.ink);
+  }else{
+   out+=BX(50,y,500,38,'#f8faf8',C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="#dce4df"/>'+tc(70,y+23,String(i+1),11,C.muted)+
+    TX(90,y+24,'点击「下一步」获取第 '+(i+1)+' 步引导',11,C.muted);
+  }
+ }
+ return frame(out,a.note||'先审设问，再据材料与所学分点作答');
+}
+function sceneTimeline(a){
+ const st=a.stage,evs=a.evs||[],title=a.title||'时间轴定位';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=evs.length,step=Math.min(110,480/Math.max(1,n-1));
+ const x0=300-(n-1)*step/2;
+ out+='<line x1="'+(x0-24)+'" y1="158" x2="'+(x0+(n-1)*step+24)+'" y2="158" stroke="'+C.line+'" stroke-width="4"/>';
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=x0+i*step,up=i%2===0;
+  out+='<circle cx="'+x+'" cy="158" r="'+(on?8:5)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(x,up?128:196,evs[i][0],11,on?C.orange:C.muted)+
+   tc(x,up?108:216,evs[i][1].length>11?evs[i][1].slice(0,10)+'…':evs[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,244,480,32,C.mint,C.green,7)+tc(300,265,a.sum||'按时间先后定位，约数与确切年份要区分',11,C.green);
+ return out;
+}
+function sceneChain(a){
+ const st=a.stage,items=a.items||[],title=a.title||'因果链推演';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length);
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=50+i*128,col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=BX(x,110,116,120,on?'#fff':'#f6f8f5',on?col:C.line,9)+
+   BX(x,110,116,28,on?col:'#e5ebe6',null,9)+tc(x+58,130,items[i][0],12,on?'#fff':C.muted);
+  const lines=String(items[i][1]).split('|');
+  for(let j=0;j<Math.min(3,lines.length);j++)out+=tc(x+58,158+j*22,lines[j].length>9?lines[j].slice(0,8)+'…':lines[j],10,on?C.ink:C.muted);
+  if(i<n-1)out+=ARROW(x+118,170,x+126,170,on?C.orange:C.line,2);
+ }
+ if(st>=3)out+=BX(60,244,480,32,'#fff0ce',C.orange,7)+tc(300,265,a.sum||'因果有序：背景→原因→经过→结果→影响',11,C.orange);
+ return out;
+}
+function sceneCompare(a){
+ const st=a.stage,rows=a.rows||[],cols=a.cols||['比较项','甲','乙'],title=a.title||'多维对照';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const cw=480/cols.length,y0=98,rh=Math.min(42,168/Math.max(1,rows.length));
+ for(let j=0;j<cols.length;j++)out+=BX(60+j*cw,y0,cw-4,30,C.green,null,6)+tc(60+j*cw+(cw-4)/2,y0+20,cols[j],11,'#fff');
+ for(let i=0;i<rows.length;i++){
+  const on=st>=i,y=y0+38+i*rh;
+  for(let j=0;j<cols.length;j++){
+   const v=String(rows[i][j]||'');
+   out+=BX(60+j*cw,y,cw-4,rh-4,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?C.line:null,5)+
+    tc(60+j*cw+(cw-4)/2,y+(rh-4)/2+4,v.length>Math.floor(cw/11)?v.slice(0,Math.floor(cw/11)-1)+'…':v,10,on?C.ink:C.muted);
+  }
+ }
+ if(st>=3)out+=BX(60,252,480,28,'#fff0ce',C.orange,7)+tc(300,271,a.sum||'横看异同，纵看变化，术语对应准确',11,C.orange);
+ return out;
+}
+function sceneMap(a){
+ const st=a.stage,pts=a.pts||[],routes=a.routes||[],title=a.title||'历史形势示意';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(55,90,490,166,'#fbfaf4',C.line,10);
+ for(const p of pts){
+  const on=st>=Math.min(2,p[2]||0);
+  out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?6:4)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(p[0],p[1]-11,p[3]||'',10,on?C.ink:C.muted);
+ }
+ for(let i=0;i<Math.min(st,routes.length);i++){
+  const r=routes[i];
+  out+=ARROW(r[0],r[1],r[2],r[3],[C.blue,C.orange,C.purple][i%3],3)+
+   tc((r[0]+r[2])/2,(r[1]+r[3])/2-10,r[4]||'',10,[C.blue,C.orange,C.purple][i%3]);
+ }
+ if(st>=3)out+=BX(60,262,480,26,'#fff0ce',C.orange,6)+tc(300,280,a.sum||'历史结构示意：地点仅示相对位置，非现代行政区划或国界',10,C.orange);
+ return out;
+}
+function sceneLayers(a){
+ const st=a.stage,items=a.items||[],title=a.title||'结构分层';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),h=34,y0=98;
+ for(let i=0;i<n;i++){
+  const on=st>=i,y=y0+i*(h+6),col=[C.green,C.blue,C.orange,C.purple][i];
+  out+=BX(60,y,480,h,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?col:C.line,8)+
+   BX(60,y,8,h,on?col:C.line,null,3)+
+   TX(82,y+h/2+4,items[i][0],12,on?col:C.muted)+
+   TX(210,y+h/2+4,items[i][1].length>30?items[i][1].slice(0,29)+'…':items[i][1],11,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,258,480,28,C.mint,C.green,7)+tc(300,277,a.sum||'由上到下逐层辨识各自职责与关系',11,C.green);
+ return out;
+}
+function sceneSource(a){
+ const st=a.stage,title=a.title||'史料 ↔ 推论';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(50,96,285,150,'#fffaf0',C.gold,9)+TX(64,120,'史料原文',12,C.orange);
+ const lines=a.quote||[];
+ for(let i=0;i<Math.min(4,lines.length);i++)out+=TX(64,146+i*24,lines[i].length>22?lines[i].slice(0,21)+'…':lines[i],10,C.ink);
+ if(st>=1)out+=BX(348,96,202,68,C.mint,C.green,9)+TX(360,118,'能推出',12,C.green)+
+   TX(360,140,(a.yes||'').length>17?(a.yes||'').slice(0,16)+'…':(a.yes||''),10,C.ink);
+ if(st>=2)out+=BX(348,178,202,68,'#fff0ce',C.orange,9)+TX(360,200,'不能推出',12,C.orange)+
+   TX(360,222,(a.no||'').length>17?(a.no||'').slice(0,16)+'…':(a.no||''),10,C.ink);
+ if(st>=3)out+=BX(50,258,500,28,'#fff',C.line,7)+tc(300,277,a.sum||'论从史出：区分材料直接证据与过度推论',11,C.green);
+ return out;
+}
+function sceneFlow(a){
+ const st=a.stage,items=a.items||[],title=a.title||'制度与流程';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),w=480/n;
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=60+i*w;
+  out+=BX(x,104,w-10,58,on?(i===st?'#fff0ce':C.mint):'#f8faf8',on?(i===st?C.orange:C.green):C.line,9)+
+   tc(x+(w-10)/2,128,items[i][0],12,on?C.ink:C.muted)+
+   tc(x+(w-10)/2,150,items[i][1],10,on?C.green:C.muted);
+  if(i<n-1)out+=ARROW(x+w-8,133,x+w+2,133,on?C.orange:C.line,2);
+ }
+ if(st>=1)out+=BX(60,186,480,76,'#fff',C.line,9)+TX(76,212,'当前要点：'+items[Math.min(st,n-1)][0],12,C.orange)+
+  TX(76,238,String(items[Math.min(st,n-1)][2]||'').length>36?String(items[Math.min(st,n-1)][2]||'').slice(0,35)+'…':String(items[Math.min(st,n-1)][2]||''),11,C.ink);
+ if(st>=3)out+=BX(60,268,480,22,C.mint,C.green,6)+tc(300,283,a.sum||'按顺序记忆各环节及其相互作用',10,C.green);
+ return out;
+}
+function sceneMatrix(a){
+ const st=a.stage,items=a.items||[],title=a.title||'核心要素';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=AT(300,172,44,a.center||'核心',C.green);
+ const pos=[[70,104],[350,104],[70,206],[350,206]];
+ for(let i=0;i<Math.min(4,items.length);i++){
+  const on=st>=i,x=pos[i][0],y=pos[i][1],col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=ARROW(x+100,y+28,300+(x<300?-44:44),172,on?col:C.line,2)+
+   BX(x,y,180,56,on?'#fff':'#f8faf8',on?col:C.line,8)+
+   TX(x+12,y+22,items[i][0],12,on?col:C.muted)+
+   TX(x+12,y+44,items[i][1].length>17?items[i][1].slice(0,16)+'…':items[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,272,480,20,C.mint,C.green,5)+tc(300,286,a.sum||'四个要素相互联系，不可孤立记忆',10,C.green);
+ return out;
+}
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'timeline': return frame(sceneTimeline(a),a.note);
+  case 'chain': return frame(sceneChain(a),a.note);
+  case 'compare': return frame(sceneCompare(a),a.note);
+  case 'map': return frame(sceneMap(a),a.note);
+  case 'layers': return frame(sceneLayers(a),a.note);
+  case 'source': return frame(sceneSource(a),a.note);
+  case 'flow': return frame(sceneFlow(a),a.note);
+  case 'matrix': return frame(sceneMatrix(a),a.note);
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步答案">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='zoom'){const z=p.root.classList.toggle('zoomed');b.textContent=z?'适应宽度':'放大看图';return}stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtype'+(q.subj?' subj':'')+'">'+esc(q.type)+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="score">'+q.score+'分</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='hist-2026-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>

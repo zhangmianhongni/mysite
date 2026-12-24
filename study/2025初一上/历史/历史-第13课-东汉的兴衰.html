@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第13课 东汉的兴衰 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+
+.chapter-nav span{color:#8aa79a;border:1px solid #ffffff1c;border-radius:7px;padding:5px 10px;font-size:12px;opacity:.55}
+.source-card{background:#fffaf0;border:1px solid #efd7a5;border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;margin:14px 0;color:#5b432a}
+.source-card b{display:block;color:var(--orange);font-size:13px;margin-bottom:6px}
+.source-card p{margin:0;font-size:14px;line-height:1.8}
+.hist-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.hist-link{display:block;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none;transition:.2s}
+.hist-link:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+.hist-link b{display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.hist-link span{font-size:12px;color:var(--muted)}
+.qtype{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--mint);color:var(--green);margin-right:6px;font-weight:600}
+.qtype.subj{background:#fff0ce;color:#a15a1c}
+.score{font-size:11px;color:var(--muted);margin-left:6px}
+.zoom-btn{display:none}
+@media(max-width:640px){
+  .source-card{padding:12px}
+  .hist-links{grid-template-columns:1fr}
+  .visual{overflow:visible}
+  .visual svg{min-width:0!important;width:100%!important;height:auto!important}
+  .zoom-btn{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--green)}
+  .zoomed .visual{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .zoomed .visual svg{min-width:460px!important;width:460px!important}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html">← 栏目导览</a><a href="../../index.html#/2025初一上/历史">返回2025初一上 · 历史课程</a><a href="../../../history/index.html">全局历史库</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">HISTORY LAB / 动画讲义 13</div>
+<h1><small>统编人教版（2024）· 七年级上册 · 第三单元 秦汉时期：统一多民族封建国家的建立和巩固 · 第13课</small>东汉的兴衰</h1>
+<p>从王莽篡汉到刘秀「光武中兴」，再看外戚宦官交替专权与黄巾起义，理解东汉由盛转衰的内在逻辑。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道混合分层题</span><span>28 个分步演示</span><span>8 个全局库入口</span></div>
+<div class="chapter-nav" aria-label="本册课程切换（仅试点课可打开）"><span title="待制作">第1课 远古时期的人类活动</span><span title="待制作">第2课 原始农业与史前社会</span><span title="待制作">第3课 中华文明的起源</span><span title="待制作">第4课 夏商西周王朝的更替</span><span title="待制作">第5课 动荡变化中的春秋时期</span><span title="待制作">第6课 战国时期的社会变革</span><span title="待制作">第7课 百家争鸣</span><span title="待制作">第8课 夏商周时期的科技与文化</span><span title="待制作">第9课 秦统一中国</span><span title="待制作">第10课 秦末农民大起义</span><span title="待制作">第11课 西汉建立和“文景之治”</span><span title="待制作">第12课 大一统王朝的巩固</span><a href="历史-第13课-东汉的兴衰.html" aria-current="page">第13课 东汉的兴衰</a><span title="待制作">第14课 丝绸之路的开通与经营西域</span><span title="待制作">第15课 秦汉时期的科技与文化</span><span title="待制作">第16课 三国鼎立</span><span title="待制作">第17课 西晋的短暂统一和北方各族的内迁</span><span title="待制作">第18课 东晋南朝政治和江南地区开发</span><span title="待制作">第19课 北朝政治和北方民族大交融</span><span title="待制作">第20课 三国两晋南北朝时期的科技与文化</span><span title="待制作">第21课 活动课 从考古发现看中华文明的起源</span></div>
+</div></header>
+<nav class="nav" aria-label="本课导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道分层例题</a><a href="#global">全局历史库</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>第三单元 秦汉时期：统一多民族封建国家的建立和巩固 · 第13课</strong><p>先定时空，再看因果与史料，最后用采分点规范作答；地图与形势图均为历史结构示意，非现代行政区划或国界。</p></div><div class="route">① 定时空 → ② 读史料 → ③ 分层练 → ④ 全局查</div></div>
+<div class="source-card"><b>史料一 · 光武中兴</b><p>公元 25 年刘秀建立东汉，定都洛阳；他释放奴婢、减轻赋税和徭役、整顿吏治、允许少数民族内迁，社会安定、经济恢复，史称「光武中兴」。<br><small>设问提示：「光武中兴」与「文景之治」在政策上有何共同点？</small></p></div>
+<div class="source-card"><b>史料二 · 外戚宦官交替专权</b><p>东汉中后期，皇帝年幼时外戚专权，皇帝长大后依靠宦官夺权，宦官又专权，如此循环反复，政治腐朽黑暗，正直官员遭排挤。<br><small>设问提示：这一现象的根源是什么？</small></p></div>
+<div class="source-card"><b>史料三 · 黄巾起义</b><p>184 年张角创立太平道，发动有组织、有准备的黄巾起义，提出「苍天已死，黄天当立」，沉重打击东汉统治，此后军阀割据，东汉名存实亡。<br><small>设问提示：黄巾起义与陈胜吴广起义相比，组织性有何不同？</small></p></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把这一课看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一课</h2><p>必须背★ · 先说时间与主体，再说因果与影响</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 王莽与新朝</b><p>西汉末年土地兼并、社会矛盾尖锐；公元 9 年外戚王莽夺取政权建立「新」朝，推行改革未能缓和矛盾，引发绿林、赤眉起义，新朝迅速灭亡。</p></div>
+<div class="cheat"><b>必须背★ / 东汉建立</b><p>公元 25 年，西汉宗室刘秀称帝，定都洛阳，史称东汉，刘秀即汉光武帝。</p></div>
+<div class="cheat"><b>必须背★ / 光武中兴</b><p>刘秀释放奴婢、减轻赋税徭役（曾恢复三十税一）、裁并郡县、整顿吏治、惩治贪官，允许北方少数民族内迁，缓和民族矛盾；出现社会安定、经济恢复发展的「光武中兴」。</p></div>
+<div class="cheat"><b>必须背★ / 外戚宦官交替专权</b><p>东汉中后期皇帝多幼年即位：太后临朝→外戚专权→皇帝长大借宦官夺权→宦官专权→新帝幼立，循环往复；政治黑暗、赋役加重、土地兼并，民不聊生。</p></div>
+<div class="cheat"><b>必须背★ / 黄巾起义</b><p>184 年张角以太平道组织民众，提出「苍天已死，黄天当立，岁在甲子，天下大吉」，举行有组织有准备的大起义，沉重打击东汉统治。</p></div>
+<div class="cheat"><b>必须背★ / 东汉名存实亡</b><p>黄巾起义后，地方州牧、军阀借镇压起义拥兵自重，割据混战；220 年曹丕废汉献帝建魏，东汉正式灭亡，进入三国时期。</p></div>
+<div class="cheat"><b>必须背★ / 易错辨析</b><p>西汉都长安、东汉都洛阳；「光武中兴」是刘秀，「文景之治」是文帝景帝；黄巾起义「沉重打击」而非「直接推翻」东汉；陈胜吴广是第一次农民起义，黄巾是有组织Prepared起义。</p></div>
+<div class="cheat"><b>必须背★ / 主观题答题法</b><p>「兴衰」题按「建立—中兴—转折—衰亡」时序梳理；分析外戚宦官专权要抓住「幼主即位」的制度性根源。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道混合分层题·一步一步推</h2><p>基础8（选择6+简答2）/ 中档8（材料4+简答4）/ 综合4（探究·论述）</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">选择题按「审设问→提信息→辨干扰→定结论」推进；主观题按「审设问→读材料/定范围→分点列采分点→规范自检」推进，开放题不设唯一答案。</p></section>
+<section id="global"><div class="section-head"><span class="no">04</span><h2>联动顶层全局历史库</h2><p>从这一课直达通史年表、条约速查、人物档案与易错辨析</p></div>
+<div class="hist-links"><a class="hist-link" href="../../../history/dynasties.html#eastern_han"><b>东汉总览</b><span>光武中兴、外戚宦官与黄巾起义</span></a>
+<a class="hist-link" href="../../../history/dynasties.html#exam-hub"><b>通史中考考点速查</b><span>71 政权、461 君主、294 节点的中考高频线索</span></a>
+<a class="hist-link" href="../../../history/themes.html"><b>历代制度专题</b><span>政治、经济、军事、思想文化跨朝代对照</span></a>
+<a class="hist-link" href="../../../history/era-lookup.html"><b>年号与纪年互查</b><span>公元前用负数，并立政权当年并存，统一纪年口径</span></a>
+<a class="hist-link" href="../../../history/xia-shang-chronology.html"><b>夏商周纪年考据</b><span>早期王朝年代与考古证据的对照与争议</span></a></div>
+<p class="note">顶层 <a href="../../../history/index.html">history/ 全局历史栏目</a> 是跨年级通史资料库；本讲义为教材同步课内训练，二者口径一致、互为补充。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>七年级上册 · 第三单元 秦汉时期：统一多民族封建国家的建立和巩固 · 第13课《东汉的兴衰》<br>统编人教版（2024）· 2025初一上</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="../../index.html#/2025初一上/历史">返回本学期历史课程</a><a href="../../../history/index.html">全局历史库</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=13;
+const lessons=[{"id": "13·时空-timeline-1", "sec": "13·时空", "title": "时空定位：两汉之际与东汉", "core": "把公元9年、25年、184年、220年连起来。", "memory": "公元9年王莽建新→25年刘秀建东汉→光武中兴→中后期外戚宦官专权→184年黄巾起义→220年曹丕代汉。", "note": "注意「公元」年份数字由小到大即时间由早到晚，与公元前相反。", "pitfall": "把「公元25年」误记为「公元前25年」。", "steps": [{"title": "新朝", "eq": "公元9年王莽篡汉建新", "text": "改革失败、绿林赤眉起义。", "scene": {"title": "东汉兴衰时间轴", "evs": [["公元9年", "王莽建新"], ["25年", "东汉建立"], ["光武时期", "光武中兴"], ["184年", "黄巾起义"], ["220年", "东汉灭亡"]], "sum": "公元纪年由小到大：9→25→184→220", "k": "timeline", "note": "注意「公元」年份数字由小到大即时间由早到晚，与公元前相反。", "stage": 0}}, {"title": "东汉建立", "eq": "25年刘秀称帝，都洛阳", "text": "光武中兴。", "scene": {"title": "东汉兴衰时间轴", "evs": [["公元9年", "王莽建新"], ["25年", "东汉建立"], ["光武时期", "光武中兴"], ["184年", "黄巾起义"], ["220年", "东汉灭亡"]], "sum": "公元纪年由小到大：9→25→184→220", "k": "timeline", "note": "注意「公元」年份数字由小到大即时间由早到晚，与公元前相反。", "stage": 1}}, {"title": "衰落", "eq": "中后期外戚宦官交替专权", "text": "政治腐朽、土地兼并。", "scene": {"title": "东汉兴衰时间轴", "evs": [["公元9年", "王莽建新"], ["25年", "东汉建立"], ["光武时期", "光武中兴"], ["184年", "黄巾起义"], ["220年", "东汉灭亡"]], "sum": "公元纪年由小到大：9→25→184→220", "k": "timeline", "note": "注意「公元」年份数字由小到大即时间由早到晚，与公元前相反。", "stage": 2}}, {"title": "终结", "eq": "184年黄巾起义；220年曹丕代汉", "text": "军阀割据、东汉灭亡。", "scene": {"title": "东汉兴衰时间轴", "evs": [["公元9年", "王莽建新"], ["25年", "东汉建立"], ["光武时期", "光武中兴"], ["184年", "黄巾起义"], ["220年", "东汉灭亡"]], "sum": "公元纪年由小到大：9→25→184→220", "k": "timeline", "note": "注意「公元」年份数字由小到大即时间由早到晚，与公元前相反。", "stage": 3}}]}, {"id": "13·史料-source-2", "sec": "13·史料", "title": "史料研读：光武中兴措施", "core": "从诏令看释放奴婢、轻赋与整顿吏治。", "memory": "释放奴婢、三十税一、裁并郡县、整顿吏治→劳动力恢复、负担减轻、政治清明。", "note": "政策针对西汉末年与王莽之乱的弊病，体现「与民休息」。", "pitfall": "把「光武中兴」误作「汉武帝盛世」。", "steps": [{"title": "读史料", "eq": "刘秀多次下诏释放奴婢、禁止虐杀奴婢；减轻田租，恢复三十税一；裁并四百余县、精简官吏", "text": "按劳动力、赋税、吏治分类", "scene": {"title": "史料 ↔ 推论：光武中兴", "quote": ["「其奴婢各以卖值为直，听之」；", "恢复三十税一，裁并郡县、省减吏员；", "允许北方少数民族内迁，缓和民族矛盾。"], "yes": "释奴轻赋、整顿吏治、社会恢复", "no": "彻底消除土地兼并", "sum": "针对乱世弊病，与民休息促成中兴", "k": "source", "note": "政策针对西汉末年与王莽之乱的弊病，体现「与民休息」。", "stage": 0}}, {"title": "能推出", "eq": "增加农业劳动力、减轻农民负担、提高行政效率", "text": "社会安定、经济恢复。", "scene": {"title": "史料 ↔ 推论：光武中兴", "quote": ["「其奴婢各以卖值为直，听之」；", "恢复三十税一，裁并郡县、省减吏员；", "允许北方少数民族内迁，缓和民族矛盾。"], "yes": "释奴轻赋、整顿吏治、社会恢复", "no": "彻底消除土地兼并", "sum": "针对乱世弊病，与民休息促成中兴", "k": "source", "note": "政策针对西汉末年与王莽之乱的弊病，体现「与民休息」。", "stage": 1}}, {"title": "不能推出", "eq": "不能推出「东汉已彻底解决土地兼并」", "text": "中后期兼并反而加剧。", "scene": {"title": "史料 ↔ 推论：光武中兴", "quote": ["「其奴婢各以卖值为直，听之」；", "恢复三十税一，裁并郡县、省减吏员；", "允许北方少数民族内迁，缓和民族矛盾。"], "yes": "释奴轻赋、整顿吏治、社会恢复", "no": "彻底消除土地兼并", "sum": "针对乱世弊病，与民休息促成中兴", "k": "source", "note": "政策针对西汉末年与王莽之乱的弊病，体现「与民休息」。", "stage": 2}}, {"title": "规范表述", "eq": "「据诏令可知光武帝通过……恢复生产」", "text": "措施与效果对应。", "scene": {"title": "史料 ↔ 推论：光武中兴", "quote": ["「其奴婢各以卖值为直，听之」；", "恢复三十税一，裁并郡县、省减吏员；", "允许北方少数民族内迁，缓和民族矛盾。"], "yes": "释奴轻赋、整顿吏治、社会恢复", "no": "彻底消除土地兼并", "sum": "针对乱世弊病，与民休息促成中兴", "k": "source", "note": "政策针对西汉末年与王莽之乱的弊病，体现「与民休息」。", "stage": 3}}]}, {"id": "13·流程-flow-3", "sec": "13·流程", "title": "外戚宦官交替专权的循环", "core": "按「幼主—太后—外戚—宦官」理解恶性循环。", "memory": "皇帝早逝→幼主即位、太后临朝→外戚专权→皇帝长大借宦官夺权→宦官专权→新帝幼立，循环再起。", "note": "根源是君主专制下皇位继承与权力监督缺失，非单纯个人善恶。", "pitfall": "把「外戚宦官专权」说成「东汉初年」现象。", "steps": [{"title": "幼主即位", "eq": "皇帝多年少早逝，太后临朝称制", "text": "权力出现真空。", "scene": {"title": "外戚宦官交替专权循环", "items": [["幼主", "早逝|太后临朝", "皇权衔接失衡。"], ["外戚", "倚重父兄|把持朝政", "排斥皇帝与正直官员。"], ["宦官", "助帝夺权|反掌大权", "贪腐专横、迫害士人。"], ["循环", "新帝幼立|周而复始", "东汉政治积重难返。"]], "sum": "制度性根源：专制皇权＋幼主继承＋缺乏制衡", "k": "flow", "note": "根源是君主专制下皇位继承与权力监督缺失，非单纯个人善恶。", "stage": 0}}, {"title": "外戚专权", "eq": "太后倚重父兄，外戚把持朝政", "text": "皇帝长大不满受制。", "scene": {"title": "外戚宦官交替专权循环", "items": [["幼主", "早逝|太后临朝", "皇权衔接失衡。"], ["外戚", "倚重父兄|把持朝政", "排斥皇帝与正直官员。"], ["宦官", "助帝夺权|反掌大权", "贪腐专横、迫害士人。"], ["循环", "新帝幼立|周而复始", "东汉政治积重难返。"]], "sum": "制度性根源：专制皇权＋幼主继承＋缺乏制衡", "k": "flow", "note": "根源是君主专制下皇位继承与权力监督缺失，非单纯个人善恶。", "stage": 1}}, {"title": "宦官夺权", "eq": "皇帝联合宦官诛灭外戚，宦官得势", "text": "宦官反过来专权腐化。", "scene": {"title": "外戚宦官交替专权循环", "items": [["幼主", "早逝|太后临朝", "皇权衔接失衡。"], ["外戚", "倚重父兄|把持朝政", "排斥皇帝与正直官员。"], ["宦官", "助帝夺权|反掌大权", "贪腐专横、迫害士人。"], ["循环", "新帝幼立|周而复始", "东汉政治积重难返。"]], "sum": "制度性根源：专制皇权＋幼主继承＋缺乏制衡", "k": "flow", "note": "根源是君主专制下皇位继承与权力监督缺失，非单纯个人善恶。", "stage": 2}}, {"title": "恶性循环", "eq": "新帝又幼立，循环往复", "text": "政治黑暗、民不聊生，动摇统治。", "scene": {"title": "外戚宦官交替专权循环", "items": [["幼主", "早逝|太后临朝", "皇权衔接失衡。"], ["外戚", "倚重父兄|把持朝政", "排斥皇帝与正直官员。"], ["宦官", "助帝夺权|反掌大权", "贪腐专横、迫害士人。"], ["循环", "新帝幼立|周而复始", "东汉政治积重难返。"]], "sum": "制度性根源：专制皇权＋幼主继承＋缺乏制衡", "k": "flow", "note": "根源是君主专制下皇位继承与权力监督缺失，非单纯个人善恶。", "stage": 3}}]}, {"id": "13·对照-compare-4", "sec": "13·对照", "title": "文景之治与光武中兴对照", "core": "两次治世的时代、皇帝与政策并比。", "memory": "文景：西汉初、文帝景帝、休养生息轻赋；光武：东汉初、刘秀、释奴轻赋整顿吏治，均恢复社会经济。", "note": "比较治世先定时空与人物，再找共同政策逻辑。", "pitfall": "把两次治世与「开元盛世」等后世治世混淆。", "steps": [{"title": "时代人物", "eq": "西汉初文帝景帝 vs 东汉初光武帝刘秀", "text": "均在王朝建立初。", "scene": {"title": "文景之治 vs 光武中兴", "cols": ["比较项", "文景之治", "光武中兴"], "rows": [["时代", "西汉初·文帝景帝", "东汉初·光武帝刘秀"], ["背景", "秦末战乱", "王莽之乱"], ["政策", "轻赋·德治·勤俭", "释奴·轻赋·整顿吏治"], ["结果", "首个封建治世", "社会安定经济恢复"]], "sum": "乱后与民休息，是两次治世的共同逻辑", "k": "compare", "note": "比较治世先定时空与人物，再找共同政策逻辑。", "stage": 0}}, {"title": "背景", "eq": "秦末战乱后凋敝 vs 王莽新朝之乱后残破", "text": "均需恢复生产。", "scene": {"title": "文景之治 vs 光武中兴", "cols": ["比较项", "文景之治", "光武中兴"], "rows": [["时代", "西汉初·文帝景帝", "东汉初·光武帝刘秀"], ["背景", "秦末战乱", "王莽之乱"], ["政策", "轻赋·德治·勤俭", "释奴·轻赋·整顿吏治"], ["结果", "首个封建治世", "社会安定经济恢复"]], "sum": "乱后与民休息，是两次治世的共同逻辑", "k": "compare", "note": "比较治世先定时空与人物，再找共同政策逻辑。", "stage": 1}}, {"title": "政策", "eq": "轻徭薄赋、以德化民、勤俭 vs 释奴、轻赋、整顿吏治", "text": "都与民休息。", "scene": {"title": "文景之治 vs 光武中兴", "cols": ["比较项", "文景之治", "光武中兴"], "rows": [["时代", "西汉初·文帝景帝", "东汉初·光武帝刘秀"], ["背景", "秦末战乱", "王莽之乱"], ["政策", "轻赋·德治·勤俭", "释奴·轻赋·整顿吏治"], ["结果", "首个封建治世", "社会安定经济恢复"]], "sum": "乱后与民休息，是两次治世的共同逻辑", "k": "compare", "note": "比较治世先定时空与人物，再找共同政策逻辑。", "stage": 2}}, {"title": "结果", "eq": "政治清明、国库充盈 vs 社会安定、经济恢复", "text": "均成治世。", "scene": {"title": "文景之治 vs 光武中兴", "cols": ["比较项", "文景之治", "光武中兴"], "rows": [["时代", "西汉初·文帝景帝", "东汉初·光武帝刘秀"], ["背景", "秦末战乱", "王莽之乱"], ["政策", "轻赋·德治·勤俭", "释奴·轻赋·整顿吏治"], ["结果", "首个封建治世", "社会安定经济恢复"]], "sum": "乱后与民休息，是两次治世的共同逻辑", "k": "compare", "note": "比较治世先定时空与人物，再找共同政策逻辑。", "stage": 3}}]}, {"id": "13·史料-source-5", "sec": "13·史料", "title": "史料研读：黄巾起义的口号与组织", "core": "从「苍天已死」看起义特点与意义。", "memory": "太平道长期传教组织、约定甲子年起事→有组织有准备；沉重打击东汉统治。", "note": "与陈胜吴广「遇雨误期被迫起义」对比，黄巾起义准备更充分。", "pitfall": "把「苍天」误释为「东汉皇帝年号」或说黄巾直接推翻东汉。", "steps": [{"title": "读史料", "eq": "张角创太平道，十余年间徒众数十万，预设「苍天已死，黄天当立，岁在甲子，天下大吉」，按期同时起事", "text": "注意「十余年」「数十万」「岁在甲子」", "scene": {"title": "史料 ↔ 推论：黄巾起义", "quote": ["张角创立太平道，十余年间徒众数十万；", "宣称「苍天已死，黄天当立，岁在甲子，天下大吉」；", "中平元年（184年）八州同时起事，皆著黄巾为标帜。"], "yes": "有组织有准备、规模大、沉重打击东汉", "no": "直接推翻东汉", "sum": "与陈胜吴广的「揭竿而起」对比，组织性明显不同", "k": "source", "note": "与陈胜吴广「遇雨误期被迫起义」对比，黄巾起义准备更充分。", "stage": 0}}, {"title": "能推出", "eq": "有组织、有准备、利用宗教发动，规模大", "text": "沉重打击东汉统治。", "scene": {"title": "史料 ↔ 推论：黄巾起义", "quote": ["张角创立太平道，十余年间徒众数十万；", "宣称「苍天已死，黄天当立，岁在甲子，天下大吉」；", "中平元年（184年）八州同时起事，皆著黄巾为标帜。"], "yes": "有组织有准备、规模大、沉重打击东汉", "no": "直接推翻东汉", "sum": "与陈胜吴广的「揭竿而起」对比，组织性明显不同", "k": "source", "note": "与陈胜吴广「遇雨误期被迫起义」对比，黄巾起义准备更充分。", "stage": 1}}, {"title": "不能推出", "eq": "不能推出「黄巾军直接推翻东汉」或「建立稳定政权」", "text": "起义被镇压，东汉亡于220年曹丕代汉。", "scene": {"title": "史料 ↔ 推论：黄巾起义", "quote": ["张角创立太平道，十余年间徒众数十万；", "宣称「苍天已死，黄天当立，岁在甲子，天下大吉」；", "中平元年（184年）八州同时起事，皆著黄巾为标帜。"], "yes": "有组织有准备、规模大、沉重打击东汉", "no": "直接推翻东汉", "sum": "与陈胜吴广的「揭竿而起」对比，组织性明显不同", "k": "source", "note": "与陈胜吴广「遇雨误期被迫起义」对比，黄巾起义准备更充分。", "stage": 2}}, {"title": "规范表述", "eq": "「据材料可知其特点是……」并与大泽乡起义比较", "text": "特点与影响分点。", "scene": {"title": "史料 ↔ 推论：黄巾起义", "quote": ["张角创立太平道，十余年间徒众数十万；", "宣称「苍天已死，黄天当立，岁在甲子，天下大吉」；", "中平元年（184年）八州同时起事，皆著黄巾为标帜。"], "yes": "有组织有准备、规模大、沉重打击东汉", "no": "直接推翻东汉", "sum": "与陈胜吴广的「揭竿而起」对比，组织性明显不同", "k": "source", "note": "与陈胜吴广「遇雨误期被迫起义」对比，黄巾起义准备更充分。", "stage": 3}}]}, {"id": "13·对照-compare-6", "sec": "13·对照", "title": "陈胜吴广起义与黄巾起义对照", "core": "从原因、组织、口号与影响比较两次农民起义。", "memory": "陈吴：秦暴政、遇雨误期触发、第一次农民起义；黄巾：东汉中后期政治腐败与土地兼并、太平道长期组织、沉重打击东汉。", "note": "比较时注意「地位」与「影响程度」用词准确。", "pitfall": "把「中国历史上第一次农民大起义」安给黄巾起义。", "steps": [{"title": "时代背景", "eq": "秦暴政激化矛盾 vs 东汉外戚宦官专权、土地兼并", "text": "均因统治腐朽。", "scene": {"title": "陈胜吴广 vs 黄巾起义", "cols": ["比较项", "陈胜吴广起义", "黄巾起义"], "rows": [["背景", "秦暴政", "东汉政治腐败·兼并"], ["组织", "误期触发·较仓促", "太平道十余年准备"], ["口号", "王侯将相宁有种乎", "苍天已死·黄天当立"], ["地位", "第一次农民大起义", "沉重打击东汉"]], "sum": "同为农民起义，组织程度与历史地位不同", "k": "compare", "note": "比较时注意「地位」与「影响程度」用词准确。", "stage": 0}}, {"title": "触发与组织", "eq": "遇雨误期被迫起义、准备不足 vs 太平道十余年组织、约定甲子同时起事", "text": "自发 vs 有组织。", "scene": {"title": "陈胜吴广 vs 黄巾起义", "cols": ["比较项", "陈胜吴广起义", "黄巾起义"], "rows": [["背景", "秦暴政", "东汉政治腐败·兼并"], ["组织", "误期触发·较仓促", "太平道十余年准备"], ["口号", "王侯将相宁有种乎", "苍天已死·黄天当立"], ["地位", "第一次农民大起义", "沉重打击东汉"]], "sum": "同为农民起义，组织程度与历史地位不同", "k": "compare", "note": "比较时注意「地位」与「影响程度」用词准确。", "stage": 1}}, {"title": "口号", "eq": "王侯将相宁有种乎 vs 苍天已死，黄天当立", "text": "均含反抗诉求。", "scene": {"title": "陈胜吴广 vs 黄巾起义", "cols": ["比较项", "陈胜吴广起义", "黄巾起义"], "rows": [["背景", "秦暴政", "东汉政治腐败·兼并"], ["组织", "误期触发·较仓促", "太平道十余年准备"], ["口号", "王侯将相宁有种乎", "苍天已死·黄天当立"], ["地位", "第一次农民大起义", "沉重打击东汉"]], "sum": "同为农民起义，组织程度与历史地位不同", "k": "compare", "note": "比较时注意「地位」与「影响程度」用词准确。", "stage": 2}}, {"title": "地位影响", "eq": "第一次农民大起义、沉重打击秦 vs 有组织大规模起义、沉重打击东汉", "text": "均未直接建新朝。", "scene": {"title": "陈胜吴广 vs 黄巾起义", "cols": ["比较项", "陈胜吴广起义", "黄巾起义"], "rows": [["背景", "秦暴政", "东汉政治腐败·兼并"], ["组织", "误期触发·较仓促", "太平道十余年准备"], ["口号", "王侯将相宁有种乎", "苍天已死·黄天当立"], ["地位", "第一次农民大起义", "沉重打击东汉"]], "sum": "同为农民起义，组织程度与历史地位不同", "k": "compare", "note": "比较时注意「地位」与「影响程度」用词准确。", "stage": 3}}]}, {"id": "13·认识-chain-7", "sec": "13·认识", "title": "东汉由盛转衰的逻辑链", "core": "把中兴、专权、起义与割据连成因果。", "memory": "光武中兴→幼主即位→外戚宦官交替专权→政治腐败土地兼并→黄巾起义→州牧割据→东汉名存实亡。", "note": "王朝衰亡往往是制度缺陷长期积累的结果，起义是矛盾总爆发而非孤立事件。", "pitfall": "把东汉灭亡归因于「一次黄巾起义」。", "steps": [{"title": "中兴", "eq": "刘秀释奴轻赋、整顿吏治", "text": "社会经济恢复。", "scene": {"title": "东汉兴衰因果链", "items": [["中兴", "释奴|轻赋|整顿吏治"], ["隐患", "幼主|外戚|宦官", "权力制衡缺失。"], ["激化", "兼并|重赋|民怨", "社会矛盾总爆发。"], ["终结", "黄巾|割据|曹丕代汉", "220年东汉亡。"]], "sum": "衰亡是制度性矛盾长期积累的结果", "k": "chain", "note": "王朝衰亡往往是制度缺陷长期积累的结果，起义是矛盾总爆发而非孤立事件。", "stage": 0}}, {"title": "制度隐患", "eq": "皇位继承多幼主，外戚宦官轮番专权", "text": "政治日腐、监察失灵。", "scene": {"title": "东汉兴衰因果链", "items": [["中兴", "释奴|轻赋|整顿吏治"], ["隐患", "幼主|外戚|宦官", "权力制衡缺失。"], ["激化", "兼并|重赋|民怨", "社会矛盾总爆发。"], ["终结", "黄巾|割据|曹丕代汉", "220年东汉亡。"]], "sum": "衰亡是制度性矛盾长期积累的结果", "k": "chain", "note": "王朝衰亡往往是制度缺陷长期积累的结果，起义是矛盾总爆发而非孤立事件。", "stage": 1}}, {"title": "矛盾激化", "eq": "土地兼并、赋役繁重、民不聊生", "text": "底层矛盾积累。", "scene": {"title": "东汉兴衰因果链", "items": [["中兴", "释奴|轻赋|整顿吏治"], ["隐患", "幼主|外戚|宦官", "权力制衡缺失。"], ["激化", "兼并|重赋|民怨", "社会矛盾总爆发。"], ["终结", "黄巾|割据|曹丕代汉", "220年东汉亡。"]], "sum": "衰亡是制度性矛盾长期积累的结果", "k": "chain", "note": "王朝衰亡往往是制度缺陷长期积累的结果，起义是矛盾总爆发而非孤立事件。", "stage": 2}}, {"title": "崩解", "eq": "184年黄巾起义→州牧拥兵割据→220年曹丕代汉", "text": "东汉名存实亡后正式终结。", "scene": {"title": "东汉兴衰因果链", "items": [["中兴", "释奴|轻赋|整顿吏治"], ["隐患", "幼主|外戚|宦官", "权力制衡缺失。"], ["激化", "兼并|重赋|民怨", "社会矛盾总爆发。"], ["终结", "黄巾|割据|曹丕代汉", "220年东汉亡。"]], "sum": "衰亡是制度性矛盾长期积累的结果", "k": "chain", "note": "王朝衰亡往往是制度缺陷长期积累的结果，起义是矛盾总爆发而非孤立事件。", "stage": 3}}]}, {"id": "13·评价-matrix-8", "sec": "13·评价", "title": "光武帝刘秀评价", "core": "从建国、中兴措施与局限三面评价。", "memory": "重建汉室、释奴轻赋、整顿吏治、缓和民族矛盾，促成光武中兴；但未根治土地兼并与幼主继承隐患。", "note": "评价帝王既看当世功绩，也看制度遗留问题。", "pitfall": "把刘秀说成「西汉皇帝」或「建立东汉的王莽」。", "steps": [{"title": "建国", "eq": "公元25年称帝，定都洛阳，重建汉室", "text": "结束新莽之乱。", "scene": {"title": "光武帝刘秀评价", "center": "刘秀", "items": [["建国", "25年·都洛阳"], ["安民", "释奴·三十税一"], ["治政", "并县·整顿吏治"], ["遗留", "幼主·兼并隐患"]], "sum": "中兴有方，制度隐患留待后世", "k": "matrix", "note": "评价帝王既看当世功绩，也看制度遗留问题。", "stage": 0}}, {"title": "安民", "eq": "释放奴婢、恢复三十税一、减轻徭役", "text": "恢复农业生产。", "scene": {"title": "光武帝刘秀评价", "center": "刘秀", "items": [["建国", "25年·都洛阳"], ["安民", "释奴·三十税一"], ["治政", "并县·整顿吏治"], ["遗留", "幼主·兼并隐患"]], "sum": "中兴有方，制度隐患留待后世", "k": "matrix", "note": "评价帝王既看当世功绩，也看制度遗留问题。", "stage": 1}}, {"title": "治政", "eq": "裁并郡县、整顿吏治、惩治贪腐", "text": "政治清明、光武中兴。", "scene": {"title": "光武帝刘秀评价", "center": "刘秀", "items": [["建国", "25年·都洛阳"], ["安民", "释奴·三十税一"], ["治政", "并县·整顿吏治"], ["遗留", "幼主·兼并隐患"]], "sum": "中兴有方，制度隐患留待后世", "k": "matrix", "note": "评价帝王既看当世功绩，也看制度遗留问题。", "stage": 2}}, {"title": "民族", "eq": "允许北方少数民族内迁", "text": "缓和民族矛盾；但未解决幼主与兼并隐患。", "scene": {"title": "光武帝刘秀评价", "center": "刘秀", "items": [["建国", "25年·都洛阳"], ["安民", "释奴·三十税一"], ["治政", "并县·整顿吏治"], ["遗留", "幼主·兼并隐患"]], "sum": "中兴有方，制度隐患留待后世", "k": "matrix", "note": "评价帝王既看当世功绩，也看制度遗留问题。", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "1·基础", "title": "东汉建立者与都城", "q": "公元 25 年建立东汉、定都洛阳的是（　）\nA. 刘邦　B. 刘秀　C. 王莽　D. 曹丕", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「刘秀建东汉」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：刘秀建东汉"}, {"title": "提信息", "eq": "刘秀公元25年称帝，都洛阳，即汉光武帝，开创光武中兴。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：刘秀公元25年称帝，"}, {"title": "辨干扰", "eq": "刘邦建西汉都长安|王莽建新|曹丕代汉建魏", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：刘邦建西汉都长安|王"}, {"title": "定结论", "eq": "选 B（刘秀）。刘秀公元25年称帝，都洛阳，即汉光武帝，开创光武中兴。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 2, "s": "1·基础", "title": "王莽建新年份", "q": "外戚王莽夺取西汉政权、建立「新」朝是在（　）\nA. 公元前9年　B. 公元9年　C. 公元25年　D. 公元184年", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「公元9年」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：公元9年"}, {"title": "提信息", "eq": "公元9年王莽建新，改革失败后被绿林赤眉起义推翻。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：公元9年王莽建新，改"}, {"title": "辨干扰", "eq": "25年东汉建立|184年黄巾起义", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：25年东汉建立|18"}, {"title": "定结论", "eq": "选 B（公元9年）。公元9年王莽建新，改革失败后被绿林赤眉起义推翻。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 3, "s": "1·基础", "title": "光武中兴措施", "q": "下列不属于光武帝「光武中兴」措施的是（　）\nA. 释放奴婢　B. 恢复三十税一　C. 整顿吏治　D. 盐铁官营", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「非光武措施」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：非光武措施"}, {"title": "提信息", "eq": "盐铁官营属汉武帝；光武帝释奴、轻赋、并县、整顿吏治。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：盐铁官营属汉武帝；光"}, {"title": "辨干扰", "eq": "释奴轻赋与整顿吏治皆属光武", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：释奴轻赋与整顿吏治皆"}, {"title": "定结论", "eq": "选 D（盐铁官营）。盐铁官营属汉武帝；光武帝释奴、轻赋、并县、整顿吏治。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 D"}], "type": "选择题", "score": 2, "subj": false}, {"n": 4, "s": "1·基础", "title": "外戚宦官专权根源", "q": "东汉中后期外戚与宦官交替专权反复出现，主要根源是（　）\nA. 皇帝多幼年即位、专制皇权缺乏制衡　B. 丞相权力过大　C. 分封制复辟　D. 郡县制废除", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「幼主即位与制度缺失」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：幼主即位与制度缺失"}, {"title": "提信息", "eq": "幼主临朝→外戚专权→借宦官夺权→宦官专权，循环往复。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：幼主临朝→外戚专权→"}, {"title": "辨干扰", "eq": "东汉无丞相专权问题|与分封无关", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：东汉无丞相专权问题|"}, {"title": "定结论", "eq": "选 A（皇帝多幼年即位、专制皇权缺乏制衡）。幼主临朝→外戚专权→借宦官夺权→宦官专权，循环往复。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 A"}], "type": "选择题", "score": 2, "subj": false}, {"n": 5, "s": "1·基础", "title": "黄巾起义年份与首领", "q": "黄巾起义爆发的时间与领导人是（　）\nA. 前209年·陈胜　B. 184年·张角　C. 25年·刘秀　D. 220年·曹丕", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「张角黄巾」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：张角黄巾"}, {"title": "提信息", "eq": "184年张角以太平道组织黄巾起义，沉重打击东汉统治。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：184年张角以太平道"}, {"title": "辨干扰", "eq": "前209陈胜吴广|25刘秀建东汉", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：前209陈胜吴广|2"}, {"title": "定结论", "eq": "选 B（184年·张角）。184年张角以太平道组织黄巾起义，沉重打击东汉统治。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 6, "s": "1·基础", "title": "黄巾起义口号", "q": "黄巾起义提出的口号是（　）\nA. 王侯将相宁有种乎　B. 苍天已死，黄天当立　C. 均田免赋　D. 尊王攘夷", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「黄巾口号」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：黄巾口号"}, {"title": "提信息", "eq": "张角以太平道提出「苍天已死，黄天当立，岁在甲子，天下大吉」。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：张角以太平道提出「苍"}, {"title": "辨干扰", "eq": "王侯将相属大泽乡|均田免赋属明末|尊王攘夷属齐桓公", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：王侯将相属大泽乡|均"}, {"title": "定结论", "eq": "选 B（苍天已死，黄天当立）。张角以太平道提出「苍天已死，黄天当立，岁在甲子，天下大吉」。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 7, "s": "1·基础", "title": "光武中兴的内容", "q": "汉光武帝刘秀为恢复社会经济采取了哪些措施？", "d": 1, "steps": [{"title": "审设问：措施", "eq": "从劳动力、赋税、吏治、民族分点。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：措施"}, {"title": "据所学：安民", "eq": "释放奴婢、禁止虐杀奴婢，减轻赋税徭役（恢复三十税一）。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：安民"}, {"title": "据所学：治政与民族", "eq": "裁并郡县、精简官吏、整顿吏治；允许北方少数民族内迁，缓和民族矛盾。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：治政与民族"}, {"title": "规范自检", "eq": "不把「盐铁官营」「尊崇儒术」写入光武措施。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "简答题", "score": 4, "subj": true}, {"n": 8, "s": "1·基础", "title": "外戚宦官交替专权的影响", "q": "东汉中后期外戚宦官交替专权带来了哪些影响？", "d": 1, "steps": [{"title": "审设问：影响", "eq": "从政治、民生与统治根基作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：影响"}, {"title": "据所学：政治", "eq": "朝政腐败、正直官员受排挤，皇权被外戚宦官把持，政治黑暗。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：政治"}, {"title": "据所学：社会", "eq": "土地兼并加剧、赋役繁重，民不聊生，激化阶级矛盾，动摇东汉统治。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：社会"}, {"title": "规范自检", "eq": "抓住「幼主即位」这一循环根源，不归因于单一人物。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "简答题", "score": 4, "subj": true}, {"n": 9, "s": "2·材料", "title": "光武诏令材料", "q": "史料：刘秀下诏「民有卖奴婢者，皆听其自赎」「复三十税一」，并裁并郡县四百余，省减吏员。据材料说明「光武中兴」出现的原因。", "d": 2, "steps": [{"title": "审设问：原因", "eq": "逐条把措施与效果对应。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：原因"}, {"title": "据材料：释奴与轻赋", "eq": "释放奴婢补充农业劳动力，三十税一减轻负担，调动生产积极性。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：释奴与轻赋"}, {"title": "据材料：并县省吏", "eq": "精简机构、整顿吏治，减少开支与扰民，政治趋于清明。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：并县省吏"}, {"title": "规范自检", "eq": "不把「光武中兴」与「文景之治」人物混淆。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 10, "s": "2·材料", "title": "幼主与专权材料", "q": "史料：东汉和帝以后，皇帝多十岁左右即位，太后临朝称制，外戚掌控朝政；皇帝成年后往往联合宦官诛除外戚，宦官由此专权。据此分析交替专权的成因。", "d": 2, "steps": [{"title": "审设问：成因", "eq": "从皇位继承与权力结构作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：成因"}, {"title": "据材料：幼主", "eq": "皇帝年幼无法亲政，太后与外戚填补权力真空。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：幼主"}, {"title": "据所学：循环", "eq": "皇帝成年后借宦官夺权，宦官坐大；新帝又幼立，形成制度性恶性循环。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：循环"}, {"title": "规范自检", "eq": "指出根源在专制皇权与缺乏制衡，非单纯「宦官坏」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 11, "s": "2·材料", "title": "黄巾口号材料", "q": "史料：张角以太平道传教十余年，徒众数十万，约定「苍天已死，黄天当立，岁在甲子，天下大吉」，184 年八州并起。据材料概括黄巾起义的特点。", "d": 2, "steps": [{"title": "审设问：特点", "eq": "从组织、准备、规模作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：特点"}, {"title": "据材料：组织准备", "eq": "利用宗教长期组织、明确时间口号、八州同时起事，有组织有准备。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：组织准备"}, {"title": "据所学：规模影响", "eq": "规模大、波及广，沉重打击东汉统治，与此前仓促起义不同。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：规模影响"}, {"title": "规范自检", "eq": "「苍天」指东汉统治，不解释为年号；起义未直接推翻东汉。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 12, "s": "2·材料", "title": "州牧割据材料", "q": "史料：黄巾起义后，东汉朝廷为镇压起义，改刺史为州牧、赋予军政大权，各地州牧拥兵自重，互相攻伐，王室号令不出京城。据此说明黄巾起义的间接后果。", "d": 2, "steps": [{"title": "审设问：间接后果", "eq": "从地方权力与东汉终结作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：间接后果"}, {"title": "据材料：地方坐大", "eq": "州牧获军政财权，借平乱拥兵割据，中央失去对地方控制。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：地方坐大"}, {"title": "据所学：结局", "eq": "军阀混战使东汉名存实亡，为三国鼎立局面埋下伏笔，220年曹丕代汉。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：结局"}, {"title": "规范自检", "eq": "区分「直接打击」与「间接促成割据」两层影响。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 13, "s": "2·比较", "title": "文景之治与光武中兴比较", "q": "比较「文景之治」与「光武中兴」的背景、政策与共同历史作用。", "d": 2, "steps": [{"title": "审设问：背景+政策+作用", "eq": "逐项对应。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：背景+政策+作用"}, {"title": "据所学：背景政策", "eq": "文景在秦末战乱后轻徭薄赋、以德化民；光武在新莽之乱后释奴、轻赋、整顿吏治。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：背景政策"}, {"title": "据所学：共同作用", "eq": "都使社会安定、经济恢复、人口增长，体现乱后与民休息的治国规律。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：共同作用"}, {"title": "规范自检", "eq": "人物与朝代一一对应，不混淆。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 14, "s": "2·比较", "title": "陈胜吴广与黄巾比较", "q": "比较陈胜吴广起义与黄巾起义在爆发原因、组织程度和历史地位上的不同。", "d": 2, "steps": [{"title": "审设问：三方面", "eq": "逐项对比。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：三方面"}, {"title": "据所学：陈吴", "eq": "秦暴政下遇雨误期触发，较仓促；中国历史上第一次农民大起义。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：陈吴"}, {"title": "据所学：黄巾", "eq": "东汉政治腐败与土地兼并长期积累，太平道十余年组织、约定甲子同时起事，沉重打击东汉。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：黄巾"}, {"title": "规范自检", "eq": "「第一次」仅属陈吴，黄巾特点是有组织有准备。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 15, "s": "2·比较", "title": "西汉与东汉比较", "q": "比较西汉与东汉在建立者、都城、中兴/鼎盛局面与灭亡方式上的不同。", "d": 2, "steps": [{"title": "审设问：四方面", "eq": "逐项对照。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：四方面"}, {"title": "据所学：西汉", "eq": "刘邦建、都长安；文景之治→汉武帝大一统鼎盛；公元9年王莽篡汉而亡。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：西汉"}, {"title": "据所学：东汉", "eq": "刘秀建、都洛阳；光武中兴→中后期外戚宦官专权→黄巾与割据，220年曹丕代汉。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：东汉"}, {"title": "规范自检", "eq": "两汉均亡于内部矛盾，非外族直接灭亡。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 16, "s": "2·比较", "title": "光武中兴与文景措施比较", "q": "比较光武帝「释放奴婢」与汉高祖「释奴为民」在背景与作用上的异同。", "d": 2, "steps": [{"title": "审设问：背景+作用", "eq": "同中求异。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：背景+作用"}, {"title": "据所学：相同", "eq": "都释放奴婢、增加农业劳动力、缓和矛盾、恢复生产。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：相同"}, {"title": "据所学：背景差异", "eq": "高祖针对秦末战乱与饥荒卖身；光武针对王莽之乱中奴婢问题", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：背景差异"}, {"title": "规范自检", "eq": "不把两者混为同一时期政策。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 17, "s": "3·综合", "title": "东汉兴衰探究", "q": "综合光武中兴、外戚宦官专权与黄巾起义，探究东汉由盛转衰的内在逻辑。", "d": 3, "steps": [{"title": "审设问：内在逻辑", "eq": "按「中兴—制度隐患—矛盾激化—崩解」推理。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：内在逻辑"}, {"title": "据所学：中兴与隐患", "eq": "刘秀释奴轻赋、整顿吏治促成中兴；但幼主继承与皇权缺乏制衡埋下外戚宦官轮流专权隐患。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：中兴与隐患"}, {"title": "据所学：爆发与结局", "eq": "政治腐败与土地兼并激化矛盾，184年黄巾起义沉重打击，州牧割据、220年曹丕代汉。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：爆发与结局"}, {"title": "规范自检：认识", "eq": "王朝衰亡是制度性矛盾长期积累的结果，非单一事件所致。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检：认识"}], "type": "探究题", "score": 8, "subj": true}, {"n": 18, "s": "3·综合", "title": "光武中兴论述", "q": "围绕「得民与整吏是乱后复兴的关键」，结合光武帝至少两则史实论述。", "d": 3, "steps": [{"title": "审设问：观点+史实≥2", "eq": "观点—史实—论证—结论。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：观点+史实≥2"}, {"title": "示例一：安民", "eq": "释放奴婢、恢复三十税一、减轻徭役，恢复农业劳动力与生产积极性。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "示例一：安民"}, {"title": "示例二：治政", "eq": "裁并郡县、精简官吏、整顿吏治，减少扰民与财政开支，促成光武中兴。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "示例二：治政"}, {"title": "结论与量表", "eq": "史论结合、两则以上、结论回扣观点；合理表述均可给分。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论与量表"}], "type": "论述题", "score": 8, "subj": true}, {"n": 19, "s": "3·综合", "title": "黄巾起义材料探究", "q": "材料：黄巾起义后，州牧拥兵割据，东汉朝廷号令不行；220年曹丕代汉。据此探究农民起义与王朝终结之间的关系。", "d": 3, "steps": [{"title": "审设问：关系", "eq": "区分「沉重打击」与「直接终结」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：关系"}, {"title": "据材料：打击", "eq": "黄巾起义沉重打击东汉统治，动摇地方控制秩序。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：打击"}, {"title": "据所学：间接", "eq": "朝廷赋予州牧军政大权以平乱，反而促成军阀割据，东汉名存实亡，最终曹丕代汉。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：间接"}, {"title": "规范自检", "eq": "避免「黄巾起义直接推翻东汉」的绝对化表述。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "综合材料", "score": 8, "subj": true}, {"n": 20, "s": "3·综合", "title": "两汉治世比较探究", "q": "材料：文景「三十税一、太仓之粟陈陈相因」，光武「释奴婢、复三十税一、并县省吏」。探究两汉初期治世的共同治国逻辑。", "d": 3, "steps": [{"title": "审设问：共同逻辑", "eq": "从背景、政策与效果归纳。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：共同逻辑"}, {"title": "据材料：政策", "eq": "均减轻赋役、释放或保障劳动力、精简行政、与民休息。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：政策"}, {"title": "据所学：背景效果", "eq": "均在长期战乱之后恢复生产，换来政治清明、经济恢复与民生安定。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：背景效果"}, {"title": "规范自检", "eq": "体现「乱后安民、休养生息」的历史规律。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "探究题", "score": 8, "subj": true}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><button class="zoom-btn" data-act="zoom">放大看图</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="历史知识动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'历史题引导 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st,unlocked=i<=st;
+  if(unlocked){
+   out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+tc(70,y+23,String(i+1),11,'#fff')+
+    TX(90,y+24,p.steps[i].hint||p.steps[i].eq,12,C.ink);
+  }else{
+   out+=BX(50,y,500,38,'#f8faf8',C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="#dce4df"/>'+tc(70,y+23,String(i+1),11,C.muted)+
+    TX(90,y+24,'点击「下一步」获取第 '+(i+1)+' 步引导',11,C.muted);
+  }
+ }
+ return frame(out,a.note||'先审设问，再据材料与所学分点作答');
+}
+function sceneTimeline(a){
+ const st=a.stage,evs=a.evs||[],title=a.title||'时间轴定位';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=evs.length,step=Math.min(110,480/Math.max(1,n-1));
+ const x0=300-(n-1)*step/2;
+ out+='<line x1="'+(x0-24)+'" y1="158" x2="'+(x0+(n-1)*step+24)+'" y2="158" stroke="'+C.line+'" stroke-width="4"/>';
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=x0+i*step,up=i%2===0;
+  out+='<circle cx="'+x+'" cy="158" r="'+(on?8:5)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(x,up?128:196,evs[i][0],11,on?C.orange:C.muted)+
+   tc(x,up?108:216,evs[i][1].length>11?evs[i][1].slice(0,10)+'…':evs[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,244,480,32,C.mint,C.green,7)+tc(300,265,a.sum||'按时间先后定位，约数与确切年份要区分',11,C.green);
+ return out;
+}
+function sceneChain(a){
+ const st=a.stage,items=a.items||[],title=a.title||'因果链推演';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length);
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=50+i*128,col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=BX(x,110,116,120,on?'#fff':'#f6f8f5',on?col:C.line,9)+
+   BX(x,110,116,28,on?col:'#e5ebe6',null,9)+tc(x+58,130,items[i][0],12,on?'#fff':C.muted);
+  const lines=String(items[i][1]).split('|');
+  for(let j=0;j<Math.min(3,lines.length);j++)out+=tc(x+58,158+j*22,lines[j].length>9?lines[j].slice(0,8)+'…':lines[j],10,on?C.ink:C.muted);
+  if(i<n-1)out+=ARROW(x+118,170,x+126,170,on?C.orange:C.line,2);
+ }
+ if(st>=3)out+=BX(60,244,480,32,'#fff0ce',C.orange,7)+tc(300,265,a.sum||'因果有序：背景→原因→经过→结果→影响',11,C.orange);
+ return out;
+}
+function sceneCompare(a){
+ const st=a.stage,rows=a.rows||[],cols=a.cols||['比较项','甲','乙'],title=a.title||'多维对照';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const cw=480/cols.length,y0=98,rh=Math.min(42,168/Math.max(1,rows.length));
+ for(let j=0;j<cols.length;j++)out+=BX(60+j*cw,y0,cw-4,30,C.green,null,6)+tc(60+j*cw+(cw-4)/2,y0+20,cols[j],11,'#fff');
+ for(let i=0;i<rows.length;i++){
+  const on=st>=i,y=y0+38+i*rh;
+  for(let j=0;j<cols.length;j++){
+   const v=String(rows[i][j]||'');
+   out+=BX(60+j*cw,y,cw-4,rh-4,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?C.line:null,5)+
+    tc(60+j*cw+(cw-4)/2,y+(rh-4)/2+4,v.length>Math.floor(cw/11)?v.slice(0,Math.floor(cw/11)-1)+'…':v,10,on?C.ink:C.muted);
+  }
+ }
+ if(st>=3)out+=BX(60,252,480,28,'#fff0ce',C.orange,7)+tc(300,271,a.sum||'横看异同，纵看变化，术语对应准确',11,C.orange);
+ return out;
+}
+function sceneMap(a){
+ const st=a.stage,pts=a.pts||[],routes=a.routes||[],title=a.title||'历史形势示意';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(55,90,490,166,'#fbfaf4',C.line,10);
+ for(const p of pts){
+  const on=st>=Math.min(2,p[2]||0);
+  out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?6:4)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(p[0],p[1]-11,p[3]||'',10,on?C.ink:C.muted);
+ }
+ for(let i=0;i<Math.min(st,routes.length);i++){
+  const r=routes[i];
+  out+=ARROW(r[0],r[1],r[2],r[3],[C.blue,C.orange,C.purple][i%3],3)+
+   tc((r[0]+r[2])/2,(r[1]+r[3])/2-10,r[4]||'',10,[C.blue,C.orange,C.purple][i%3]);
+ }
+ if(st>=3)out+=BX(60,262,480,26,'#fff0ce',C.orange,6)+tc(300,280,a.sum||'历史结构示意：地点仅示相对位置，非现代行政区划或国界',10,C.orange);
+ return out;
+}
+function sceneLayers(a){
+ const st=a.stage,items=a.items||[],title=a.title||'结构分层';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),h=34,y0=98;
+ for(let i=0;i<n;i++){
+  const on=st>=i,y=y0+i*(h+6),col=[C.green,C.blue,C.orange,C.purple][i];
+  out+=BX(60,y,480,h,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?col:C.line,8)+
+   BX(60,y,8,h,on?col:C.line,null,3)+
+   TX(82,y+h/2+4,items[i][0],12,on?col:C.muted)+
+   TX(210,y+h/2+4,items[i][1].length>30?items[i][1].slice(0,29)+'…':items[i][1],11,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,258,480,28,C.mint,C.green,7)+tc(300,277,a.sum||'由上到下逐层辨识各自职责与关系',11,C.green);
+ return out;
+}
+function sceneSource(a){
+ const st=a.stage,title=a.title||'史料 ↔ 推论';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(50,96,285,150,'#fffaf0',C.gold,9)+TX(64,120,'史料原文',12,C.orange);
+ const lines=a.quote||[];
+ for(let i=0;i<Math.min(4,lines.length);i++)out+=TX(64,146+i*24,lines[i].length>22?lines[i].slice(0,21)+'…':lines[i],10,C.ink);
+ if(st>=1)out+=BX(348,96,202,68,C.mint,C.green,9)+TX(360,118,'能推出',12,C.green)+
+   TX(360,140,(a.yes||'').length>17?(a.yes||'').slice(0,16)+'…':(a.yes||''),10,C.ink);
+ if(st>=2)out+=BX(348,178,202,68,'#fff0ce',C.orange,9)+TX(360,200,'不能推出',12,C.orange)+
+   TX(360,222,(a.no||'').length>17?(a.no||'').slice(0,16)+'…':(a.no||''),10,C.ink);
+ if(st>=3)out+=BX(50,258,500,28,'#fff',C.line,7)+tc(300,277,a.sum||'论从史出：区分材料直接证据与过度推论',11,C.green);
+ return out;
+}
+function sceneFlow(a){
+ const st=a.stage,items=a.items||[],title=a.title||'制度与流程';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),w=480/n;
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=60+i*w;
+  out+=BX(x,104,w-10,58,on?(i===st?'#fff0ce':C.mint):'#f8faf8',on?(i===st?C.orange:C.green):C.line,9)+
+   tc(x+(w-10)/2,128,items[i][0],12,on?C.ink:C.muted)+
+   tc(x+(w-10)/2,150,items[i][1],10,on?C.green:C.muted);
+  if(i<n-1)out+=ARROW(x+w-8,133,x+w+2,133,on?C.orange:C.line,2);
+ }
+ if(st>=1)out+=BX(60,186,480,76,'#fff',C.line,9)+TX(76,212,'当前要点：'+items[Math.min(st,n-1)][0],12,C.orange)+
+  TX(76,238,String(items[Math.min(st,n-1)][2]||'').length>36?String(items[Math.min(st,n-1)][2]||'').slice(0,35)+'…':String(items[Math.min(st,n-1)][2]||''),11,C.ink);
+ if(st>=3)out+=BX(60,268,480,22,C.mint,C.green,6)+tc(300,283,a.sum||'按顺序记忆各环节及其相互作用',10,C.green);
+ return out;
+}
+function sceneMatrix(a){
+ const st=a.stage,items=a.items||[],title=a.title||'核心要素';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=AT(300,172,44,a.center||'核心',C.green);
+ const pos=[[70,104],[350,104],[70,206],[350,206]];
+ for(let i=0;i<Math.min(4,items.length);i++){
+  const on=st>=i,x=pos[i][0],y=pos[i][1],col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=ARROW(x+100,y+28,300+(x<300?-44:44),172,on?col:C.line,2)+
+   BX(x,y,180,56,on?'#fff':'#f8faf8',on?col:C.line,8)+
+   TX(x+12,y+22,items[i][0],12,on?col:C.muted)+
+   TX(x+12,y+44,items[i][1].length>17?items[i][1].slice(0,16)+'…':items[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,272,480,20,C.mint,C.green,5)+tc(300,286,a.sum||'四个要素相互联系，不可孤立记忆',10,C.green);
+ return out;
+}
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'timeline': return frame(sceneTimeline(a),a.note);
+  case 'chain': return frame(sceneChain(a),a.note);
+  case 'compare': return frame(sceneCompare(a),a.note);
+  case 'map': return frame(sceneMap(a),a.note);
+  case 'layers': return frame(sceneLayers(a),a.note);
+  case 'source': return frame(sceneSource(a),a.note);
+  case 'flow': return frame(sceneFlow(a),a.note);
+  case 'matrix': return frame(sceneMatrix(a),a.note);
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步答案">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='zoom'){const z=p.root.classList.toggle('zoomed');b.textContent=z?'适应宽度':'放大看图';return}stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtype'+(q.subj?' subj':'')+'">'+esc(q.type)+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="score">'+q.score+'分</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='hist-2026-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>

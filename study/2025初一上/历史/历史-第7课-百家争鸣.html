@@ -1,0 +1,404 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第7课 百家争鸣 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+
+.chapter-nav span{color:#8aa79a;border:1px solid #ffffff1c;border-radius:7px;padding:5px 10px;font-size:12px;opacity:.55}
+.source-card{background:#fffaf0;border:1px solid #efd7a5;border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;margin:14px 0;color:#5b432a}
+.source-card b{display:block;color:var(--orange);font-size:13px;margin-bottom:6px}
+.source-card p{margin:0;font-size:14px;line-height:1.8}
+.hist-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.hist-link{display:block;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none;transition:.2s}
+.hist-link:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+.hist-link b{display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.hist-link span{font-size:12px;color:var(--muted)}
+.qtype{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--mint);color:var(--green);margin-right:6px;font-weight:600}
+.qtype.subj{background:#fff0ce;color:#a15a1c}
+.score{font-size:11px;color:var(--muted);margin-left:6px}
+.zoom-btn{display:none}
+@media(max-width:640px){
+  .source-card{padding:12px}
+  .hist-links{grid-template-columns:1fr}
+  .visual{overflow:visible}
+  .visual svg{min-width:0!important;width:100%!important;height:auto!important}
+  .zoom-btn{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--green)}
+  .zoomed .visual{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .zoomed .visual svg{min-width:460px!important;width:460px!important}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html">← 栏目导览</a><a href="../../index.html#/2025初一上/历史">返回2025初一上 · 历史课程</a><a href="../../../history/index.html">全局历史库</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">HISTORY LAB / 动画讲义 7</div>
+<h1><small>统编人教版（2024）· 七年级上册 · 第二单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡 · 第7课</small>百家争鸣</h1>
+<p>从老子、孔子到孟韩墨庄，先看铁犁牛耕与士阶层崛起，再按学派逐一辨析主张，学会用材料判断思想归属。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道混合分层题</span><span>28 个分步演示</span><span>8 个全局库入口</span></div>
+<div class="chapter-nav" aria-label="本册课程切换（仅试点课可打开）"><span title="待制作">第1课 远古时期的人类活动</span><span title="待制作">第2课 原始农业与史前社会</span><span title="待制作">第3课 中华文明的起源</span><span title="待制作">第4课 夏商西周王朝的更替</span><span title="待制作">第5课 动荡变化中的春秋时期</span><span title="待制作">第6课 战国时期的社会变革</span><a href="历史-第7课-百家争鸣.html" aria-current="page">第7课 百家争鸣</a><span title="待制作">第8课 夏商周时期的科技与文化</span><span title="待制作">第9课 秦统一中国</span><span title="待制作">第10课 秦末农民大起义</span><span title="待制作">第11课 西汉建立和“文景之治”</span><span title="待制作">第12课 大一统王朝的巩固</span><span title="待制作">第13课 东汉的兴衰</span><span title="待制作">第14课 丝绸之路的开通与经营西域</span><span title="待制作">第15课 秦汉时期的科技与文化</span><span title="待制作">第16课 三国鼎立</span><span title="待制作">第17课 西晋的短暂统一和北方各族的内迁</span><span title="待制作">第18课 东晋南朝政治和江南地区开发</span><span title="待制作">第19课 北朝政治和北方民族大交融</span><span title="待制作">第20课 三国两晋南北朝时期的科技与文化</span><span title="待制作">第21课 活动课 从考古发现看中华文明的起源</span></div>
+</div></header>
+<nav class="nav" aria-label="本课导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道分层例题</a><a href="#global">全局历史库</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>第二单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡 · 第7课</strong><p>先定时空，再看因果与史料，最后用采分点规范作答；地图与形势图均为历史结构示意，非现代行政区划或国界。</p></div><div class="route">① 定时空 → ② 读史料 → ③ 分层练 → ④ 全局查</div></div>
+<div class="source-card"><b>史料一 · 孔子与仁</b><p>孔子是儒家学派创始人，核心思想是「仁」，提出「仁者爱人」「己所不欲，勿施于人」，主张以礼治国、有教无类、因材施教。<br><small>设问提示：「仁」与「礼」分别侧重什么？孔子是否主张「法治」？</small></p></div>
+<div class="source-card"><b>史料二 · 老子与辩证法</b><p>老子是道家学派创始人，认为万物运行有自然法则，主张顺应自然、「无为而治」；认为对立双方可以相互转化（「祸兮福之所倚」）。<br><small>设问提示：「无为而治」是不是「什么都不做」？</small></p></div>
+<div class="source-card"><b>史料三 · 韩非与法家</b><p>韩非是法家集大成者，主张以法治国、树立君主权威、建立中央集权专制统治，其思想深受秦国君主赏识。<br><small>设问提示：法家为何在战国诸侯变法中最受重用？</small></p></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把这一课看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一课</h2><p>必须背★ · 先说时间与主体，再说因果与影响</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 百家争鸣背景</b><p>经济：铁犁牛耕推动生产力发展、井田制瓦解；政治：王室衰微、各国变法争雄，需要治国人才；社会：士阶层崛起、私学兴起，学在官府转为学在民间。</p></div>
+<div class="cheat"><b>必须背★ / 老子与道家</b><p>春秋末期老子，《道德经》：顺应自然、无为而治；事物有对立面且可相互转化（朴素的辩证法）。庄子（战国）：强调顺应自然和民心，追求精神自由。</p></div>
+<div class="cheat"><b>必须背★ / 孔子与儒家</b><p>春秋末期孔子，《论语》（弟子记录）：核心「仁」，主张「仁者爱人」「己所不欲，勿施于人」；政治上以德治国、恢复礼乐；教育上有教无类、因材施教、温故知新。</p></div>
+<div class="cheat"><b>必须背★ / 孟子与荀子</b><p>战国孟子：主张「仁政」，提出「民为贵，社稷次之，君为轻」，反对非正义战争；荀子：主张礼治，明确尊卑等级。</p></div>
+<div class="cheat"><b>必须背★ / 墨家</b><p>战国墨子：主张「兼爱」「非攻」，选贤任能（尚贤），提倡节俭，代表下层民众利益。</p></div>
+<div class="cheat"><b>必须背★ / 法家</b><p>战国韩非：集法家大成，主张以法治国、法令应随时代变化，树立君主权威、建立中央集权，为秦统一与集权提供理论依据。</p></div>
+<div class="cheat"><b>必须背★ / 百家争鸣意义</b><p>中国古代第一次思想文化发展的高峰，促进了思想解放与学术繁荣，为后世中华文化与治国理念奠定了基础。</p></div>
+<div class="cheat"><b>必须背★ / 易错辨析</b><p>「仁」是孔子核心，「仁政」是孟子发展；「无为而治」是顺应自然、不妄为，不是躺平；「兼爱非攻」属墨家，「以法治国」属法家。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道混合分层题·一步一步推</h2><p>基础8（选择6+简答2）/ 中档8（材料4+简答4）/ 综合4（探究·论述）</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">选择题按「审设问→提信息→辨干扰→定结论」推进；主观题按「审设问→读材料/定范围→分点列采分点→规范自检」推进，开放题不设唯一答案。</p></section>
+<section id="global"><div class="section-head"><span class="no">04</span><h2>联动顶层全局历史库</h2><p>从这一课直达通史年表、条约速查、人物档案与易错辨析</p></div>
+<div class="hist-links"><a class="hist-link" href="../../../history/dynasties.html#kongzi"><b>孔子 · 人物档案</b><span>儒家思想与教育贡献</span></a>
+<a class="hist-link" href="../../../history/dynasties.html#hanfei"><b>韩非 · 人物档案</b><span>法家集大成与集权主张</span></a>
+<a class="hist-link" href="../../../history/dynasties.html#exam-hub"><b>通史中考考点速查</b><span>71 政权、461 君主、294 节点的中考高频线索</span></a>
+<a class="hist-link" href="../../../history/themes.html"><b>历代制度专题</b><span>政治、经济、军事、思想文化跨朝代对照</span></a>
+<a class="hist-link" href="../../../history/era-lookup.html"><b>年号与纪年互查</b><span>公元前用负数，并立政权当年并存，统一纪年口径</span></a>
+<a class="hist-link" href="../../../history/xia-shang-chronology.html"><b>夏商周纪年考据</b><span>早期王朝年代与考古证据的对照与争议</span></a></div>
+<p class="note">顶层 <a href="../../../history/index.html">history/ 全局历史栏目</a> 是跨年级通史资料库；本讲义为教材同步课内训练，二者口径一致、互为补充。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>七年级上册 · 第二单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡 · 第7课《百家争鸣》<br>统编人教版（2024）· 2025初一上</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="../../index.html#/2025初一上/历史">返回本学期历史课程</a><a href="../../../history/index.html">全局历史库</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=7;
+const lessons=[{"id": "7·时空-timeline-25", "sec": "7·时空", "title": "时空定位：从孔子到韩非", "core": "把春秋与战国的思想家按时代排开。", "memory": "春秋末期老子、孔子→战国中期墨子、孟子、庄子→战国末期荀子、韩非。", "note": "先定「春秋」与「战国」，再记学派，避免把孟子错记为春秋人。", "pitfall": "把韩非排在孔子之前。", "steps": [{"title": "春秋末期", "eq": "老子（道家）、孔子（儒家）", "text": "私学兴起、思想发端。", "scene": {"title": "诸子百家时间轴", "evs": [["春秋末期", "老子·孔子"], ["战国中期", "墨子·孟子"], ["战国中期", "庄子"], ["战国末期", "荀子·韩非"], ["后世影响", "传统文化奠基"]], "sum": "春秋奠基→战国争鸣→法家集大成", "k": "timeline", "note": "先定「春秋」与「战国」，再记学派，避免把孟子错记为春秋人。", "stage": 0}}, {"title": "战国中期", "eq": "墨子（墨家）、孟子（儒家）、庄子（道家）", "text": "百家竞鸣。", "scene": {"title": "诸子百家时间轴", "evs": [["春秋末期", "老子·孔子"], ["战国中期", "墨子·孟子"], ["战国中期", "庄子"], ["战国末期", "荀子·韩非"], ["后世影响", "传统文化奠基"]], "sum": "春秋奠基→战国争鸣→法家集大成", "k": "timeline", "note": "先定「春秋」与「战国」，再记学派，避免把孟子错记为春秋人。", "stage": 1}}, {"title": "战国末期", "eq": "荀子（儒家）、韩非（法家集大成）", "text": "为统一集权提供理论。", "scene": {"title": "诸子百家时间轴", "evs": [["春秋末期", "老子·孔子"], ["战国中期", "墨子·孟子"], ["战国中期", "庄子"], ["战国末期", "荀子·韩非"], ["后世影响", "传统文化奠基"]], "sum": "春秋奠基→战国争鸣→法家集大成", "k": "timeline", "note": "先定「春秋」与「战国」，再记学派，避免把孟子错记为春秋人。", "stage": 2}}, {"title": "历史定位", "eq": "中国古代第一次思想文化高峰", "text": "影响后世两千年。", "scene": {"title": "诸子百家时间轴", "evs": [["春秋末期", "老子·孔子"], ["战国中期", "墨子·孟子"], ["战国中期", "庄子"], ["战国末期", "荀子·韩非"], ["后世影响", "传统文化奠基"]], "sum": "春秋奠基→战国争鸣→法家集大成", "k": "timeline", "note": "先定「春秋」与「战国」，再记学派，避免把孟子错记为春秋人。", "stage": 3}}]}, {"id": "7·背景-chain-26", "sec": "7·背景", "title": "百家争鸣为何发生在战国", "core": "把经济、政治、社会、文化四条线连成因果。", "memory": "铁犁牛耕→井田瓦解→王室衰微与变法→士阶层与私学兴起→百家争鸣。", "note": "「一定时期的思想是一定时期政治经济的反映」，须从时代背景解释。", "pitfall": "把百家争鸣归因于「统治者偶然喜好读书」。", "steps": [{"title": "经济", "eq": "铁犁牛耕、私田扩大、井田瓦解", "text": "社会大变革的物质根源。", "scene": {"title": "百家争鸣背景链", "items": [["经济", "铁犁牛耕|井田瓦解|私田"], ["政治", "变法争雄|求贤若渴", "各国需要治国方略。"], ["社会", "士阶层崛起|学而优则仕", "阶层流动加快。"], ["文化", "私学兴起|著书立说", "学在官府转向民间。"]], "sum": "经济政治变革催生思想繁荣", "k": "chain", "note": "「一定时期的思想是一定时期政治经济的反映」，须从时代背景解释。", "stage": 0}}, {"title": "政治", "eq": "诸侯争霸变法，急需治国主张", "text": "各国礼贤下士。", "scene": {"title": "百家争鸣背景链", "items": [["经济", "铁犁牛耕|井田瓦解|私田"], ["政治", "变法争雄|求贤若渴", "各国需要治国方略。"], ["社会", "士阶层崛起|学而优则仕", "阶层流动加快。"], ["文化", "私学兴起|著书立说", "学在官府转向民间。"]], "sum": "经济政治变革催生思想繁荣", "k": "chain", "note": "「一定时期的思想是一定时期政治经济的反映」，须从时代背景解释。", "stage": 1}}, {"title": "社会", "eq": "贵族世袭松动，士阶层崛起", "text": "知识分子可凭学识入仕。", "scene": {"title": "百家争鸣背景链", "items": [["经济", "铁犁牛耕|井田瓦解|私田"], ["政治", "变法争雄|求贤若渴", "各国需要治国方略。"], ["社会", "士阶层崛起|学而优则仕", "阶层流动加快。"], ["文化", "私学兴起|著书立说", "学在官府转向民间。"]], "sum": "经济政治变革催生思想繁荣", "k": "chain", "note": "「一定时期的思想是一定时期政治经济的反映」，须从时代背景解释。", "stage": 2}}, {"title": "文化", "eq": "私学兴起、学在民间", "text": "各家著书立说、相互辩论。", "scene": {"title": "百家争鸣背景链", "items": [["经济", "铁犁牛耕|井田瓦解|私田"], ["政治", "变法争雄|求贤若渴", "各国需要治国方略。"], ["社会", "士阶层崛起|学而优则仕", "阶层流动加快。"], ["文化", "私学兴起|著书立说", "学在官府转向民间。"]], "sum": "经济政治变革催生思想繁荣", "k": "chain", "note": "「一定时期的思想是一定时期政治经济的反映」，须从时代背景解释。", "stage": 3}}]}, {"id": "7·对照-compare-27", "sec": "7·对照", "title": "儒道墨法四家核心对照", "core": "按代表、核心主张与治国思路四维比较。", "memory": "儒家（孔子/孟子：仁、仁政、礼）；道家（老子/庄子：顺应自然、无为）；墨家（墨子：兼爱非攻、尚贤节俭）；法家（韩非：法治、集权）。", "note": "比较题先列学派，再对代表与关键词，不混搭。", "pitfall": "把「兼爱」安给儒家，或把「无为而治」安给法家。", "steps": [{"title": "儒家", "eq": "孔子、孟子：仁/仁政/礼，以德治国，重视伦理与民本", "text": "先定儒家。", "scene": {"title": "儒道墨法核心主张", "cols": ["学派", "代表", "核心主张"], "rows": [["儒家", "孔子·孟子", "仁·仁政·礼治"], ["道家", "老子·庄子", "顺应自然·无为"], ["墨家", "墨子", "兼爱·非攻·尚贤"], ["法家", "韩非", "以法治国·集权"]], "sum": "各派回应同一个时代问题：如何治理天下", "k": "compare", "note": "比较题先列学派，再对代表与关键词，不混搭。", "stage": 0}}, {"title": "道家", "eq": "老子、庄子：顺应自然、无为而治，含朴素辩证法", "text": "再定道家。", "scene": {"title": "儒道墨法核心主张", "cols": ["学派", "代表", "核心主张"], "rows": [["儒家", "孔子·孟子", "仁·仁政·礼治"], ["道家", "老子·庄子", "顺应自然·无为"], ["墨家", "墨子", "兼爱·非攻·尚贤"], ["法家", "韩非", "以法治国·集权"]], "sum": "各派回应同一个时代问题：如何治理天下", "k": "compare", "note": "比较题先列学派，再对代表与关键词，不混搭。", "stage": 1}}, {"title": "墨家", "eq": "墨子：兼爱、非攻、尚贤、节俭，代表平民利益", "text": "再定墨家。", "scene": {"title": "儒道墨法核心主张", "cols": ["学派", "代表", "核心主张"], "rows": [["儒家", "孔子·孟子", "仁·仁政·礼治"], ["道家", "老子·庄子", "顺应自然·无为"], ["墨家", "墨子", "兼爱·非攻·尚贤"], ["法家", "韩非", "以法治国·集权"]], "sum": "各派回应同一个时代问题：如何治理天下", "k": "compare", "note": "比较题先列学派，再对代表与关键词，不混搭。", "stage": 2}}, {"title": "法家", "eq": "韩非：以法治国、中央集权，顺应战国变法需要", "text": "最后定法家。", "scene": {"title": "儒道墨法核心主张", "cols": ["学派", "代表", "核心主张"], "rows": [["儒家", "孔子·孟子", "仁·仁政·礼治"], ["道家", "老子·庄子", "顺应自然·无为"], ["墨家", "墨子", "兼爱·非攻·尚贤"], ["法家", "韩非", "以法治国·集权"]], "sum": "各派回应同一个时代问题：如何治理天下", "k": "compare", "note": "比较题先列学派，再对代表与关键词，不混搭。", "stage": 3}}]}, {"id": "7·史料-source-28", "sec": "7·史料", "title": "史料研读：判断思想归属", "core": "用关键词把材料与学派一一对应。", "memory": "「己所不欲勿施于人」→儒家；「祸兮福倚」→道家；「兼相爱交相利」→墨家；「法不阿贵」→法家。", "note": "材料题先抓核心词，再结合学派主张，不凭人物名猜测。", "pitfall": "见「爱人」就一律判为墨家「兼爱」——儒家的「仁者爱人」有差等。", "steps": [{"title": "读材料", "eq": "「己所不欲，勿施于人」「祸兮福之所倚」「兼相爱，交相利」「治民不循古」", "text": "先逐句抓关键词。", "scene": {"title": "史料 ↔ 推论：思想归属", "quote": ["己所不欲，勿施于人；祸兮福之所倚；", "兼相爱，交相利；治世不一道，便国不法古。"], "yes": "儒·道·墨·法四家关键词对应", "no": "把仁与兼爱混同", "sum": "抓关键词、辨细微差别，再定学派", "k": "source", "note": "材料题先抓核心词，再结合学派主张，不凭人物名猜测。", "stage": 0}}, {"title": "能推出", "eq": "依次对应儒家、道家、墨家、法家", "text": "关键词与学派主张一致。", "scene": {"title": "史料 ↔ 推论：思想归属", "quote": ["己所不欲，勿施于人；祸兮福之所倚；", "兼相爱，交相利；治世不一道，便国不法古。"], "yes": "儒·道·墨·法四家关键词对应", "no": "把仁与兼爱混同", "sum": "抓关键词、辨细微差别，再定学派", "k": "source", "note": "材料题先抓核心词，再结合学派主张，不凭人物名猜测。", "stage": 1}}, {"title": "不能推出", "eq": "不能把「兼爱」与「仁」完全等同", "text": "儒家讲差等之爱，墨家讲无差等兼爱。", "scene": {"title": "史料 ↔ 推论：思想归属", "quote": ["己所不欲，勿施于人；祸兮福之所倚；", "兼相爱，交相利；治世不一道，便国不法古。"], "yes": "儒·道·墨·法四家关键词对应", "no": "把仁与兼爱混同", "sum": "抓关键词、辨细微差别，再定学派", "k": "source", "note": "材料题先抓核心词，再结合学派主张，不凭人物名猜测。", "stage": 2}}, {"title": "规范表述", "eq": "「材料中的『……』体现某家『……』主张」", "text": "写明依据。", "scene": {"title": "史料 ↔ 推论：思想归属", "quote": ["己所不欲，勿施于人；祸兮福之所倚；", "兼相爱，交相利；治世不一道，便国不法古。"], "yes": "儒·道·墨·法四家关键词对应", "no": "把仁与兼爱混同", "sum": "抓关键词、辨细微差别，再定学派", "k": "source", "note": "材料题先抓核心词，再结合学派主张，不凭人物名猜测。", "stage": 3}}]}, {"id": "7·人物-layers-29", "sec": "7·人物", "title": "孔子：思想家与教育家", "core": "分思想、政治、教育、文献四层认识。", "memory": "核心「仁」；以德治国、恢复礼乐；有教无类、因材施教；整理《诗》《书》等，弟子编《论语》。", "note": "《论语》是弟子记录孔子言行的书，不是孔子亲著。", "pitfall": "把「仁政」写成孔子的核心主张——「仁政」由孟子提出。", "steps": [{"title": "思想核心", "eq": "「仁」：仁者爱人、己所不欲勿施于人", "text": "处理人际关系的准则。", "scene": {"title": "孔子四层贡献", "items": [["思想", "仁·仁者爱人"], ["政治", "为政以德·恢复礼乐"], ["教育", "有教无类·因材施教"], ["文献", "整理六经·《论语》记言"]], "sum": "思想家与教育家双重身份，儒家创始人", "k": "layers", "note": "《论语》是弟子记录孔子言行的书，不是孔子亲著。", "stage": 0}}, {"title": "政治主张", "eq": "以德治国、恢复周礼，反对苛政", "text": "为政以德，譬如北辰。", "scene": {"title": "孔子四层贡献", "items": [["思想", "仁·仁者爱人"], ["政治", "为政以德·恢复礼乐"], ["教育", "有教无类·因材施教"], ["文献", "整理六经·《论语》记言"]], "sum": "思想家与教育家双重身份，儒家创始人", "k": "layers", "note": "《论语》是弟子记录孔子言行的书，不是孔子亲著。", "stage": 1}}, {"title": "教育贡献", "eq": "创办私学、有教无类、因材施教、温故知新", "text": "打破贵族教育垄断。", "scene": {"title": "孔子四层贡献", "items": [["思想", "仁·仁者爱人"], ["政治", "为政以德·恢复礼乐"], ["教育", "有教无类·因材施教"], ["文献", "整理六经·《论语》记言"]], "sum": "思想家与教育家双重身份，儒家创始人", "k": "layers", "note": "《论语》是弟子记录孔子言行的书，不是孔子亲著。", "stage": 2}}, {"title": "文化整理", "eq": "整理《诗》《书》《礼》《乐》，修订《春秋》", "text": "《论语》由弟子记录其言行。", "scene": {"title": "孔子四层贡献", "items": [["思想", "仁·仁者爱人"], ["政治", "为政以德·恢复礼乐"], ["教育", "有教无类·因材施教"], ["文献", "整理六经·《论语》记言"]], "sum": "思想家与教育家双重身份，儒家创始人", "k": "layers", "note": "《论语》是弟子记录孔子言行的书，不是孔子亲著。", "stage": 3}}]}, {"id": "7·辨析-matrix-30", "sec": "7·辨析", "title": "易混主张辨析", "core": "四组高频混淆点集中厘清。", "memory": "仁 vs 仁政；无为 vs 不作为；兼爱 vs 仁；法治 vs 以德治国。", "note": "概念辨析要落回人物与时代，避免字面望文生义。", "pitfall": "把「民贵君轻」说成孔子的话。", "steps": [{"title": "仁 / 仁政", "eq": "孔子讲「仁」（个人伦理）；孟子发展为「仁政」（政治主张）", "text": "人物先后要分清。", "scene": {"title": "四组易混概念", "center": "辨析", "items": [["仁 / 仁政", "孔子伦理 / 孟子政治"], ["无为", "顺应自然非躺平"], ["兼爱 / 仁", "无差等 / 有差等"], ["德治 / 法治", "儒家 / 法家"]], "sum": "逐组回到人物与语境，切忌望文生义", "k": "matrix", "note": "概念辨析要落回人物与时代，避免字面望文生义。", "stage": 0}}, {"title": "无为而治", "eq": "老子主张顺应自然、不妄加干预，不是什么都不做", "text": "与「为所欲为」相反。", "scene": {"title": "四组易混概念", "center": "辨析", "items": [["仁 / 仁政", "孔子伦理 / 孟子政治"], ["无为", "顺应自然非躺平"], ["兼爱 / 仁", "无差等 / 有差等"], ["德治 / 法治", "儒家 / 法家"]], "sum": "逐组回到人物与语境，切忌望文生义", "k": "matrix", "note": "概念辨析要落回人物与时代，避免字面望文生义。", "stage": 1}}, {"title": "兼爱 / 仁", "eq": "墨家兼爱无差等；儒家之仁由亲及疏、有差等", "text": "爱与秩序的侧重不同。", "scene": {"title": "四组易混概念", "center": "辨析", "items": [["仁 / 仁政", "孔子伦理 / 孟子政治"], ["无为", "顺应自然非躺平"], ["兼爱 / 仁", "无差等 / 有差等"], ["德治 / 法治", "儒家 / 法家"]], "sum": "逐组回到人物与语境，切忌望文生义", "k": "matrix", "note": "概念辨析要落回人物与时代，避免字面望文生义。", "stage": 2}}, {"title": "德治 / 法治", "eq": "儒家重德治礼教；法家重法令与刑罚", "text": "战国秦国重用法家。", "scene": {"title": "四组易混概念", "center": "辨析", "items": [["仁 / 仁政", "孔子伦理 / 孟子政治"], ["无为", "顺应自然非躺平"], ["兼爱 / 仁", "无差等 / 有差等"], ["德治 / 法治", "儒家 / 法家"]], "sum": "逐组回到人物与语境，切忌望文生义", "k": "matrix", "note": "概念辨析要落回人物与时代，避免字面望文生义。", "stage": 3}}]}, {"id": "7·影响-flow-31", "sec": "7·影响", "title": "百家争鸣到后世影响", "core": "从时代回应到文化奠基梳理历史价值。", "memory": "各家针对「如何治国、如何做人」提出方案→相互辩论借鉴→成为中华传统文化源头。", "note": "评价思想要看其历史作用与后世影响，不简单判「对/错」。", "pitfall": "说「百家争鸣只是一场辩论，没有实际影响」。", "steps": [{"title": "时代提问", "eq": "社会大变革中，如何治国、如何安身立命", "text": "各家共同的问题意识。", "scene": {"title": "百家争鸣的历史价值", "items": [["时代提问", "治国|做人|秩序", "社会转型提出思想课题。"], ["各家建言", "儒道墨法|各抒己见", "立场不同、方案多元。"], ["争鸣互鉴", "辩论|著述|吸收", "第一次思想文化高峰。"], ["后世奠基", "伦理|哲学|制度", "影响中华文明长期发展。"]], "sum": "思想源于时代，又反作用于时代", "k": "flow", "note": "评价思想要看其历史作用与后世影响，不简单判「对/错」。", "stage": 0}}, {"title": "各家建言", "eq": "儒德治、道自然、墨兼爱、法集权", "text": "从不同立场给出方案。", "scene": {"title": "百家争鸣的历史价值", "items": [["时代提问", "治国|做人|秩序", "社会转型提出思想课题。"], ["各家建言", "儒道墨法|各抒己见", "立场不同、方案多元。"], ["争鸣互鉴", "辩论|著述|吸收", "第一次思想文化高峰。"], ["后世奠基", "伦理|哲学|制度", "影响中华文明长期发展。"]], "sum": "思想源于时代，又反作用于时代", "k": "flow", "note": "评价思想要看其历史作用与后世影响，不简单判「对/错」。", "stage": 1}}, {"title": "争鸣互鉴", "eq": "私学辩论、著书立说，取长补短", "text": "思想解放、学术繁荣。", "scene": {"title": "百家争鸣的历史价值", "items": [["时代提问", "治国|做人|秩序", "社会转型提出思想课题。"], ["各家建言", "儒道墨法|各抒己见", "立场不同、方案多元。"], ["争鸣互鉴", "辩论|著述|吸收", "第一次思想文化高峰。"], ["后世奠基", "伦理|哲学|制度", "影响中华文明长期发展。"]], "sum": "思想源于时代，又反作用于时代", "k": "flow", "note": "评价思想要看其历史作用与后世影响，不简单判「对/错」。", "stage": 2}}, {"title": "后世奠基", "eq": "儒家伦理、道家智慧、法家制度影响深远", "text": "成为中华优秀传统文化重要源头。", "scene": {"title": "百家争鸣的历史价值", "items": [["时代提问", "治国|做人|秩序", "社会转型提出思想课题。"], ["各家建言", "儒道墨法|各抒己见", "立场不同、方案多元。"], ["争鸣互鉴", "辩论|著述|吸收", "第一次思想文化高峰。"], ["后世奠基", "伦理|哲学|制度", "影响中华文明长期发展。"]], "sum": "思想源于时代，又反作用于时代", "k": "flow", "note": "评价思想要看其历史作用与后世影响，不简单判「对/错」。", "stage": 3}}]}, {"id": "7·认识-chain-32", "sec": "7·认识", "title": "历史认识：思想与时代", "core": "用「存在决定意识」的观点总结本课。", "memory": "铁犁牛耕与变法→士阶层与私学→百家争鸣→传统文化奠基→法家助秦统一。", "note": "结合具体史实说明「思想文化是特定时代政治经济的反映」。", "pitfall": "脱离时代背景空谈「某家思想天生先进/落后」。", "steps": [{"title": "时代土壤", "eq": "生产力与生产关系剧变，各国变法求才", "text": "提供现实需求。", "scene": {"title": "思想与时代的互动", "items": [["时代", "铁犁牛耕|变法争雄"], ["主体", "士阶层|私学兴起"], ["争鸣", "儒道墨法|思想高峰"], ["回响", "秦制与中华文化"]], "sum": "从时代背景理解思想，以历史影响评价思想", "k": "chain", "note": "结合具体史实说明「思想文化是特定时代政治经济的反映」。", "stage": 0}}, {"title": "主体条件", "eq": "士阶层崛起、私学兴盛", "text": "提供思想人才与传播空间。", "scene": {"title": "思想与时代的互动", "items": [["时代", "铁犁牛耕|变法争雄"], ["主体", "士阶层|私学兴起"], ["争鸣", "儒道墨法|思想高峰"], ["回响", "秦制与中华文化"]], "sum": "从时代背景理解思想，以历史影响评价思想", "k": "chain", "note": "结合具体史实说明「思想文化是特定时代政治经济的反映」。", "stage": 1}}, {"title": "思想繁荣", "eq": "儒道墨法各成体系、相互论辩", "text": "第一次思想文化高峰。", "scene": {"title": "思想与时代的互动", "items": [["时代", "铁犁牛耕|变法争雄"], ["主体", "士阶层|私学兴起"], ["争鸣", "儒道墨法|思想高峰"], ["回响", "秦制与中华文化"]], "sum": "从时代背景理解思想，以历史影响评价思想", "k": "chain", "note": "结合具体史实说明「思想文化是特定时代政治经济的反映」。", "stage": 2}}, {"title": "历史回响", "eq": "法家助秦集权，儒道塑造民族精神", "text": "影响后世两千年。", "scene": {"title": "思想与时代的互动", "items": [["时代", "铁犁牛耕|变法争雄"], ["主体", "士阶层|私学兴起"], ["争鸣", "儒道墨法|思想高峰"], ["回响", "秦制与中华文化"]], "sum": "从时代背景理解思想，以历史影响评价思想", "k": "chain", "note": "结合具体史实说明「思想文化是特定时代政治经济的反映」。", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "1·基础", "title": "儒家创始人", "q": "儒家学派的创始人是（　）\nA. 孟子　B. 孔子　C. 老子　D. 墨子", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「孔子创儒家」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：孔子创儒家"}, {"title": "提信息", "eq": "孔子创立儒家，核心思想「仁」；孟子是战国继承发展者。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：孔子创立儒家，核心思"}, {"title": "辨干扰", "eq": "孟子发展仁政|老子创道家|墨子创墨家", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：孟子发展仁政|老子创"}, {"title": "定结论", "eq": "选 B（孔子）。孔子创立儒家，核心思想「仁」；孟子是战国继承发展者。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 2, "s": "1·基础", "title": "老子主张", "q": "下列主张属于老子的是（　）\nA. 兼爱非攻　B. 以法治国　C. 顺应自然、无为而治　D. 仁政", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「老子无为」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：老子无为"}, {"title": "提信息", "eq": "老子认为万物有自然法则，主张无为而治、对立转化。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：老子认为万物有自然法"}, {"title": "辨干扰", "eq": "兼爱属墨家|法治属法家|仁政属孟子", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：兼爱属墨家|法治属法"}, {"title": "定结论", "eq": "选 C（顺应自然、无为而治）。老子认为万物有自然法则，主张无为而治、对立转化。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 C"}], "type": "选择题", "score": 2, "subj": false}, {"n": 3, "s": "1·基础", "title": "孟子政治主张", "q": "孟子在政治上提出的重要主张是（　）\nA. 「仁政」与「民贵君轻」　B. 「无为而治」　C. 「以法治国」　D. 「兼爱非攻」", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「孟子仁政」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：孟子仁政"}, {"title": "提信息", "eq": "孟子主张施仁政、民为贵社稷次之君为轻，反对非正义战争。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：孟子主张施仁政、民为"}, {"title": "辨干扰", "eq": "无为属道家|法治属法家|兼爱属墨家", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：无为属道家|法治属法"}, {"title": "定结论", "eq": "选 A（「仁政」与「民贵君轻」）。孟子主张施仁政、民为贵社稷次之君为轻，反对非正义战争。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 A"}], "type": "选择题", "score": 2, "subj": false}, {"n": 4, "s": "1·基础", "title": "墨家主张", "q": "主张「兼爱」「非攻」「尚贤」「节俭」的学派是（　）\nA. 儒家　B. 道家　C. 墨家　D. 法家", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「墨家主张」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：墨家主张"}, {"title": "提信息", "eq": "墨子代表下层民众，主张兼爱非攻、尚贤节用。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：墨子代表下层民众，主"}, {"title": "辨干扰", "eq": "儒家讲有差等的仁|道家讲自然|法家讲法治", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：儒家讲有差等的仁|道"}, {"title": "定结论", "eq": "选 C（墨家）。墨子代表下层民众，主张兼爱非攻、尚贤节用。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 C"}], "type": "选择题", "score": 2, "subj": false}, {"n": 5, "s": "1·基础", "title": "法家集大成者", "q": "法家学派的集大成者、主张建立中央集权的是（　）\nA. 商鞅　B. 韩非　C. 庄子　D. 荀子", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「韩非集大成」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：韩非集大成"}, {"title": "提信息", "eq": "韩非综合法家商鞅等思想，主张以法治国、树立君主权威与中央集权。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：韩非综合法家商鞅等思"}, {"title": "辨干扰", "eq": "商鞅是变法实践者|庄子属道家|荀子属儒家", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：商鞅是变法实践者|庄"}, {"title": "定结论", "eq": "选 B（韩非）。韩非综合法家商鞅等思想，主张以法治国、树立君主权威与中央集权。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 6, "s": "1·基础", "title": "百家争鸣背景根源", "q": "百家争鸣出现的根本原因是（　）\nA. 私学兴起　B. 铁犁牛耕推动社会大变革　C. 诸侯爱好辩论　D. 秦始皇提倡", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「社会大变革根源」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：社会大变革根源"}, {"title": "提信息", "eq": "生产力发展引发经济、政治、阶级变革，是思想繁荣的根本原因。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：生产力发展引发经济、"}, {"title": "辨干扰", "eq": "私学是直接文化条件|非君主个人喜好", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：私学是直接文化条件|"}, {"title": "定结论", "eq": "选 B（铁犁牛耕推动社会大变革）。生产力发展引发经济、政治、阶级变革，是思想繁荣的根本原因。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 7, "s": "1·基础", "title": "孔子的教育贡献", "q": "孔子在教育方面有哪些主要贡献？", "d": 1, "steps": [{"title": "审设问：教育方面", "eq": "限定教育，不泛答政治。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：教育方面"}, {"title": "据所学：办私学", "eq": "创办私学，主张「有教无类」，打破贵族垄断教育。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：办私学"}, {"title": "据所学：教学法", "eq": "因材施教、温故知新、学思结合，整理文化典籍。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：教学法"}, {"title": "规范自检", "eq": "不把「仁政」「法治」混入教育贡献。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "简答题", "score": 4, "subj": true}, {"n": 8, "s": "1·基础", "title": "百家争鸣的意义", "q": "百家争鸣在中国思想史上有什么重要意义？", "d": 1, "steps": [{"title": "审设问：意义", "eq": "从思想解放与文化奠基作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：意义"}, {"title": "据所学：高峰", "eq": "是中国古代第一次思想文化发展的高峰，促进学术繁荣与思想解放。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：高峰"}, {"title": "据所学：奠基", "eq": "儒、道、法等思想成为中华优秀传统文化的重要源头，影响后世。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：奠基"}, {"title": "规范自检", "eq": "结合「社会大变革」说明产生条件，不孤立评价。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "简答题", "score": 4, "subj": true}, {"n": 9, "s": "2·材料", "title": "孔子言论材料", "q": "史料：「己所不欲，勿施于人」「为政以德，譬如北辰，居其所而众星共之」「有教无类」。据材料概括孔子的思想与教育主张。", "d": 2, "steps": [{"title": "审设问：概括", "eq": "按伦理、政治、教育分点。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：概括"}, {"title": "据材料：仁与德治", "eq": "「己所不欲勿施于人」体现「仁」；「为政以德」体现以德治国。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：仁与德治"}, {"title": "据材料：教育", "eq": "「有教无类」体现扩大教育对象、人人可受教育。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：教育"}, {"title": "规范自检", "eq": "不把「仁政」写成孔子的主张（属孟子）。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 10, "s": "2·材料", "title": "老子言论材料", "q": "史料：「祸兮福之所倚，福兮祸之所伏」「人法地，地法天，天法道，道法自然」。据材料说明老子思想的特点。", "d": 2, "steps": [{"title": "审设问：特点", "eq": "从辩证法与自然观作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：特点"}, {"title": "据材料：辩证", "eq": "福祸相依，说明对立双方可以相互转化，含朴素辩证法。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：辩证"}, {"title": "据材料：自然", "eq": "道法自然，主张顺应自然规律、无为而治。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：自然"}, {"title": "规范自检", "eq": "「无为」是不妄为、顺其自然，不是消极不作为。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 11, "s": "2·材料", "title": "孟子与墨子材料", "q": "史料：孟子曰「民为贵，社稷次之，君为轻」；墨子曰「兼相爱，交相利」。两则材料分别体现什么主张？有何不同？", "d": 2, "steps": [{"title": "审设问：分别+不同", "eq": "先归学派，再辨差别。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：分别+不同"}, {"title": "据材料：孟子", "eq": "儒家民本思想，主张仁政、民贵君轻。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：孟子"}, {"title": "据材料：墨子", "eq": "墨家兼爱、互利，反对侵略与等级偏私。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：墨子"}, {"title": "规范自检", "eq": "民本不等于民主；兼爱不同于儒家有差等的仁。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 12, "s": "2·材料", "title": "韩非言论材料", "q": "史料：「治世不一道，便国不法古」「法不阿贵，绳不挠曲」。据此说明法家主张及其在战国的现实意义。", "d": 2, "steps": [{"title": "审设问：主张+意义", "eq": "思想与时代需求结合。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：主张+意义"}, {"title": "据材料：主张", "eq": "治理国家不必拘泥古法，法令应随时代调整、贵贱同受法度约束。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：主张"}, {"title": "据所学：意义", "eq": "为各国变法与君主集权提供理论依据，契合战国富国强兵与统一趋势。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：意义"}, {"title": "规范自检", "eq": "不把「法治」等同于现代民主法治，其本质是君主集权下的法治。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 13, "s": "2·比较", "title": "儒家与法家治国比较", "q": "比较儒家「德治」与法家「法治」在治国主张、人性依据与历史影响上的不同。", "d": 2, "steps": [{"title": "审设问：三方面", "eq": "主张、依据、影响逐项对应。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：三方面"}, {"title": "据所学：儒家", "eq": "主张以德治国、恢复礼乐，重视伦理教化与民本，影响后世伦理与文教。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：儒家"}, {"title": "据所学：法家", "eq": "主张以法治国、强化君权与中央集权，助秦统一与郡县制推行。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：法家"}, {"title": "规范自检", "eq": "不简单判绝对优劣，结合战国与大一统不同时代需求。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 14, "s": "2·比较", "title": "孔子与孟子比较", "q": "比较孔子与孟子在「仁」与政治主张上的继承与发展。", "d": 2, "steps": [{"title": "审设问：继承+发展", "eq": "先同后异。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：继承+发展"}, {"title": "据所学：相同", "eq": "同属儒家，都重「仁」、反对苛政、重视民生与德治。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：相同"}, {"title": "据所学：发展", "eq": "孔子提出「仁」与礼，孟子发展为系统「仁政」并提出「民贵君轻」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：发展"}, {"title": "规范自检", "eq": "「仁政」不能前移到孔子。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 15, "s": "2·比较", "title": "道家与墨家比较", "q": "比较道家「无为」与墨家「兼爱非攻」的立场与针对不同社会问题。", "d": 2, "steps": [{"title": "审设问：立场+针对", "eq": "各派回应不同诉求。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：立场+针对"}, {"title": "据所学：道家", "eq": "顺应自然、不妄为，针对战乱与过度干预，追求身心与社会的自然秩序。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：道家"}, {"title": "据所学：墨家", "eq": "兼爱非攻、尚贤节俭，代表下层民众，反对侵略战争与贵族奢侈。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：墨家"}, {"title": "规范自检", "eq": "两派都反战但理由不同，不可混写。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 16, "s": "2·比较", "title": "百家争鸣各派比较", "q": "从「代表阶层/治国方案」角度比较儒、墨、法三家，说明为何法家在战国最得君主青睐。", "d": 2, "steps": [{"title": "审设问：比较+说明", "eq": "先列表对比，再解释时代选择。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：比较+说明"}, {"title": "据所学：方案", "eq": "儒重德治礼教、墨主兼爱非攻、法主法治集权。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：方案"}, {"title": "据所学：原因", "eq": "战国兼并战争激烈，法家方案最能迅速富国强兵、强化君权，故受重用。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：原因"}, {"title": "规范自检", "eq": "时代需求解释思想命运，不评价思想「天生优劣」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 17, "s": "3·综合", "title": "思想与时代探究", "q": "综合百家争鸣的背景与各派主张，探究「为什么战国时期会出现思想文化高峰」。", "d": 3, "steps": [{"title": "审设问：为什么", "eq": "经济、政治、社会、文化四层分析。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：为什么"}, {"title": "据所学：经济政治", "eq": "铁犁牛耕与井田瓦解，王室衰微、各国变法争雄，急需治国方案。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：经济政治"}, {"title": "据所学：社会文化", "eq": "士阶层崛起、私学兴盛，学者可自由著书立说、相互论辩。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：社会文化"}, {"title": "规范自检：认识", "eq": "思想是特定时代政治经济的反映，并反过来推动社会变革。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检：认识"}], "type": "探究题", "score": 8, "subj": true}, {"n": 18, "s": "3·综合", "title": "百家争鸣论述", "q": "围绕「百家争鸣奠定了中华优秀传统文化的基础」，结合至少两位思想家论述。", "d": 3, "steps": [{"title": "审设问：观点+史实≥2", "eq": "观点—史实—论证—结论。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：观点+史实≥2"}, {"title": "示例一：儒家", "eq": "孔子「仁」与有教无类、孟子「仁政」民本，塑造伦理与民本传统。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "示例一：儒家"}, {"title": "示例二：道家/法家", "eq": "老子顺应自然与辩证智慧；韩非法治集权影响制度传统。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "示例二：道家/法家"}, {"title": "结论与量表", "eq": "史实准确、史论结合、结论回扣观点；合理表述均可给分。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论与量表"}], "type": "论述题", "score": 8, "subj": true}, {"n": 19, "s": "3·综合", "title": "诸子材料与治国选择", "q": "材料：某国君主后卫提问「寡人欲富国强兵、并吞六国，宜用何术？」请分别以儒、墨、法三家立场作答，并指出哪一家最合战国君主之意。", "d": 3, "steps": [{"title": "审设问：三家立场+选择", "eq": "三家各拟一句话，再判断。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：三家立场+选择"}, {"title": "据所学：儒与墨", "eq": "儒：施仁政、以德服人、重礼义；墨：兼爱非攻、尚贤节用、反对攻伐。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：儒与墨"}, {"title": "据所学：法", "eq": "法：以法治国、奖励耕战、强化君权与中央集权。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：法"}, {"title": "规范自检：选择", "eq": "法家最合战国兼并需要，说明「时代选择思想」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检：选择"}], "type": "综合材料", "score": 8, "subj": true}, {"n": 20, "s": "3·综合", "title": "私学与士阶层探究", "q": "材料：春秋以前「学在官府」，战国时私学林立，士人周游列国、择主而仕，各家著书立说。探究私学兴起与百家争鸣的关系。", "d": 3, "steps": [{"title": "审设问：关系", "eq": "答「私学提供人才与传播条件」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问：关系"}, {"title": "据材料：变化", "eq": "学在官府→学在民间，教育对象扩大，士阶层凭借学识参与政治。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据材料：变化"}, {"title": "据所学：推动", "eq": "私学使思想得以传播、争辩与传承，直接促成百家争鸣。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "据所学：推动"}, {"title": "规范自检", "eq": "私学兴起本身也源于社会变革，避免单因论。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规范自检"}], "type": "探究题", "score": 8, "subj": true}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><button class="zoom-btn" data-act="zoom">放大看图</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="历史知识动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'历史题引导 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st,unlocked=i<=st;
+  if(unlocked){
+   out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+tc(70,y+23,String(i+1),11,'#fff')+
+    TX(90,y+24,p.steps[i].hint||p.steps[i].eq,12,C.ink);
+  }else{
+   out+=BX(50,y,500,38,'#f8faf8',C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="#dce4df"/>'+tc(70,y+23,String(i+1),11,C.muted)+
+    TX(90,y+24,'点击「下一步」获取第 '+(i+1)+' 步引导',11,C.muted);
+  }
+ }
+ return frame(out,a.note||'先审设问，再据材料与所学分点作答');
+}
+function sceneTimeline(a){
+ const st=a.stage,evs=a.evs||[],title=a.title||'时间轴定位';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=evs.length,step=Math.min(110,480/Math.max(1,n-1));
+ const x0=300-(n-1)*step/2;
+ out+='<line x1="'+(x0-24)+'" y1="158" x2="'+(x0+(n-1)*step+24)+'" y2="158" stroke="'+C.line+'" stroke-width="4"/>';
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=x0+i*step,up=i%2===0;
+  out+='<circle cx="'+x+'" cy="158" r="'+(on?8:5)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(x,up?128:196,evs[i][0],11,on?C.orange:C.muted)+
+   tc(x,up?108:216,evs[i][1].length>11?evs[i][1].slice(0,10)+'…':evs[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,244,480,32,C.mint,C.green,7)+tc(300,265,a.sum||'按时间先后定位，约数与确切年份要区分',11,C.green);
+ return out;
+}
+function sceneChain(a){
+ const st=a.stage,items=a.items||[],title=a.title||'因果链推演';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length);
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=50+i*128,col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=BX(x,110,116,120,on?'#fff':'#f6f8f5',on?col:C.line,9)+
+   BX(x,110,116,28,on?col:'#e5ebe6',null,9)+tc(x+58,130,items[i][0],12,on?'#fff':C.muted);
+  const lines=String(items[i][1]).split('|');
+  for(let j=0;j<Math.min(3,lines.length);j++)out+=tc(x+58,158+j*22,lines[j].length>9?lines[j].slice(0,8)+'…':lines[j],10,on?C.ink:C.muted);
+  if(i<n-1)out+=ARROW(x+118,170,x+126,170,on?C.orange:C.line,2);
+ }
+ if(st>=3)out+=BX(60,244,480,32,'#fff0ce',C.orange,7)+tc(300,265,a.sum||'因果有序：背景→原因→经过→结果→影响',11,C.orange);
+ return out;
+}
+function sceneCompare(a){
+ const st=a.stage,rows=a.rows||[],cols=a.cols||['比较项','甲','乙'],title=a.title||'多维对照';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const cw=480/cols.length,y0=98,rh=Math.min(42,168/Math.max(1,rows.length));
+ for(let j=0;j<cols.length;j++)out+=BX(60+j*cw,y0,cw-4,30,C.green,null,6)+tc(60+j*cw+(cw-4)/2,y0+20,cols[j],11,'#fff');
+ for(let i=0;i<rows.length;i++){
+  const on=st>=i,y=y0+38+i*rh;
+  for(let j=0;j<cols.length;j++){
+   const v=String(rows[i][j]||'');
+   out+=BX(60+j*cw,y,cw-4,rh-4,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?C.line:null,5)+
+    tc(60+j*cw+(cw-4)/2,y+(rh-4)/2+4,v.length>Math.floor(cw/11)?v.slice(0,Math.floor(cw/11)-1)+'…':v,10,on?C.ink:C.muted);
+  }
+ }
+ if(st>=3)out+=BX(60,252,480,28,'#fff0ce',C.orange,7)+tc(300,271,a.sum||'横看异同，纵看变化，术语对应准确',11,C.orange);
+ return out;
+}
+function sceneMap(a){
+ const st=a.stage,pts=a.pts||[],routes=a.routes||[],title=a.title||'历史形势示意';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(55,90,490,166,'#fbfaf4',C.line,10);
+ for(const p of pts){
+  const on=st>=Math.min(2,p[2]||0);
+  out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?6:4)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(p[0],p[1]-11,p[3]||'',10,on?C.ink:C.muted);
+ }
+ for(let i=0;i<Math.min(st,routes.length);i++){
+  const r=routes[i];
+  out+=ARROW(r[0],r[1],r[2],r[3],[C.blue,C.orange,C.purple][i%3],3)+
+   tc((r[0]+r[2])/2,(r[1]+r[3])/2-10,r[4]||'',10,[C.blue,C.orange,C.purple][i%3]);
+ }
+ if(st>=3)out+=BX(60,262,480,26,'#fff0ce',C.orange,6)+tc(300,280,a.sum||'历史结构示意：地点仅示相对位置，非现代行政区划或国界',10,C.orange);
+ return out;
+}
+function sceneLayers(a){
+ const st=a.stage,items=a.items||[],title=a.title||'结构分层';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),h=34,y0=98;
+ for(let i=0;i<n;i++){
+  const on=st>=i,y=y0+i*(h+6),col=[C.green,C.blue,C.orange,C.purple][i];
+  out+=BX(60,y,480,h,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?col:C.line,8)+
+   BX(60,y,8,h,on?col:C.line,null,3)+
+   TX(82,y+h/2+4,items[i][0],12,on?col:C.muted)+
+   TX(210,y+h/2+4,items[i][1].length>30?items[i][1].slice(0,29)+'…':items[i][1],11,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,258,480,28,C.mint,C.green,7)+tc(300,277,a.sum||'由上到下逐层辨识各自职责与关系',11,C.green);
+ return out;
+}
+function sceneSource(a){
+ const st=a.stage,title=a.title||'史料 ↔ 推论';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(50,96,285,150,'#fffaf0',C.gold,9)+TX(64,120,'史料原文',12,C.orange);
+ const lines=a.quote||[];
+ for(let i=0;i<Math.min(4,lines.length);i++)out+=TX(64,146+i*24,lines[i].length>22?lines[i].slice(0,21)+'…':lines[i],10,C.ink);
+ if(st>=1)out+=BX(348,96,202,68,C.mint,C.green,9)+TX(360,118,'能推出',12,C.green)+
+   TX(360,140,(a.yes||'').length>17?(a.yes||'').slice(0,16)+'…':(a.yes||''),10,C.ink);
+ if(st>=2)out+=BX(348,178,202,68,'#fff0ce',C.orange,9)+TX(360,200,'不能推出',12,C.orange)+
+   TX(360,222,(a.no||'').length>17?(a.no||'').slice(0,16)+'…':(a.no||''),10,C.ink);
+ if(st>=3)out+=BX(50,258,500,28,'#fff',C.line,7)+tc(300,277,a.sum||'论从史出：区分材料直接证据与过度推论',11,C.green);
+ return out;
+}
+function sceneFlow(a){
+ const st=a.stage,items=a.items||[],title=a.title||'制度与流程';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),w=480/n;
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=60+i*w;
+  out+=BX(x,104,w-10,58,on?(i===st?'#fff0ce':C.mint):'#f8faf8',on?(i===st?C.orange:C.green):C.line,9)+
+   tc(x+(w-10)/2,128,items[i][0],12,on?C.ink:C.muted)+
+   tc(x+(w-10)/2,150,items[i][1],10,on?C.green:C.muted);
+  if(i<n-1)out+=ARROW(x+w-8,133,x+w+2,133,on?C.orange:C.line,2);
+ }
+ if(st>=1)out+=BX(60,186,480,76,'#fff',C.line,9)+TX(76,212,'当前要点：'+items[Math.min(st,n-1)][0],12,C.orange)+
+  TX(76,238,String(items[Math.min(st,n-1)][2]||'').length>36?String(items[Math.min(st,n-1)][2]||'').slice(0,35)+'…':String(items[Math.min(st,n-1)][2]||''),11,C.ink);
+ if(st>=3)out+=BX(60,268,480,22,C.mint,C.green,6)+tc(300,283,a.sum||'按顺序记忆各环节及其相互作用',10,C.green);
+ return out;
+}
+function sceneMatrix(a){
+ const st=a.stage,items=a.items||[],title=a.title||'核心要素';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=AT(300,172,44,a.center||'核心',C.green);
+ const pos=[[70,104],[350,104],[70,206],[350,206]];
+ for(let i=0;i<Math.min(4,items.length);i++){
+  const on=st>=i,x=pos[i][0],y=pos[i][1],col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=ARROW(x+100,y+28,300+(x<300?-44:44),172,on?col:C.line,2)+
+   BX(x,y,180,56,on?'#fff':'#f8faf8',on?col:C.line,8)+
+   TX(x+12,y+22,items[i][0],12,on?col:C.muted)+
+   TX(x+12,y+44,items[i][1].length>17?items[i][1].slice(0,16)+'…':items[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,272,480,20,C.mint,C.green,5)+tc(300,286,a.sum||'四个要素相互联系，不可孤立记忆',10,C.green);
+ return out;
+}
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'timeline': return frame(sceneTimeline(a),a.note);
+  case 'chain': return frame(sceneChain(a),a.note);
+  case 'compare': return frame(sceneCompare(a),a.note);
+  case 'map': return frame(sceneMap(a),a.note);
+  case 'layers': return frame(sceneLayers(a),a.note);
+  case 'source': return frame(sceneSource(a),a.note);
+  case 'flow': return frame(sceneFlow(a),a.note);
+  case 'matrix': return frame(sceneMatrix(a),a.note);
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步答案">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='zoom'){const z=p.root.classList.toggle('zoomed');b.textContent=z?'适应宽度':'放大看图';return}stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtype'+(q.subj?' subj':'')+'">'+esc(q.type)+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="score">'+q.score+'分</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='hist-2026-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>
