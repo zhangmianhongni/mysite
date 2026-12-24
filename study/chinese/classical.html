@@ -34,6 +34,10 @@
   <section id="listView" style="margin-top:16px">
     <div class="card">
       <div class="controls" style="margin-top:0">
+        <span class="mini muted">类别：</span>
+        <div class="pill-row" id="catChips" style="margin:0"></div>
+      </div>
+      <div class="controls">
         <span class="mini muted">选择字：</span>
         <div class="pill-row" id="wordChips" style="margin:0"></div>
       </div>
@@ -99,11 +103,15 @@
 <script src="assets/catalog.js"></script>
 <script src="assets/engine.js"></script>
 <script src="assets/data-classical.js"></script>
+<script src="assets/data-classical-xu.js"></script>
+<script src="assets/data-classical-shi.js"></script>
 <script>
 (function(){
-  var D=window.CH_CLASSICAL||[],S=window.CH_SEMESTERS||[];
+  var D=(window.CH_CLASSICAL||[]).concat(window.CH_CLASSICAL_XU||[],window.CH_CLASSICAL_SHI||[]),S=window.CH_SEMESTERS||[];
   var $=function(id){return document.getElementById(id);};
-  var word='之',listSem='all',listSense='all',mode='list';
+  var word='之',cat='虚词',listSem='all',listSense='all',mode='list';
+  var isXu=function(d){return d.kind.indexOf('虚词')===0;};
+  var isShi=function(d){return d.kind.indexOf('实词')===0;};
   var queue=[],idx=0,ok=0,err=0,answered=false,wrongNow=[],wrongPool=null;
   function entry(w){return D.filter(function(x){return x.word===w;})[0];}
   function keyOf(it){return [it.sem,it.src,it.s,it.sense,it.occ||1].join('|');}
@@ -119,8 +127,10 @@
     sel.innerHTML=(withAll?'<option value="all">全部学期</option>':'')+S.map(function(s){return '<option value="'+s+'">'+CH.esc(s)+'</option>';}).join('');
   }
   semOptions($('listSem'),true);semOptions($('qSem'),true);
-  $('qWord').innerHTML='<option value="all">全部字（之 / 其 / 而 / 以）</option>'+D.map(function(d){return '<option value="'+d.word+'">'+d.word+'（'+d.kind+'）</option>';}).join('');
-  $('statBadges').innerHTML='<span>'+D.length+' 个高频虚词</span><span>'+D.reduce(function(n,d){return n+d.senses.length;},0)+' 条义项</span><span>'+allItems().length+' 条例句</span><span>2024 修订版六册</span>';
+  $('qWord').innerHTML='<option value="all">全部字（虚词 + 实词）</option>'+
+    '<optgroup label="常见虚词 '+D.filter(isXu).length+'">'+D.filter(isXu).map(function(d){return '<option value="'+d.word+'">'+d.word+' · 虚词</option>';}).join('')+'</optgroup>'+
+    '<optgroup label="高频实词 '+D.filter(isShi).length+'">'+D.filter(isShi).map(function(d){return '<option value="'+d.word+'">'+d.word+' · 实词</option>';}).join('')+'</optgroup>';
+  $('statBadges').innerHTML='<span>'+D.filter(isXu).length+' 个常见虚词</span><span>'+D.filter(isShi).length+' 个高频实词</span><span>'+D.reduce(function(n,d){return n+d.senses.length;},0)+' 条义项</span><span>'+allItems().length+' 条例句</span><span>2024 修订版六册</span>';
   function refreshWrong(){
     var w=CH.getWrong('classical');$('wrongCount').textContent=w.length?'('+w.length+')':'';$('startWrongBtn').disabled=!w.length;$('wrongQuizBtn').disabled=!w.length;
   }
@@ -137,7 +147,18 @@
     var b=e.target.closest('[data-mode]');if(b)switchMode(b.getAttribute('data-mode'));
   });
   $('wrongTab').addEventListener('click',function(){switchMode('wrong');});
-  $('wordChips').innerHTML=D.map(function(d){return '<button type="button" class="pill" data-w="'+d.word+'">'+d.word+'</button>';}).join('');
+  $('catChips').innerHTML=['虚词','实词','全部'].map(function(c){return '<button type="button" class="pill" data-c="'+c+'">'+c+'</button>';}).join('');
+  function renderWordChips(){
+    var list=D.filter(function(d){return cat==='全部'||(cat==='虚词'?isXu(d):isShi(d));});
+    if(!list.some(function(d){return d.word===word;}))word=list[0].word;
+    $('wordChips').innerHTML=list.map(function(d){return '<button type="button" class="pill" data-w="'+d.word+'">'+(cat==='全部'?(isXu(d)?'虚·':'实·'):'')+d.word+'</button>';}).join('');
+    Array.prototype.forEach.call($('wordChips').querySelectorAll('.pill'),function(x){x.classList.toggle('on',x.getAttribute('data-w')===word);});
+  }
+  $('catChips').addEventListener('click',function(e){
+    var b=e.target.closest('[data-c]');if(!b)return;cat=b.getAttribute('data-c');
+    Array.prototype.forEach.call($('catChips').querySelectorAll('.pill'),function(x){x.classList.toggle('on',x===b);});
+    renderWordChips();listSense='all';renderList();
+  });
   $('wordChips').addEventListener('click',function(e){
     var b=e.target.closest('[data-w]');if(!b)return;word=b.getAttribute('data-w');
     Array.prototype.forEach.call($('wordChips').querySelectorAll('.pill'),function(x){x.classList.toggle('on',x===b);});
@@ -251,8 +272,8 @@
       return '<tr><td>'+markWord(x.s,x.word,it?it.occ:1)+'</td><td class="muted">'+CH.esc(x.src)+'</td><td><b>'+(it?cir(it.sense):'?')+'</b> '+(rs?CH.esc(rs.text):'')+'</td></tr>';
     }).join('')+'</tbody></table></div>':'<div class="note">目前没有错题，继续加油。</div>';
   }
-  $('wordChips').querySelector('[data-w="之"]').classList.add('on');
-  renderList();updatePoolInfo();refreshWrong();
+  $('catChips').querySelector('[data-c="虚词"]').classList.add('on');
+  renderWordChips();renderList();updatePoolInfo();refreshWrong();
 })();
 </script>
 <!-- back-to-top (non-invasive) -->
