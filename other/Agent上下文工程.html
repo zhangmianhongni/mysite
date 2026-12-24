@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从零学习 Agent 上下文工程：从提示词到 Transformer 约束 · mysite</title>
+<meta name="description" content="从面包店客服案例出发，拆解 Transformer 自注意力 n² 成对计算、Softmax 注意力稀释、训练分布偏差与位置编码插值，回到上下文工程的核心目标。">
+<style>
+:root{
+  --bg:#f5f9fc;--bg2:#edf5fa;--panel:rgba(255,255,255,.88);--line:rgba(19,54,84,.12);
+  --text:#162c42;--muted:#5d7186;--ink:#133654;--teal:#0d9488;--violet:#7c3aed;
+  --rose:#e11d48;--amber:#d97706;--radius:18px;--shadow:0 14px 36px rgba(19,54,84,.075);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{background:var(--bg);color:var(--text);line-height:1.85;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:16px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:radial-gradient(50vw 40vh at 8% 0%,rgba(45,212,191,.20),transparent 62%),
+             radial-gradient(48vw 40vh at 92% 10%,rgba(129,140,248,.16),transparent 62%),
+             radial-gradient(48vw 40vh at 50% 100%,rgba(14,116,144,.10),transparent 65%),
+             linear-gradient(180deg,var(--bg),var(--bg2))}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(19,54,84,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(19,54,84,.035) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:linear-gradient(180deg,rgba(0,0,0,.72),transparent 85%)}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px 90px}
+
+/* 顶栏与正文同宽（遵循 README 规范 7） */
+.topbar{position:sticky;top:12px;z-index:60;max-width:980px;width:calc(100% - 48px);margin:18px auto 30px;padding:10px 18px;
+  border:1px solid rgba(19,54,84,.10);border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);
+  box-shadow:0 10px 30px rgba(19,54,84,.07);display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px rgba(13,148,136,.7)}
+.topnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{padding:6px 11px;border-radius:999px;font-size:13px;color:var(--muted);white-space:nowrap}
+.topnav a:hover{background:rgba(13,148,136,.10);color:var(--ink);text-decoration:none}
+.back{font-size:12px;color:var(--teal);border:1px solid rgba(13,148,136,.32);background:rgba(13,148,136,.08);
+  border-radius:999px;padding:5px 13px;white-space:nowrap;transition:.2s}
+.back:hover{background:rgba(13,148,136,.16);text-decoration:none}
+.progress{position:absolute;left:18px;right:18px;bottom:0;height:2px;overflow:hidden;border-radius:2px}
+.progress::before{content:"";display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,var(--teal),var(--violet));transition:width .12s}
+
+.hero{padding:16px 0 26px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.16em;color:var(--teal);font-weight:700;margin-bottom:12px}
+.kicker::before{content:"";width:24px;height:1px;background:var(--teal)}
+h1{font-size:clamp(26px,4.4vw,42px);line-height:1.25;letter-spacing:-.015em;margin-bottom:12px;
+  background:linear-gradient(100deg,#162c42 10%,#133654 42%,#0d9488 78%,#7c3aed 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lead{font-size:16px;color:var(--ink);max-width:780px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:14px}
+.source-link{font-size:13px;color:var(--muted);margin-top:6px;word-break:break-all}
+.reprint{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* 提炼总结 */
+.section-head{display:flex;align-items:baseline;gap:12px;margin:44px 0 16px}
+.section-head h2{font-size:22px;color:var(--ink)}
+.section-head .en{font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.section-head::after{content:"";flex:1;height:1px;background:var(--line)}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.sum-card{padding:20px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.sum-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--violet))}
+.sum-card .sc-tag{font-size:11px;letter-spacing:.12em;color:var(--teal);font-weight:700}
+.sum-card h3{font-size:16px;color:var(--ink);margin:7px 0 8px}
+.sum-card p{font-size:14px;color:var(--muted);line-height:1.75}
+.core-quote{margin-top:18px;padding:18px 22px;border-left:4px solid var(--teal);border-radius:0 14px 14px 0;
+  background:linear-gradient(90deg,rgba(13,148,136,.08),rgba(255,255,255,.6));font-size:16px;color:var(--ink)}
+
+/* 原文横幅重绘 */
+.banner{margin:26px 0 22px;padding:42px 26px;border-radius:20px;text-align:center;
+  background:linear-gradient(120deg,rgba(255,255,255,.92),rgba(224,247,244,.85) 35%,rgba(253,232,242,.75) 65%,rgba(224,235,255,.85));
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+.banner-title{font-size:clamp(20px,3vw,30px);font-weight:800;color:var(--ink);letter-spacing:.01em}
+.banner-sub{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* 正文 */
+.article{margin-top:30px}
+.article p{margin:0 0 1.05em;color:#223850}
+.chapter{padding:22px 0 18px;border-bottom:1px dashed var(--line)}
+.chapter h2{font-size:clamp(20px,2.8vw,25px);color:var(--ink);margin-bottom:16px}
+.chapter h3{font-size:18px;color:var(--ink);margin:26px 0 12px}
+.bullets,.num-list{margin:0 0 1.15em;padding-left:24px}
+.bullets li,.num-list li{margin:7px 0;color:#223850}
+.formula{margin:14px 0 18px;padding:14px 18px;border-radius:12px;text-align:center;
+  background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.18);
+  font-family:"Cambria Math",Georgia,serif;font-size:17px;color:var(--ink);overflow-x:auto;white-space:nowrap}
+
+/* 重绘配图容器 */
+.diag{margin:24px 0 30px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.diag-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(13,148,136,.08),rgba(124,58,237,.06))}
+.diag-badge{font-size:11px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--teal);padding:3px 9px;border-radius:6px}
+.diag-head h3{font-size:17px;color:var(--ink);line-height:1.45}
+.diag-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.diag figcaption{padding:10px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:rgba(233,246,244,.45)}
+.panel{border:1px solid var(--line);border-radius:14px;padding:15px;background:linear-gradient(180deg,#fbfdff,#fff)}
+.panel-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.p-title{font-weight:700;color:var(--ink);font-size:15px}
+.panel-note{font-size:12px;color:var(--muted);margin-bottom:12px}
+.tag{font-size:11px;padding:2px 9px;border-radius:999px;font-weight:600;white-space:nowrap}
+.tag-blue{background:rgba(14,116,144,.10);color:#0e7490}
+.tag-teal{background:rgba(13,148,136,.12);color:#0f766e}
+.tag-rose{background:rgba(225,29,72,.10);color:#be123c}
+.tag-amber{background:rgba(217,119,6,.12);color:#b45309}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.node{flex:1 1 150px;min-width:140px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff}
+.node-amber{border-color:rgba(217,119,6,.35);background:#fffdf6}
+.node-violet{border-color:rgba(124,58,237,.3);background:#fcfaff}
+.node-green{border-color:rgba(13,148,136,.35);background:#f6fefc}
+.node-tag{display:block;font-size:10px;letter-spacing:.08em;color:var(--teal);font-weight:700;margin-bottom:4px}
+.node strong{display:block;font-size:13px;color:var(--ink)}
+.node p{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.6}
+.arrow{display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--teal);font-weight:700;min-width:20px}
+.context-box{flex:2 1 380px;border:1.5px dashed rgba(13,148,136,.5);border-radius:12px;padding:11px;background:rgba(13,148,136,.04)}
+.cb-head{font-size:13px;font-weight:700;color:var(--ink);display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:9px}
+.cb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.cb-item{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff}
+.cb-item strong{font-size:12px;color:var(--ink)}
+.cb-item p{font-size:11px;color:var(--muted);margin:3px 0 0;line-height:1.55}
+.tool-loop{margin-top:12px;border:1px solid rgba(13,148,136,.28);border-radius:10px;padding:10px 12px;background:rgba(13,148,136,.05)}
+.tl-title{font-size:11px;font-weight:700;color:var(--teal);letter-spacing:.06em;margin-bottom:7px}
+.tl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:7px}
+.tl-grid div{font-size:11.5px;color:var(--muted)}
+.tl-grid code{display:inline-block;padding:2px 7px;border-radius:5px;background:#e9f7f5;color:#0f766e;font-size:11px;margin-right:5px}
+.loop-back{margin-top:8px;text-align:center;font-size:11.5px;color:var(--teal)}
+.diag-conclusion{padding:11px 14px;border-radius:10px;background:rgba(19,54,84,.06);border-left:3px solid var(--ink);font-size:13px;color:var(--ink)}
+.diag-conclusion strong{color:var(--teal)}
+.diag-badge+span{font-size:12px;color:var(--muted)}
+
+.steps3{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.step-box{flex:1 1 220px;min-width:200px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.sb-tag{font-size:10px;letter-spacing:.07em;font-weight:700;color:var(--teal)}
+.sb-tag.purple{color:var(--violet)} .sb-tag.teal{color:#0f766e}
+.step-box h4{font-size:14px;color:var(--ink);margin:5px 0}
+.step-box p{font-size:11.5px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+.step-box p.small{font-size:11px;margin:8px 0 0}
+.step-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted);min-width:56px;gap:2px}
+.step-arrow b{font-size:18px;color:var(--teal)}
+.mat{width:100%;border-collapse:separate;border-spacing:4px;font-size:12px;text-align:center}
+.mat th{color:var(--muted);font-weight:600;font-size:11px;padding:3px}
+.mat td{background:#f2f8fa;border:1px solid #d9e9ee;border-radius:6px;padding:5px 2px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mat tbody th{background:#e6f4f7;border-radius:6px;color:var(--ink)}
+.mat3 td{background:#eef2ff;border-color:#dbe2fb;color:#3730a3}
+.matcalc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font-size:12px;padding:10px 4px;color:var(--muted)}
+.matcalc span{border:1px solid rgba(124,58,237,.35);background:#faf8ff;border-radius:8px;padding:6px 9px;color:var(--violet);font-weight:700}
+.matcalc strong{color:var(--ink)}
+.pill{display:inline-block;margin-top:6px;padding:5px 10px;border-radius:8px;background:rgba(14,116,144,.08);font-size:11.5px;color:var(--ink)}
+.score-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.score-row div{border:1px solid var(--line);border-radius:9px;padding:7px 4px;text-align:center;background:#fbfdff}
+.score-row span{display:block;font-size:10px;color:var(--muted)}
+.score-row b{display:block;font-size:18px;color:var(--ink)}
+.score-row small{display:block;font-size:10px;color:var(--teal)}
+.formula-box{padding:10px 8px;border-radius:9px;background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.2);
+  font-family:"Cambria Math",Georgia,serif;font-size:12.5px;color:var(--ink);text-align:center;line-height:1.7;overflow-wrap:anywhere}
+.two-note{display:flex;flex-direction:column;gap:5px;margin-top:8px;font-size:11px;color:var(--muted)}
+.bar-list{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.bar-list>div{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
+.bar-list>div>span{flex:0 0 52px}
+.bar{flex:1;height:10px;border-radius:999px;background:#e9f2f4;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#38bdf8);border-radius:999px}
+.bar-list b{flex:0 0 34px;text-align:right;color:var(--ink)}
+.dilution-note{font-size:12px;color:var(--muted);margin-bottom:8px}
+.dil-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:7px 0}
+.dil-label{flex:0 0 145px;font-size:12px;color:var(--ink);font-weight:600}
+.dil-label em{display:block;font-style:normal;font-size:10px;color:var(--muted);font-weight:400}
+.dil-cells{flex:1;min-width:180px;display:flex;gap:4px;height:28px}
+.dil-cells i{flex:1;display:grid;place-items:center;border-radius:6px;background:linear-gradient(90deg,#ccfbf1,#a5f3fc);color:#0f766e;font-size:11px;font-style:normal;font-weight:700}
+.dil-cells.c-many{background:repeating-linear-gradient(90deg,rgba(225,29,72,.14) 0 4px,transparent 4px 8px),rgba(225,29,72,.06);border:1px dashed rgba(225,29,72,.45)}
+.dil-val{flex:0 1 210px;font-size:11.5px;color:var(--muted)}
+.dil-val.danger{color:#be123c}
+.scale-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.scale-card{flex:1 1 190px;min-width:170px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.sc-green{border-color:rgba(13,148,136,.35);background:#f6fefc}
+.sc-blue{border-color:rgba(14,116,144,.3);background:#f5fbff}
+.sc-amber{border-color:rgba(217,119,6,.35);background:#fffbf2}
+.sc-red{border-color:rgba(225,29,72,.32);background:#fff6f8}
+.sc-t{font-size:12px;font-weight:700;color:var(--ink);display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.sc-t span{font-size:10px;color:var(--muted);font-weight:500}
+.sc-big{font-size:22px;font-weight:800;color:var(--ink);margin:6px 0}
+.scale-card strong{display:block;font-size:16px;color:var(--ink);margin:6px 0}
+.scale-card p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.6}
+.side-note{text-align:right;font-size:11px;color:var(--muted)}
+.cause-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.cause-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.cause-card h4{font-size:13.5px;color:var(--ink);margin:5px 0}
+.cause-card>p{font-size:11.5px;color:var(--muted);margin:0 0 10px}
+.bias-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin:7px 0}
+.bias-row b{font-size:11px;color:#0f766e;width:100%}
+.bias-row.red b{color:#be123c}
+.bias-track{flex:1;height:9px;min-width:80px;border-radius:999px;background:#eef2f6;overflow:hidden}
+.bias-track i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#0284c7);border-radius:999px}
+.bias-row.red .bias-track i{background:linear-gradient(90deg,#fb7185,#e11d48)}
+.ruler{margin:8px 0;font-size:11px;color:var(--muted)}
+.ruler.red{color:#be123c}
+.ticks{height:16px;margin-top:4px;border-top:2px solid var(--teal);display:flex;justify-content:space-between}
+.ticks i{display:block;width:1px;height:10px;background:var(--teal)}
+.ticks4 i{width:2px;height:12px}
+.ticks128{background:repeating-linear-gradient(90deg,#e11d48 0 1px,transparent 1px 6px);border-top:2px solid #e11d48}
+
+.end-card{margin-top:40px;padding:24px 26px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+.end-card h3{font-size:18px;color:var(--ink);margin-bottom:8px}
+.end-card p{font-size:14px;color:var(--muted)}
+.footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+@media (max-width:640px){
+  .wrap{padding:0 14px 70px}
+  .topbar{top:8px;width:calc(100% - 28px);margin:12px auto 22px;padding:8px 12px;gap:8px}
+  .progress{left:12px;right:12px}
+  .brand span.txt{display:none}
+  .diag-body,.panel,.diag-head{padding:12px}
+  .dil-label{flex:1 1 100%}
+  .dil-val{flex:1 1 100%}
+  .step-box{min-width:100%}
+  .step-arrow{min-width:100%;flex-direction:row;gap:8px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="dot"></span><span class="txt">Agent 上下文工程</span></div>
+  <nav class="topnav" aria-label="页面导航">
+    <a href="#summary">核心速览</a>
+    <a href="#s1">提示词 → 上下文</a>
+    <a href="#s2">n² 约束</a>
+    <a href="#s3">Softmax 稀释</a>
+    <a href="#s4">越长越钝</a>
+    <a href="#s5">核心目标</a>
+  </nav>
+  <a class="back" href="./index.html">← other</a>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">AGENT CONTEXT ENGINEERING · 全文整理</div>
+    <h1>从零学习 Agent 上下文工程：从提示词到 Transformer 约束</h1>
+    <p class="hero-lead">为什么不能把所有资料一次性全塞给大模型？从面包店客服的多轮循环出发，一路反推到自注意力、Softmax、权重矩阵与位置编码。</p>
+    <div class="meta"><span>纳米AI · X · @antiAIvo · 2026-12-18 20:02</span><span>原文参考：Anthropic Engineering《Effective context engineering for AI agents》</span></div>
+    <div class="source-link">🔗 原文链接：<a href="https://waytoagi.feishu.cn/wiki/U2d6wF5BTi5JENkI2cYck7Mcnwc" target="_blank" rel="noopener">https://x.com/antiAIvo/status/2133895635...（飞书转载页）</a></div>
+    <div class="reprint">📌 本文为转载，版权归原作者所有，全文以原文链接为准</div>
+    <div class="banner">
+  <div class="banner-title">Agent Context（上下文工程）原理与实践</div>
+  <div class="banner-sub">从直觉问题出发，一路反推到 Transformer 底层约束 · 纳米AI @antiAIvo</div>
+</div>
+  </section>
+
+  <div class="section-head" id="summary"><h2>核心速览</h2><span class="en">Three Constraints</span></div>
+  <section class="summary-grid">
+    <div class="sum-card"><div class="sc-tag">约束一 · 算力</div><h3>n² 成对计算</h3><p>自注意力让 n 个 Token 产生 n² 组关联：100 token = 1 万次，10 万 token = 100 亿次。无脑全塞首先撞上算力墙。</p></div>
+    <div class="sum-card"><div class="sc-tag">约束二 · 预算</div><h3>Softmax 注意力稀释</h3><p>每行权重总和恒为 1 且每项 &gt; 0。半相关干扰词成千上万地堆起来，会把分母撑爆，把关键信息淹没。</p></div>
+    <div class="sum-card"><div class="sc-tag">约束三 · 分布</div><h3>越长越钝（Context Rot）</h3><p>WQ、WK、WV 在短文本上训练磨合；RoPE 插值把刻度挤密 32 倍。长窗口不是断崖，而是渐进退化梯度。</p></div>
+    <div class="sum-card"><div class="sc-tag">工程目标</div><h3>最小高信噪比集合</h3><p>找到能最大化预期行为概率的、最小的高信噪比 token 集合——每轮推理前守住有限的注意力预算。</p></div>
+  </section>
+  <div class="core-quote"><strong>一句话收束：</strong>上下文工程不是把窗口填满，而是在每一轮推理前，只把当下真正必要、高信噪比的信息交到模型手里。</div>
+
+  <article class="article">
+<div class="banner">
+  <div class="banner-title">Agent Context（上下文工程）原理与实践</div>
+  <div class="banner-sub">从直觉问题出发，一路反推到 Transformer 底层约束 · 纳米AI @antiAIvo</div>
+</div>
+<p>过去几年做大模型应用，大家聊得最多的是提示词工程（Prompt Engineering）：怎么把一句指令写清楚、怎么给角色设定、怎么规范输出格式。</p>
+<p>只要还是“一问一答”的单轮交互，把提示词打磨好通常就能拿到不错的结果。但当我们真正开始构建多轮自主运行的 AI Agent 时，情况很快就会发生变化。模型要连续调用工具、读取文件、检索外部数据、根据结果不断修正判断，一次任务跑下来往往涉及十几甚至几十轮循环。</p>
+<p>在这个阶段，决定 Agent 表现上限的已经不再只是开局那段提示词，而是上下文工程（Context Engineering）。</p>
+<p>最近我对照 Anthropic 工程团队发布的《Effective context engineering for AI agents》前半段，把这几天拆解出来的几个底层问题重新串了一遍。很有意思的是，在一步步追问“为什么不能把所有资料全塞给大模型”的过程中，竟然把以前学过的 Transformer 底层机制（自注意力、Softmax、权重矩阵、位置编码）全部和工程实践巧妙地关联在了一起。</p>
+<p>作为这个专题的第一篇，我按“从直觉问题出发，一路反推到 Transformer 底层约束”的顺序，把上下文工程为什么必不可少讲透。</p>
+<section class="chapter" id="s1"><h2>一、从提示词工程到上下文工程</h2>
+<figure class="diag" id="fig-ep01">
+  <div class="diag-head"><span class="diag-badge">图解 · EP.01</span><h3>从提示词工程到上下文工程：面包店客服案例对比</h3></div>
+  <div class="diag-body">
+    <div class="panel">
+      <div class="panel-head"><span class="p-title">1. 单轮问答 · 提示词工程（Prompt Engineering）</span><span class="tag tag-blue">静态输入 · 1 轮完成</span></div>
+      <div class="panel-note">关注点：怎么把专属指令写得清楚又规范</div>
+      <div class="flow">
+        <div class="node"><span class="node-tag">USER INPUT</span><strong>用户单轮提问</strong><p>“你们周末几点开门？”</p></div>
+        <div class="arrow">＋</div>
+        <div class="node"><span class="node-tag">SYSTEM PROMPT</span><strong>静态系统提示词</strong><p>你是一家面包店的客服助手，请用礼貌、简洁的语气回答顾客关于营业时间、门店地址和常见商品价格的咨询。</p></div>
+        <div class="arrow">→</div>
+        <div class="node"><span class="node-tag">LLM 单次推理</span><p>上下文极短，无外部状态</p></div>
+        <div class="arrow">→</div>
+        <div class="node"><span class="node-tag">OUTPUT</span><strong>直接输出回答</strong><p>“周末上午 9:00 营业，欢迎光临。”</p></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><span class="p-title">2. 多轮自主 Agent · 上下文工程（Context Engineering）</span><span class="tag tag-teal">动态上下文 · 持续迭代</span></div>
+      <div class="panel-note">关注点：每轮推理前，如何把有限窗口里最该留的信息挑出来</div>
+      <div class="flow flow-agent">
+        <div class="node node-amber"><span class="node-tag">COMPLEX TASK</span><strong>复杂用户诉求</strong><p>早上订的生日蛋糕还没送到；小孩对花生过敏；如果来不及送达，能否按门店政策退差价。</p></div>
+        <div class="arrow">→</div>
+        <div class="context-box">
+          <div class="cb-head">上下文窗口（Context Window）<span class="tag tag-teal">持续筛选 · Curation</span></div>
+          <div class="cb-grid">
+            <div class="cb-item"><strong>系统指令 + 工具定义</strong><p>角色、约束、可用工具列表、输出规范</p></div>
+            <div class="cb-item"><strong>多轮对话历史</strong><p>用户诉求与 Agent 已执行步骤的滚动记录</p></div>
+            <div class="cb-item"><strong>工具返回数据</strong><p>订单 JSON、配料表/过敏原、门店政策全文（易冗余）</p></div>
+            <div class="cb-item"><strong>外部检索与中间状态</strong><p>按需检索结果与当前任务进度状态</p></div>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node node-violet"><span class="node-tag">REASONING CORE</span><strong>LLM 多轮推理</strong><p>注意力预算（Attention Budget）有限 → Transformer</p></div>
+        <div class="arrow">→</div>
+        <div class="node node-green"><span class="node-tag">FINAL ACTION / 最终输出处理</span><p>[推理 + 工具] [最终输出] 综合处理方案 / 按门店政策转人工</p></div>
+      </div>
+      <div class="tool-loop">
+        <div class="tl-title">TOOL LOOP（多轮循环与工具调用）</div>
+        <div class="tl-grid">
+          <div><code>check_order()</code><span>返回物流轨迹与订单 JSON</span></div>
+          <div><code>check_ingredients()</code><span>返回配料表与过敏原</span></div>
+          <div><code>check_policy()</code><span>返回门店迟到的赔付条款</span></div>
+        </div>
+      </div>
+      <div class="loop-back">↑ 工具结果不断写回上下文，驱动下一轮推理（循环）</div>
+    </div>
+
+    <div class="diag-conclusion"><strong>核心结论：</strong>单轮问答靠「写好提示词」→ 多轮 Agent 靠「每轮持续筛选最小高信噪比上下文（Curation）」</div>
+  </div>
+  <figcaption>从零学习 Agent 上下文工程 · EP.01（原文配图中文重绘，信息保持一致）</figcaption>
+</figure>
+<h3>1. 一个具体例子：面包店客服的两种形态</h3>
+<p>提示词工程解决的是单次推理的指令设计问题。借用“面包店客服”这个场景，就能很直观地看出它和上下文工程的分水岭。</p>
+<p>如果一开始你只需要一个单轮问答机器人，你会给模型写一段非常清晰的静态提示词：</p>
+<p>你是一家面包店的客服助手，请用礼貌、简洁的语气回答顾客关于营业时间、门店地址和常见商品价格的咨询。</p>
+<p>顾客问“你们周末几点开门？”，模型结合这段提示词一轮答完，任务就结束了。这种场景输入固定、上下文极短，核心就是把措辞和格式调顺。</p>
+<p>但如果我们把它升级成真正能处理业务的多轮客服 Agent，情况立刻就变了。比如顾客发来一串诉求：</p>
+<ol class="num-list"><li>早上订的生日蛋糕到现在还没送到；</li><li>小孩对花生过敏，需要确认配方里有没有坚果；</li><li>如果来不及送达，能不能按门店政策退差价。</li></ol>
+<p>这时候，开局那两句提示词远远不够。为了解决这一个问题，Agent 必须进入多轮循环：</p>
+<ol class="num-list"><li>调用订单工具，拿回一大段包含物流轨迹和商品明细的 JSON；</li><li>调用目录工具，拉取蛋糕的完整配料表和过敏原说明；</li><li>调用政策工具，翻出门店的迟到赔付和退款条款全文；</li><li>综合多轮工具返回的结果，决定是直接给出处理方案，还是因为涉及儿童过敏风险而转接人工。</li></ol>
+<p>顺着这个多轮循环，其实也能想明白平时用 Agent 的一个真实感受：为什么你只发了一句短短的话，Agent 却要思考好半天？因为句子里每个关键词背后，它都得顺着去查、去溯源一大堆外部信息，只有把这些信息全拿到手，它才能综合判断当前订单到底符不符合要求。</p>
+<h3>2. 核心难题：持续迭代的动态筛选</h3>
+<p>跑到这一步，每一轮送进模型窗口里的东西，早就不是当初那两句静态提示词了，而是混杂了系统指令、工具定义、多轮对话历史、冗长的工具返回数据以及中间状态的完整空间。而且这些数据还会随着循环一轮轮写回窗口，越滚越多。</p>
+<p>把所有进入模型窗口的信息统称为上下文（Context）。上下文工程管的事情，不再是怎么写好一句静态指令，而是：在每一次推理前，怎么从庞大的备选信息池里持续做筛选（Curation），只把最关键的高信噪比信息交到模型手里。</p>
+<section class="chapter" id="s2"><h2>二、第一道约束：Transformer 的 n² 成对计算</h2>
+<figure class="diag" id="fig-ep02">
+  <div class="diag-head"><span class="diag-badge">图解 · EP.02</span><h3>Transformer 自注意力：从“猫吃鱼”看 n² 成对计算</h3></div>
+  <div class="diag-body">
+    <div class="panel">
+      <div class="panel-head"><span class="p-title">1. 直观示例：“猫吃鱼” 3 个 Token 如何算出 3 × 3 注意力矩阵</span><span class="tag tag-blue">每个词都需要和所有词建立关联</span></div>
+      <div class="steps3">
+        <div class="step-box">
+          <div class="sb-tag">STEP 1 · INPUT EMBEDDING</div>
+          <h4>输入特征矩阵 X（3 × 4）</h4>
+          <p>3 行 = 3 个 Token（n = 3），4 列 = 每个词的特征维度（d = 4）</p>
+          <table class="mat">
+            <thead><tr><th></th><th>d1</th><th>d2</th><th>d3</th><th>d4</th></tr></thead>
+            <tbody>
+              <tr><th>猫</th><td>0.2</td><td>0.8</td><td>0.1</td><td>0.5</td></tr>
+              <tr><th>吃</th><td>0.7</td><td>0.3</td><td>0.9</td><td>0.2</td></tr>
+              <tr><th>鱼</th><td>0.4</td><td>0.6</td><td>0.3</td><td>0.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="step-arrow"><span>线性投影</span><b>→</b><small>Q, K</small></div>
+        <div class="step-box">
+          <div class="sb-tag purple">STEP 2 · PAIRWISE DOT PRODUCT</div>
+          <h4>两两计算相关性（Q × Kᵀ）</h4>
+          <p>特征维度 d = 4 在相乘中消去，只剩下 n × n</p>
+          <div class="matcalc"><span>Q [3 × 4]</span> × <span>Kᵀ [4 × 3]</span> = <strong>[3 × 3]</strong></div>
+          <p class="small">每个 Token 都要扫过全部 Token，算出相关性分数</p>
+        </div>
+        <div class="step-arrow"><span>Softmax</span><b>→</b><small>3×3 = 9 次</small></div>
+        <div class="step-box">
+          <div class="sb-tag teal">STEP 3 · ATTENTION SCORE MATRIX</div>
+          <h4>注意力分数矩阵（3 × 3）<span class="tag tag-blue">3 × 3 = 9 组关系</span></h4>
+          <p>每行代表一个词对全部词的关注权重，随后用来融合特征</p>
+          <table class="mat mat3">
+            <thead><tr><th></th><th>猫</th><th>吃</th><th>鱼</th></tr></thead>
+            <tbody>
+              <tr><th>猫</th><td>猫 → 猫</td><td>猫 → 吃</td><td>猫 → 鱼</td></tr>
+              <tr><th>吃</th><td>吃 → 猫</td><td>吃 → 吃</td><td>吃 → 鱼</td></tr>
+              <tr><th>鱼</th><td>鱼 → 猫</td><td>鱼 → 吃</td><td>鱼 → 鱼</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><span class="p-title">2. 把这套机制放到真实 Agent 上下文里：n² 的平方级爆炸</span><span class="tag tag-rose">长度涨 1,000 倍，成对计算涨 1,000,000 倍</span></div>
+      <div class="scale-row">
+        <div class="scale-card sc-green"><div class="sc-t">短示例（“猫吃鱼”）<span>n = 3</span></div><div class="sc-big">9 次关联</div><p>3 × 3 = 9，算力可忽略，模型能精准盯住每个词</p></div>
+        <div class="arrow">→</div>
+        <div class="scale-card sc-blue"><div class="sc-t">普通单轮对话<span>n = 100</span></div><div class="sc-big">1 万次关联</div><p>100 × 100 = 10,000，注意力依然容易覆盖</p></div>
+        <div class="arrow">→</div>
+        <div class="scale-card sc-red"><div class="sc-t">无脑全塞进窗口（整本门店条款 + 海量订单）<span>n = 100,000（10 万 token）</span></div><div class="sc-big">100 亿次关联</div><p>10 万 × 10 万 = 10,000,000,000；计算开销急剧放大，模型根本没法像处理短文本那样精准盯住每一组关键关联</p></div>
+      </div>
+      <div class="side-note">为什么不能把全部资料一次性塞进窗口？</div>
+    </div>
+    <div class="diag-conclusion"><strong>核心结论：</strong>自注意力让 n 个 Token 产生 n² 组成对关联。这道 n² 的架构限制，决定了不能无脑把资料全塞进上下文</div>
+  </div>
+  <figcaption>从零学习 Agent 上下文工程 · EP.02（原文配图中文重绘，信息保持一致）</figcaption>
+</figure>
+<p>没接触过上下文工程时，人最直接的直觉其实很简单：现在大模型动不动几百上千亿参数，窗口还支持 200K 甚至 1M，既然要查订单、配料表和门店条款，干嘛不把所有资料一次性全塞进去，让它自己算完给答案？</p>
+<p>光看 Transformer 最核心的自注意力机制（Self-Attention），就能明白为什么这个最直接的办法行不通。</p>
+<h3>1. 为什么非得两两算一遍？</h3>
+<p>以前学 Transformer 时我只推过公式，最近在思考上下文工程时，反而想通了一个底层设计问题：为什么自注意力看起来这么像“暴力枚举”？</p>
+<p>大模型的本质，是根据前面输入的一句话去预测下一个词。假设现在没有 Transformer，让我们自己从头设计这套算法：输入进来的每个词，对计算机来说本来都是彼此独立的字符串。想把下一个词预测准，起码得把前面所有词都看一遍，搞清楚每个词和其他所有词之间有什么关系。</p>
+<p>放在写字符串匹配的常规思路里，最直接能想到的就是暴力枚举：把每个词拿出来，跟句子里的其余所有词两两对照一遍。就像 10 个人排成一排，要了解全部人的信息才能决定下一步，队里每个人都得跟其他所有人见一面、记住名字；只要少见了一个人，手里掌握的信息就不全了。</p>
+<p>所以 Transformer 让每个词两两配对，并不是设计得偷懒，而是为了无遗漏地建立全局关联，最直接的一步。</p>
+<h3>2. 从“猫吃鱼”到 100 亿次关联</h3>
+<p>拿最简单的“猫吃鱼”举例，假设它被拆成 3 个 token（n = 3），每个词用 4 维特征表示（d = 4），输入就是一张 3 × 4 的特征矩阵 X。</p>
+<p>经过线性投影得到 Q（3 × 4）和 Kᵀ（4 × 3）后，两两做矩阵乘法 Q × Kᵀ，特征维度 4 在相乘中消去，最后得到一张 3 × 3 的注意力分数矩阵。“猫”要跟猫、吃、鱼分别算关联，“吃”和“鱼”也一样，一共要算 9 次。</p>
+<p>放到 n 个 token 上，就是 n × n，也就是 n² 组成对关系。拿具体数字算一下就直观了：</p>
+<ul class="bullets"><li>只有 100 个 token 时，两两配对不过 1 万次；</li><li>但把整本门店条款和海量订单全塞进去，拉到 10 万个 token 时，输入长度只涨了 1000 倍，两两计算却按平方暴涨到了 100 亿次。</li></ul>
+<p>一方面计算开销会急剧放大，另一方面面对上百亿组关系，模型根本没法像处理短文本那样精准盯住每一组关键关联。光是这一道 n² 的架构限制，就决定了不能无脑把资料全塞进去。</p>
+<section class="chapter" id="s3"><h2>三、第二道约束：Softmax 归一化与注意力稀释</h2>
+<figure class="diag" id="fig-ep03">
+  <div class="diag-head"><span class="diag-badge">图解 · EP.03</span><h3>Agent 上下文公式：为什么会产生注意力稀释？</h3></div>
+  <div class="diag-body">
+    <div class="panel">
+      <div class="panel-head"><span class="p-title">1. Softmax 怎么把一行分数变成权重（以“猫吃鱼”里“猫”这一行为例）</span><span class="tag tag-blue">行总和 = 1 · 每行独立归一化</span></div>
+      <div class="steps3">
+        <div class="step-box">
+          <div class="sb-tag">STEP 1 · RAW SCORES (Q × Kᵀ)</div>
+          <h4>“猫”对 3 个词的原始分数</h4>
+          <p>原始点积结果可正可负，加起来不等于 1</p>
+          <div class="score-row"><div><span>猫 → 猫</span><b>1.0</b><small>e^1.0 = 2.72</small></div><div><span>猫 → 吃</span><b>2.0</b><small>e^2.0 = 7.39</small></div><div><span>猫 → 鱼</span><b>1.5</b><small>e^1.5 = 4.48</small></div></div>
+          <div class="pill">分母总和 Σ eˢ = 2.72 + 7.39 + 4.48 = 14.59</div>
+        </div>
+        <div class="step-arrow"><span>代入公式</span><b>→</b></div>
+        <div class="step-box">
+          <div class="sb-tag purple">STEP 2 · SOFTMAX FORMULA</div>
+          <h4>按行归一化公式</h4>
+          <p>分子取指数，分母是这一行全部 n 列的指数之和</p>
+          <div class="formula-box">w<sub>i</sub> = e<sup>(s<sub>i</sub>)</sup> / (e<sup>(s₁)</sup> + e<sup>(s₂)</sup> + … + e<sup>(sₙ)</sup>)</div>
+          <div class="two-note"><span>① 分子 e^(sᵢ) 永远 &gt; 0：哪怕无关词分数再低，也绝不会归零</span><span>② 列数越多、分母越大，分到每一列的份额越小</span></div>
+        </div>
+        <div class="step-arrow"><span>输出结果</span><b>→</b></div>
+        <div class="step-box">
+          <div class="sb-tag teal">STEP 3 · ATTENTION WEIGHTS</div>
+          <h4>归一化后的权重（和 = 1）</h4>
+          <p>把各指数值除以总和，得到注意力分配比例</p>
+          <div class="bar-list">
+            <div><span>猫 → 猫</span><div class="bar"><i style="width:19%"></i></div><b>0.19</b></div>
+            <div><span>猫 → 吃</span><div class="bar"><i style="width:51%"></i></div><b>0.51</b></div>
+            <div><span>猫 → 鱼</span><div class="bar"><i style="width:30%"></i></div><b>0.30</b></div>
+          </div>
+          <div class="pill">0.19 + 0.51 + 0.30 = 1.00（固定预算）</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><span class="p-title">2. 列数越多，每列分得越少：总和永远等于 1，注意力被越摊越薄</span><span class="tag tag-rose">注意力稀释（Attention Dilution）</span></div>
+      <div class="dilution-note">每行总预算固定 = 100%（注意力预算）</div>
+      <div class="dil-row"><span class="dil-label">3 列（猫吃鱼）<em>n = 3</em></span><div class="dil-cells c3"><i>0.33</i><i>0.33</i><i>0.33</i></div><span class="dil-val">平均每列 33.3%，分配充裕</span></div>
+      <div class="dil-row"><span class="dil-label">4 列<em>n = 4</em></span><div class="dil-cells c4"><i>0.25</i><i>0.25</i><i>0.25</i><i>0.25</i></div><span class="dil-val">平均每列 25.0%，开始变薄</span></div>
+      <div class="dil-row"><span class="dil-label">5 列<em>n = 5</em></span><div class="dil-cells c5"><i>0.20</i><i>0.20</i><i>0.20</i><i>0.20</i><i>0.20</i></div><span class="dil-val">平均每列 20.0%，继续变薄</span></div>
+      <div class="dil-row"><span class="dil-label">10 万列（全塞）<em>n = 100,000</em></span><div class="dil-cells c-many"></div><span class="dil-val danger">转给每个无关词的注意力 token 趋近于 0，Chunk 注意力被大幅稀释</span></div>
+    </div>
+    <div class="diag-conclusion"><strong>核心结论：</strong>Softmax 让每行权重等于 1 且每项永远 &gt; 0；无关词列数越多，关键信息分到的注意力就越容易被稀释</div>
+  </div>
+  <figcaption>从零学习 Agent 上下文工程 · EP.03（原文配图中文重绘，信息保持一致）</figcaption>
+</figure>
+<p>顺着上一节往下想，很容易冒出第二个问题：只要显卡够强、算力扛得住 100 亿次计算，把所有资料全塞进去不就行了吗？</p>
+<p>依然不行，问题出在算出相关性分数后的下一步：Softmax 归一化。</p>
+<h3>1. 每行总和卡死在 1，列数越多分得越少</h3>
+<p>自注意力算出原始相关性分数后，会对每一行做一次 Softmax：</p>
+<div class="formula">wᵢ = e^(sᵢ) / (e^(s₁) + e^(s₂) + ... + e^(sₙ))</div>
+<p>比如“猫吃鱼”里“猫”这一行的原始分数是 [1.0, 2.0, 1.5]，各自取指数 eˣ 得到 [2.72, 7.39, 4.48]（总和 14.59），再各自除以总和，就得到归一化后的权重 [0.19, 0.51, 0.30]。</p>
+<p>这个公式带来了两条硬性质：</p>
+<ol class="num-list"><li>分子 e^(sᵢ) 永远大于 0，哪怕某个无关词分数极低，也绝不会真正归零；</li><li>每一行的所有权重加起来，严格等于 1。</li></ol>
+<p>你可以把总和为 1 看成一份固定的注意力预算（Attention Budget）。拿最简单的平均分来感受一下：</p>
+<ul class="bullets"><li>3 个词占 3 列，每列能分到 0.33；</li><li>变成 4 列，每列只剩 0.25；</li><li>变成 5 列，每列只剩 0.20。</li></ul>
+<p>列数越多，每个词能分到的份额就越少。</p>
+<h3>2. 进阶追问：那 1M 窗口为什么没被稀释到 0？</h3>
+<p>聊到这里，其实还会冒出一个很关键的反问：现在很多模型支持 1M（100 万 token）窗口，如果每行总和等于 1，那每个词岂不是被稀释到无穷小、模型早就没法用了吗？</p>
+<p>算两笔账就能想通，也正好能看懂 Softmax 为什么非要用指数函数 eˣ：</p>
+<p>第一笔账：为什么 1M 窗口还能用？ 因为 eˣ 能把不算大的分差指数级放大，把低分项压到接近 0。假设关键信息“小孩花生过敏”得 20 分，e²⁰ 接近 4.85 亿；哪怕窗口里塞进 100 万个 0 分纯噪音，分母合起来也才 100 万。算完 Softmax，关键信息照样稳拿 99.8% 的注意力，每个无关词趋近于 0。这就是用 eˣ 的妙处：哪怕在超长上下文里，也能把重点明显摘出来。</p>
+<p>第二笔账：那为什么 1M 窗口还是会出现注意力稀释？ 真正让长上下文失效的，不是 0 分纯噪音，而是真实业务里大量“长得像、半相关”的干扰信息。比如塞进 1000 条旧订单，里面全带着蛋糕、过敏、退款这些词。</p>
+<p>假设真正的关键信息得 14 分（e¹⁴ 约 120 万），每个半相关干扰词得 10 分（e¹⁰ 约 2.2 万）：</p>
+<ul class="bullets"><li>只有 1 个干扰词时，重点还能稳稳拿走 98.2% 的注意力；</li><li>一旦堆进 1000 个干扰词，干扰总和飙到 2200 万，重点分到的权重瞬间暴跌到只剩 5.2%。</li></ul>
+<p>单个干扰词看权重确实很小，但数量堆起来一样能把分母撑爆，把好不容易摘出来的重点重新淹没掉。</p>
+<p>其实这跟人的注意力机制特别像，精力总额同样是有限的。工作里手头只有两三件事时，重心很稳，每件都能盯紧；一旦同时压上来十几件事，精力一分散，很多重要细节就会被忽略。放在感情里也一样，对每个人都想顾及、精力到处分散，到头来往往反而忽略了身边那些真正重要的人。</p>
+<section class="chapter" id="s4"><h2>四、第三道约束：为什么窗口越长，模型越“钝”？</h2>
+<figure class="diag" id="fig-ep04">
+  <div class="diag-head"><span class="diag-badge">图解 · EP.04</span><h3>Agent 上下文工程：为什么窗口越长，模型越“钝”？</h3></div>
+  <div class="diag-body">
+    <div class="panel">
+      <div class="panel-head"><span class="p-title">1. 底层根因：权重矩阵的训练偏好 + 位置编码插值变糊</span><span class="tag tag-blue">训练和推理两边“对不太上”</span></div>
+      <div class="cause-grid">
+        <div class="cause-card">
+          <div class="sb-tag">CAUSE 1 · TRAINING DISTRIBUTION BIAS</div>
+          <h4>权重矩阵：WQ、WK、WV 是按短文本磨合出来的</h4>
+          <p>真实高质量语料以短文本为主，长序列按 n² 训练极度烧卡</p>
+          <div class="bias-row"><span>短窗口预训练（4K / 8K）</span><div class="bias-track"><i style="width:92%"></i></div><b>WQ、WK、WV 在这里磨合出熟练、稳定</b></div>
+          <div class="bias-row red"><span>长窗口微调（128K / 200K）</span><div class="bias-track"><i style="width:18%"></i></div><b>仅少量长文本突击，长程关系弱</b></div>
+          <div class="pill">结论：冻结的权重矩阵 WQ、WK、WV 天生更偏好短文本跨度与关联习惯</div>
+        </div>
+        <div class="cause-card">
+          <div class="sb-tag purple">CAUSE 2 · POSITION ENCODING INTERPOLATION</div>
+          <h4>位置编码插值：把 4K 刻度硬挤进 128K（缩小 32 倍）</h4>
+          <p>就像拿 10 厘米的尺子强行拉长去量 1 米，刻度被挤密了，分辨率变糊</p>
+          <div class="ruler"><span>原训练窗口（4K）· 刻度清晰</span><div class="ticks ticks4"></div></div>
+          <div class="ruler red"><span>插值窗口（128K）· 刻度挤密 32 倍</span><div class="ticks ticks128"></div></div>
+          <div class="pill">结论：输入、位置和距离数据挤到一起后，离 WQ、WK、WV 训练时习惯的分布越来越远</div>
+        </div>
+      </div>
+      <div class="side-note">分布偏移（Distribution Shift）</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><span class="p-title">2. 性能表现：不是到上限突然崩溃，而是渐进式变“钝”</span><span class="tag tag-amber">渐进性能退化（Performance Gradient）</span></div>
+      <div class="scale-row">
+        <div class="scale-card sc-green"><div class="sc-t">短上下文（几 K）<span>分布高匹配</span></div><strong>反应敏锐 · 精准</strong><p>插值与分布偏移小，落在 WQ、WK、WV 最熟悉的区间，注意力分配稳定</p></div>
+        <div class="arrow">→</div>
+        <div class="scale-card sc-amber"><div class="sc-t">中长上下文（约 50K）<span>开始出现偏差</span></div><strong>长距离约束开始松动</strong><p>相关干扰变多，位置分辨率下降，注意力预算开始被半相关信息分摊</p></div>
+        <div class="arrow">→</div>
+        <div class="scale-card sc-red"><div class="sc-t">超长上下文（如 150K、未到 200K）<span>严重分布外</span></div><strong>不报错，但明显变“钝”</strong><p>注意力进一步分散、总锚点减弱、组织逻辑控制减弱，细节更容易被淹没</p></div>
+      </div>
+      <div class="side-note">标称 200K 窗口下的实际质量曲线</div>
+    </div>
+    <div class="diag-conclusion"><strong>核心结论：</strong>长窗口不是到了上限才突然崩溃，而是渐进式退化；所以上下文仍要压缩，避免无谓拉长</div>
+  </div>
+  <figcaption>从零学习 Agent 上下文工程 · EP.04（原文配图中文重绘，信息保持一致）</figcaption>
+</figure>
+<p>除了 n² 算力和注意力稀释，平时用长上下文模型还有一个非常明显的体感：明明标着支持 200K 窗口，塞几千字时反应特别敏锐，但拉到十几万字后，模型既不报错也不乱码，却明显变“钝”了。</p>
+<p>顺着参数矩阵去推，本质上是训练和推理两边“对不太上”（分布偏移）。</p>
+<h3>1. 训练分布偏差：WQ、WK、WV 天生偏好短文本</h3>
+<p>模型训练阶段反向传播真正学出来并冻住的，是 WQ、WK、WV（以及 FFN）这些权重矩阵里的数值。</p>
+<p>但现实里绝大多数高质量语料都是几百到几千字的短文本，加上长序列按 n² 训练极度烧卡，模型绝大部分算力和数据都是在短窗口（比如 4K、8K）上训完的，只是在收尾阶段才拿少量长文本突击扩窗。</p>
+<p>也就是说，这套冻结在模型里的权重矩阵，天生就是按短文本的跨度和关联习惯磨合出来的，对跨十几万字的长程推理缺乏足够的训练经验。</p>
+<h3>2. 位置编码插值：刻度挤密，位置分辨率变糊</h3>
+<p>现代主流模型大多用 RoPE（旋转位置编码）来感知词序：先由输入乘 WQ、WK 投影出 Q 和 K，再对它们施加按位置递增的旋转角度，靠角度差判断两个词离得有多远。</p>
+<p>如果模型最初是在 4K 长度上训的，工程上要把窗口扩到 128K（拉长 32 倍），常用手段是位置编码插值（Position Encoding Interpolation）：把原本每词的旋转步长缩小 32 倍，硬把十几万个词全部塞进模型原本熟悉的 4K 角度区间里。</p>
+<p>就像拿一把 10 厘米的尺子强行等比拉长去量 1 米，虽然能硬量完，但刻度被挤密了 32 倍，分辨率大幅下降。相邻词之间的距离感变得模糊，经过投影和位置编码后的数据，跟 WQ、WK、WV 训练时习惯的分布偏差越来越大，算出来的注意力分数自然越容易失准。</p>
+<p>所以把这几道约束放在一起，有一个非常关键的工程结论：长窗口不是到了上限突然崩溃的断崖，而是一种渐进式的性能退化梯度（越长越钝）。 业内在“大海捞针”评测里反复观察到的上下文腐烂（Context Rot），背后正是这些机制共同作用的结果。</p>
+<section class="chapter" id="s5"><h2>五、回到第一性原理：上下文工程的核心目标</h2>
+<p>从面包店客服的多轮循环出发，一路拆完 Transformer 的 n² 成对计算、Softmax 注意力稀释、训练分布偏差与位置编码插值，上下文工程的核心目标就非常清晰了，直接用 Anthropic 原文里的那句话来收束最准确：</p>
+<p>找到能最大化预期行为概率的、最小的高信噪比 token 集合（the smallest possible set of high-signal tokens）。</p>
+<p>这句话定下了后面所有上下文工程手段的基调。无论是系统提示词设计、工具返回裁剪、按需检索、历史摘要压缩，还是子代理隔离，本质上都不是花哨的技巧，而是在 Transformer 底层约束短期内无法彻底改掉的前提下，守住有限的注意力预算，在每一轮推理前只把当下真正必要、高信噪比的信息交到模型手里。</p>
+<p>原文参考：Anthropic Engineering，《Effective context engineering for AI agents》</p>
+<p>这一篇把“为什么必须做上下文工程”的底层逻辑彻底立住了。下一篇正式进入解法部分：一个高信噪比的上下文应该由哪些部分构成，以及系统提示词的“合适高度（Right Altitude）”和工具接口到底该怎么设计。</p>
+</section>
+  </article>
+
+  <section class="end-card">
+    <h3>下一篇预告</h3>
+    <p>这一篇把「为什么必须做上下文工程」的底层逻辑立住了。下一篇进入解法：一个高信噪比的上下文应该由哪些部分构成，以及系统提示词的「合适高度（Right Altitude）」和工具接口到底该怎么设计。</p>
+  </section>
+
+  <footer>
+    <span>原文：纳米AI（@antiAIvo）· 参考 Anthropic Engineering《Effective context engineering for AI agents》 · 中文转载整理</span>
+    <a href="./index.html">← 返回 other 导览</a>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function upd(){var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.setProperty('--p',(h>0?Math.min(100,window.scrollY/h*100):0)+'%');}
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){
+    try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
