@@ -46,9 +46,9 @@
       </div>
     </div>
     <div class="section-head"><h2 id="senseTitle">义项梳理</h2><p>按序号记忆，默写时直接点选序号</p></div>
-    <div class="card"><div class="table-wrap"><table><thead><tr><th style="width:56px">序号</th><th style="width:270px">义项</th><th>辨析说明</th></tr></thead><tbody id="senseBody"></tbody></table></div></div>
-    <div class="section-head"><h2>教材出处例句</h2><p>同一字在不同篇目中的不同义项</p></div>
-    <div class="card"><div class="table-wrap"><table><thead><tr><th style="width:56px">义项</th><th>原句（高亮所考字）</th><th style="width:230px">出处</th><th>用法提示</th></tr></thead><tbody id="itemBody"></tbody></table></div></div>
+    <div class="card"><div class="table-wrap resp-cards"><table><thead><tr><th style="width:56px">序号</th><th style="width:270px">义项</th><th>辨析说明</th></tr></thead><tbody id="senseBody"></tbody></table></div></div>
+    <div class="section-head"><h2>教材出处例句</h2><p>按义项分组，组头直接给出释义，无需回滚对照</p></div>
+    <div id="itemGroups"></div>
   </section>
 
   <section id="quizView" class="hidden" style="margin-top:16px">
@@ -159,9 +159,15 @@
       return true;
     });
     $('listCount').textContent='当前筛选 '+list.length+' / '+d.items.length+' 条例句';
-    $('itemBody').innerHTML=list.length?list.map(function(it){
-      return '<tr><td><b>'+cir(it.sense)+'</b></td><td>'+markWord(it.s,word,it.occ)+'</td><td class="muted">'+CH.esc(it.src)+'</td><td class="muted">'+CH.esc(it.tip)+'</td></tr>';
-    }).join(''):'<tr><td colspan="4" class="muted">该筛选下暂无例句，请切换义项或学期。</td></tr>';
+    $('itemGroups').innerHTML=list.length?d.senses.map(function(s){
+      var rows=list.filter(function(it){return it.sense===s.n;});
+      if(!rows.length)return '';
+      return '<div class="ig"><div class="ig-h"><b>'+cir(s.n)+'</b><span>'+CH.esc(s.text)+' · '+CH.esc(s.note)+'</span></div>'+
+        rows.map(function(it){
+          return '<div class="ig-row"><div class="ig-s">'+markWord(it.s,word,it.occ)+'</div>'+
+            '<div class="ig-m"><span>出处：'+CH.esc(it.src)+'</span><span>用法：'+CH.esc(it.tip)+'</span></div></div>';
+        }).join('')+'</div>';
+    }).join(''):'<div class="card muted">该筛选下暂无例句，请切换义项或学期。</div>';
   }
   function filterPool(){
     var w=$('qWord').value,sem=$('qSem').value;
@@ -220,6 +226,7 @@
       $('qFb').className='fb '+(right?'ok':'no');
       $('qFb').innerHTML=(right?'<b>回答正确</b>':'<b>回答有误</b>')+' · 正确答案 <b>'+cir(it.sense)+'</b>：'+CH.esc(rs?rs.text:'')+'<br><span class="muted">'+CH.esc(it.tip)+'</span>';
       $('nextBtn').disabled=false;$('nextBtn').textContent=(idx+1>=queue.length)?'查看结果 →':'下一题 →';
+      try{$('qFb').scrollIntoView({block:'nearest'});}catch(e){}
       refreshWrong();
     };
   }
