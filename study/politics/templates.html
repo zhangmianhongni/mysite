@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>主观题模板库 · 初中道德与法治专题</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.guide-svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+.scaffold-ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ans-step{padding:11px 14px;border-radius:10px;background:#eef8f1;border:1px solid #b6dfc4;margin-top:9px;font-size:13.5px;line-height:1.85}
+.ans-step b{color:var(--green)}
+.rubric{margin-top:10px;padding:10px 13px;border-radius:9px;background:#fdf6ec;border:1px solid #f0d8b3;font-size:13px}
+.rubric b{color:#a34b1c}
+@media(max-width:640px){.tpl-head{padding:11px 13px}.tpl-body{padding:12px 13px}}
+</style>
+</head>
+<body data-page="politics-templates">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>初中道德与法治专题</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="templates.html" class="here">主观题模板库</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">POLITICS · SUBJECTIVE ANSWERING</div>
+    <h1><small>广州中考道法 · 全闭卷 · 非选择题为核心</small>主观题模板库</h1>
+    <p class="lead">按「教材观点 + 材料信息 + 具体做法」组织答案。七类高频设问各配 4 步作答脚手架：上方只给引导关键词，下方随步骤解锁采分点与评分量表，开放题不设唯一答案。</p>
+    <div class="badges"><span>7 类设问模板</span><span>4 步引导 / 答案分离</span><span>评分量表</span><span>必须背★ 术语</span><span>离线可用</span></div>
+  </header>
+
+  <div class="note">答题总原则：先审限定词（主体、角度、分值），再划材料关键句，随后调用教材规范观点，最后分点序号化作答。观点不堆砌、材料不照抄、主体不越位、程度不绝对。</div>
+
+  <div class="section-head"><h2>一、按设问类型查模板</h2><p>点击模板标题展开骨架、采分维度、术语规范与易错点</p></div>
+  <div class="pill-row" id="typeTabs"></div>
+  <div id="tplList" style="margin-top:14px"></div>
+
+  <div class="section-head"><h2>二、4 步作答脚手架（示范）</h2><p>先选择题型，再点「下一步」逐层解锁引导词与采分点</p></div>
+  <div class="card">
+    <div class="setup-grid">
+      <div class="field"><label>选择题型</label><select id="demoSel"></select></div>
+      <div class="field"><label>当前进度</label><div id="demoProg" style="padding:8px 0;font-size:14px;font-weight:700;color:var(--green)">第 0 / 4 步</div></div>
+    </div>
+    <div id="demoQ" style="margin-top:14px;padding:12px 15px;border-radius:10px;background:#f7f9f6;border:1px solid var(--line);font-size:14px"></div>
+    <div style="margin-top:14px" class="mini muted">引导区（仅关键词，不提前泄露答案）</div>
+    <svg id="guideSvg" class="guide-svg" viewBox="0 0 680 128" role="img" aria-label="四步作答引导"></svg>
+    <div class="scaffold-ctrl">
+      <button type="button" class="btn" id="nextStep">下一步 →</button>
+      <button type="button" class="btn ghost" id="resetStep">重置</button>
+      <span class="mini muted" id="stepHint">点击「下一步」获取第 1 步引导</span>
+    </div>
+    <div id="demoAns"></div>
+    <div id="demoRubric" class="rubric hidden"></div>
+  </div>
+
+  <div class="section-head"><h2>三、教材目录基准</h2><p>统编人教版（2024 修订版）六册共 24 单元，观点归属以此为准</p></div>
+  <div class="card" id="catalogBox"></div>
+</main>
+<footer><div class="footer-inner"><span>初中道德与法治专题 · 统编人教版（2024 修订版）</span><span><a href="index.html">← 专题导览</a> · <a href="../index.html#/topics">返回专题列表</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/data-templates.js"></script>
+<script>
+(function(){
+  var T=window.POL_TEMPLATES||[],$=function(id){return document.getElementById(id);};
+  var filter='全部',openId=T.length?T[0].id:'',step=0,demoId=T.length?T[0].id:'';
+  function cur(){return T.filter(function(x){return x.id===demoId;})[0]||T[0];}
+  function renderTabs(){
+    var tags=['全部'];T.forEach(function(t){if(tags.indexOf(t.tag)<0)tags.push(t.tag);});
+    $('typeTabs').innerHTML=tags.map(function(g){return '<button type="button" class="pill'+(filter===g?' on':'')+'" data-g="'+POL.esc(g)+'">'+POL.esc(g)+'</button>';}).join('');
+  }
+  function renderList(){
+    var list=filter==='全部'?T:T.filter(function(t){return t.tag===filter;});
+    $('tplList').innerHTML=list.map(function(t){
+      var on=t.id===openId;
+      return '<div class="tpl-card"><div class="tpl-head" data-id="'+t.id+'"><span class="tag">'+POL.esc(t.tag)+'</span><b>'+POL.esc(t.name)+'</b><span class="mini muted">典型问法：'+POL.esc(t.ask[0])+'</span><span class="arrow">'+(on?'收起 ▲':'展开 ▼')+'</span></div>'+
+      (on?'<div class="tpl-body">'+
+        '<div class="tpl-grid"><div class="tpl-box"><b>典型问法</b><ul>'+t.ask.map(function(x){return '<li>'+POL.esc(x)+'</li>';}).join('')+'</ul></div>'+
+        '<div class="tpl-box"><b>4 步引导<span class="must">先想后答</span></b><ol>'+t.steps.map(function(x){return '<li>'+POL.esc(x)+'</li>';}).join('')+'</ol></div>'+
+        '<div class="tpl-box"><b>答题骨架</b><ol>'+t.skeleton.map(function(x){return '<li>'+POL.esc(x)+'</li>';}).join('')+'</ol></div>'+
+        '<div class="tpl-box"><b>采分维度</b><ul>'+t.dims.map(function(x){return '<li>'+POL.esc(x)+'</li>';}).join('')+'</ul></div>'+
+        '<div class="tpl-box"><b>规范术语<span class="must">必须背★</span></b><ul>'+t.terms.map(function(x){return '<li>'+POL.esc(x)+'</li>';}).join('')+'</ul></div>'+
+        '<div class="tpl-box"><b>常见失分点</b><ul>'+t.traps.map(function(x){return '<li>'+POL.esc(x)+'</li>';}).join('')+'</ul></div></div>'+
+        '<div class="controls"><button type="button" class="btn ghost" data-demo="'+t.id+'">用此模板演示 4 步脚手架 →</button></div></div>':'')+'</div>';
+    }).join('');
+  }
+  $('typeTabs').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;filter=b.getAttribute('data-g');renderTabs();renderList();});
+  $('tplList').addEventListener('click',function(e){
+    var d=e.target.closest('[data-demo]');
+    if(d){demoId=d.getAttribute('data-demo');step=0;renderDemo();$('guideSvg').scrollIntoView({block:'nearest'});return;}
+    var h=e.target.closest('[data-id]');if(!h)return;openId=(openId===h.getAttribute('data-id'))?'':h.getAttribute('data-id');renderList();
+  });
+  $('demoSel').innerHTML=T.map(function(t){return '<option value="'+t.id+'">'+POL.esc(t.name)+'（'+POL.esc(t.tag)+'）</option>';}).join('');
+  function renderGuide(t){
+    var w=160,gap=13,x0=12,y=16,h=96,s='';
+    for(var i=0;i<4;i++){
+      var x=x0+i*(w+gap),on=i<step;
+      s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="'+(on?'#e6f3eb':'#f7f8f5')+'" stroke="'+(on?'#126a5c':'#dce4df')+'" stroke-width="'+(on?'1.8':'1')+'"/>';
+      s+='<circle cx="'+(x+18)+'" cy="'+(y+18)+'" r="10" fill="'+(on?'#126a5c':'#dce4df')+'"/>';
+      s+='<text x="'+(x+18)+'" y="'+(y+22)+'" text-anchor="middle" font-size="11" font-weight="700" fill="'+(on?'#fff':'#60717a')+'">'+(i+1)+'</text>';
+      s+='<text x="'+(x+w/2)+'" y="'+(y+60)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+(on?'#126a5c':'#9aa8a1')+'">'+(on?POL.esc(t.steps[i]):'点击「下一步」')+'</text>';
+      if(on&&i===step-1)s+='<text x="'+(x+w/2)+'" y="'+(y+80)+'" text-anchor="middle" font-size="10" fill="#cd6637">当前步骤</text>';
+      if(i<3)s+='<path d="M'+(x+w+2)+' '+(y+h/2)+' L'+(x+w+gap-2)+' '+(y+h/2)+'" stroke="#a1c1ae" stroke-width="1.5"/>';
+    }
+    $('guideSvg').innerHTML=s;
+  }
+  function renderDemo(){
+    var t=cur();$('demoSel').value=t.id;
+    $('demoProg').textContent='第 '+step+' / 4 步';
+    $('demoQ').innerHTML='<b>'+POL.esc(t.name)+' · 示范题</b><br>'+POL.esc(t.sample.q);
+    renderGuide(t);
+    var bodies=[
+      '<b>第 1 步 · '+POL.esc(t.steps[0])+'</b><br>'+POL.esc(t.sample.audit),
+      '<b>第 2 步 · '+POL.esc(t.steps[1])+'</b><br>'+t.sample.clues.map(function(x){return '· '+POL.esc(x);}).join('<br>'),
+      '<b>第 3 步 · '+POL.esc(t.steps[2])+'</b><br>'+t.sample.points.map(function(x){return '· '+POL.esc(x);}).join('<br>'),
+      '<b>第 4 步 · '+POL.esc(t.steps[3])+'（完整示范作答）</b><br>'+t.sample.ans.map(function(x){return POL.esc(x);}).join('<br>')
+    ];
+    var h='';
+    for(var i=0;i<step;i++)h+='<div class="ans-step">'+bodies[i]+'</div>';
+    $('demoAns').innerHTML=h;
+    if(step>=4){$('demoRubric').classList.remove('hidden');$('demoRubric').innerHTML='<b>评分量表（开放题不设唯一答案）</b><br>'+t.sample.rubric.map(function(x,i){return '（'+(i+1)+'）'+POL.esc(x);}).join('　');}
+    else $('demoRubric').classList.add('hidden');
+    $('nextStep').disabled=step>=4;
+    $('stepHint').textContent=step>=4?'已解锁全部采分点与评分量表':'点击「下一步」获取第 '+(step+1)+' 步引导与采分点';
+  }
+  $('demoSel').addEventListener('change',function(e){demoId=e.target.value;step=0;renderDemo();});
+  $('nextStep').addEventListener('click',function(){if(step<4){step++;renderDemo();}});
+  $('resetStep').addEventListener('click',function(){step=0;renderDemo();});
+  function renderCatalog(){
+    var c=window.POL_CATALOG||{semesters:[]},total=0,rows='';
+    c.semesters.forEach(function(s){s.units.forEach(function(u){total++;
+      rows+='<tr><td>'+POL.esc(s.label)+'</td><td>第'+u.no+'单元 '+POL.esc(u.name)+'</td><td class="muted">'+u.lessons.map(POL.esc).join('；')+'</td></tr>';
+    });});
+    $('catalogBox').innerHTML='<div class="mini muted" style="margin-bottom:10px">教材口径：'+POL.esc(c.version)+' · 六册共 '+total+' 单元（具体框题以学校教材为准）</div>'+
+      '<div class="table-wrap"><table class="catalog-table"><thead><tr><th style="width:110px">册次</th><th style="width:210px">单元</th><th>课次（核准目录）</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
+  renderTabs();renderList();renderDemo();renderCatalog();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){var y=window.scrollY||document.documentElement.scrollTop||0;b.classList.toggle('wb-show',y>320);ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;window.requestAnimationFrame(sync);}},{passive:true});
+  b.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});
+  sync();
+})();
+</script>
+</body>
+</html>

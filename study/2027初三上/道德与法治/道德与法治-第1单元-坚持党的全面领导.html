@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>九上第1单元 坚持党的全面领导 · 道德与法治</title>
+<link rel="stylesheet" href="../../politics/assets/style.css">
+<style>
+.umap{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+.u-node{cursor:pointer}
+.u-node:hover rect{stroke-width:2.4}
+.anno{padding:10px 13px;border-radius:9px;background:#eef8f1;border:1px solid #b6dfc4;font-size:13.5px;margin-top:8px;color:#145c34;line-height:1.8}
+.q-card{border:1px solid var(--line);border-radius:11px;background:#fff;padding:13px 15px;margin-bottom:10px}
+.q-card .qt{font-size:14px;font-weight:700;line-height:1.8;margin:4px 0 9px}
+.q-card .tag{font-size:11px;padding:1px 8px;border-radius:6px;background:var(--mint);color:var(--green);font-weight:700}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font-size:13px;line-height:1.7;cursor:pointer;display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}
+.opt:hover{border-color:var(--green)}.opt.ok{border-color:#7cc79b;background:#eef8f1}.opt.bad{border-color:#e2a07e;background:#fff4ed}
+.opt .letter{width:22px;height:22px;border-radius:50%;background:#eef3ed;color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none}
+.explain{padding:9px 12px;border-radius:8px;background:#f7f9f6;border-left:3px solid var(--green);font-size:13px;margin-top:8px;line-height:1.8}
+.chk{display:flex;align-items:flex-start;gap:7px;font-size:13px;padding:3px 0;cursor:pointer}
+.chk input{margin-top:5px}
+@media(max-width:640px){.q-card{padding:11px 12px}.opt{font-size:12.5px}}
+</style>
+</head>
+<body data-page="politics-unit">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>道德与法治 · 九上第1单元</span>
+  <a href="../../index.html">← 栏目导览</a>
+  <a href="../../index.html#/semesters/2027初三上/%E9%81%93%E5%BE%B7%E4%B8%8E%E6%B3%95%E6%B2%BB">本学期道法目录</a>
+  <a href="../../politics/index.html">专题导览</a>
+  <a href="../../politics/templates.html">主观题模板库</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">MORALITY &amp; RULE OF LAW · UNIT 1</div>
+    <h1><small>2027初三上 · 九上 · 统编人教版（2024 修订版）</small>第1单元 坚持党的全面领导</h1>
+    <p class="lead">第1课 百年大党风华正茂　·　第2课 坚持以人民为中心　·　第3课 党是领导一切的</p>
+    <div class="badges"><span>静态知识导图</span><span>本单元必背观点</span><span>材料批注示范</span><span>12 题分层训练</span><span>离线可用</span></div>
+  </header>
+  <div class="note">本单元页按《总体制作要求》第二十一节「非动画类学科规格」制作：以观点速查、材料批注与分层训练为主，不做装饰性动画；主观题不设唯一答案，按采分维度与评分量表自检。</div>
+
+  <div class="section-head"><h2>一、单元知识导图</h2><p>点击节点展开核心句（静态结构图，不做步进动画）</p></div>
+  <div class="card"><svg id="uMap" class="umap" viewBox="0 0 680 150" role="img" aria-label="单元知识导图"></svg><div id="uMapInfo" class="anno hidden"></div></div>
+
+  <div class="section-head"><h2>二、必须背★ 核心观点</h2><p>引用专题核心观点库，本单元共 <span id="vCount"></span> 条</p></div>
+  <div class="card"><div class="controls" style="margin-top:0"><button type="button" class="btn ghost" id="maskBtn">遮挡采分词</button><button type="button" class="btn ghost" id="showBtn">全部显示</button><a class="btn ghost" href="../../politics/viewpoints.html">进入观点速查与默写 →</a></div><div id="vList" style="margin-top:12px"></div></div>
+
+  <div class="section-head"><h2>三、材料批注示范</h2><p>先读题，再点开批注核对关键句与对应观点</p></div>
+  <div class="card"><div id="matQ" style="font-size:14px;line-height:1.9;padding:12px 14px;border-radius:10px;background:#f7f9f6;border:1px solid var(--line)"></div><div class="controls"><button type="button" class="btn" id="matBtn">显示批注与理由</button><a class="btn ghost" id="matTpl" href="../../politics/templates.html">查看推荐模板 →</a></div><div id="matAnno" class="anno hidden"></div></div>
+
+  <div class="section-head"><h2>四、易混辨析</h2><p>点击展开两侧定义与辨析关键</p></div>
+  <div id="pairArea"></div>
+
+  <div class="section-head"><h2>五、12 题分层训练</h2><p>★基础 6 → ★★中档 4 → ★★★综合 2；选择题即判给解析，主观题展开采分点自检</p></div>
+  <div class="controls" id="diffTabs" style="margin-top:0"><button type="button" class="pill on" data-d="all">全部</button><button type="button" class="pill" data-d="1">★基础 6</button><button type="button" class="pill" data-d="2">★★中档 4</button><button type="button" class="pill" data-d="3">★★★综合 2</button><span class="mini muted" id="qScore"></span></div>
+  <div id="qArea" style="margin-top:12px"></div>
+
+  <div class="section-head"><h2>六、时政联结</h2><p>稳定主题 × 教材观点 × 常考设问角度</p></div>
+  <div class="card" id="affArea"></div>
+
+  <div class="controls" style="margin-top:20px;justify-content:space-between">
+    <div id="prevLink"></div><div id="nextLink"></div>
+    <a class="btn ghost" href="../../index.html#/semesters/2027初三上/%E9%81%93%E5%BE%B7%E4%B8%8E%E6%B3%95%E6%B2%BB">返回本学期道法目录</a>
+  </div>
+</main>
+<footer><div class="footer-inner"><span>2027初三上 · 九上第1单元《坚持党的全面领导》 · 统编人教版（2024 修订版）</span><span><a href="../../politics/index.html">← 专题导览</a> · <a href="../../index.html">← 栏目导览</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="../../politics/assets/engine.js"></script>
+<script src="../../politics/assets/data-viewpoints.js"></script>
+<script src="../../politics/assets/data-templates.js"></script>
+<script src="../../politics/assets/data-discrimination.js"></script>
+<script src="../../politics/assets/data-affairs.js"></script>
+<script>
+var UNIT={"sem":"2027初三上","book":"九上","no":1,"name":"坚持党的全面领导","lessons":["第1课 百年大党风华正茂","第2课 坚持以人民为中心","第3课 党是领导一切的"],"vids":[63,64,65],"map":[["百年大党风华正茂","党的领导是中国特色社会主义最本质的特征和最大优势"],["坚持以人民为中心","让人民共享发展成果，朝着共同富裕方向稳步前进"],["党是领导一切的","中国共产党是中国特色社会主义事业的领导核心"]],"material":{"q":"某地在推进老旧小区改造前，多次召开居民座谈会听取意见，改造后增设无障碍设施与公共活动空间，居民获得感明显增强。问：材料体现了党和政府怎样的发展思想？","t":"多次召开居民座谈会听取意见，改造后增设无障碍设施与公共活动空间。","point":"党和政府坚持以人民为中心的发展思想，让人民共享发展成果，朝着共同富裕方向稳步前进。","why":"问需于民、改善民生、共享成果直接对应以人民为中心。","tpl":"explain"},"pairs":[],"affair":"a4","qs":[{"d":1,"type":"选择","tag":"基础·观点识别","q":"下列属于本单元核心观点的是（　）","o":["服务社会体现人生价值，能够促进我们全面发展；要积极参与社会公益活动，热爱劳动、爱岗敬业。","社会正常运行需要秩序，社会秩序是人民安居乐业的保障；社会规则明确社会秩序的内容，保障社会秩序的实现。","中国共产党是中国特色社会主义事业的领导核心，党的领导是中国特色社会主义最本质的特征，是中国特色社会主义制度的最大优势。","家是生命的居所，是心灵的港湾；孝亲敬长是中华民族的传统美德，也是每个中国公民的法定义务。"],"a":2,"e":"正确项属于「九上·第1单元」；干扰项分别属于其他单元：八上·第2单元、七上·第2单元、八上·第3单元。"},{"d":1,"type":"选择","tag":"基础·观点识别","q":"下列属于本单元核心观点的是（　）","o":["敬畏生命，就要从对自己生命的珍惜走向对他人生命的关怀，不漠视自己和他人的生命。","我国坚持独立自主的和平外交政策，走和平发展道路，做负责任的大国，积极参与全球治理，贡献中国智慧、中国方案。","个人是社会的有机组成部分，人的身份是在社会关系中确定的；人的成长是不断社会化的过程。","党和政府坚持以人民为中心的发展思想，让人民共享发展成果，朝着共同富裕方向稳步前进。"],"a":3,"e":"正确项属于「九上·第1单元」；干扰项分别属于其他单元：九下·第2单元、七上·第3单元、八上·第1单元。"},{"d":1,"type":"选择","tag":"基础·观点识别","q":"下列属于本单元核心观点的是（　）","o":["伟大建党精神是坚持真理、坚守理想，践行初心、担当使命，不怕牺牲、英勇斗争，对党忠诚、不负人民。","人生价值在于对他人和社会的贡献；在劳动中创造人生价值，在奉献中成就精彩人生。","网络让信息传递和交流变得方便迅捷，促进人际交往，让生活更便利多彩；同时网络是把双刃剑，存在虚假信息与隐私泄露等风险。","彼此尊重、教学相长、携手共进，是师生交往理想而美好的状态。"],"a":0,"e":"正确项属于「九上·第1单元」；干扰项分别属于其他单元：七上·第2单元、七上·第4单元、八上·第1单元。"},{"d":1,"type":"选择","tag":"基础·采分词配对","q":"含有采分词「领导核心」的教材观点是（　）","o":["法治是治国理政的基本方式，全面依法治国最广泛、最深厚的基础是人民；建设法治中国要推进科学立法、严格执法、公正司法、全民守法。","中国共产党是中国特色社会主义事业的领导核心，党的领导是中国特色社会主义最本质的特征，是中国特色社会主义制度的最大优势。","习近平新时代中国特色社会主义思想是当代中国马克思主义、二十一世纪马克思主义，必须长期坚持并不断发展。","中华文化源远流长、博大精深，文化自信是一个国家、一个民族发展中最基本、最深沉、最持久的力量。"],"a":1,"e":"采分词为「领导核心 / 最本质的特征 / 最大优势」，对应「九上·第1单元」；其余选项分属其他单元。"},{"d":1,"type":"选择","tag":"基础·采分词配对","q":"含有采分词「最本质的特征」的教材观点是（　）","o":["自信让我们充满激情，有信心尝试与坚持，激发潜能与活力；做自信的人要看到自己的进步与长处，战胜自卑。","中国共产党是中国特色社会主义事业的领导核心，党的领导是中国特色社会主义最本质的特征，是中国特色社会主义制度的最大优势。","担当成就事业，天下兴亡、匹夫有责；青少年要锤炼担当精神，勇担时代重任，在实现民族复兴的实践中实现人生价值。","情绪影响我们的观念和行动，要学会合理调节情绪，掌握改变认知评价、转移注意、合理宣泄、放松训练等方法。"],"a":1,"e":"采分词为「领导核心 / 最本质的特征 / 最大优势」，对应「九上·第1单元」；其余选项分属其他单元。"},{"d":1,"type":"选择","tag":"基础·采分词配对","q":"含有采分词「最大优势」的教材观点是（　）","o":["中国共产党是中国特色社会主义事业的领导核心，党的领导是中国特色社会主义最本质的特征，是中国特色社会主义制度的最大优势。","增强宪法意识，要学习宪法、认同宪法、践行宪法，自觉维护宪法权威、推动宪法实施。","我国是统一的多民族国家，坚持民族平等、民族团结和各民族共同繁荣，铸牢中华民族共同体意识，维护祖国统一、反对分裂。","自强可以让我们更自信，让青春奋进的步伐永不停息；做自强不息的中国人需要坚强的意志、进取的精神和不懈的坚持。"],"a":0,"e":"采分词为「领导核心 / 最本质的特征 / 最大优势」，对应「九上·第1单元」；其余选项分属其他单元。"},{"d":2,"type":"选择","tag":"中档·情境辨析","q":"中国特色社会主义最本质的特征是（　）","o":["人民代表大会制度","中国共产党领导","公有制经济","改革开放"],"a":1,"e":"中国共产党领导是中国特色社会主义最本质的特征，是中国特色社会主义制度的最大优势；党是领导一切的。"},{"d":2,"type":"选择","tag":"中档·情境辨析","q":"伟大建党精神的内容包括（　）","o":["坚持真理、坚守理想，践行初心、担当使命，不怕牺牲、英勇斗争，对党忠诚、不负人民","自力更生、艰苦奋斗、勤俭建国","爱好和平、勤劳勇敢、自强不息","敢闯敢试、敢为人先、埋头苦干"],"a":0,"e":"A 是伟大建党精神；C 是伟大民族精神的内容之一；其他选项非教材规范表述，注意区分。"},{"d":2,"type":"主观","tag":"中档·简答","q":"为什么说中国共产党是中国特色社会主义事业的领导核心？","pts":[63],"rubric":["最本质的特征","制度的最大优势","党是领导一切的"]},{"d":2,"type":"主观","tag":"中档·简答","q":"怎样理解以人民为中心的发展思想？","pts":[64],"rubric":["让人民共享发展成果","朝着共同富裕方向稳步前进","回应人民对美好生活的需要"]},{"d":3,"type":"主观","tag":"综合·材料题","q":"材料：某县坚持党建引领，党员干部深入村组走访，帮助解决灌溉、养老等民生难题，并带动群众发展特色产业。问：材料体现了党的哪些主张与地位？","pts":[63,64],"rubric":["说明党的领导核心地位与最本质特征","说明以人民为中心、共享发展成果","结合具体民生举措作答"]},{"d":3,"type":"主观","tag":"综合·材料题","q":"材料：有同学认为「只要经济发展了，民生问题自然会全部解决，不必特意强调以人民为中心」。请评析。","pts":[64],"rubric":["判断观点片面","说明发展成果须由人民共享、走向共同富裕","结合我国社会主要矛盾说明主动保障民生的必要性"]}],"prev":{"sem":"2026初二下","no":5,"name":"建设法治中国"},"next":{"sem":"2027初三上","no":2,"name":"进入新时代"}};
+(function(){
+  var $=function(id){return document.getElementById(id);},V=window.POL_VIEWPOINTS||[],T=window.POL_TEMPLATES||[],
+      D=window.POL_DISCRIM||{PAIRS:[]},A=window.POL_AFFAIRS||[];
+  var esc=POL.esc,masked=false,ans={},shown={},filter='all';
+  function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+  function maskText(v){var s=esc(v.t);if(!masked)return s;var ks=(v.keys||[]).slice().sort(function(a,b){return b.length-a.length;});
+    if(!ks.length)return s;var re=new RegExp(ks.map(function(k){return escRe(esc(k));}).join('|'),'g');
+    return s.replace(re,function(m){return '<span class="mask" title="点击查看">'+m+'</span>';});}
+  function renderMap(){
+    var n=UNIT.map.length,w=Math.min(190,Math.floor(640/n)-14),gap=(660-n*w)/(n+1),s='';
+    UNIT.map.forEach(function(x,i){
+      var gx=gap+i*(w+gap);
+      s+='<g class="u-node" data-i="'+i+'" transform="translate('+gx.toFixed(0)+',24)">'+
+        '<rect width="'+w+'" height="76" rx="10" fill="#e6f3eb" stroke="#126a5c" stroke-width="1.6"/>'+
+        '<text x="'+(w/2)+'" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#133e37">'+esc(x[0])+'</text>'+
+        '<text x="'+(w/2)+'" y="52" text-anchor="middle" font-size="10" fill="#60717a">点击查看核心句</text></g>';
+      if(i<n-1)s+='<path d="M'+(gx+w+3)+' 62 L'+(gx+w+gap-3)+' 62" stroke="#a1c1ae" stroke-width="1.8"/>';
+    });
+    $('uMap').innerHTML=s;
+  }
+  $('uMap').addEventListener('click',function(e){var g=e.target.closest('[data-i]');if(!g)return;var x=UNIT.map[+g.getAttribute('data-i')];$('uMapInfo').classList.remove('hidden');$('uMapInfo').innerHTML='<b>'+esc(x[0])+'</b><br>'+esc(x[1]);});
+  function renderViews(){
+    var vs=UNIT.vids.map(function(i){return V[i];}).filter(Boolean);
+    $('vCount').textContent=vs.length;
+    $('vList').innerHTML=vs.map(function(v){return '<div class="view-item"><div class="vp-meta"><span class="vp-topic">'+esc(v.k)+'</span>'+esc(v.src)+'</div><div class="vt">'+maskText(v)+'</div><div class="vk">采分词：'+v.keys.map(esc).join(' / ')+'</div></div>';}).join('');
+  }
+  $('vList').addEventListener('click',function(e){var m=e.target.closest('.mask');if(m)m.classList.add('show');});
+  $('maskBtn').onclick=function(){masked=true;renderViews();};$('showBtn').onclick=function(){masked=false;renderViews();};
+  $('matQ').textContent=UNIT.material.q;
+  $('matAnno').innerHTML='<b>关键句：</b>'+esc(UNIT.material.t)+'<br><b>对应观点：</b>'+esc(UNIT.material.point)+'<br><b>理由：</b>'+esc(UNIT.material.why);
+  $('matBtn').onclick=function(){$('matAnno').classList.toggle('hidden');};
+  var mt=T.filter(function(x){return x.id===UNIT.material.tpl;})[0];if(mt)$('matTpl').textContent='查看「'+mt.name+'」模板 →';
+  $('pairArea').innerHTML=UNIT.pairs.length?UNIT.pairs.map(function(i){var p=D.PAIRS[i];if(!p)return '';
+    return '<div class="pair"><div class="pair-head" data-p="'+i+'"><b>'+esc(p.a)+'</b><span class="vs">VS</span><b>'+esc(p.b)+'</b><span class="src">'+esc(p.src)+'　展开 ▼</span></div>'+
+     '<div class="pair-body hidden" id="pb'+i+'"><div class="box"><b>'+esc(p.a)+'</b>'+esc(p.aDef)+'</div><div class="box"><b>'+esc(p.b)+'</b>'+esc(p.bDef)+'</div><div class="pair-key"><b>辨析关键：</b>'+esc(p.key)+'</div></div></div>';
+  }).join(''):'<div class="note">本单元无单独易混概念组，可到<a href="../../politics/discrimination.html">概念与干扰项辨析</a>集中查阅。</div>';
+  $('pairArea').addEventListener('click',function(e){var h=e.target.closest('[data-p]');if(!h)return;var b=$('pb'+h.getAttribute('data-p'));if(b)b.classList.toggle('hidden');});
+  function renderQ(){
+    var list=UNIT.qs.filter(function(q,i){return filter==='all'||q.d===+filter;});
+    $('qArea').innerHTML=list.map(function(q){
+      var gi=UNIT.qs.indexOf(q),a=ans[gi],done=a!==undefined,right=done&&a===q.a;
+      var h='<div class="q-card"><span class="tag">'+esc(q.tag)+'</span><div class="qt">'+(gi+1)+'. '+esc(q.q)+'</div>';
+      if(q.type==='选择'){
+        h+=q.o.map(function(o,j){var c=done?(j===q.a?'ok':(j===a?'bad':'')):'';
+          return '<div class="opt '+c+'" data-q="'+gi+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></div>';}).join('');
+        if(done)h+='<div class="explain"><b>'+(right?'✓ 正确':'✗ 答错')+'</b> · '+esc(q.e)+'</div>';
+      }else{
+        h+='<button type="button" class="btn ghost" data-show="'+gi+'">'+(shown[gi]?'收起采分点':'显示采分点与评分维度')+'</button>';
+        if(shown[gi]){
+          h+='<div class="explain"><b>教材观点采分点</b><br>'+q.pts.map(function(v){return '· '+esc(V[v]?V[v].t:'');}).join('<br>')+
+            '<br><b>评分维度（开放题不设唯一答案）</b><br>'+q.rubric.map(function(r,i){return '<label class="chk"><input type="checkbox"> '+(i+1)+'. '+esc(r)+'</label>';}).join('')+'</div>';
+        }
+      }
+      return h+'</div>';
+    }).join('');
+    var n=Object.keys(ans).length,ok=UNIT.qs.filter(function(q,i){return ans[i]===q.a;}).length;
+    $('qScore').textContent='已判选择题 '+n+' / '+UNIT.qs.filter(function(q){return q.type==='选择';}).length+' · 正确 '+ok;
+  }
+  $('diffTabs').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;filter=b.getAttribute('data-d');
+    Array.prototype.forEach.call(this.querySelectorAll('[data-d]'),function(x){x.classList.toggle('on',x===b);});renderQ();});
+  $('qArea').addEventListener('click',function(e){
+    var o=e.target.closest('[data-o]');if(o){var gi=+o.getAttribute('data-q');if(ans[gi]!==undefined)return;ans[gi]=+o.getAttribute('data-o');renderQ();return;}
+    var s=e.target.closest('[data-show]');if(s){var k=+s.getAttribute('data-show');shown[k]=!shown[k];renderQ();}
+  });
+  renderQ();
+  var af=A.filter(function(x){return x.id===UNIT.affair;})[0];
+  if(af)$('affArea').innerHTML='<b>'+esc(af.title)+'</b>　<span class="mini muted">'+af.src.map(esc).join(' · ')+'</span>'+
+    '<div class="aff-sec"><span>对应教材观点</span><ul>'+af.views.map(function(v){return '<li>'+esc(v)+'</li>';}).join('')+'</ul></div>'+
+    '<div class="aff-sec"><span>常考设问角度</span>'+af.angles.map(function(x){return '<div class="angle"><span>'+esc(x.q)+'</span><a href="../../politics/templates.html">'+esc((T.filter(function(t){return t.id===x.tpl;})[0]||{}).name||x.tpl)+' →</a></div>';}).join('')+'</div>'+
+    '<div class="aff-src">来源口径：'+esc(af.source)+'</div>';
+  if(UNIT.prev)$('prevLink').innerHTML='<a class="btn ghost" href="'+esc('../../'+UNIT.prev.sem+'/道德与法治/道德与法治-第'+UNIT.prev.no+'单元-'+UNIT.prev.name+'.html')+'">← 上一单元：第'+UNIT.prev.no+'单元 '+esc(UNIT.prev.name)+'</a>';
+  if(UNIT.next)$('nextLink').innerHTML='<a class="btn ghost" href="'+esc('../../'+UNIT.next.sem+'/道德与法治/道德与法治-第'+UNIT.next.no+'单元-'+UNIT.next.name+'.html')+'">下一单元：第'+UNIT.next.no+'单元 '+esc(UNIT.next.name)+' →</a>';
+  renderMap();renderViews();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){var y=window.scrollY||document.documentElement.scrollTop||0;b.classList.toggle('wb-show',y>320);ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;window.requestAnimationFrame(sync);}},{passive:true});
+  b.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});
+  sync();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>核心观点速查与默写 · 初中道德与法治专题</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.vp-meta{font-size:12px;color:var(--muted);margin-bottom:4px}
+.vp-topic{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;background:#f2f5f1;color:var(--green);margin-right:5px}
+.mask-hint{font-size:12px;color:var(--muted)}
+.quiz-item{border:1px solid var(--line);border-radius:11px;background:#fff;padding:13px 15px;margin-bottom:10px}
+.quiz-item .qh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin-bottom:4px}
+.quiz-item .qk{font-size:13.5px;line-height:1.8}
+.quiz-item input{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;outline:none;margin-top:8px;font-size:14px;background:#fff}
+.quiz-item input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(18,106,92,.09)}
+.quiz-item input:disabled{background:#f7f8f5}
+.hit{color:#145c34;font-weight:700}.miss{color:var(--orange);font-weight:700}
+@media(max-width:640px){.quiz-item{padding:11px 12px}}
+</style>
+</head>
+<body data-page="politics-viewpoints">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>初中道德与法治专题</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="templates.html">主观题模板库</a>
+  <a href="viewpoints.html" class="here">核心观点速查</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">POLITICS · MUST-MEMORIZE VIEWPOINTS</div>
+    <h1><small>广州全闭卷适配 · 统编人教版（2024 修订版）六册</small>核心观点速查与默写</h1>
+    <p class="lead">按「是什么 / 为什么 / 怎么做」与主题整理教材规范表述，全部标注六册单元归属。支持关键词检索、遮挡背诵与逐条默写自测，闭卷考前提分先看这一页。</p>
+    <div class="badges" id="statBadges"></div>
+  </header>
+
+  <div class="pill-row" id="modeTabs">
+    <button type="button" class="pill on" data-m="list">查阅与遮挡背诵</button>
+    <button type="button" class="pill" data-m="quiz">默写自测</button>
+    <button type="button" class="pill" id="wrongTab" style="margin-left:auto">错题本 <span id="wrongCount"></span></button>
+  </div>
+
+  <section id="listView" style="margin-top:14px">
+    <div class="card">
+      <div class="setup-grid">
+        <div class="field"><label>主题</label><select id="fTopic"></select></div>
+        <div class="field"><label>册次</label><select id="fBook"></select></div>
+        <div class="field"><label>类别</label><select id="fKind"></select></div>
+        <div class="field"><label>检索观点 / 关键词</label><input id="fSearch" type="search" placeholder="如：宪法、全过程人民民主" autocomplete="off"></div>
+      </div>
+      <div class="controls">
+        <span class="mini muted" id="listCount"></span>
+        <button type="button" class="btn ghost" id="maskBtn" style="margin-left:auto">遮挡采分词</button>
+        <button type="button" class="btn ghost" id="showAllBtn">全部显示</button>
+      </div>
+      <div class="mini muted" style="margin-top:8px">绿色遮挡处为采分关键词，点击可单独显示；先自行背诵，再点击核对。</div>
+    </div>
+    <div id="vpList"></div>
+  </section>
+
+  <section id="quizView" class="hidden" style="margin-top:14px">
+    <div class="card">
+      <div class="setup-grid">
+        <div class="field"><label>抽题范围</label><select id="qScope"></select></div>
+        <div class="field"><label>抽选条数</label><input id="qNum" type="number" min="1" max="30" value="5"></div>
+      </div>
+      <div class="controls"><button type="button" class="btn" id="qStart">开始默写</button><button type="button" class="btn ghost" id="qWrongStart" disabled>重练错题</button><span class="mini muted" id="qInfo"></span></div>
+      <div class="note">每题给出册次、主题与采分词首字提示；按采分关键词命中率判分（命中 ≥ 七成即通过）。默写后对照标准答案补齐遗漏术语。</div>
+    </div>
+    <div id="quizArea" class="hidden"><div class="card" id="quizCard"></div><div class="controls"><button type="button" class="btn" id="qCheck">检查全部</button><button type="button" class="btn ghost" id="qAgain">换一组</button></div></div>
+  </section>
+
+  <section id="wrongView" class="hidden" style="margin-top:14px"><div class="card"><div class="section-head" style="margin-top:0"><h2>本地错题本</h2><p id="wrongHint"></p></div><div id="wrongList"></div><div class="controls"><button type="button" class="btn" id="wrongQuizBtn">重练全部错题</button><button type="button" class="btn ghost" id="clearWrongBtn">清空错题本</button></div></div></section>
+</main>
+<footer><div class="footer-inner"><span>初中道德与法治专题 · 统编人教版（2024 修订版）</span><span><a href="index.html">← 专题导览</a> · <a href="../index.html#/topics">返回专题列表</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-viewpoints.js"></script>
+<script>
+(function(){
+  var V=window.POL_VIEWPOINTS||[],$=function(id){return document.getElementById(id);};
+  var masked=false,mode='list',pool=[];
+  var topics=[],books=[],kinds=['是什么','为什么','怎么做'];
+  V.forEach(function(v){if(topics.indexOf(v.topic)<0)topics.push(v.topic);var b=v.src.split('·')[0];if(books.indexOf(b)<0)books.push(b);});
+  var bookOrder=['七上','七下','八上','八下','九上','九下'];
+  books.sort(function(a,b){return bookOrder.indexOf(a)-bookOrder.indexOf(b);});
+  $('fTopic').innerHTML='<option value="all">全部主题</option>'+topics.map(function(t){return '<option value="'+POL.esc(t)+'">'+POL.esc(t)+'</option>';}).join('');
+  $('fBook').innerHTML='<option value="all">全部册次</option>'+books.map(function(b){return '<option value="'+POL.esc(b)+'">'+POL.esc(b)+'</option>';}).join('');
+  $('fKind').innerHTML='<option value="all">全部类别</option>'+kinds.map(function(k){return '<option value="'+k+'">'+k+'</option>';}).join('');
+  $('qScope').innerHTML='<option value="all">全部六册</option>'+books.map(function(b){return '<option value="'+POL.esc(b)+'">'+POL.esc(b)+'</option>';}).join('');
+
+  function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+  function maskText(v){
+    var s=POL.esc(v.t);if(!masked)return s;
+    var ks=(v.keys||[]).slice().sort(function(a,b){return b.length-a.length;});
+    if(!ks.length)return s;
+    var re=new RegExp(ks.map(function(k){return escRe(POL.esc(k));}).join('|'),'g');
+    return s.replace(re,function(m){return '<span class="mask" title="点击查看">'+m+'</span>';});
+  }
+  function filterList(){
+    var tp=$('fTopic').value,bk=$('fBook').value,kd=$('fKind').value,kw=$('fSearch').value.trim().toLowerCase();
+    return V.filter(function(v){return (tp==='all'||v.topic===tp)&&(bk==='all'||v.src.indexOf(bk)===0)&&(kd==='all'||v.k===kd)&&(!kw||(v.t+v.topic+v.src+v.keys.join('')).toLowerCase().indexOf(kw)>=0);});
+  }
+  function renderList(){
+    var list=filterList();$('listCount').textContent='共 '+list.length+' 条 · 全部依据 2024 修订版教材';
+    $('vpList').innerHTML=list.length?list.map(function(v,i){
+      return '<div class="view-item"><div class="vp-meta"><span class="vp-topic">'+POL.esc(v.topic)+'</span>'+POL.esc(v.src)+' · '+POL.esc(v.k)+'</div>'+
+        '<div class="vt">'+maskText(v)+'</div>'+
+        '<div class="vk">采分词：'+v.keys.map(function(k){return POL.esc(k);}).join(' / ')+'</div></div>';
+    }).join(''):'<div class="note">没有匹配的观点，请调整筛选条件。</div>';
+  }
+  $('vpList').addEventListener('click',function(e){var m=e.target.closest('.mask');if(m)m.classList.add('show');});
+  $('maskBtn').onclick=function(){masked=true;$('maskBtn').classList.add('on');renderList();};
+  $('showAllBtn').onclick=function(){masked=false;$('maskBtn').classList.remove('on');renderList();};
+  ['fTopic','fBook','fKind'].forEach(function(id){$(id).addEventListener('change',renderList);});
+  $('fSearch').addEventListener('input',renderList);
+
+  function quizPool(){var b=$('qScope').value;return b==='all'?V:V.filter(function(v){return v.src.indexOf(b)===0;});}
+  function updInfo(){var n=quizPool().length;$('qInfo').textContent='范围内 '+n+' 条，将随机抽 '+Math.min(n,Math.max(1,+$('qNum').value||5))+' 条';}
+  $('qScope').addEventListener('change',updInfo);$('qNum').addEventListener('input',updInfo);
+  function refreshWrong(){var w=POL.read('wrong_politics_viewpoints',[]);$('wrongCount').textContent=w.length?'('+w.length+')':'';$('qWrongStart').disabled=!w.length;$('wrongQuizBtn').disabled=!w.length;}
+  function hintOf(k){return k[0]+'×'.repeat(Math.max(1,Math.min(k.length-1,5)));}
+  function startQuiz(list){
+    if(!list.length){alert('没有可默写的观点');return;}
+    pool=POL.shuffle(list).slice(0,Math.min(list.length,Math.max(1,+$('qNum').value||5)));
+    $('quizArea').classList.remove('hidden');
+    $('qCheck').disabled=false;
+    var oldRes=$('qResult');if(oldRes)oldRes.remove();
+    $('quizCard').innerHTML=pool.map(function(v,i){
+      return '<div class="quiz-item" data-i="'+i+'"><div class="qh"><b>（'+(i+1)+'）</b><span class="vp-topic">'+POL.esc(v.topic)+'</span><span class="mini muted">'+POL.esc(v.src)+' · '+POL.esc(v.k)+'</span></div>'+
+        '<div class="qk muted">提示：'+v.keys.map(hintOf).map(POL.esc).join('　')+'</div>'+
+        '<input type="text" autocomplete="off" spellcheck="false" placeholder="写出完整观点（核心术语准确即可）"></div>';
+    }).join('');
+    var first=$('quizCard').querySelector('input');if(first)first.focus();
+  }
+  $('qStart').addEventListener('click',function(){startQuiz(quizPool());});
+  function startWrong(){
+    var w=POL.read('wrong_politics_viewpoints',[]);
+    var list=w.map(function(id){return V.filter(function(v){return v.t===id;})[0];}).filter(Boolean);
+    if(!list.length){alert('暂无可重练的错题');return;}
+    switchMode('quiz');startQuiz(list);
+  }
+  $('qWrongStart').addEventListener('click',startWrong);
+  $('wrongQuizBtn').addEventListener('click',startWrong);
+  $('clearWrongBtn').addEventListener('click',function(){if(!confirm('确定清空道法观点错题本？'))return;POL.save('wrong_politics_viewpoints',[]);refreshWrong();renderWrong();});
+  function checkQuiz(){
+    var wrong=POL.read('wrong_politics_viewpoints',[]),ok=0;
+    Array.prototype.forEach.call($('quizCard').querySelectorAll('.quiz-item'),function(el){
+      var v=pool[+el.getAttribute('data-i')],inp=el.querySelector('input'),got=POL.norm(inp.value);
+      var hits=v.keys.map(function(k){return POL.norm(k);}).filter(function(k){return got.indexOf(k)>=0;});
+      var pass=got.length>0&&hits.length>=Math.ceil(v.keys.length*0.7);
+      inp.disabled=true;
+      if(pass)ok++;else if(wrong.indexOf(v.t)<0)wrong.push(v.t);
+      var marks=v.keys.map(function(k){return '<span class="'+(POL.norm(got).indexOf(POL.norm(k))>=0?'hit':'miss')+'">'+POL.esc(k)+(POL.norm(got).indexOf(POL.norm(k))>=0?' ✓':' ✗')+'</span>';}).join('　');
+      el.insertAdjacentHTML('beforeend','<div class="ans-step '+(pass?'':'bad')+'" style="'+(pass?'':'background:#fff4ed;border-color:#f0c8a8')+'"><b>'+(pass?'✓ 通过':'✗ 待巩固')+'</b> · 命中 '+hits.length+' / '+v.keys.length+' 个采分词<br>'+POL.esc(v.t)+'<br><span class="mini">采分词核对：'+marks+'</span></div>');
+    });
+    POL.save('wrong_politics_viewpoints',wrong);refreshWrong();
+    $('qCheck').disabled=true;
+    var prev=$('qResult');if(prev)prev.remove();
+    $('qCheck').insertAdjacentHTML('afterend','<span class="mini" id="qResult"> 通过 '+ok+' / '+pool.length+' 条</span>');
+  }
+  $('qCheck').addEventListener('click',checkQuiz);
+  $('qAgain').addEventListener('click',function(){startQuiz(quizPool());});
+  function renderWrong(){
+    var w=POL.read('wrong_politics_viewpoints',[]);$('wrongHint').textContent=w.length?'共 '+w.length+' 条待巩固':'暂无错题';
+    $('wrongList').innerHTML=w.length?w.map(function(t,i){var v=V.filter(function(x){return x.t===t;})[0];return '<div class="view-item"><div class="vp-meta">'+(i+1)+'. '+POL.esc(v?v.src:'')+'</div><div class="vt">'+POL.esc(t)+'</div></div>';}).join(''):'<div class="note">目前没有错题，继续加油。</div>';
+  }
+  function switchMode(m){
+    mode=m;$('listView').classList.toggle('hidden',m!=='list');$('quizView').classList.toggle('hidden',m!=='quiz');$('wrongView').classList.toggle('hidden',m!=='wrong');
+    Array.prototype.forEach.call($('modeTabs').querySelectorAll('[data-m]'),function(b){b.classList.toggle('on',b.getAttribute('data-m')===m);});
+    $('wrongTab').classList.toggle('on',m==='wrong');if(m==='wrong')renderWrong();
+  }
+  $('modeTabs').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(b)switchMode(b.getAttribute('data-m'));});
+  $('wrongTab').addEventListener('click',function(){switchMode('wrong');});
+
+  $('statBadges').innerHTML='<span>'+V.length+' 条必背观点</span><span>'+topics.length+' 大主题</span><span>六册 '+books.length+' 本全覆盖</span><span>遮挡背诵 + 默写</span><span>离线可用</span>';
+  renderList();updInfo();refreshWrong();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){var y=window.scrollY||document.documentElement.scrollTop||0;b.classList.toggle('wb-show',y>320);ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;window.requestAnimationFrame(sync);}},{passive:true});
+  b.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});
+  sync();
+})();
+</script>
+</body>
+</html>

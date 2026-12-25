@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>概念与干扰项辨析 · 初中道德与法治专题</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.pair{border:1px solid var(--line);border-radius:11px;background:#fff;margin-bottom:10px;overflow:hidden}
+.pair-head{padding:11px 15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer;background:rgba(18,106,92,.04)}
+.pair-head b{font-size:15px;color:var(--deep)}
+.pair-head .vs{font-size:12px;color:var(--orange);font-weight:700}
+.pair-head .src{margin-left:auto;font-size:11px;color:var(--muted)}
+.pair-body{padding:12px 15px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair-body .box{padding:10px 12px;border-radius:9px;background:#f7f9f6;border:1px solid var(--line);font-size:13px;line-height:1.8}
+.pair-body .box b{color:var(--green);display:block;margin-bottom:4px}
+.pair-key{grid-column:1/-1;padding:9px 12px;border-radius:9px;background:#fdf6ec;border:1px solid #f0d8b3;font-size:13px;color:#8a531c}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.7;cursor:pointer;display:flex;gap:9px;align-items:flex-start;transition:.16s}
+.opt:hover{border-color:var(--green)}
+.opt .letter{width:24px;height:24px;border-radius:50%;background:#eef3ed;color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.opt.ok{border-color:#7cc79b;background:#eef8f1}.opt.ok .letter{background:#126a5c;color:#fff}
+.opt.bad{border-color:#e2a07e;background:#fff4ed}.opt.bad .letter{background:var(--orange);color:#fff}
+.q-card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;margin-bottom:11px}
+.q-card .qt{font-size:14.5px;font-weight:700;margin-bottom:9px}
+.q-card .qnum{color:var(--green);margin-right:5px}
+.err-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;background:#fdf0e7;color:#a34b1c;font-weight:700;margin-right:6px}
+@media(max-width:640px){.pair-body{grid-template-columns:1fr}.q-card{padding:12px 13px}}
+</style>
+</head>
+<body data-page="politics-discrimination">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>初中道德与法治专题</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="templates.html">主观题模板库</a>
+  <a href="viewpoints.html">核心观点速查</a>
+  <a href="material-lab.html">材料批注训练</a>
+  <a href="discrimination.html" class="here">概念与干扰项辨析</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">POLITICS · CONCEPT DISCRIMINATION</div>
+    <h1><small>辨清概念边界，拆穿选择题陷阱</small>易混概念与干扰项辨析</h1>
+    <p class="lead">选择题 20 题 40 分，失分多因「主体错位、偷换概念、范围绝对化、因果倒置」。先对照 18 组高频易混概念，再用 20 道四选一训练即时归类错因。</p>
+    <div class="badges" id="statBadges"></div>
+  </header>
+
+  <div class="section-head"><h2>一、易混概念对照</h2><p>点击展开两侧定义与辨析关键</p></div>
+  <div class="field" style="max-width:360px"><input id="pSearch" type="search" placeholder="搜索概念，如：权利、人民代表大会" autocomplete="off"></div>
+  <div id="pairList" style="margin-top:12px"></div>
+
+  <div class="section-head"><h2>二、干扰项辨析训练</h2><p>选后即判，给出错因归类与命题陷阱解析</p></div>
+  <div class="controls" style="margin-top:0"><button type="button" class="btn" id="startQuiz">开始 / 重做 20 题</button><span class="mini muted" id="qScore"></span></div>
+  <div id="quizList" style="margin-top:12px"></div>
+</main>
+<footer><div class="footer-inner"><span>初中道德与法治专题 · 统编人教版（2024 修订版）</span><span><a href="index.html">← 专题导览</a> · <a href="../index.html#/topics">返回专题列表</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-discrimination.js"></script>
+<script>
+(function(){
+  var D=window.POL_DISCRIM||{PAIRS:[],QUIZ:[]},$=function(id){return document.getElementById(id);};
+  var kw='',open=-1,ans={};
+  function renderPairs(){
+    var list=D.PAIRS.filter(function(p){return !kw||(p.a+p.b+p.aDef+p.bDef+p.key).toLowerCase().indexOf(kw)>=0;});
+    $('pairList').innerHTML=list.length?list.map(function(p){
+      var idx=D.PAIRS.indexOf(p),on=open===idx;
+      return '<div class="pair"><div class="pair-head" data-i="'+idx+'"><b>'+POL.esc(p.a)+'</b><span class="vs">VS</span><b>'+POL.esc(p.b)+'</b><span class="src">'+POL.esc(p.src)+'　'+(on?'收起 ▲':'展开 ▼')+'</span></div>'+
+      (on?'<div class="pair-body"><div class="box"><b>'+POL.esc(p.a)+'</b>'+POL.esc(p.aDef)+'</div><div class="box"><b>'+POL.esc(p.b)+'</b>'+POL.esc(p.bDef)+'</div><div class="pair-key"><b>辨析关键：</b>'+POL.esc(p.key)+'</div></div>':'')+'</div>';
+    }).join(''):'<div class="note">没有匹配的概念组。</div>';
+  }
+  $('pSearch').addEventListener('input',function(e){kw=e.target.value.trim().toLowerCase();renderPairs();});
+  $('pairList').addEventListener('click',function(e){var h=e.target.closest('[data-i]');if(!h)return;var i=+h.getAttribute('data-i');open=(open===i)?-1:i;renderPairs();});
+  function renderQuiz(){
+    $('quizList').innerHTML=D.QUIZ.map(function(q,i){
+      var a=ans[i],done=a!==undefined,right=done&&a===q.a;
+      return '<div class="q-card" data-q="'+i+'"><div class="qt"><span class="qnum">'+(i+1)+'.</span>'+POL.esc(q.q)+'</div><div style="display:grid;gap:7px">'+
+        q.o.map(function(o,j){var c=done?(j===q.a?'ok':(j===a?'bad':'')):'';
+          return '<div class="opt '+c+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+POL.esc(o)+'</span></div>';}).join('')+'</div>'+
+        (done?'<div class="explain '+(right?'':'bad')+'"><span class="err-tag">'+POL.esc(q.tag)+'</span><b>'+(right?'✓ 正确':'✗ 答错')+'</b> · '+POL.esc(q.err)+'</div>':'')+
+      '</div>';
+    }).join('');
+    var n=Object.keys(ans).length,ok=D.QUIZ.filter(function(q,i){return ans[i]===q.a;}).length;
+    $('qScore').textContent='已答 '+n+' / '+D.QUIZ.length+' · 正确 '+ok;
+  }
+  $('quizList').addEventListener('click',function(e){
+    var o=e.target.closest('[data-o]');if(!o)return;
+    var card=o.closest('[data-q]'),i=+card.getAttribute('data-q');
+    if(ans[i]!==undefined)return;
+    ans[i]=+o.getAttribute('data-o');renderQuiz();
+    try{card.scrollIntoView({block:'nearest'});}catch(err){}
+  });
+  $('startQuiz').addEventListener('click',function(){ans={};renderQuiz();$('quizList').scrollIntoView({block:'nearest'});});
+  $('statBadges').innerHTML='<span>'+D.PAIRS.length+' 组易混概念</span><span>'+D.QUIZ.length+' 道干扰项辨析</span><span>5 类错因归类</span><span>离线可用</span>';
+  renderPairs();renderQuiz();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){var y=window.scrollY||document.documentElement.scrollTop||0;b.classList.toggle('wb-show',y>320);ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;window.requestAnimationFrame(sync);}},{passive:true});
+  b.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});
+  sync();
+})();
+</script>
+</body>
+</html>

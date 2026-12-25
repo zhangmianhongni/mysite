@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>时政热点与教材观点映射 · 初中道德与法治专题</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.aff-card{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;overflow:hidden}
+.aff-head{padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer;background:rgba(18,106,92,.04)}
+.aff-head b{font-size:15.5px;color:var(--deep)}
+.aff-head .cat{font-size:11px;padding:2px 9px;border-radius:999px;background:var(--mint);color:var(--green);font-weight:700}
+.aff-head .src{margin-left:auto;font-size:11px;color:var(--muted)}
+.aff-body{padding:13px 17px 16px;border-top:1px solid var(--line)}
+.aff-sec{margin-top:10px}
+.aff-sec>span{font-size:12px;font-weight:700;color:var(--green);display:block;margin-bottom:5px}
+.aff-sec ul{margin:0;padding-left:19px;font-size:13.5px;line-height:1.85}
+.aff-sec .angle{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.aff-sec .angle:last-child{border-bottom:0}
+.aff-sec .angle a{font-size:11px;padding:1px 8px;border-radius:6px;background:#fdf0e7;color:#a34b1c;white-space:nowrap}
+.aff-src{margin-top:10px;font-size:12px;color:var(--muted);background:#f7f9f6;border-left:3px solid #a1c1ae;padding:7px 11px;border-radius:0 8px 8px 0}
+@media(max-width:640px){.aff-head{padding:10px 12px}.aff-body{padding:11px 12px}}
+</style>
+</head>
+<body data-page="politics-affairs">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>初中道德与法治专题</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="templates.html">主观题模板库</a>
+  <a href="viewpoints.html">核心观点速查</a>
+  <a href="material-lab.html">材料批注训练</a>
+  <a href="discrimination.html">概念与干扰项辨析</a>
+  <a href="current-affairs.html" class="here">时政热点映射</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">POLITICS · ISSUES × VIEWPOINTS</div>
+    <h1><small>稳定主题 × 教材观点 × 设问角度</small>时政热点映射</h1>
+    <p class="lead">时政题的考点不在「背热点」，而在「把当年材料对应到教材观点」。本页按长期稳定的主题建立映射，点击展开对应观点、常考设问角度与推荐模板，数据独立维护、按学年更新。</p>
+    <div class="badges" id="statBadges"></div>
+  </header>
+
+  <div class="note"><b>口径说明：</b>本页只做主题性映射，不收录未经核实的具体数据、引语与事件细节；实际作答须结合当年教材与官方公开材料，来源口径以官方发布为准。涉及港澳台表述一律使用「中国香港、中国澳门、中国台湾」。</div>
+
+  <div class="section-head"><h2>主题索引</h2><p>点击主题展开教材观点与设问角度</p></div>
+  <div class="pill-row" id="catTabs"></div>
+  <div id="affList" style="margin-top:12px"></div>
+</main>
+<footer><div class="footer-inner"><span>初中道德与法治专题 · 统编人教版（2024 修订版）</span><span><a href="index.html">← 专题导览</a> · <a href="../index.html#/topics">返回专题列表</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-affairs.js"></script>
+<script src="assets/data-templates.js"></script>
+<script>
+(function(){
+  var A=window.POL_AFFAIRS||[],T=window.POL_TEMPLATES||[],$=function(id){return document.getElementById(id);};
+  var filter='全部',open=A.length?A[0].id:'';
+  var cats=['全部'];A.forEach(function(a){if(cats.indexOf(a.cat)<0)cats.push(a.cat);});
+  function tplName(id){var t=T.filter(function(x){return x.id===id;})[0];return t?t.name:id;}
+  function render(){
+    $('catTabs').innerHTML=cats.map(function(c){return '<button type="button" class="pill'+(filter===c?' on':'')+'" data-c="'+POL.esc(c)+'">'+POL.esc(c)+'</button>';}).join('');
+    var list=filter==='全部'?A:A.filter(function(a){return a.cat===filter;});
+    $('affList').innerHTML=list.map(function(a){
+      var on=open===a.id;
+      return '<div class="aff-card"><div class="aff-head" data-id="'+a.id+'"><span class="cat">'+POL.esc(a.cat)+'</span><b>'+POL.esc(a.title)+'</b><span class="src">'+a.src.map(POL.esc).join(' · ')+'　'+(on?'收起 ▲':'展开 ▼')+'</span></div>'+
+      (on?'<div class="aff-body">'+
+        '<div class="aff-sec"><span>对应教材观点（均来自核心观点库）</span><ul>'+a.views.map(function(v){return '<li>'+POL.esc(v)+'</li>';}).join('')+'</ul></div>'+
+        '<div class="aff-sec"><span>常考设问角度与推荐模板</span>'+a.angles.map(function(x){return '<div class="angle"><span>'+POL.esc(x.q)+'</span><a href="templates.html">'+POL.esc(tplName(x.tpl))+' →</a></div>';}).join('')+'</div>'+
+        '<div class="aff-src">来源口径：'+POL.esc(a.source)+'</div></div>':'')+'</div>';
+    }).join('');
+  }
+  $('catTabs').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;filter=b.getAttribute('data-c');render();});
+  $('affList').addEventListener('click',function(e){var h=e.target.closest('[data-id]');if(!h)return;open=(open===h.getAttribute('data-id'))?'':h.getAttribute('data-id');render();});
+  $('statBadges').innerHTML='<span>'+A.length+' 个主题</span><span>'+cats.length-1+' 大类别</span><span>观点 ↔ 设问 ↔ 模板</span><span>数据独立可更新</span><span>离线可用</span>';
+  render();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){var y=window.scrollY||document.documentElement.scrollTop||0;b.classList.toggle('wb-show',y>320);ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;window.requestAnimationFrame(sync);}},{passive:true});
+  b.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});
+  sync();
+})();
+</script>
+</body>
+</html>

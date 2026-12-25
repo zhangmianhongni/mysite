@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>材料批注与观点匹配 · 初中道德与法治专题</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.mat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px}
+.mat-card{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;transition:.16s}
+.mat-card:hover,.mat-card.on{border-color:var(--green);background:var(--mint)}
+.mat-card b{font-size:14px;display:block}
+.mat-card span{font-size:11px;color:var(--muted)}
+.clause{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:8px;cursor:pointer;transition:.16s}
+.clause:hover{border-color:#98b8a6}
+.clause .ck{width:19px;height:19px;border:1.5px solid var(--line);border-radius:5px;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:transparent}
+.clause.sel{border-color:var(--green);background:var(--mint)}
+.clause.sel .ck{background:var(--green);border-color:var(--green);color:#fff}
+.clause .ct{font-size:14px;line-height:1.8;flex:1}
+.clause .anno{display:block;margin-top:6px;font-size:12.5px;border-radius:7px;padding:6px 9px;line-height:1.7}
+.clause .anno.good{background:#e9f6ee;border:1px solid #b6dfc4;color:#145c34}
+.clause .anno.bad{background:#fdf0e7;border:1px solid #f0c8a8;color:#a34b1c}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px;font-size:13.5px;line-height:1.7;cursor:pointer;display:flex;gap:9px;align-items:flex-start;transition:.16s}
+.opt:hover{border-color:var(--green)}
+.opt.on{border-color:var(--green);background:var(--mint)}
+.opt .letter{width:24px;height:24px;border-radius:50%;background:#eef3ed;color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+@media(max-width:640px){.mat-grid{grid-template-columns:1fr 1fr}.clause{padding:9px 10px}.clause .ct{font-size:13.5px}}
+</style>
+</head>
+<body data-page="politics-material">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>初中道德与法治专题</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="templates.html">主观题模板库</a>
+  <a href="viewpoints.html">核心观点速查</a>
+  <a href="material-lab.html" class="here">材料批注训练</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">POLITICS · MATERIAL ANNOTATION LAB</div>
+    <h1><small>先点选关键句，再匹配教材观点</small>材料批注与观点匹配</h1>
+    <p class="lead">主观题失分往往不是「不会背」，而是「材料没读准、观点配错位」。先逐句点选能作为答题依据的关键句，再从四个教材观点中选出对应项，检查后逐句给出批注与理由。</p>
+    <div class="badges" id="statBadges"></div>
+  </header>
+
+  <div class="section-head"><h2>一、选择题材</h2><p>覆盖六册高频情境，点击卡片进入训练</p></div>
+  <div class="pill-row" id="topicTabs"></div>
+  <div class="mat-grid" id="matGrid" style="margin-top:12px"></div>
+
+  <div class="section-head"><h2>二、批注与匹配</h2><p id="matMeta"></p></div>
+  <div class="card" id="workCard">
+    <div id="matIntro" style="font-size:14.5px;line-height:1.9;padding:12px 15px;border-radius:10px;background:#f7f9f6;border:1px solid var(--line)"></div>
+    <div class="mini muted" style="margin:14px 0 8px">① 点选材料中的关键句（可多选，再点取消）</div>
+    <div id="clauses"></div>
+    <div class="mini muted" style="margin:14px 0 8px">② 选择这则材料对应的核心教材观点</div>
+    <div id="optList" style="display:grid;gap:8px"></div>
+    <div class="controls"><button type="button" class="btn" id="checkBtn">检查批注与匹配</button><button type="button" class="btn ghost" id="nextBtn">下一则 →</button><span class="mini muted" id="doneCount"></span></div>
+    <div id="fb" class="hidden"></div>
+  </div>
+</main>
+<footer><div class="footer-inner"><span>初中道德与法治专题 · 统编人教版（2024 修订版）</span><span><a href="index.html">← 专题导览</a> · <a href="../index.html#/topics">返回专题列表</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-material.js"></script>
+<script src="assets/data-templates.js"></script>
+<script>
+(function(){
+  var M=window.POL_MATERIAL||[],T=window.POL_TEMPLATES||[],$=function(id){return document.getElementById(id);};
+  var filter='全部',cur=M[0]||null,picked={},opt=-1,checked=false;
+  var done=POL.read('done_politics_material',[]);
+  var topics=['全部'];M.forEach(function(m){if(topics.indexOf(m.topic)<0)topics.push(m.topic);});
+  function tmplName(id){var t=T.filter(function(x){return x.id===id;})[0];return t?t.name:id;}
+  function renderTabs(){$('topicTabs').innerHTML=topics.map(function(t){return '<button type="button" class="pill'+(filter===t?' on':'')+'" data-t="'+POL.esc(t)+'">'+POL.esc(t)+'</button>';}).join('');}
+  function renderGrid(){
+    var list=filter==='全部'?M:M.filter(function(m){return m.topic===filter;});
+    $('matGrid').innerHTML=list.map(function(m){return '<div class="mat-card'+(cur&&cur.id===m.id?' on':'')+'" data-id="'+m.id+'"><b>'+POL.esc(m.title)+'</b><span>'+POL.esc(m.src)+' · '+POL.esc(m.topic)+(done.indexOf(m.id)>=0?' · ✓ 已完成':'')+'</span></div>';}).join('');
+  }
+  function load(m){
+    cur=m;picked={};opt=-1;checked=false;
+    $('matMeta').textContent=m.src+' · '+m.topic+' · 推荐模板：'+tmplName(m.tpl);
+    $('matIntro').textContent=m.intro;
+    $('clauses').innerHTML=m.clauses.map(function(c,i){
+      return '<div class="clause" data-i="'+i+'"><span class="ck">✓</span><span class="ct">'+POL.esc(c.t)+'</span></div>';
+    }).join('');
+    $('optList').innerHTML=m.options.map(function(o,i){
+      return '<div class="opt" data-o="'+i+'"><span class="letter">'+'ABCD'[i]+'</span><span>'+POL.esc(o)+'</span></div>';
+    }).join('');
+    $('fb').className='hidden';$('fb').innerHTML='';$('doneCount').textContent='已完成 '+done.length+' / '+M.length+' 则';
+    renderGrid();
+  }
+  $('topicTabs').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;filter=b.getAttribute('data-t');renderTabs();renderGrid();});
+  $('matGrid').addEventListener('click',function(e){var c=e.target.closest('[data-id]');if(!c)return;var m=M.filter(function(x){return x.id===c.getAttribute('data-id');})[0];if(m){load(m);$('workCard').scrollIntoView({block:'nearest'});}});
+  $('clauses').addEventListener('click',function(e){
+    if(checked)return;var c=e.target.closest('[data-i]');if(!c)return;
+    var i=c.getAttribute('data-i');picked[i]=!picked[i];c.classList.toggle('sel',!!picked[i]);
+  });
+  $('optList').addEventListener('click',function(e){
+    if(checked)return;var o=e.target.closest('[data-o]');if(!o)return;
+    opt=+o.getAttribute('data-o');
+    Array.prototype.forEach.call($('optList').children,function(x){x.classList.toggle('on',x===o);});
+  });
+  $('checkBtn').addEventListener('click',function(){
+    if(!cur||checked)return;checked=true;
+    var rightKey=0,wrongKey=0,missKey=0;
+    cur.clauses.forEach(function(c,i){
+      var el=$('clauses').children[i],sel=!!picked[i];
+      if(c.key&&sel){rightKey++;el.insertAdjacentHTML('beforeend','<span class="anno good"><b>✓ 关键句</b> · '+POL.esc(c.point)+'<br><span class="muted">理由：'+POL.esc(c.why)+'</span></span>');}
+      else if(c.key&&!sel){missKey++;el.insertAdjacentHTML('beforeend','<span class="anno bad"><b>✗ 漏选关键句</b> · '+POL.esc(c.point)+'<br><span class="muted">理由：'+POL.esc(c.why)+'</span></span>');}
+      else if(!c.key&&sel){wrongKey++;el.insertAdjacentHTML('beforeend','<span class="anno bad"><b>✗ 非关键句</b> · '+POL.esc(c.why)+'</span>');}
+      else{el.insertAdjacentHTML('beforeend','<span class="anno" style="background:#f7f8f5;color:var(--muted)">背景 / 细节句，不作采分依据</span>');}
+    });
+    var okOpt=opt===cur.ans;
+    var pass=rightKey===cur.clauses.filter(function(c){return c.key;}).length&&wrongKey===0&&okOpt;
+    if(pass&&done.indexOf(cur.id)<0){done.push(cur.id);POL.save('done_politics_material',done);}
+    $('fb').className='fb '+(pass?'ok':'no');
+    $('fb').innerHTML='<b>'+(pass?'✓ 批注与观点匹配正确':'✗ 还需巩固')+'</b> · 关键句 '+rightKey+' / '+cur.clauses.filter(function(c){return c.key;}).length+'，误选 '+wrongKey+'，观点匹配 '+(okOpt?'正确':'错误')+
+      '<br><span class="muted">核心观点：'+POL.esc(cur.options[cur.ans])+'</span>'+
+      '<br><span class="muted">解析：'+POL.esc(cur.analyze)+'</span>'+
+      '<div class="controls"><a class="btn ghost" href="templates.html">查看「'+POL.esc(tmplName(cur.tpl))+'」模板 →</a></div>';
+    $('doneCount').textContent='已完成 '+done.length+' / '+M.length+' 则';
+    renderGrid();
+  });
+  $('nextBtn').addEventListener('click',function(){
+    var i=M.indexOf(cur),m=M[(i+1)%M.length];load(m);$('workCard').scrollIntoView({block:'nearest'});
+  });
+  $('statBadges').innerHTML='<span>'+M.length+' 则情境材料</span><span>逐句批注</span><span>四选一观点匹配</span><span>错因解析</span><span>离线可用</span>';
+  renderTabs();renderGrid();load(M[0]);
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){var y=window.scrollY||document.documentElement.scrollTop||0;b.classList.toggle('wb-show',y>320);ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;window.requestAnimationFrame(sync);}},{passive:true});
+  b.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});
+  sync();
+})();
+</script>
+</body>
+</html>
