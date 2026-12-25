@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>八上物理 · 期末保底 60 分冲刺</title>
+<style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--line:rgba(23,45,56,.12);--shadow:0 12px 32px #203e3009}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);background-image:radial-gradient(900px 500px at 8% -8%,rgba(18,106,92,.10),transparent 60%),radial-gradient(760px 460px at 94% 4%,rgba(205,102,55,.08),transparent 60%),linear-gradient(rgba(18,106,92,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(18,106,92,.025) 1px,transparent 1px);background-size:auto,auto,36px 36px,36px 36px}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}
+.wrap{max-width:1024px;width:calc(100% - 56px);margin:0 auto}
+.topbar{position:sticky;top:12px;z-index:60;max-width:1024px;width:calc(100% - 56px);margin:14px auto 0;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 8px 30px rgba(15,23,42,.07);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar .brand{font-weight:700;color:var(--green);margin-right:auto;display:flex;align-items:center;gap:8px;font-size:13px}
+.topbar .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.topbar a{font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap;color:var(--muted)}
+.topbar a:hover,.topbar a.here{background:var(--mint);color:var(--green);font-weight:700;text-decoration:none}
+.hero{padding:34px 0 16px}.eyebrow{font-size:11px;letter-spacing:2.5px;color:var(--green);font-weight:700}
+.hero h1{font-size:clamp(25px,4vw,38px);line-height:1.3;margin:10px 0 8px}
+.hero h1 small{display:block;font-size:13px;letter-spacing:1px;color:var(--muted);font-weight:400;margin-bottom:6px}
+.hero .lead{color:var(--muted);margin:0;max-width:800px;font-size:14px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badges span{font-size:12px;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid var(--line);color:var(--muted)}
+.hidden{display:none!important}.muted{color:var(--muted)}.mini{font-size:12px}
+.card{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:13px}
+.section-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:24px 0 11px}
+.section-head h2{font-size:19px;margin:0}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--muted);padding:5px 12px;border-radius:999px;font-size:12.5px}
+.pill:hover,.pill.on{border-color:var(--green);color:var(--green);background:var(--mint);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 15px;border-radius:10px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:13px;font-weight:600}
+.btn:hover{background:#0d554a;color:#fff;text-decoration:none}.btn.ghost{background:#fff;color:var(--green)}.btn.ghost:hover{background:var(--mint)}
+.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.note{padding:11px 15px;border-left:3px solid #a1c1ae;background:#eaf0e7;color:#5f7568;font-size:13px;border-radius:0 10px 10px 0;margin-top:12px}
+.must{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;background:#fdf0e7;color:#a34b1c;font-weight:700}
+.list-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.list-row:last-child{border-bottom:0}
+.list-row .ch{flex:none;font-size:11.5px;font-weight:700;color:var(--green);background:var(--mint);border:1px solid #c9dfd0;padding:2px 9px;border-radius:6px;min-width:122px;text-align:center}
+.list-row .body{flex:1}.list-row .body b{display:block;margin-bottom:3px}
+.q-card{border:1px solid var(--line);border-radius:11px;background:#fff;padding:13px 15px;margin-bottom:10px}
+.q-card .qt{font-size:14px;font-weight:700;line-height:1.8;margin:5px 0 9px}
+.q-card .tag{font-size:11px;padding:1px 8px;border-radius:6px;background:var(--mint);color:var(--green);font-weight:700}
+.q-card .etag{font-size:11px;padding:1px 8px;border-radius:6px;background:#fdf0e7;color:#a34b1c;font-weight:700;margin-left:5px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font-size:13.5px;line-height:1.7;cursor:pointer;display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}
+.opt:hover{border-color:var(--green)}.opt.ok{border-color:#7cc79b;background:#eef8f1}.opt.bad{border-color:#e2a07e;background:#fff4ed}
+.opt .letter{width:22px;height:22px;border-radius:50%;background:#eef3ed;color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none}
+.ans-input{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;outline:none;font-size:14px;background:#fff}
+.ans-input:focus{border-color:var(--green)}
+.explain{padding:9px 12px;border-radius:8px;background:#f7f9f6;border-left:3px solid var(--green);font-size:13px;margin-top:8px;line-height:1.8}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}
+.formula{padding:10px 12px;border-radius:10px;background:#f7f9f6;border:1px solid var(--line);font-size:13px;line-height:1.75}
+.formula b{display:block;color:var(--green);font-size:12.5px;margin-bottom:3px}
+.chk{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;padding:5px 0;cursor:pointer}
+.chk input{margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+th,td{padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7}
+th{background:rgba(18,106,92,.05);color:var(--green);font-weight:700;white-space:nowrap}
+footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,255,.6)}
+.footer-inner{max-width:1024px;width:calc(100% - 56px);margin:0 auto;padding:17px 0;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff}.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:640px){.wrap,.topbar,.footer-inner{width:calc(100% - 28px)}.topbar{border-radius:14px;gap:5px;padding:8px 10px}.topbar .brand{width:100%;margin-right:0}.topbar a{font-size:12px;padding:3px 8px}.hero{padding:22px 0 10px}.card{padding:14px}.list-row{flex-direction:column;gap:5px}.list-row .ch{min-width:0}.q-card{padding:11px 12px}.table-wrap{overflow-x:auto}.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+</head>
+<body data-page="physics-sprint-8a">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>八上期末保底冲刺</span>
+  <a href="../../index.html">← 栏目导览</a>
+  <a href="../../index.html#/semesters/2026初二上/物理">本学期物理目录</a>
+  <a href="../数学/数学-期末保底60分冲刺.html">数学冲刺包</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">GRADE 8 · PHYSICS SPRINT</div>
+    <h1><small>2026 初二上 · 人教版 · 40—50 分 → 60+ 提分路线</small>八上物理 · 期末保底 60 分冲刺</h1>
+    <p class="lead">八上是物理最容易短期拉分的学期：公式少、记忆与规范读数占比高。按 6 章列出必拿分清单、24 道基础保底训练、公式规律速查卡、读数与考场检查单、7 天安排。</p>
+    <div class="badges"><span>6 章必拿分清单</span><span>24 道基础题</span><span>公式与单位换算</span><span>读数规范自查</span><span>离线可用</span></div>
+  </header>
+
+  <div class="note"><b>怎么用：</b>物理提分先抓「公式 + 单位 + 读数 + 规律表」，不碰综合压轴。先做训练题，错题回看对应规律卡与原讲义「必须背★」卡；读数题务必注意分度值、估读与视线。</div>
+
+  <div class="section-head"><h2>一、按章必拿分清单</h2><p>只列 40—50 分段最该稳稳拿下的题型，点章名回原讲义看动画讲解</p></div>
+  <div class="card" id="mustList"></div>
+
+  <div class="section-head"><h2>二、基础保底训练（24 题）</h2><p>全部为基础 / 中档偏易，按章筛选，答后即给解析与错因标签</p></div>
+  <div class="pill-row" id="chTabs"></div>
+  <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><button type="button" class="btn ghost" id="resetBtn">清空作答重做</button><span class="mini muted" id="qScore"></span></div>
+  <div id="qArea" style="margin-top:12px"></div>
+
+  <div class="section-head"><h2>三、公式与规律速查<span class="must">必须背★</span></h2><p>考前过一遍，八上失分多来自单位换算、规律表与读数规范</p></div>
+  <div class="formula-grid">
+    <div class="formula"><b>第1章 机械运动</b>v = s / t；1 m/s = 3.6 km/h；刻度尺读数要估读到分度值的下一位；s-t 图像斜率是速度，v-t 图像水平线是匀速。</div>
+    <div class="formula"><b>第2章 声现象</b>声音由振动产生，传播需要介质，真空不能传声；15℃ 空气中声速约 340 m/s；音调看频率、响度看振幅、音色辨发声体。</div>
+    <div class="formula"><b>第3章 物态变化</b>吸热：熔化、汽化、升华；放热：凝固、液化、凝华。晶体熔化/沸腾时吸热但温度不变；温度计读数先看量程、分度值与零刻度。</div>
+    <div class="formula"><b>第4章 光现象</b>光在真空中 c = 3×10⁸ m/s；反射角 = 入射角；平面镜成正立等大虚像、像距 = 物距；岸上看水中物体变浅属光的折射。</div>
+    <div class="formula"><b>第5章 凸透镜成像</b>u&gt;2f → 倒立缩小实像（照相机）；u=2f → 倒立等大实像；f&lt;u&lt;2f → 倒立放大实像（投影仪）；u&lt;f → 正立放大虚像（放大镜）；近视用凹透镜、远视用凸透镜。</div>
+    <div class="formula"><b>第6章 质量与密度</b>ρ = m / V；1 g/cm³ = 10³ kg/m³；天平「左物右码」，量筒读数视线与凹液面底部相平；测密度先测质量再测体积。</div>
+  </div>
+
+  <div class="section-head"><h2>四、读数与考场检查单</h2><p>做完卷子逐条打勾，浏览器本地保存</p></div>
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:6px">物理易丢分自查（尤其读数与单位）</div>
+    <div id="checkList"></div>
+  </div>
+
+  <div class="section-head"><h2>五、7 天冲刺安排</h2><p>每天 30—40 分钟，只做基础题 + 订正</p></div>
+  <div class="card table-wrap"><table><thead><tr><th style="width:80px">天数</th><th>任务（基础题优先）</th><th style="width:170px">达标标准</th></tr></thead><tbody>
+    <tr><td>第 1 天</td><td>第1章机械运动：速度公式、m/s↔km/h、刻度尺估读、s-t 图；做本章 4 题</td><td>换算不出错，读数带估读位</td></tr>
+    <tr><td>第 2 天</td><td>第2章声现象：传播条件、音调/响度/音色、声速；做本章 4 题</td><td>三特性不混，知道真空不能传声</td></tr>
+    <tr><td>第 3 天</td><td>第3章物态变化：六种变化吸放热、晶体熔化图像、温度计读数；做本章 4 题</td><td>吸放热表能默写，图像会读</td></tr>
+    <tr><td>第 4 天</td><td>第4章光现象：反射定律与作图、平面镜成像、折射现象；做本章 4 题</td><td>反射角入射角不写反，作图规范</td></tr>
+    <tr><td>第 5 天</td><td>第5章透镜：背熟凸透镜成像规律表、近视远视矫正；做本章 4 题</td><td>能看到 u 就判断像的性质</td></tr>
+    <tr><td>第 6 天</td><td>第6章质量与密度：天平量筒读数、ρ=m/V 与单位换算；做本章 4 题</td><td>单位统一后再代数，读数不误</td></tr>
+    <tr><td>第 7 天</td><td>限时做本页 24 题基础保底卷 + 过一遍公式卡与检查单</td><td>基础题正确率 ≥ 85%，再进考场</td></tr>
+  </tbody></table></div>
+</main>
+<footer><div class="footer-inner"><span>2026初二上 · 物理期末保底 60 分冲刺 · 人教版</span><span><a href="../../index.html#/semesters/2026初二上/物理">← 返回本学期物理目录</a> · <a href="../数学/数学-期末保底60分冲刺.html">数学冲刺包 →</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+var MUST=[
+ {ch:'第1章 机械运动',file:'物理-第1章-机械运动.html',pts:['速度公式 v=s/t 与单位换算（1 m/s=3.6 km/h）','刻度尺读数（估读到分度值下一位）、停表读数','s-t、v-t 图像判断运动状态与平均速度']},
+ {ch:'第2章 声现象',file:'物理-第2章-声现象.html',pts:['声音产生与传播需要介质，真空不能传声','音调（频率）、响度（振幅）、音色（发声体）辨析','噪声控制三途径与声的利用']},
+ {ch:'第3章 物态变化',file:'物理-第3章-物态变化.html',pts:['六种物态变化名称与吸放热','晶体熔化、水沸腾图像（吸热但温度不变）','温度计读数与物态变化实例判断']},
+ {ch:'第4章 光现象',file:'物理-第4章-光现象.html',pts:['光的直线传播、反射定律与反射/折射作图','平面镜成像特点（等大、等距、虚像）','光的色散与看不见的光基础辨识']},
+ {ch:'第5章 透镜及其应用',file:'物理-第5章-透镜及其应用.html',pts:['凸透镜成像规律表（u 与 2f、f 的关系对应像的性质）','照相机、投影仪、放大镜原理','近视凹透镜、远视凸透镜矫正']},
+ {ch:'第6章 质量与密度',file:'物理-第6章-质量与密度.html',pts:['天平（左物右码）与量筒（平视凹液面）读数','ρ=m/V 与 g/cm³↔kg/m³ 单位换算','测量固体/液体密度的实验步骤与密度应用']}
+];
+var QS=[
+ {ch:1,tag:'基础·单位换算',d:1,type:'选',q:'72 km/h 等于多少 m/s？（　）',o:['10 m/s','20 m/s','36 m/s','72 m/s'],a:1,sol:'km/h 换算 m/s 除以 3.6：72÷3.6=20 m/s。',err:'单位：km/h 与 m/s 换算记错'},
+ {ch:1,tag:'基础·速度计算',d:1,type:'填',q:'某同学跑 400 m 用时 80 s，他的平均速度是 ______ m/s。',a:'5',sol:'v=s/t=400 m÷80 s=5 m/s。',err:'公式：v=s/t 变形或除法出错'},
+ {ch:1,tag:'基础·刻度尺读数',d:1,type:'选',q:'用分度值为 1 mm 的刻度尺测得物体长度约为 2.7 cm，规范记录应为（　）',o:['2.7 cm','2.70 cm','2.700 cm','27 cm'],a:1,sol:'分度值 1 mm=0.1 cm，需估读到下一位 0.01 cm，故记 2.70 cm。',err:'读数：漏估读或多估读一位'},
+ {ch:1,tag:'基础·图像',d:1,type:'填',q:'在路程—时间（s-t）图像中，图线的倾斜程度（斜率）表示 ______。',a:'速度',sol:'s-t 图像斜率 = s/t = 速度；斜率越大速度越大。',err:'图像：s-t 与 v-t 图像混淆'},
+ {ch:2,tag:'基础·传播条件',d:1,type:'选',q:'关于声音的传播，下列说法正确的是（　）',o:['声音可以在真空中传播','声音传播不需要介质','声音在真空中传播最快','声音传播需要介质，真空不能传声'],a:3,sol:'声音由物体振动产生，传播必须依靠固体、液体或气体介质，真空不能传声。',err:'概念：误以为真空能传声'},
+ {ch:2,tag:'基础·三特性',d:1,type:'选',q:'「闻其声而知其人」主要是依据声音的（　）',o:['音调','响度','音色','声速'],a:2,sol:'不同发声体材料、结构不同，音色不同，可据此辨别发声体。',err:'概念：音调、响度、音色混淆'},
+ {ch:2,tag:'基础·声速',d:1,type:'填',q:'15℃ 的空气中，声音的传播速度约为 ______ m/s。',a:'340',sol:'15℃ 空气中声速约 340 m/s，属于常考记忆值。',err:'记忆：声速数值与光速混淆'},
+ {ch:2,tag:'基础·响度',d:1,type:'选',q:'调节电视机音量按钮，改变的是声音的（　）',o:['音调','响度','音色','频率'],a:1,sol:'音量大小对应响度，响度与振幅有关；音调由频率决定。',err:'概念：音量与音调混淆'},
+ {ch:3,tag:'基础·吸放热',d:1,type:'选',q:'下列物态变化过程中，需要吸热的是（　）',o:['凝固','液化','升华','凝华'],a:2,sol:'吸热：熔化、汽化、升华；放热：凝固、液化、凝华。',err:'记忆：六种变化吸放热写反'},
+ {ch:3,tag:'基础·晶体熔化',d:1,type:'填',q:'晶体在熔化过程中继续吸热，温度 ______。（填「升高」「不变」或「降低」）',a:'不变',sol:'晶体有固定熔点，熔化时吸热但温度保持不变；非晶体熔化时温度持续升高。',err:'概念：晶体与非晶体图像混淆'},
+ {ch:3,tag:'基础·升华',d:1,type:'选',q:'衣柜中的樟脑丸过一段时间变小，发生的物态变化是（　）',o:['熔化','汽化','升华','凝华'],a:2,sol:'固态直接变为气态叫升华，吸热。',err:'概念：升华与汽化混淆'},
+ {ch:3,tag:'基础·温度计',d:1,type:'填',q:'某温度计分度值为 1℃，液柱上端在 0℃ 刻度以上第 12 小格，读数为 ______℃。',a:'12',sol:'先确认零刻度位置与分度值，零上第 12 格即 12℃。',err:'读数：零上零下看反或分度值看错'},
+ {ch:4,tag:'基础·光速',d:1,type:'选',q:'光在真空中的传播速度约为（　）',o:['340 m/s','3×10³ m/s','3×10⁸ m/s','1.5×10⁸ m/s'],a:2,sol:'光在真空中 c≈3×10⁸ m/s，远大于声速 340 m/s。',err:'记忆：光速与声速混淆'},
+ {ch:4,tag:'基础·平面镜',d:1,type:'填',q:'平面镜所成的像是 ______ 像（填「实」或「虚」），像与物大小相等。',a:'虚',sol:'平面镜成正立、等大的虚像，像与物到镜面距离相等、连线与镜面垂直。',err:'概念：把平面镜虚像写成实像'},
+ {ch:4,tag:'基础·反射定律',d:1,type:'选',q:'在光的反射现象中，反射角与入射角的关系是（　）',o:['反射角大于入射角','反射角等于入射角','反射角小于入射角','二者无关'],a:1,sol:'反射定律：反射光线、入射光线与法线在同一平面内，反射角等于入射角。',err:'作图：角是对法线还是对镜面量错'},
+ {ch:4,tag:'基础·折射',d:1,type:'选',q:'站在岸上看水中的鱼，感觉鱼比实际位置浅，这是由于（　）',o:['光的直线传播','光的反射','光的折射','光的色散'],a:2,sol:'光从水斜射入空气发生折射，人眼沿折射光反向延长线看去，像的位置变浅。',err:'概念：折射与反射现象混淆'},
+ {ch:5,tag:'基础·透镜作用',d:1,type:'选',q:'凸透镜对光线的作用是（　）',o:['会聚','发散','既不会聚也不发散','只反射'],a:0,sol:'凸透镜对光线有会聚作用，凹透镜对光线有发散作用。',err:'概念：凸透镜与凹透镜作用记反'},
+ {ch:5,tag:'基础·成像规律',d:1,type:'填',q:'当物体位于凸透镜二倍焦距以外（u&gt;2f）时，成倒立、______ 的实像。（填「放大」「缩小」或「等大」）',a:'缩小',sol:'u&gt;2f 成倒立、缩小的实像，是照相机的原理。',err:'记忆：凸透镜成像规律表记混'},
+ {ch:5,tag:'基础·视力矫正',d:1,type:'选',q:'矫正近视眼应配戴（　）',o:['凸透镜','凹透镜','平面镜','三棱镜'],a:1,sol:'近视眼成像在视网膜前，需用凹透镜发散光线使像后移到视网膜上；远视用凸透镜。',err:'概念：近视与远视透镜记反'},
+ {ch:5,tag:'基础·放大镜',d:1,type:'填',q:'把物体放在凸透镜一倍焦距以内（u&lt;f），看到的是正立、放大的 ______ 像。',a:'虚',sol:'u&lt;f 成正立、放大的虚像，是放大镜的原理。',err:'记忆：实像虚像分界点搞错'},
+ {ch:6,tag:'基础·密度换算',d:1,type:'填',q:'2.7 g/cm³ = ______ kg/m³。',a:'2700',sol:'1 g/cm³=10³ kg/m³，故 2.7 g/cm³=2.7×10³=2700 kg/m³。',err:'单位：密度单位换算少乘 10³'},
+ {ch:6,tag:'基础·密度计算',d:1,type:'填',q:'某物体质量 54 g、体积 20 cm³，它的密度是 ______ g/cm³。',a:'2.7',sol:'ρ=m/V=54 g÷20 cm³=2.7 g/cm³。',err:'公式：ρ=m/V 变形或除法出错'},
+ {ch:6,tag:'基础·天平使用',d:1,type:'选',q:'用天平称量物体质量时，正确的放法是（　）',o:['左盘放砝码、右盘放物体','左盘放物体、右盘放砝码','两盘随意放','物体直接放托盘上'],a:1,sol:'天平使用遵循「左物右码」，潮湿或化学药品不能直接放托盘。',err:'规范：左物右码写反'},
+ {ch:6,tag:'基础·量筒读数',d:1,type:'填',q:'量筒中原有水 20 mL，放入小石块后水面升至 35 mL，石块体积为 ______ cm³。',a:'15',sol:'排水法：V石=35 mL−20 mL=15 mL=15 cm³（1 mL=1 cm³）。',err:'读数：排水法用差值，mL 与 cm³ 换算不熟'}
+];
+var CHECKS=['计算题先统一单位（m/s↔km/h，g/cm³↔kg/m³）再代数','公式写出原形后再代入，不直接写结果','刻度尺读数已估读到分度值的下一位','天平确认「左物右码」、游码归零后再调平','量筒视线与凹液面底部相平（俯视读数偏大、仰视偏小）','温度计读数已确认零上还是零下、分度值是多少','光的反射/折射作图标了法线、箭头与角度','凸透镜成像先判 u 与 f、2f 的关系再答像的性质','物态变化吸放热方向没有写反','单位、物理量符号与答案后的单位写全'];
+var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},save:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var norm=function(s){return String(s||'').replace(/[\s，。；：、,.!?;:"'‘’“”（）()°]+/g,'').toLowerCase();};
+  var ans=POL.read('physics_sprint_8a_ans',{}),onlyWrong=false,curCh='all';
+  var checks=POL.read('physics_sprint_8a_checks',[]);
+  $('mustList').innerHTML=MUST.map(function(m){
+    return '<div class="list-row"><span class="ch">'+m.ch+'</span><div class="body"><b>'+m.ch+' · <a href="'+encodeURIComponent(m.file)+'">打开本章讲义 →</a></b><ul style="margin:0;padding-left:18px">'+m.pts.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div></div>';
+  }).join('');
+  var chs=['全部'];QS.forEach(function(q){if(chs.indexOf(q.ch)<0)chs.push(q.ch);});
+  $('chTabs').innerHTML=chs.map(function(c){return '<button type="button" class="pill'+(curCh===c?' on':'')+'" data-c="'+c+'">'+(c==='all'?'全部 6 章':'第'+c+'章')+'</button>';}).join('');
+  function render(){
+    var list=QS.map(function(q,i){return {q:q,i:i};}).filter(function(x){
+      if(curCh!=='all'&&x.q.ch!==+curCh)return false;
+      if(onlyWrong&&!(ans[x.i]&&!ans[x.i].ok))return false;
+      return true;
+    });
+    $('qArea').innerHTML=list.length?list.map(function(x){
+      var q=x.q,i=x.i,a=ans[i],done=!!a;
+      var h='<div class="q-card"><span class="tag">'+q.tag+'</span>'+(done?'<span class="etag">'+q.err+'</span>':'')+'<div class="qt">'+(i+1)+'. '+q.q+'</div>';
+      if(q.type==='选'){
+        h+=q.o.map(function(o,j){var c=done?(j===q.a?'ok':(j===a.got?'bad':'')):'';
+          return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+o+'</span></div>';}).join('');
+      }else{
+        h+='<input class="ans-input" data-i="'+i+'" placeholder="输入答案后点核对"'+(done?' disabled':'')+' value="'+(done?a.got.replace(/"/g,'&quot;'):'')+'">'+
+          '<div class="controls"><button type="button" class="btn" data-check="'+i+'"'+(done?' disabled':'')+'>核对答案</button><button type="button" class="btn ghost" data-show="'+i+'">'+(a&&a.show?'收起解析':'直接看解析')+'</button></div>';
+      }
+      if(done||(a&&a.show))h+='<div class="explain"><b>'+(done?(a.ok?'✓ 正确':'✗ 答错'):'标准答案')+'</b> · 答案：'+q.a+'<br>'+q.sol+'<br><span class="muted">错因提醒：'+q.err+'</span></div>';
+      return h+'</div>';
+    }).join(''):'<div class="note">当前筛选下没有题目。</div>';
+    var doneN=Object.keys(ans).length,okN=Object.values(ans).filter(function(x){return x.ok;}).length;
+    $('qScore').textContent='已作答 '+doneN+' / '+QS.length+' · 正确 '+okN+' · 正确率 '+(doneN?Math.round(okN/doneN*100):0)+'%';
+  }
+  $('chTabs').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;curCh=b.getAttribute('data-c');
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});render();});
+  $('wrongOnly').onclick=function(){onlyWrong=!onlyWrong;this.classList.toggle('on',onlyWrong);render();};
+  $('resetBtn').onclick=function(){if(!confirm('清空本页作答记录并重做？'))return;ans={};POL.save('physics_sprint_8a_ans',ans);render();};
+  $('qArea').addEventListener('click',function(e){
+    var o=e.target.closest('[data-o]');
+    if(o){var i=+o.getAttribute('data-i'),got=+o.getAttribute('data-o'),ok=got===QS[i].a;
+      ans[i]={got:got,ok:ok};POL.save('physics_sprint_8a_ans',ans);render();return;}
+    var c=e.target.closest('[data-check]');
+    if(c){var k=+c.getAttribute('data-check'),inp=document.querySelector('.ans-input[data-i="'+k+'"]'),v=inp?inp.value.trim():'';
+      ans[k]={got:v,ok:v.length>0&&norm(v)===norm(QS[k].a)};POL.save('physics_sprint_8a_ans',ans);render();return;}
+    var s=e.target.closest('[data-show]');
+    if(s){var t=+s.getAttribute('data-show');ans[t]=ans[t]||{got:'',ok:false};ans[t].show=!ans[t].show;POL.save('physics_sprint_8a_ans',ans);render();}
+  });
+  $('checkList').innerHTML=CHECKS.map(function(t,i){return '<label class="chk"><input type="checkbox" data-c="'+i+'"'+(checks.indexOf(i)>=0?' checked':'')+'> '+t+'</label>';}).join('');
+  $('checkList').addEventListener('change',function(e){var i=+e.target.getAttribute('data-c');if(e.target.checked&&checks.indexOf(i)<0)checks.push(i);if(!e.target.checked)checks=checks.filter(function(x){return x!==i;});POL.save('physics_sprint_8a_checks',checks);});
+  render();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){var y=window.scrollY||document.documentElement.scrollTop||0;b.classList.toggle('wb-show',y>320);ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;window.requestAnimationFrame(sync);}},{passive:true});
+  b.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});
+  sync();
+})();
+</script>
+</body>
+</html>
