@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第1课 从原始社会到奴隶社会 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+
+.chapter-nav span{color:#8aa79a;border:1px solid #ffffff1c;border-radius:7px;padding:5px 10px;font-size:12px;opacity:.55}
+.source-card{background:#fffaf0;border:1px solid #efd7a5;border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;margin:14px 0;color:#5b432a}
+.source-card b{display:block;color:var(--orange);font-size:13px;margin-bottom:6px}
+.source-card p{margin:0;font-size:14px;line-height:1.8}
+.hist-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.hist-link{display:block;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none;transition:.2s}
+.hist-link:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+.hist-link b{display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.hist-link span{font-size:12px;color:var(--muted)}
+.qtype{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--mint);color:var(--green);margin-right:6px;font-weight:600}
+.qtype.subj{background:#fff0ce;color:#a15a1c}
+.score{font-size:11px;color:var(--muted);margin-left:6px}
+.zoom-btn{display:none}
+@media(max-width:640px){
+  .source-card{padding:12px}
+  .hist-links{grid-template-columns:1fr}
+  .visual{overflow:visible}
+  .visual svg{min-width:0!important;width:100%!important;height:auto!important}
+  .zoom-btn{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--green)}
+  .zoomed .visual{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .zoomed .visual svg{min-width:460px!important;width:460px!important}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html">← 栏目导览</a><a href="../../index.html#/2027初三上/历史">返回2027初三上 · 历史课程</a><a href="../../../history/index.html">全局历史库</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">HISTORY LAB / 动画讲义 1</div>
+<h1><small>统编人教版（2024）· 九年级上册 · 第一单元 文明的产生和古代亚非文明 · 第1课</small>从原始社会到奴隶社会</h1>
+<p>从原始社会到奴隶社会：人类文明的产生与早期国家</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道混合分层题</span><span>28 个分步演示</span><span>8 个全局库入口</span></div>
+<div class="chapter-nav" aria-label="本册课程切换（仅试点课可打开）"><a href="历史-第1课-从原始社会到奴隶社会.html" aria-current="page">第1课 从原始社会到奴隶社会</a><span title="待制作">第2课 古代两河流域</span><span title="待制作">第3课 古代埃及</span><span title="待制作">第4课 古代印度</span><span title="待制作">第5课 古代希腊</span><span title="待制作">第6课 古代罗马</span><span title="待制作">第7课 法兰克王国和西欧封建制度</span><span title="待制作">第8课 西欧的城市和大学</span><span title="待制作">第9课 拜占庭帝国</span><span title="待制作">第10课 封建时代的日本</span><span title="待制作">第11课 阿拉伯帝国</span><span title="待制作">第12课 中古时期的非洲和美洲</span><span title="待制作">第13课 西欧经济社会发展与文艺复兴运动</span><span title="待制作">第14课 探寻新航路</span><span title="待制作">第15课 早期殖民掠夺</span><span title="待制作">第16课 英国资产阶级革命</span><span title="待制作">第17课 美国的独立</span><span title="待制作">第18课 法国大革命和拿破仑帝国</span><span title="待制作">第19课 第一次工业革命</span><span title="待制作">第20课 马克思主义的诞生</span><span title="待制作">第21课 第一国际和巴黎公社</span><span title="待制作">第22课 活动课 唱响《国际歌》</span></div>
+</div></header>
+<nav class="nav" aria-label="本课导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道分层例题</a><a href="#global">全局历史库</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>第一单元 文明的产生和古代亚非文明 · 第1课</strong><p>先定时空，再看因果与史料，最后用采分点规范作答；地图与形势图均为历史结构示意，非现代行政区划或国界。</p></div><div class="route">① 定时空 → ② 读史料 → ③ 分层练 → ④ 全局查</div></div>
+<div class="source-card"><b>史料一 · 《史记·五帝本纪》与考古印证</b><p>史料：古文献记「尧舜禅让」，而良渚、陶寺等考古发现大型城址、祭坛与王墓，显示权力已分化。据此说明文献与考古如何互证。<br><small>设问提示：区分传说、文献与实物史料，论从史出。</small></p></div>
+<div class="source-card"><b>史料二 · 《汉谟拉比法典》序言</b><p>「安努与恩利尔召唤我汉谟拉比……使正义在国中彰显，铲除邪恶，使强者不得欺凌弱者。」据此分析王权与法律的关系。<br><small>设问提示：注意序言的宣传性与法典条文的阶级实质。</small></p></div>
+<div class="source-card"><b>史料三 · 古代文明分布示意</b><p>史料：北纬20°—40°的大河流域先后出现两河、埃及、印度与黄河长江文明，均具备农业、文字、城市与国家。据此归纳共同条件。<br><small>设问提示：从地理环境与生产方式归纳，避免单因决定论。</small></p></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把这一课看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一课</h2><p>必须背★ · 先说时间与主体，再说因果与影响</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 必须背★</b><p>文明产生的根本原因是生产力发展（剩余产品→私有制→阶级→国家）；文字、城市、金属器皿与国家是文明标志。</p></div>
+<div class="cheat"><b>必须背★ / 必须背★</b><p>原始社会→奴隶社会的转折：氏族公社瓦解、私有制确立、阶级分化、国家形成；约前3500年起两河流域最早进入文明。</p></div>
+<div class="cheat"><b>必须背★ / 易错提醒</b><p>「禅让」属传说与文献记载，不能等同于确切信史；考古实物是第一手史料，可与文献互证。</p></div>
+<div class="cheat"><b>必须背★ / 中外同期</b><p>约前3500—前2000年，两河、埃及、印度河文明先后兴起；同期中国处于良渚、陶寺等早期国家阶段，夏约前2070年建立。</p></div>
+<div class="cheat"><b>必须背★ / 主观题答题法</b><p>「文明产生条件」按「地理与农业、剩余产品、私有制与阶级、国家与文字」分层；「史料价值」须说明史料类型与局限。</p></div>
+<div class="cheat"><b>必须背★ / 概念辨析</b><p>奴隶制国家与氏族部落的根本区别在于是否有凌驾于社会之上的公共权力（军队、法庭、监狱）与按地域划分居民。</p></div>
+<div class="cheat"><b>必须背★ / 生产力与生产关系</b><p>生产力＝劳动者＋生产工具＋劳动对象，其中生产工具是水平标志；生产关系含生产资料所有制、人们在其中的地位与分配方式。</p></div>
+<div class="cheat"><b>必须背★ / 史前史分期</b><p>史前史依体质与工具分旧石器、新石器、铜石并用与青铜时代；「文明时代」以文字与国家为界，二者标准不同。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道混合分层题·一步一步推</h2><p>基础8（选择6+简答2）/ 中档8（材料4+简答4）/ 综合4（探究·论述）</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">选择题按「审设问→提信息→辨干扰→定结论」推进；主观题按「审设问→读材料/定范围→分点列采分点→规范自检」推进，开放题不设唯一答案。</p></section>
+<section id="global"><div class="section-head"><span class="no">04</span><h2>联动顶层全局历史库</h2><p>从这一课直达通史年表、条约速查、人物档案与易错辨析</p></div>
+<div class="hist-links"><a class="hist-link" href="../../../history/world-history.html#mesopotamia"><b>两河流域文明与楔形文字</b><span>约前3500年起，文明诞生的标志</span></a>
+<a class="hist-link" href="../../../history/world-history.html#egypt"><b>古埃及统一与金字塔</b><span>约前3100年，尼罗河文明</span></a>
+<a class="hist-link" href="../../../history/world-history.html#compareTable"><b>中外同期对照</b><span>古文明与同期中国对照</span></a>
+<a class="hist-link" href="../../../history/world-history.html#exam-hub"><b>世界史专题速查</b><span>中外同期对照、重要帝国与易错辨析</span></a>
+<a class="hist-link" href="../../../history/world-history.html#compareTable"><b>中外同期横向对照</b><span>材料题高频：同一时期中国与世界的对照</span></a>
+<a class="hist-link" href="../../../history/world-history.html#empireTable"><b>重要帝国速查</b><span>古代与中古帝国的时空脉络</span></a>
+<a class="hist-link" href="../../../history/world-history.html#pitfallCards"><b>世界史易错辨析</b><span>高频概念、程度词与人物混淆点</span></a></div>
+<p class="note">顶层 <a href="../../../history/index.html">history/ 全局历史栏目</a> 是跨年级通史资料库；本讲义为教材同步课内训练，二者口径一致、互为补充。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>九年级上册 · 第一单元 文明的产生和古代亚非文明 · 第1课《从原始社会到奴隶社会》<br>统编人教版（2024）· 2027初三上</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="../../index.html#/2027初三上/历史">返回本学期历史课程</a><a href="../../../history/index.html">全局历史库</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=1;
+const lessons=[{"id": "1·时空-timeline-1", "sec": "1·时空", "title": "文明起源的时间与空间", "core": "把人类从旧石器到早期国家的时间线标出来。", "memory": "约前300万年人类出现，旧石器时代以打制石器、采集渔猎为生；约前1万年进入新石器时代，出现磨制石器、农耕与畜牧、陶器与定居村落；约前3500年起两河流域、尼罗河流域率先出现文字与城邦，进入文明时代。", "note": "「石器时代」按生产工具划分，「原始社会→奴隶社会」按生产关系划分，两套标准勿混。", "pitfall": "把新石器时代与金属时代、农耕出现与文字出现混为同一步。", "steps": [{"title": "约前300万年", "eq": "人类与旧石器", "text": "打制石器·采集渔猎。", "scene": {"title": "文明起源时间轴", "evs": [["约前300万年", "人类出现"], ["约前1万年", "农耕定居"], ["约前3500年", "两河文明"], ["约前3100年", "埃及统一"]], "sum": "生产力进步推动定居、剩余、分工与国家，约数与确切年份须区分", "k": "timeline", "note": "「石器时代」按生产工具划分，「原始社会→奴隶社会」按生产关系划分，两套标准勿混。", "stage": 0}}, {"title": "约前1万年", "eq": "新石器革命", "text": "磨制石器·农耕定居。", "scene": {"title": "文明起源时间轴", "evs": [["约前300万年", "人类出现"], ["约前1万年", "农耕定居"], ["约前3500年", "两河文明"], ["约前3100年", "埃及统一"]], "sum": "生产力进步推动定居、剩余、分工与国家，约数与确切年份须区分", "k": "timeline", "note": "「石器时代」按生产工具划分，「原始社会→奴隶社会」按生产关系划分，两套标准勿混。", "stage": 1}}, {"title": "约前3500年", "eq": "两河城邦与文字", "text": "文明产生标志。", "scene": {"title": "文明起源时间轴", "evs": [["约前300万年", "人类出现"], ["约前1万年", "农耕定居"], ["约前3500年", "两河文明"], ["约前3100年", "埃及统一"]], "sum": "生产力进步推动定居、剩余、分工与国家，约数与确切年份须区分", "k": "timeline", "note": "「石器时代」按生产工具划分，「原始社会→奴隶社会」按生产关系划分，两套标准勿混。", "stage": 2}}, {"title": "约前3100年", "eq": "埃及统一", "text": "尼罗河文明国家。", "scene": {"title": "文明起源时间轴", "evs": [["约前300万年", "人类出现"], ["约前1万年", "农耕定居"], ["约前3500年", "两河文明"], ["约前3100年", "埃及统一"]], "sum": "生产力进步推动定居、剩余、分工与国家，约数与确切年份须区分", "k": "timeline", "note": "「石器时代」按生产工具划分，「原始社会→奴隶社会」按生产关系划分，两套标准勿混。", "stage": 3}}]}, {"id": "1·因果-chain-2", "sec": "1·因果", "title": "文明产生的因果链", "core": "从生产力到国家的四步逻辑。", "memory": "生产力发展（农耕畜牧、剩余产品）→ 私有制产生（牲畜、土地、工具归私人）→ 阶级分化（氏族贵族与平民、奴隶）→ 国家形成（军队、法庭、监狱、官僚与城墙），文字与城市随之出现，人类进入文明社会。", "note": "根本动力是生产力发展，不是「神灵意志」或「外族入侵」。", "pitfall": "把「剩余产品」与「私有制」因果倒置，或把文字当作国家产生的唯一标志。", "steps": [{"title": "生产力", "eq": "农耕畜牧发展", "text": "产品出现剩余。", "scene": {"title": "文明产生因果链", "items": [["生产力", "农耕畜牧|产品剩余"], ["私有制", "财产分化|氏族瓦解"], ["阶级", "贵族平民奴隶|冲突加剧"], ["国家", "军队法庭监狱|文明标志"]], "sum": "生产力是根本动力，私有制与阶级是国家产生的前提", "k": "chain", "note": "根本动力是生产力发展，不是「神灵意志」或「外族入侵」。", "stage": 0}}, {"title": "私有制", "eq": "财产归私人", "text": "氏族共有瓦解。", "scene": {"title": "文明产生因果链", "items": [["生产力", "农耕畜牧|产品剩余"], ["私有制", "财产分化|氏族瓦解"], ["阶级", "贵族平民奴隶|冲突加剧"], ["国家", "军队法庭监狱|文明标志"]], "sum": "生产力是根本动力，私有制与阶级是国家产生的前提", "k": "chain", "note": "根本动力是生产力发展，不是「神灵意志」或「外族入侵」。", "stage": 1}}, {"title": "阶级", "eq": "贵族·平民·奴隶", "text": "利益冲突不可调和。", "scene": {"title": "文明产生因果链", "items": [["生产力", "农耕畜牧|产品剩余"], ["私有制", "财产分化|氏族瓦解"], ["阶级", "贵族平民奴隶|冲突加剧"], ["国家", "军队法庭监狱|文明标志"]], "sum": "生产力是根本动力，私有制与阶级是国家产生的前提", "k": "chain", "note": "根本动力是生产力发展，不是「神灵意志」或「外族入侵」。", "stage": 2}}, {"title": "国家", "eq": "公共权力与文字", "text": "文明时代开启。", "scene": {"title": "文明产生因果链", "items": [["生产力", "农耕畜牧|产品剩余"], ["私有制", "财产分化|氏族瓦解"], ["阶级", "贵族平民奴隶|冲突加剧"], ["国家", "军队法庭监狱|文明标志"]], "sum": "生产力是根本动力，私有制与阶级是国家产生的前提", "k": "chain", "note": "根本动力是生产力发展，不是「神灵意志」或「外族入侵」。", "stage": 3}}]}, {"id": "1·分层-layers-3", "sec": "1·分层", "title": "原始社会到奴隶社会的结构对比", "core": "把生产关系和上层建筑分层比较。", "memory": "原始社会：生产资料公有、共同劳动、平均分配，无阶级与国家，氏族血缘纽带维系；奴隶社会：生产资料私有、奴隶主占有奴隶与生产资料、奴隶劳动产品归奴隶主，形成军队法庭监狱等国家机器，按地域划分居民。", "note": "判断社会形态看生产资料所有制与阶级关系，不以「有无陶器」为标准。", "pitfall": "把「贫富分化」直接等同于「奴隶制已确立」，忽略国家机器这一关键标志。", "steps": [{"title": "生产力", "eq": "石器→铜器·农耕", "text": "工具进步、剩余增加。", "scene": {"title": "两种社会形态四层对照", "items": [["生产力", "打制磨制石器→金属工具与农耕"], ["所有制", "氏族公有→奴隶主私有"], ["阶级关系", "平等成员→奴隶主与奴隶"], ["权力组织", "氏族议事会→军队法庭监狱"]], "sum": "从血缘氏族到地域国家，是生产关系与上层建筑的整体跃迁", "k": "layers", "note": "判断社会形态看生产资料所有制与阶级关系，不以「有无陶器」为标准。", "stage": 0}}, {"title": "所有制", "eq": "氏族公有→奴隶主私有", "text": "生产资料归属改变。", "scene": {"title": "两种社会形态四层对照", "items": [["生产力", "打制磨制石器→金属工具与农耕"], ["所有制", "氏族公有→奴隶主私有"], ["阶级关系", "平等成员→奴隶主与奴隶"], ["权力组织", "氏族议事会→军队法庭监狱"]], "sum": "从血缘氏族到地域国家，是生产关系与上层建筑的整体跃迁", "k": "layers", "note": "判断社会形态看生产资料所有制与阶级关系，不以「有无陶器」为标准。", "stage": 1}}, {"title": "阶级", "eq": "无阶级→奴隶主与奴隶", "text": "阶级对立形成。", "scene": {"title": "两种社会形态四层对照", "items": [["生产力", "打制磨制石器→金属工具与农耕"], ["所有制", "氏族公有→奴隶主私有"], ["阶级关系", "平等成员→奴隶主与奴隶"], ["权力组织", "氏族议事会→军队法庭监狱"]], "sum": "从血缘氏族到地域国家，是生产关系与上层建筑的整体跃迁", "k": "layers", "note": "判断社会形态看生产资料所有制与阶级关系，不以「有无陶器」为标准。", "stage": 2}}, {"title": "上层", "eq": "氏族议事会→国家机器", "text": "公共权力凌驾社会。", "scene": {"title": "两种社会形态四层对照", "items": [["生产力", "打制磨制石器→金属工具与农耕"], ["所有制", "氏族公有→奴隶主私有"], ["阶级关系", "平等成员→奴隶主与奴隶"], ["权力组织", "氏族议事会→军队法庭监狱"]], "sum": "从血缘氏族到地域国家，是生产关系与上层建筑的整体跃迁", "k": "layers", "note": "判断社会形态看生产资料所有制与阶级关系，不以「有无陶器」为标准。", "stage": 3}}]}, {"id": "1·史料-source-4", "sec": "1·史料", "title": "史料 ↔ 推论：传说、文献与考古", "core": "区分三类证据的效力与边界。", "memory": "古史传说（如尧舜禅让、大禹治水）口耳相传，含历史影子但不可直接当信史；文献史料（如《史记》）为后世追记，需与实物互证；考古发掘（城址、墓葬、青铜器、刻符）属第一手实物史料，可校正与补充文献。", "note": "「二重证据法」即传世文献与地下考古材料互证，论从史出。", "pitfall": "把传说当作确凿史实，或以个别文物直接推断整个社会制度。", "steps": [{"title": "《史记》记尧舜禅让", "eq": "「尧知子丹朱之不肖，不足授天下，于是乃权授舜」", "text": "后世文献追记，保留权力更替观念。", "scene": {"title": "文献与考古互证", "quote": ["《史记》追记尧舜禅让", "陶寺：城址·王墓·观象台", "良渚：水利·玉礼器·祭坛", "传说含史影但不能直作信史"], "yes": "考古可证同期已现等级分化与公共工程", "no": "不能仅凭器物断定具体人物与事件", "sum": "文献与实物二重互证，传说须谨慎辨析", "k": "source", "note": "「二重证据法」即传世文献与地下考古材料互证，论从史出。", "stage": 0}}, {"title": "考古：陶寺遗址", "eq": "大型城址、王墓、观象台与礼器，显示等级分化", "text": "第一手实物，可证同期社会分层。", "scene": {"title": "文献与考古互证", "quote": ["《史记》追记尧舜禅让", "陶寺：城址·王墓·观象台", "良渚：水利·玉礼器·祭坛", "传说含史影但不能直作信史"], "yes": "考古可证同期已现等级分化与公共工程", "no": "不能仅凭器物断定具体人物与事件", "sum": "文献与实物二重互证，传说须谨慎辨析", "k": "source", "note": "「二重证据法」即传世文献与地下考古材料互证，论从史出。", "stage": 1}}, {"title": "考古：良渚遗址", "eq": "水利系统、玉琮玉璧与祭坛，见早期国家组织力", "text": "公共工程显示组织与动员能力。", "scene": {"title": "文献与考古互证", "quote": ["《史记》追记尧舜禅让", "陶寺：城址·王墓·观象台", "良渚：水利·玉礼器·祭坛", "传说含史影但不能直作信史"], "yes": "考古可证同期已现等级分化与公共工程", "no": "不能仅凭器物断定具体人物与事件", "sum": "文献与实物二重互证，传说须谨慎辨析", "k": "source", "note": "「二重证据法」即传世文献与地下考古材料互证，论从史出。", "stage": 2}}, {"title": "推论边界", "eq": "传说折射权力更替观念，具体史实须多源互证", "text": "不把传说直接等同确切史实。", "scene": {"title": "文献与考古互证", "quote": ["《史记》追记尧舜禅让", "陶寺：城址·王墓·观象台", "良渚：水利·玉礼器·祭坛", "传说含史影但不能直作信史"], "yes": "考古可证同期已现等级分化与公共工程", "no": "不能仅凭器物断定具体人物与事件", "sum": "文献与实物二重互证，传说须谨慎辨析", "k": "source", "note": "「二重证据法」即传世文献与地下考古材料互证，论从史出。", "stage": 3}}]}, {"id": "1·对照-compare-5", "sec": "1·对照", "title": "世界主要早期文明与中外同期", "core": "把四大文明放在同一张时空表上。", "memory": "约前3500年两河流域（苏美尔城邦、楔形文字）、约前3100年尼罗河流域（埃及统一、象形文字）、约前2600年印度河流域（哈拉帕城市）、约前2070年黄河流域（夏朝建立）；各文明独立发生又通过贸易与迁徙互相影响。", "note": "「多元一体/多源并起」是理解世界文明起源的基本视角。", "pitfall": "把「文明最早」绝对化或认为所有文明都源于同一中心。", "steps": [{"title": "两河流域", "eq": "约前3500年", "text": "楔形文字·城邦", "scene": {"title": "早期文明横向对照", "cols": ["区域", "代表时间", "标志成就"], "rows": [["两河流域", "约前3500年", "楔形文字·城邦"], ["尼罗河流域", "约前3100年", "象形文字·金字塔"], ["印度河流域", "约前2600年", "哈拉帕·城市规划"], ["黄河流域", "约前2070年", "夏朝·青铜礼器"]], "sum": "大河流域农业基础相似，文字、城市、国家各具特色", "k": "compare", "note": "「多元一体/多源并起」是理解世界文明起源的基本视角。", "stage": 0}}, {"title": "尼罗河流域", "eq": "约前3100年", "text": "象形文字·金字塔", "scene": {"title": "早期文明横向对照", "cols": ["区域", "代表时间", "标志成就"], "rows": [["两河流域", "约前3500年", "楔形文字·城邦"], ["尼罗河流域", "约前3100年", "象形文字·金字塔"], ["印度河流域", "约前2600年", "哈拉帕·城市规划"], ["黄河流域", "约前2070年", "夏朝·青铜礼器"]], "sum": "大河流域农业基础相似，文字、城市、国家各具特色", "k": "compare", "note": "「多元一体/多源并起」是理解世界文明起源的基本视角。", "stage": 1}}, {"title": "印度河流域", "eq": "约前2600年", "text": "哈拉帕·城市排水", "scene": {"title": "早期文明横向对照", "cols": ["区域", "代表时间", "标志成就"], "rows": [["两河流域", "约前3500年", "楔形文字·城邦"], ["尼罗河流域", "约前3100年", "象形文字·金字塔"], ["印度河流域", "约前2600年", "哈拉帕·城市规划"], ["黄河流域", "约前2070年", "夏朝·青铜礼器"]], "sum": "大河流域农业基础相似，文字、城市、国家各具特色", "k": "compare", "note": "「多元一体/多源并起」是理解世界文明起源的基本视角。", "stage": 2}}, {"title": "黄河流域", "eq": "约前2070年", "text": "夏·青铜与礼制", "scene": {"title": "早期文明横向对照", "cols": ["区域", "代表时间", "标志成就"], "rows": [["两河流域", "约前3500年", "楔形文字·城邦"], ["尼罗河流域", "约前3100年", "象形文字·金字塔"], ["印度河流域", "约前2600年", "哈拉帕·城市规划"], ["黄河流域", "约前2070年", "夏朝·青铜礼器"]], "sum": "大河流域农业基础相似，文字、城市、国家各具特色", "k": "compare", "note": "「多元一体/多源并起」是理解世界文明起源的基本视角。", "stage": 3}}]}, {"id": "1·地图-map-6", "sec": "1·地图", "title": "早期文明地理分布示意", "core": "看河流、平原与文明的空间关系。", "memory": "两河文明位于幼发拉底河与底格里斯河之间，埃及沿尼罗河谷与三角洲展开，印度河文明位于今巴基斯坦印度河流域，中国早期文明沿黄河中下游与长江中下游发展；灌溉农业与冲积平原是共同地理条件。", "note": "本图为历史结构示意，城邑与河流仅示相对位置，非现代行政区或国界。", "pitfall": "把「大河流域」误读为「全部文明都只能产生于大河」，忽略海洋与高原文明。", "steps": [{"title": "两河", "eq": "约前3500年·苏美尔城邦", "text": "灌溉农业与楔形文字。", "scene": {"title": "早期文明分布示意", "pts": [[470, 150, 0, "两河流域"], [420, 195, 0, "尼罗河流域"], [385, 175, 1, "印度河流域"], [170, 165, 2, "黄河长江"]], "routes": [[470, 150, 420, 195, "西亚→北非交流"], [385, 175, 170, 165, "南亚→东亚"]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，城邑与河流仅示相对位置，非现代行政区或国界。", "stage": 0}}, {"title": "尼罗河", "eq": "约前3100年·上下埃及统一", "text": "定期泛滥与金字塔。", "scene": {"title": "早期文明分布示意", "pts": [[470, 150, 0, "两河流域"], [420, 195, 0, "尼罗河流域"], [385, 175, 1, "印度河流域"], [170, 165, 2, "黄河长江"]], "routes": [[470, 150, 420, 195, "西亚→北非交流"], [385, 175, 170, 165, "南亚→东亚"]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，城邑与河流仅示相对位置，非现代行政区或国界。", "stage": 1}}, {"title": "印度河", "eq": "约前2600年·哈拉帕", "text": "城市规划与排水。", "scene": {"title": "早期文明分布示意", "pts": [[470, 150, 0, "两河流域"], [420, 195, 0, "尼罗河流域"], [385, 175, 1, "印度河流域"], [170, 165, 2, "黄河长江"]], "routes": [[470, 150, 420, 195, "西亚→北非交流"], [385, 175, 170, 165, "南亚→东亚"]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，城邑与河流仅示相对位置，非现代行政区或国界。", "stage": 2}}, {"title": "黄河长江", "eq": "约前2070年·夏", "text": "青铜礼制与早期国家。", "scene": {"title": "早期文明分布示意", "pts": [[470, 150, 0, "两河流域"], [420, 195, 0, "尼罗河流域"], [385, 175, 1, "印度河流域"], [170, 165, 2, "黄河长江"]], "routes": [[470, 150, 420, 195, "西亚→北非交流"], [385, 175, 170, 165, "南亚→东亚"]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，城邑与河流仅示相对位置，非现代行政区或国界。", "stage": 3}}]}, {"id": "1·技术-layers-7", "sec": "1·技术", "title": "生产工具与早期技术", "core": "从石器到青铜，看生产力如何步步跃升。", "memory": "旧石器以打制石器为主，靠采集渔猎；新石器磨制石器、陶器与农耕畜牧出现，定居村落形成；铜石并用与青铜工具提高耕作与手工业效率，剩余产品扩大，为城市、文字与国家提供物质基础；轮车、织布与灌溉技术亦相继发展。", "note": "生产工具是生产力水平的主要标志，但社会形态转变还须看所有制与阶级关系。", "pitfall": "把「磨制石器」误作「进入奴隶社会」的直接标志。", "steps": [{"title": "旧石器", "eq": "打制石器·采集渔猎", "text": "无剩余、随迁徙。", "scene": {"title": "生产工具演进四层", "items": [["旧石器", "打制石器·采集渔猎"], ["新石器", "磨制石器·农耕陶器"], ["铜石并用", "红铜与石器并用"], ["青铜时代", "青铜工具·礼器与工程"]], "sum": "工具进步带来剩余与分工，是社会变革的物质前提", "k": "layers", "note": "生产工具是生产力水平的主要标志，但社会形态转变还须看所有制与阶级关系。", "stage": 0}}, {"title": "新石器", "eq": "磨制石器·陶器·农耕", "text": "定居与村落。", "scene": {"title": "生产工具演进四层", "items": [["旧石器", "打制石器·采集渔猎"], ["新石器", "磨制石器·农耕陶器"], ["铜石并用", "红铜与石器并用"], ["青铜时代", "青铜工具·礼器与工程"]], "sum": "工具进步带来剩余与分工，是社会变革的物质前提", "k": "layers", "note": "生产工具是生产力水平的主要标志，但社会形态转变还须看所有制与阶级关系。", "stage": 1}}, {"title": "铜石并用", "eq": "红铜与石器并用", "text": "分工与交换扩大。", "scene": {"title": "生产工具演进四层", "items": [["旧石器", "打制石器·采集渔猎"], ["新石器", "磨制石器·农耕陶器"], ["铜石并用", "红铜与石器并用"], ["青铜时代", "青铜工具·礼器与工程"]], "sum": "工具进步带来剩余与分工，是社会变革的物质前提", "k": "layers", "note": "生产工具是生产力水平的主要标志，但社会形态转变还须看所有制与阶级关系。", "stage": 2}}, {"title": "青铜", "eq": "青铜工具与礼器", "text": "效率跃升、国家强化。", "scene": {"title": "生产工具演进四层", "items": [["旧石器", "打制石器·采集渔猎"], ["新石器", "磨制石器·农耕陶器"], ["铜石并用", "红铜与石器并用"], ["青铜时代", "青铜工具·礼器与工程"]], "sum": "工具进步带来剩余与分工，是社会变革的物质前提", "k": "layers", "note": "生产工具是生产力水平的主要标志，但社会形态转变还须看所有制与阶级关系。", "stage": 3}}]}, {"id": "1·考点-matrix-8", "sec": "1·考点", "title": "文明标志与中考易错", "core": "把四个标志与对应史例一一锁定。", "memory": "文字（楔形文字、象形文字、甲骨文）、城市（乌鲁克、孟菲斯、二里头）、金属工具（青铜器）、国家机构（军队、法庭、监狱、官僚）是文明产生的重要标志；根本原因是生产力发展，直接动力是剩余产品与阶级分化。", "note": "选择题常问「根本原因」与「直接标志」，二者不可互换。", "pitfall": "把「会使用火」或「制作陶器」误作进入文明时代的标志。", "steps": [{"title": "文字", "eq": "楔形·象形·甲骨文", "text": "记录与治理。", "scene": {"title": "文明四标志", "center": "文明产生", "items": [["文字", "楔形·象形·甲骨文"], ["城市", "城址与政治中心"], ["金属", "青铜工具与礼器"], ["国家", "军队·法庭·监狱"]], "sum": "生产力是根本，四标志综合判断，勿以单一器物定论", "k": "matrix", "note": "选择题常问「根本原因」与「直接标志」，二者不可互换。", "stage": 0}}, {"title": "城市", "eq": "乌鲁克·孟菲斯·二里头", "text": "政治经济中心。", "scene": {"title": "文明四标志", "center": "文明产生", "items": [["文字", "楔形·象形·甲骨文"], ["城市", "城址与政治中心"], ["金属", "青铜工具与礼器"], ["国家", "军队·法庭·监狱"]], "sum": "生产力是根本，四标志综合判断，勿以单一器物定论", "k": "matrix", "note": "选择题常问「根本原因」与「直接标志」，二者不可互换。", "stage": 1}}, {"title": "金属", "eq": "青铜农具与礼器", "text": "生产力跃升。", "scene": {"title": "文明四标志", "center": "文明产生", "items": [["文字", "楔形·象形·甲骨文"], ["城市", "城址与政治中心"], ["金属", "青铜工具与礼器"], ["国家", "军队·法庭·监狱"]], "sum": "生产力是根本，四标志综合判断，勿以单一器物定论", "k": "matrix", "note": "选择题常问「根本原因」与「直接标志」，二者不可互换。", "stage": 2}}, {"title": "国家", "eq": "军队法庭监狱", "text": "公共权力成形。", "scene": {"title": "文明四标志", "center": "文明产生", "items": [["文字", "楔形·象形·甲骨文"], ["城市", "城址与政治中心"], ["金属", "青铜工具与礼器"], ["国家", "军队·法庭·监狱"]], "sum": "生产力是根本，四标志综合判断，勿以单一器物定论", "k": "matrix", "note": "选择题常问「根本原因」与「直接标志」，二者不可互换。", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "1·基础", "title": "文明产生标志", "q": "下列哪一项最能说明某遗址已进入文明阶段？A. 出土磨制石器　B. 发现定居村落　C. 出现文字、城址与国家机构　D. 使用陶器", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「文明标志」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：文明标志"}, {"title": "提信息", "eq": "文字、城市、金属与国家是文明标志", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：文字、城市、金属与国"}, {"title": "辨干扰", "eq": "磨制石器与陶器属新石器时代，尚未必有国家", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：磨制石器与陶器属新石"}, {"title": "定结论", "eq": "选 C（C）。文字、城市、金属与国家是文明标志", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 C"}], "type": "选择题", "score": 2, "subj": false}, {"n": 2, "s": "1·基础", "title": "根本动力", "q": "原始社会向奴隶社会转变的根本原因是？A. 部落战争　B. 生产力发展　C. 神灵意志　D. 文字发明", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「根本原因」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：根本原因"}, {"title": "提信息", "eq": "生产力发展带来剩余产品，推动私有制与阶级", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：生产力发展带来剩余产"}, {"title": "辨干扰", "eq": "战争与文字是伴随现象而非根本原因", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：战争与文字是伴随现象"}, {"title": "定结论", "eq": "选 B（B）。生产力发展带来剩余产品，推动私有制与阶级", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 3, "s": "1·基础", "title": "国家本质", "q": "早期国家与氏族组织的根本区别在于？A. 居住范围更大　B. 按地域划分居民并设公共权力　C. 人口更多　D. 使用青铜器", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「国家本质」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：国家本质"}, {"title": "提信息", "eq": "国家有凌驾社会的军队法庭监狱并按地域治理", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：国家有凌驾社会的军队"}, {"title": "辨干扰", "eq": "规模与技术不是国家本质特征", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：规模与技术不是国家本"}, {"title": "定结论", "eq": "选 B（B）。国家有凌驾社会的军队法庭监狱并按地域治理", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 4, "s": "1·基础", "title": "最早文明", "q": "目前已知世界上最早的文明产生于？A. 尼罗河流域　B. 两河流域　C. 印度河流域　D. 黄河流域", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「最早文明」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：最早文明"}, {"title": "提信息", "eq": "约前3500年苏美尔人在两河流域建立城邦", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：约前3500年苏美尔"}, {"title": "辨干扰", "eq": "埃及约前3100年统一，晚于两河", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：埃及约前3100年统"}, {"title": "定结论", "eq": "选 B（B）。约前3500年苏美尔人在两河流域建立城邦", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 5, "s": "1·基础", "title": "史料类型", "q": "良渚古城水利系统与玉礼器的考古发现属于？A. 口述史料　B. 第一手实物史料　C. 后世文献　D. 神话传说", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「史料类型」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：史料类型"}, {"title": "提信息", "eq": "考古遗存是当时留下的实物，属第一手史料", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：考古遗存是当时留下的"}, {"title": "辨干扰", "eq": "《史记》属后世文献，尧舜传说属口述", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：《史记》属后世文献，"}, {"title": "定结论", "eq": "选 B（B）。考古遗存是当时留下的实物，属第一手史料", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 6, "s": "1·基础", "title": "中外同期", "q": "约前2070年夏朝建立时，两河流域与埃及分别处于？A. 苏美尔城邦与古王国　B. 古巴比伦与中王国　C. 亚述与新王国　D. 波斯与托勒密", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「中外同期」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：中外同期"}, {"title": "提信息", "eq": "约前18世纪汉谟拉比统一两河，埃及中王国约前2055—前1650年", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：约前18世纪汉谟拉比"}, {"title": "辨干扰", "eq": "苏美尔与埃及古王国均早于前2070年", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：苏美尔与埃及古王国均"}, {"title": "定结论", "eq": "选 B（B）。约前18世纪汉谟拉比统一两河，埃及中王国约前2055—前1650年", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 7, "s": "1·基础", "title": "文明产生条件", "q": "结合所学，说明人类文明产生的条件与标志。", "d": 1, "steps": [{"title": "审设问", "eq": "分「条件」与「标志」两问，条件谈生产力与经济基础。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "条件", "eq": "生产力发展、农耕畜牧带来剩余产品；私有制确立、阶级分化；社会管理需要推动公共权力形成。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "条件"}, {"title": "标志", "eq": "文字的发明、城市的出现、金属工具使用、国家机构（军队法庭监狱）建立。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "标志"}, {"title": "自检", "eq": "根本动力为生产力，勿把传说或单一器物当标志。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "自检"}], "type": "简答题", "score": 4, "subj": true}, {"n": 8, "s": "1·基础", "title": "史料实证", "q": "考古发现与文献记载在认识远古历史中各有何价值？", "d": 1, "steps": [{"title": "审设问", "eq": "分别说明两类史料的价值并指出互证方法。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "考古", "eq": "出土遗址、器物属第一手实物史料，可直接反映当时生产、等级与组织能力。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "考古"}, {"title": "文献", "eq": "《史记》等后世文献保存人物与制度线索，但成书较晚，须甄别传说成分。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "文献"}, {"title": "互证", "eq": "以二重证据法将文献与考古互证，论从史出、孤证不立。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "互证"}], "type": "简答题", "score": 4, "subj": true}, {"n": 9, "s": "2·材料", "title": "《汉谟拉比法典》材料", "q": "阅读「使正义在国中彰显，使强者不得欺凌弱者」，回答：序言如何界定王权？结合条文说明其局限。", "d": 2, "steps": [{"title": "审设问", "eq": "两问：王权定位＋实质局限，须结合条文而非只看序言。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "王权定位", "eq": "序言把国王塑造成受神委托、维护正义与秩序的统治者，宣示王权神授与立法权。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "王权定位"}, {"title": "局限", "eq": "法典严格维护奴隶主与自由民等级，同罪不同罚，奴隶被视为财产，所谓「正义」有鲜明阶级性。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "局限"}, {"title": "认识", "eq": "序言是政治宣传，须与具体条文对照，才能全面评价。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 10, "s": "2·材料", "title": "早期国家材料", "q": "良渚遗址有规模宏大的水利工程、祭坛与随葬玉琮玉璧的王墓，而普通墓葬随葬品稀少。据此能推出什么？不能推出什么？", "d": 2, "steps": [{"title": "审设问", "eq": "严格区分材料直接证据与过度推论。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "能推出", "eq": "已具备组织大型公共工程的能力、社会出现明显等级分化与礼制、存在掌握权力的统治阶层。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "能推出"}, {"title": "不能推出", "eq": "不能仅凭此断定具体王名、禅让传说真伪或整个流域都已形成统一国家。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "不能推出"}, {"title": "方法", "eq": "一物多解须互证，结论范围不超过材料所及。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "方法"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 11, "s": "2·材料", "title": "氏族与国家材料", "q": "某遗址早期墓葬随葬品大致相同，晚期出现大型墓与大量礼器、普通墓几乎无随葬品。说明社会组织发生了怎样的变化？", "d": 2, "steps": [{"title": "审设问", "eq": "抓「随葬品差异」这一证据，谈社会组织变化。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "读材料", "eq": "随葬品由大致均等转为悬殊，反映财产占有与身份等级分化。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "读材料"}, {"title": "推变化", "eq": "氏族公有制瓦解、私有制与阶级产生，逐步形成凌驾社会之上的公共权力。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "推变化"}, {"title": "辨析", "eq": "随葬品差异是阶级分化的重要证据，但国家确立还需城址、文字与机构等支撑。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "辨析"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 12, "s": "2·材料", "title": "文明多元材料", "q": "两河、埃及、印度河与黄河流域各自发明不同文字、建筑与礼制，却都靠近大河流域。据此概括古代文明的共性与多样性。", "d": 2, "steps": [{"title": "审设问", "eq": "共性、多样性两问分别作答，需各有材料支撑。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "共性", "eq": "依托大河流域灌溉农业，有剩余产品、城市、文字与国家组织。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "共性"}, {"title": "多样性", "eq": "地理环境与文化传统不同，文字形态、建筑风格、权力表达方式各异。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "多样性"}, {"title": "认识", "eq": "文明多源并起、交流互鉴，不能用单一标准评判高下。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 13, "s": "2·比较", "title": "生产工具与社会形态", "q": "比较旧石器时代与新石器时代生产生活方式的变化，并说明其与文明产生的关系。", "d": 2, "steps": [{"title": "审设问", "eq": "先列变化，再说明与文明产生的因果联系。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "旧石器", "eq": "打制石器、采集渔猎、群居迁徙，几乎无剩余产品。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "旧石器"}, {"title": "新石器", "eq": "磨制石器、农耕畜牧、定居村落与陶器，产品出现剩余。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "新石器"}, {"title": "联系", "eq": "剩余推动私有制、分工与阶级，为文字、城市和国家奠定物质基础。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "联系"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 14, "s": "2·比较", "title": "传说与信史", "q": "关于远古时代，传说、文献与考古三者应如何配合使用？试举例说明。", "d": 2, "steps": [{"title": "审设问", "eq": "先界定三者性质，再给出互证方法与实例。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "传说", "eq": "如尧舜禅让，含历史观念与史影，不能直接当确凿史实。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "传说"}, {"title": "文献", "eq": "《史记》系统记述但成书较晚，需核对来源与时代。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "文献"}, {"title": "考古", "eq": "良渚、陶寺等实物可印证同期已有等级与公共工程，与文献互证形成可靠认识。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "考古"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 15, "s": "2·比较", "title": "文明标志辨析", "q": "有同学认为「只要发现了陶器就进入文明时代」。请结合文明标志加以评析。", "d": 2, "steps": [{"title": "审设问", "eq": "判断观点并给出依据，先破后立。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "判断", "eq": "该观点错误，陶器属新石器时代生活用具，不能单独标志文明。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "判断"}, {"title": "依据", "eq": "文明须综合看文字、城市、金属工具与国家机构（公共权力）。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "依据"}, {"title": "结论", "eq": "生产力发展是根本，只有出现阶级与国家才进入文明社会。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 16, "s": "2·比较", "title": "中外同期比较", "q": "约前3000—前2000年，西亚、北非与东亚各出现了哪些重要文明成就？这说明了什么？", "d": 2, "steps": [{"title": "审设问", "eq": "按区域列举史实，再归纳历史认识。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "西亚北非", "eq": "两河楔形文字与城邦、汉谟拉比法典前奏；埃及统一、象形文字与金字塔。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "西亚北非"}, {"title": "东亚", "eq": "良渚水利与玉礼器、陶寺城址与观象台，夏朝约前2070年建立。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "东亚"}, {"title": "认识", "eq": "世界文明多源并起、各有创造，又在交流中互鉴发展。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 17, "s": "3·综合", "title": "早期国家成因探究", "q": "围绕「生产力发展如何推动早期国家形成」这一观点，选取至少两个史例展开论述。", "d": 3, "steps": [{"title": "审设问", "eq": "观点明确、史实不少于两例、史论结合、结论回扣。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "史实一", "eq": "农耕与灌溉（两河、尼罗河）带来剩余产品，催生私有制与阶级分化。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实一"}, {"title": "史实二", "eq": "良渚大型水利、陶寺城址与王墓显示公共权力与等级礼制已经形成。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实二"}, {"title": "结论", "eq": "生产力是根本动力，私有制与阶级是国家产生的前提，文明由此开启。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "论述小论文", "score": 10, "subj": true}, {"n": 18, "s": "3·综合", "title": "文明标志综合", "q": "材料显示某遗址有城墙、宫殿基址、青铜礼器、刻画符号与大小悬殊的墓葬。请判断其社会发展阶段并说明理由。", "d": 3, "steps": [{"title": "审设问", "eq": "先给阶段判断，再逐项把材料证据与标志对应。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "判断", "eq": "已进入早期文明（奴隶制国家）阶段。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "判断"}, {"title": "对应", "eq": "城墙宫殿示公共权力与都邑；青铜礼器示金属与礼制；刻画符号示文字萌芽；墓葬悬殊示阶级分化。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "对应"}, {"title": "自检", "eq": "多标志综合判断，结论与证据一一对应，不夸大材料范围。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "自检"}], "type": "综合材料", "score": 8, "subj": true}, {"n": 19, "s": "3·综合", "title": "考古与文献方法", "q": "活动课要求用二重证据法认识远古史。请设计两条具体的验证路径。", "d": 3, "steps": [{"title": "审设问", "eq": "围绕「文献+考古」各写一条可操作路径，注意方法规范。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "路径一", "eq": "以《史记》关于禅让、世系的记载为线索，核对陶寺、二里头等遗址的年代、城址与礼器是否与之吻合。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "路径一"}, {"title": "路径二", "eq": "以良渚水利、玉琮等实物为证据，检索同时期文献与铭刻，比较二者对权力与礼制的共同指向。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "路径二"}, {"title": "原则", "eq": "注明出处、区分一手与二手史料、孤证不立、允许结论存疑。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "原则"}], "type": "探究题", "score": 8, "subj": true}, {"n": 20, "s": "3·综合", "title": "文明多元价值", "q": "结合两河、埃及与良渚等史例，谈谈「文明多元并起」对今天理解世界有什么启示。", "d": 3, "steps": [{"title": "审设问", "eq": "先立观点，再用不少于两个史实论证，最后升华启示。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "史实", "eq": "两河楔形文字与法典、埃及象形文字与金字塔、良渚水利与玉礼器，各具特色又同属早期国家。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实"}, {"title": "论证", "eq": "地理与生产方式相近而有制度、文字、礼制之别，说明文明由各地人民独立创造。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "论证"}, {"title": "启示", "eq": "尊重文明多样性，以交流互鉴取代优劣论与单一中心论。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "启示"}], "type": "论述小论文", "score": 10, "subj": true}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><button class="zoom-btn" data-act="zoom">放大看图</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="历史知识动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'历史题引导 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st,unlocked=i<=st;
+  if(unlocked){
+   out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+tc(70,y+23,String(i+1),11,'#fff')+
+    TX(90,y+24,p.steps[i].hint||p.steps[i].eq,12,C.ink);
+  }else{
+   out+=BX(50,y,500,38,'#f8faf8',C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="#dce4df"/>'+tc(70,y+23,String(i+1),11,C.muted)+
+    TX(90,y+24,'点击「下一步」获取第 '+(i+1)+' 步引导',11,C.muted);
+  }
+ }
+ return frame(out,a.note||'先审设问，再据材料与所学分点作答');
+}
+function sceneTimeline(a){
+ const st=a.stage,evs=a.evs||[],title=a.title||'时间轴定位';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=evs.length,step=Math.min(110,480/Math.max(1,n-1));
+ const x0=300-(n-1)*step/2;
+ out+='<line x1="'+(x0-24)+'" y1="158" x2="'+(x0+(n-1)*step+24)+'" y2="158" stroke="'+C.line+'" stroke-width="4"/>';
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=x0+i*step,up=i%2===0;
+  out+='<circle cx="'+x+'" cy="158" r="'+(on?8:5)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(x,up?128:196,evs[i][0],11,on?C.orange:C.muted)+
+   tc(x,up?108:216,evs[i][1].length>11?evs[i][1].slice(0,10)+'…':evs[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,244,480,32,C.mint,C.green,7)+tc(300,265,a.sum||'按时间先后定位，约数与确切年份要区分',11,C.green);
+ return out;
+}
+function sceneChain(a){
+ const st=a.stage,items=a.items||[],title=a.title||'因果链推演';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length);
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=50+i*128,col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=BX(x,110,116,120,on?'#fff':'#f6f8f5',on?col:C.line,9)+
+   BX(x,110,116,28,on?col:'#e5ebe6',null,9)+tc(x+58,130,items[i][0],12,on?'#fff':C.muted);
+  const lines=String(items[i][1]).split('|');
+  for(let j=0;j<Math.min(3,lines.length);j++)out+=tc(x+58,158+j*22,lines[j].length>9?lines[j].slice(0,8)+'…':lines[j],10,on?C.ink:C.muted);
+  if(i<n-1)out+=ARROW(x+118,170,x+126,170,on?C.orange:C.line,2);
+ }
+ if(st>=3)out+=BX(60,244,480,32,'#fff0ce',C.orange,7)+tc(300,265,a.sum||'因果有序：背景→原因→经过→结果→影响',11,C.orange);
+ return out;
+}
+function sceneCompare(a){
+ const st=a.stage,rows=a.rows||[],cols=a.cols||['比较项','甲','乙'],title=a.title||'多维对照';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const cw=480/cols.length,y0=98,rh=Math.min(42,168/Math.max(1,rows.length));
+ for(let j=0;j<cols.length;j++)out+=BX(60+j*cw,y0,cw-4,30,C.green,null,6)+tc(60+j*cw+(cw-4)/2,y0+20,cols[j],11,'#fff');
+ for(let i=0;i<rows.length;i++){
+  const on=st>=i,y=y0+38+i*rh;
+  for(let j=0;j<cols.length;j++){
+   const v=String(rows[i][j]||'');
+   out+=BX(60+j*cw,y,cw-4,rh-4,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?C.line:null,5)+
+    tc(60+j*cw+(cw-4)/2,y+(rh-4)/2+4,v.length>Math.floor(cw/11)?v.slice(0,Math.floor(cw/11)-1)+'…':v,10,on?C.ink:C.muted);
+  }
+ }
+ if(st>=3)out+=BX(60,252,480,28,'#fff0ce',C.orange,7)+tc(300,271,a.sum||'横看异同，纵看变化，术语对应准确',11,C.orange);
+ return out;
+}
+function sceneMap(a){
+ const st=a.stage,pts=a.pts||[],routes=a.routes||[],title=a.title||'历史形势示意';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(55,90,490,166,'#fbfaf4',C.line,10);
+ for(const p of pts){
+  const on=st>=Math.min(2,p[2]||0);
+  out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?6:4)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(p[0],p[1]-11,p[3]||'',10,on?C.ink:C.muted);
+ }
+ for(let i=0;i<Math.min(st,routes.length);i++){
+  const r=routes[i];
+  out+=ARROW(r[0],r[1],r[2],r[3],[C.blue,C.orange,C.purple][i%3],3)+
+   tc((r[0]+r[2])/2,(r[1]+r[3])/2-10,r[4]||'',10,[C.blue,C.orange,C.purple][i%3]);
+ }
+ if(st>=3)out+=BX(60,262,480,26,'#fff0ce',C.orange,6)+tc(300,280,a.sum||'历史结构示意：地点仅示相对位置，非现代行政区划或国界',10,C.orange);
+ return out;
+}
+function sceneLayers(a){
+ const st=a.stage,items=a.items||[],title=a.title||'结构分层';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),h=34,y0=98;
+ for(let i=0;i<n;i++){
+  const on=st>=i,y=y0+i*(h+6),col=[C.green,C.blue,C.orange,C.purple][i];
+  out+=BX(60,y,480,h,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?col:C.line,8)+
+   BX(60,y,8,h,on?col:C.line,null,3)+
+   TX(82,y+h/2+4,items[i][0],12,on?col:C.muted)+
+   TX(210,y+h/2+4,items[i][1].length>30?items[i][1].slice(0,29)+'…':items[i][1],11,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,258,480,28,C.mint,C.green,7)+tc(300,277,a.sum||'由上到下逐层辨识各自职责与关系',11,C.green);
+ return out;
+}
+function sceneSource(a){
+ const st=a.stage,title=a.title||'史料 ↔ 推论';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(50,96,285,150,'#fffaf0',C.gold,9)+TX(64,120,'史料原文',12,C.orange);
+ const lines=a.quote||[];
+ for(let i=0;i<Math.min(4,lines.length);i++)out+=TX(64,146+i*24,lines[i].length>22?lines[i].slice(0,21)+'…':lines[i],10,C.ink);
+ if(st>=1)out+=BX(348,96,202,68,C.mint,C.green,9)+TX(360,118,'能推出',12,C.green)+
+   TX(360,140,(a.yes||'').length>17?(a.yes||'').slice(0,16)+'…':(a.yes||''),10,C.ink);
+ if(st>=2)out+=BX(348,178,202,68,'#fff0ce',C.orange,9)+TX(360,200,'不能推出',12,C.orange)+
+   TX(360,222,(a.no||'').length>17?(a.no||'').slice(0,16)+'…':(a.no||''),10,C.ink);
+ if(st>=3)out+=BX(50,258,500,28,'#fff',C.line,7)+tc(300,277,a.sum||'论从史出：区分材料直接证据与过度推论',11,C.green);
+ return out;
+}
+function sceneFlow(a){
+ const st=a.stage,items=a.items||[],title=a.title||'制度与流程';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),w=480/n;
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=60+i*w;
+  out+=BX(x,104,w-10,58,on?(i===st?'#fff0ce':C.mint):'#f8faf8',on?(i===st?C.orange:C.green):C.line,9)+
+   tc(x+(w-10)/2,128,items[i][0],12,on?C.ink:C.muted)+
+   tc(x+(w-10)/2,150,items[i][1],10,on?C.green:C.muted);
+  if(i<n-1)out+=ARROW(x+w-8,133,x+w+2,133,on?C.orange:C.line,2);
+ }
+ if(st>=1)out+=BX(60,186,480,76,'#fff',C.line,9)+TX(76,212,'当前要点：'+items[Math.min(st,n-1)][0],12,C.orange)+
+  TX(76,238,String(items[Math.min(st,n-1)][2]||'').length>36?String(items[Math.min(st,n-1)][2]||'').slice(0,35)+'…':String(items[Math.min(st,n-1)][2]||''),11,C.ink);
+ if(st>=3)out+=BX(60,268,480,22,C.mint,C.green,6)+tc(300,283,a.sum||'按顺序记忆各环节及其相互作用',10,C.green);
+ return out;
+}
+function sceneMatrix(a){
+ const st=a.stage,items=a.items||[],title=a.title||'核心要素';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=AT(300,172,44,a.center||'核心',C.green);
+ const pos=[[70,104],[350,104],[70,206],[350,206]];
+ for(let i=0;i<Math.min(4,items.length);i++){
+  const on=st>=i,x=pos[i][0],y=pos[i][1],col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=ARROW(x+100,y+28,300+(x<300?-44:44),172,on?col:C.line,2)+
+   BX(x,y,180,56,on?'#fff':'#f8faf8',on?col:C.line,8)+
+   TX(x+12,y+22,items[i][0],12,on?col:C.muted)+
+   TX(x+12,y+44,items[i][1].length>17?items[i][1].slice(0,16)+'…':items[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,272,480,20,C.mint,C.green,5)+tc(300,286,a.sum||'四个要素相互联系，不可孤立记忆',10,C.green);
+ return out;
+}
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'timeline': return frame(sceneTimeline(a),a.note);
+  case 'chain': return frame(sceneChain(a),a.note);
+  case 'compare': return frame(sceneCompare(a),a.note);
+  case 'map': return frame(sceneMap(a),a.note);
+  case 'layers': return frame(sceneLayers(a),a.note);
+  case 'source': return frame(sceneSource(a),a.note);
+  case 'flow': return frame(sceneFlow(a),a.note);
+  case 'matrix': return frame(sceneMatrix(a),a.note);
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步答案">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='zoom'){const z=p.root.classList.toggle('zoomed');b.textContent=z?'适应宽度':'放大看图';return}stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtype'+(q.subj?' subj':'')+'">'+esc(q.type)+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="score">'+q.score+'分</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='hist-2026-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>

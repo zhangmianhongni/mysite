@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第14课 探寻新航路 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+
+.chapter-nav span{color:#8aa79a;border:1px solid #ffffff1c;border-radius:7px;padding:5px 10px;font-size:12px;opacity:.55}
+.source-card{background:#fffaf0;border:1px solid #efd7a5;border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;margin:14px 0;color:#5b432a}
+.source-card b{display:block;color:var(--orange);font-size:13px;margin-bottom:6px}
+.source-card p{margin:0;font-size:14px;line-height:1.8}
+.hist-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.hist-link{display:block;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none;transition:.2s}
+.hist-link:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+.hist-link b{display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.hist-link span{font-size:12px;color:var(--muted)}
+.qtype{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--mint);color:var(--green);margin-right:6px;font-weight:600}
+.qtype.subj{background:#fff0ce;color:#a15a1c}
+.score{font-size:11px;color:var(--muted);margin-left:6px}
+.zoom-btn{display:none}
+@media(max-width:640px){
+  .source-card{padding:12px}
+  .hist-links{grid-template-columns:1fr}
+  .visual{overflow:visible}
+  .visual svg{min-width:0!important;width:100%!important;height:auto!important}
+  .zoom-btn{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--green)}
+  .zoomed .visual{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .zoomed .visual svg{min-width:460px!important;width:460px!important}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html">← 栏目导览</a><a href="../../index.html#/2027初三上/历史">返回2027初三上 · 历史课程</a><a href="../../../history/index.html">全局历史库</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">HISTORY LAB / 动画讲义 14</div>
+<h1><small>统编人教版（2024）· 九年级上册 · 第五单元 走向近代 · 第14课</small>探寻新航路</h1>
+<p>探寻新航路：世界开始连为一个整体</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道混合分层题</span><span>28 个分步演示</span><span>8 个全局库入口</span></div>
+<div class="chapter-nav" aria-label="本册课程切换（仅试点课可打开）"><span title="待制作">第1课 从原始社会到奴隶社会</span><span title="待制作">第2课 古代两河流域</span><span title="待制作">第3课 古代埃及</span><span title="待制作">第4课 古代印度</span><span title="待制作">第5课 古代希腊</span><span title="待制作">第6课 古代罗马</span><span title="待制作">第7课 法兰克王国和西欧封建制度</span><span title="待制作">第8课 西欧的城市和大学</span><span title="待制作">第9课 拜占庭帝国</span><span title="待制作">第10课 封建时代的日本</span><span title="待制作">第11课 阿拉伯帝国</span><span title="待制作">第12课 中古时期的非洲和美洲</span><span title="待制作">第13课 西欧经济社会发展与文艺复兴运动</span><a href="历史-第14课-探寻新航路.html" aria-current="page">第14课 探寻新航路</a><span title="待制作">第15课 早期殖民掠夺</span><span title="待制作">第16课 英国资产阶级革命</span><span title="待制作">第17课 美国的独立</span><span title="待制作">第18课 法国大革命和拿破仑帝国</span><span title="待制作">第19课 第一次工业革命</span><span title="待制作">第20课 马克思主义的诞生</span><span title="待制作">第21课 第一国际和巴黎公社</span><span title="待制作">第22课 活动课 唱响《国际歌》</span></div>
+</div></header>
+<nav class="nav" aria-label="本课导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道分层例题</a><a href="#global">全局历史库</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>第五单元 走向近代 · 第14课</strong><p>先定时空，再看因果与史料，最后用采分点规范作答；地图与形势图均为历史结构示意，非现代行政区划或国界。</p></div><div class="route">① 定时空 → ② 读史料 → ③ 分层练 → ④ 全局查</div></div>
+<div class="source-card"><b>史料一 · 《马可·波罗行纪》与香料贸易</b><p>「东方黄金与香料遍地」；15世纪奥斯曼控制东西方陆路，香料价格暴涨。据此分析欧洲航海家西航寻东方的动因。<br><small>设问提示：《行纪》有夸张想象，须区分动机中的真实经济需求与传说因素。</small></p></div>
+<div class="source-card"><b>史料二 · 哥伦布1492年航海日志</b><p>「10月12日见陆地，以为抵亚洲附近，故称土著为印第安人。」据此说明其航行结果与地理认知的局限。<br><small>设问提示：哥伦布至死未承认发现新大陆，命名「美洲」源自亚美利哥。</small></p></div>
+<div class="source-card"><b>史料三 · 麦哲伦船队环球航行记载</b><p>「1519年出发，船队横渡太平洋、印度洋，1522年仅『维多利亚号』返西班牙，完成首次环球航行。」据此说明地圆说的实证意义与代价。<br><small>设问提示：麦哲伦本人在菲律宾死于冲突，环球由船队完成。</small></p></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把这一课看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一课</h2><p>必须背★ · 先说时间与主体，再说因果与影响</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 必须背★</b><p>1487—1488年迪亚士绕好望角；1492年哥伦布横渡大西洋抵美洲；1497—1498年达·伽马绕好望角抵印度卡里库特；1519—1522年麦哲伦船队首次环球航行。</p></div>
+<div class="cheat"><b>必须背★ / 必须背★</b><p>新航路开辟根本原因：欧洲商品经济发展与资本主义萌芽对黄金、香料和市场的需求；直接原因：奥斯曼帝国控制传统陆路；条件：地圆说、罗盘、星盘、海图与造船技术进步，西葡王室支持。</p></div>
+<div class="cheat"><b>必须背★ / 易错提醒</b><p>哥伦布「发现」的是美洲（对欧洲人而言），美洲原住民早已居住；「新航路」是欧亚非与美洲之间建立持续联系，非「首次有人到达」。</p></div>
+<div class="cheat"><b>必须背★ / 中外同期</b><p>1492年哥伦布抵美洲时中国为明弘治年间；1519—1522年环球航行与明正德、嘉靖之交同期；郑和下西洋（1405—1433）早于新航路且规模更大，但性质不同。</p></div>
+<div class="cheat"><b>必须背★ / 主观题答题法</b><p>「新航路开辟原因」分「根本原因（经济）—直接原因（商路受阻）—思想（地圆说、冒险）—技术条件（罗盘造船）—政治支持（西葡）」；「影响」按「世界联系、商业革命、物种交流、殖民灾难」两面。</p></div>
+<div class="cheat"><b>必须背★ / 概念辨析</b><p>「地理大发现」是从欧洲视角得名；「商业革命」指贸易中心由地中海转到大西洋沿岸、股份公司与世界市场初现；「价格革命」指美洲金银涌入致欧洲物价上涨、封建地主衰落。</p></div>
+<div class="cheat"><b>必须背★ / 航线对应</b><p>迪亚士→好望角（未到印度）；达·伽马→印度（首通海路）；哥伦布→美洲（西航）；麦哲伦船队→环球（证地圆说）。</p></div>
+<div class="cheat"><b>必须背★ / 物种交流</b><p>美洲玉米、马铃薯、番茄、可可传向旧大陆；旧大陆小麦、甘蔗、马与牛羊传入美洲，改变全球生态与饮食。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道混合分层题·一步一步推</h2><p>基础8（选择6+简答2）/ 中档8（材料4+简答4）/ 综合4（探究·论述）</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">选择题按「审设问→提信息→辨干扰→定结论」推进；主观题按「审设问→读材料/定范围→分点列采分点→规范自检」推进，开放题不设唯一答案。</p></section>
+<section id="global"><div class="section-head"><span class="no">04</span><h2>联动顶层全局历史库</h2><p>从这一课直达通史年表、条约速查、人物档案与易错辨析</p></div>
+<div class="hist-links"><a class="hist-link" href="../../../history/world-history.html#new_routes"><b>新航路开辟</b><span>1487—1522年，世界开始连为整体</span></a>
+<a class="hist-link" href="../../../history/world-history.html#person-hub"><b>迪亚士 · 哥伦布 · 达·伽马 · 麦哲伦</b><span>四条航线与航海家</span></a>
+<a class="hist-link" href="../../../history/world-history.html#compareTable"><b>中外同期对照</b><span>与郑和下西洋及明清海禁对照</span></a>
+<a class="hist-link" href="../../../history/world-history.html#exam-hub"><b>世界史专题速查</b><span>中外同期对照、重要帝国与易错辨析</span></a>
+<a class="hist-link" href="../../../history/world-history.html#compareTable"><b>中外同期横向对照</b><span>材料题高频：同一时期中国与世界的对照</span></a>
+<a class="hist-link" href="../../../history/world-history.html#empireTable"><b>重要帝国速查</b><span>古代与中古帝国的时空脉络</span></a>
+<a class="hist-link" href="../../../history/world-history.html#pitfallCards"><b>世界史易错辨析</b><span>高频概念、程度词与人物混淆点</span></a></div>
+<p class="note">顶层 <a href="../../../history/index.html">history/ 全局历史栏目</a> 是跨年级通史资料库；本讲义为教材同步课内训练，二者口径一致、互为补充。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>九年级上册 · 第五单元 走向近代 · 第14课《探寻新航路》<br>统编人教版（2024）· 2027初三上</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="../../index.html#/2027初三上/历史">返回本学期历史课程</a><a href="../../../history/index.html">全局历史库</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=14;
+const lessons=[{"id": "14·时空-timeline-9", "sec": "14·时空", "title": "新航路开辟时间轴", "core": "四条航线按先后排清。", "memory": "1487—1488年迪亚士奉葡萄牙之命绕非洲南端「风暴角」（国王改名好望角）；1492年哥伦布奉西班牙之命西航抵巴哈马群岛；1497—1498年达·伽马绕好望角抵印度卡里库特；1519—1522年麦哲伦船队完成首次环球航行；此后葡萄牙与西班牙展开殖民争夺，1598年荷兰、英国等相继加入海外扩张。", "note": "迪亚士只到好望角未抵印度，达·伽马才开通欧印海路；麦哲伦本人未全程返航。", "pitfall": "把「哥伦布」误作「首位到达印度」或把「达·伽马」与「迪亚士」航线错配。", "steps": [{"title": "1487—1488", "eq": "迪亚士", "text": "绕好望角。", "scene": {"title": "新航路开辟时间轴", "evs": [["1487—1488", "迪亚士"], ["1492", "哥伦布"], ["1497—1498", "达·伽马"], ["1519—1522", "环球航行"]], "sum": "葡萄牙东绕非洲、西班牙西渡大西洋，先后连通世界", "k": "timeline", "note": "迪亚士只到好望角未抵印度，达·伽马才开通欧印海路；麦哲伦本人未全程返航。", "stage": 0}}, {"title": "1492", "eq": "哥伦布", "text": "西航抵美洲。", "scene": {"title": "新航路开辟时间轴", "evs": [["1487—1488", "迪亚士"], ["1492", "哥伦布"], ["1497—1498", "达·伽马"], ["1519—1522", "环球航行"]], "sum": "葡萄牙东绕非洲、西班牙西渡大西洋，先后连通世界", "k": "timeline", "note": "迪亚士只到好望角未抵印度，达·伽马才开通欧印海路；麦哲伦本人未全程返航。", "stage": 1}}, {"title": "1497—1498", "eq": "达·伽马", "text": "海路抵印度。", "scene": {"title": "新航路开辟时间轴", "evs": [["1487—1488", "迪亚士"], ["1492", "哥伦布"], ["1497—1498", "达·伽马"], ["1519—1522", "环球航行"]], "sum": "葡萄牙东绕非洲、西班牙西渡大西洋，先后连通世界", "k": "timeline", "note": "迪亚士只到好望角未抵印度，达·伽马才开通欧印海路；麦哲伦本人未全程返航。", "stage": 2}}, {"title": "1519—1522", "eq": "麦哲伦船队", "text": "首次环球。", "scene": {"title": "新航路开辟时间轴", "evs": [["1487—1488", "迪亚士"], ["1492", "哥伦布"], ["1497—1498", "达·伽马"], ["1519—1522", "环球航行"]], "sum": "葡萄牙东绕非洲、西班牙西渡大西洋，先后连通世界", "k": "timeline", "note": "迪亚士只到好望角未抵印度，达·伽马才开通欧印海路；麦哲伦本人未全程返航。", "stage": 3}}]}, {"id": "14·因果-chain-10", "sec": "14·因果", "title": "为何15世纪末欧洲人探寻新航路", "core": "从需求、障碍到条件的完整因果。", "memory": "商品经济与资本主义萌芽 → 对黄金、香料、原料与海外市场需求急增，《马可·波罗行纪》渲染东方富庶 → 1453年奥斯曼控制东地中海与陆路、香料税重，传统商路受阻 → 地圆说传播、罗盘与星盘应用、多桅帆船与海图进步，西葡地处大西洋沿岸且王室集权愿资助 → 航海家冒险西航或绕非洲寻东方，新航路开辟。", "note": "根本原因是商品经济与资本主义萌芽，奥斯曼阻断是直接诱因，技术使远航成为可能。", "pitfall": "把「奥斯曼阻断商路」说成「根本原因」，或认为「地圆说」是唯一动因。", "steps": [{"title": "根本", "eq": "商品经济·寻黄金香料", "text": "市场需求扩大。", "scene": {"title": "新航路因果链", "items": [["经济根本", "商品经济|黄金香料需求"], ["直接诱因", "奥斯曼控陆路|商路受阻"], ["技术条件", "地圆说|罗盘星盘帆船"], ["政治推动", "西葡王室|资助航海"]], "sum": "需求牵引、障碍倒逼、技术支撑，共同促成远洋探索", "k": "chain", "note": "根本原因是商品经济与资本主义萌芽，奥斯曼阻断是直接诱因，技术使远航成为可能。", "stage": 0}}, {"title": "直接", "eq": "奥斯曼控陆路", "text": "关税高、商路受阻。", "scene": {"title": "新航路因果链", "items": [["经济根本", "商品经济|黄金香料需求"], ["直接诱因", "奥斯曼控陆路|商路受阻"], ["技术条件", "地圆说|罗盘星盘帆船"], ["政治推动", "西葡王室|资助航海"]], "sum": "需求牵引、障碍倒逼、技术支撑，共同促成远洋探索", "k": "chain", "note": "根本原因是商品经济与资本主义萌芽，奥斯曼阻断是直接诱因，技术使远航成为可能。", "stage": 1}}, {"title": "思想技术", "eq": "地圆说·罗盘·帆船", "text": "远航条件成熟。", "scene": {"title": "新航路因果链", "items": [["经济根本", "商品经济|黄金香料需求"], ["直接诱因", "奥斯曼控陆路|商路受阻"], ["技术条件", "地圆说|罗盘星盘帆船"], ["政治推动", "西葡王室|资助航海"]], "sum": "需求牵引、障碍倒逼、技术支撑，共同促成远洋探索", "k": "chain", "note": "根本原因是商品经济与资本主义萌芽，奥斯曼阻断是直接诱因，技术使远航成为可能。", "stage": 2}}, {"title": "政治", "eq": "西葡王室资助", "text": "航海探索启动。", "scene": {"title": "新航路因果链", "items": [["经济根本", "商品经济|黄金香料需求"], ["直接诱因", "奥斯曼控陆路|商路受阻"], ["技术条件", "地圆说|罗盘星盘帆船"], ["政治推动", "西葡王室|资助航海"]], "sum": "需求牵引、障碍倒逼、技术支撑，共同促成远洋探索", "k": "chain", "note": "根本原因是商品经济与资本主义萌芽，奥斯曼阻断是直接诱因，技术使远航成为可能。", "stage": 3}}]}, {"id": "14·对照-compare-11", "sec": "14·对照", "title": "四条航线与航海家对照", "core": "把人物、支持国、方向与成果一一锁定。", "memory": "迪亚士（葡，东绕非洲南端，1487—1488，抵好望角，未到印度）；达·伽马（葡，东绕好望角沿东非北上，1497—1498，首抵印度卡里库特）；哥伦布（西，横渡大西洋，1492，抵加勒比，误认印度附近）；麦哲伦船队（西，横渡大西洋—太平洋—印度洋，1519—1522，首次环球，证地圆说，麦哲伦死于菲律宾）。", "note": "葡萄牙向东绕非洲，西班牙向西渡大西洋；「发现美洲」与「首通印度」分属哥伦布与达·伽马。", "pitfall": "把「好望角」误作「哥伦布发现」，或认为麦哲伦本人完成环球。", "steps": [{"title": "迪亚士", "eq": "葡萄牙·向东", "text": "绕好望角·未到印度", "scene": {"title": "四大航海家对照", "cols": ["航海家", "国家与方向", "成果"], "rows": [["迪亚士", "葡萄牙·东绕非洲", "抵好望角"], ["达·伽马", "葡萄牙·东绕非洲", "首抵印度"], ["哥伦布", "西班牙·西渡大西洋", "抵美洲"], ["麦哲伦船队", "西班牙·环球", "首次环球航行"]], "sum": "支持国、方向与终点三线对应，勿张冠李戴", "k": "compare", "note": "葡萄牙向东绕非洲，西班牙向西渡大西洋；「发现美洲」与「首通印度」分属哥伦布与达·伽马。", "stage": 0}}, {"title": "达·伽马", "eq": "葡萄牙·向东", "text": "首抵印度·通海路", "scene": {"title": "四大航海家对照", "cols": ["航海家", "国家与方向", "成果"], "rows": [["迪亚士", "葡萄牙·东绕非洲", "抵好望角"], ["达·伽马", "葡萄牙·东绕非洲", "首抵印度"], ["哥伦布", "西班牙·西渡大西洋", "抵美洲"], ["麦哲伦船队", "西班牙·环球", "首次环球航行"]], "sum": "支持国、方向与终点三线对应，勿张冠李戴", "k": "compare", "note": "葡萄牙向东绕非洲，西班牙向西渡大西洋；「发现美洲」与「首通印度」分属哥伦布与达·伽马。", "stage": 1}}, {"title": "哥伦布", "eq": "西班牙·向西", "text": "抵美洲·误认印度", "scene": {"title": "四大航海家对照", "cols": ["航海家", "国家与方向", "成果"], "rows": [["迪亚士", "葡萄牙·东绕非洲", "抵好望角"], ["达·伽马", "葡萄牙·东绕非洲", "首抵印度"], ["哥伦布", "西班牙·西渡大西洋", "抵美洲"], ["麦哲伦船队", "西班牙·环球", "首次环球航行"]], "sum": "支持国、方向与终点三线对应，勿张冠李戴", "k": "compare", "note": "葡萄牙向东绕非洲，西班牙向西渡大西洋；「发现美洲」与「首通印度」分属哥伦布与达·伽马。", "stage": 2}}, {"title": "麦哲伦船队", "eq": "西班牙·环球", "text": "证地圆说·仅一船返", "scene": {"title": "四大航海家对照", "cols": ["航海家", "国家与方向", "成果"], "rows": [["迪亚士", "葡萄牙·东绕非洲", "抵好望角"], ["达·伽马", "葡萄牙·东绕非洲", "首抵印度"], ["哥伦布", "西班牙·西渡大西洋", "抵美洲"], ["麦哲伦船队", "西班牙·环球", "首次环球航行"]], "sum": "支持国、方向与终点三线对应，勿张冠李戴", "k": "compare", "note": "葡萄牙向东绕非洲，西班牙向西渡大西洋；「发现美洲」与「首通印度」分属哥伦布与达·伽马。", "stage": 3}}]}, {"id": "14·史料-source-12", "sec": "14·史料", "title": "史料 ↔ 推论：哥伦布日志的「印第安人」", "core": "从命名看欧洲中心视角与认知局限。", "memory": "哥伦布1492年抵加勒比后以为临近印度，遂称当地居民为「印第安人」；其至死不知所到为欧洲人未知的大陆。说明「发现」是从欧洲视角命名与纳入世界体系的事件，美洲原住民早已在此创造玛雅、阿兹特克与印加文明，命名反映当时地理认知与殖民语境。", "note": "「哥伦布发现美洲」应加「从欧洲人视角」限定，不能抹杀原住民历史。", "pitfall": "由命名错误推出「美洲无文明」，与考古和文献完全相悖。", "steps": [{"title": "日志", "eq": "1492年10月12日见陆地，以为抵亚洲附近", "text": "定位材料出处与关键信息。", "scene": {"title": "命名与视角辨析", "quote": ["哥伦布以为抵达亚洲附近", "称土著为印第安人", "美洲原住民早有高度文明", "亚美利哥后确认新大陆"], "yes": "反映欧洲人地理认知局限与视角", "no": "不能推出美洲此前无人或无文明", "sum": "论从史出：区分欧洲视角「发现」与人类文明实际起源", "k": "source", "note": "「哥伦布发现美洲」应加「从欧洲人视角」限定，不能抹杀原住民历史。", "stage": 0}}, {"title": "命名", "eq": "称当地居民为印第安人，沿用至今", "text": "把材料信息对应到所学史实。", "scene": {"title": "命名与视角辨析", "quote": ["哥伦布以为抵达亚洲附近", "称土著为印第安人", "美洲原住民早有高度文明", "亚美利哥后确认新大陆"], "yes": "反映欧洲人地理认知局限与视角", "no": "不能推出美洲此前无人或无文明", "sum": "论从史出：区分欧洲视角「发现」与人类文明实际起源", "k": "source", "note": "「哥伦布发现美洲」应加「从欧洲人视角」限定，不能抹杀原住民历史。", "stage": 1}}, {"title": "史实", "eq": "美洲原住民早已建立玛雅、阿兹特克、印加文明", "text": "区分直接证据与延伸推论。", "scene": {"title": "命名与视角辨析", "quote": ["哥伦布以为抵达亚洲附近", "称土著为印第安人", "美洲原住民早有高度文明", "亚美利哥后确认新大陆"], "yes": "反映欧洲人地理认知局限与视角", "no": "不能推出美洲此前无人或无文明", "sum": "论从史出：区分欧洲视角「发现」与人类文明实际起源", "k": "source", "note": "「哥伦布发现美洲」应加「从欧洲人视角」限定，不能抹杀原住民历史。", "stage": 2}}, {"title": "边界", "eq": "「发现」是欧洲视角纳入世界体系", "text": "限定结论范围，防止过度外推。", "scene": {"title": "命名与视角辨析", "quote": ["哥伦布以为抵达亚洲附近", "称土著为印第安人", "美洲原住民早有高度文明", "亚美利哥后确认新大陆"], "yes": "反映欧洲人地理认知局限与视角", "no": "不能推出美洲此前无人或无文明", "sum": "论从史出：区分欧洲视角「发现」与人类文明实际起源", "k": "source", "note": "「哥伦布发现美洲」应加「从欧洲人视角」限定，不能抹杀原住民历史。", "stage": 3}}]}, {"id": "14·flow-flow-13", "sec": "14·flow", "title": "新航路对世界联系的重塑", "core": "把航线、贸易、物种与殖民串成链。", "memory": "远洋航线连通欧、亚、非、美 → 欧洲商路中心由地中海转至大西洋沿岸（里斯本、塞维利亚、安特卫普、伦敦），股份公司与银行兴起（商业革命） → 美洲金银大量流入欧洲致物价上涨（价格革命），加速封建地主衰落与资产阶级壮大 → 玉米、马铃薯、番茄与小麦、甘蔗、马匹跨洋交流，改变全球生态与饮食 → 同时开启欧洲殖民掠夺与奴隶贸易，亚非拉人民遭受深重灾难。", "note": "「世界开始连为一个整体」指长期稳定联系建立，影响兼具进步与灾难两面。", "pitfall": "只讲「世界联系加强」而回避殖民掠夺，或只讲「殖民罪恶」而忽略全球物种与市场形成。", "steps": [{"title": "连通", "eq": "欧亚非美航线", "text": "世界整体开端。", "scene": {"title": "新航路影响链", "items": [["世界联系", "欧亚非美连通", "整体世界开端"], ["经济变动", "商业革命·价格革命", "资产阶级壮大"], ["物种交流", "玉米马铃薯等跨洋", "改变全球生活"], ["殖民代价", "掠夺·三角贸易", "亚非拉深重灾难"]], "sum": "进步与灾难并存，须辩证评价历史转折", "k": "flow", "note": "「世界开始连为一个整体」指长期稳定联系建立，影响兼具进步与灾难两面。", "stage": 0}}, {"title": "商业", "eq": "中心转大西洋·股份公司", "text": "商业革命。", "scene": {"title": "新航路影响链", "items": [["世界联系", "欧亚非美连通", "整体世界开端"], ["经济变动", "商业革命·价格革命", "资产阶级壮大"], ["物种交流", "玉米马铃薯等跨洋", "改变全球生活"], ["殖民代价", "掠夺·三角贸易", "亚非拉深重灾难"]], "sum": "进步与灾难并存，须辩证评价历史转折", "k": "flow", "note": "「世界开始连为一个整体」指长期稳定联系建立，影响兼具进步与灾难两面。", "stage": 1}}, {"title": "物种", "eq": "玉米马铃薯↔小麦马匹", "text": "全球饮食生态变。", "scene": {"title": "新航路影响链", "items": [["世界联系", "欧亚非美连通", "整体世界开端"], ["经济变动", "商业革命·价格革命", "资产阶级壮大"], ["物种交流", "玉米马铃薯等跨洋", "改变全球生活"], ["殖民代价", "掠夺·三角贸易", "亚非拉深重灾难"]], "sum": "进步与灾难并存，须辩证评价历史转折", "k": "flow", "note": "「世界开始连为一个整体」指长期稳定联系建立，影响兼具进步与灾难两面。", "stage": 2}}, {"title": "代价", "eq": "殖民·金银·奴隶贸易", "text": "资本积累与亚非拉灾难。", "scene": {"title": "新航路影响链", "items": [["世界联系", "欧亚非美连通", "整体世界开端"], ["经济变动", "商业革命·价格革命", "资产阶级壮大"], ["物种交流", "玉米马铃薯等跨洋", "改变全球生活"], ["殖民代价", "掠夺·三角贸易", "亚非拉深重灾难"]], "sum": "进步与灾难并存，须辩证评价历史转折", "k": "flow", "note": "「世界开始连为一个整体」指长期稳定联系建立，影响兼具进步与灾难两面。", "stage": 3}}]}, {"id": "14·map-map-14", "sec": "14·map", "title": "新航路四条航线示意", "core": "看欧洲出发、绕非洲与横渡大西洋。", "memory": "葡萄牙航线自里斯本沿西非南下，迪亚士绕好望角、达·伽马继续沿东非北上横渡阿拉伯海抵印度卡里库特；西班牙航线自塞维利亚/加的斯西渡大西洋，哥伦布抵加勒比海岛屿，麦哲伦船队南渡美洲南端海峡、横渡太平洋至菲律宾，再经印度洋绕好望角返西班牙。", "note": "本图为历史结构示意，航线仅示相对走向，非现代行政区划或国界。", "pitfall": "把「麦哲伦海峡」误作「直布罗陀海峡」，或把哥伦布航线画成绕好望角。", "steps": [{"title": "里斯本", "eq": "伊比利亚西岸", "text": "葡萄牙东航起点。", "scene": {"title": "新航路示意", "pts": [[190, 155, 0, "里斯本"], [235, 260, 0, "好望角"], [360, 175, 1, "加勒比"], [390, 215, 1, "印度卡里库特"]], "routes": [[190, 155, 235, 260, ""], [235, 260, 390, 215, ""], [190, 155, 360, 175, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，航线仅示相对走向，非现代行政区划或国界。", "stage": 0}}, {"title": "好望角", "eq": "非洲南端", "text": "迪亚士·达伽马必经。", "scene": {"title": "新航路示意", "pts": [[190, 155, 0, "里斯本"], [235, 260, 0, "好望角"], [360, 175, 1, "加勒比"], [390, 215, 1, "印度卡里库特"]], "routes": [[190, 155, 235, 260, ""], [235, 260, 390, 215, ""], [190, 155, 360, 175, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，航线仅示相对走向，非现代行政区划或国界。", "stage": 1}}, {"title": "加勒比", "eq": "美洲东侧", "text": "哥伦布抵达。", "scene": {"title": "新航路示意", "pts": [[190, 155, 0, "里斯本"], [235, 260, 0, "好望角"], [360, 175, 1, "加勒比"], [390, 215, 1, "印度卡里库特"]], "routes": [[190, 155, 235, 260, ""], [235, 260, 390, 215, ""], [190, 155, 360, 175, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，航线仅示相对走向，非现代行政区划或国界。", "stage": 2}}, {"title": "印度卡里库特", "eq": "南亚西岸", "text": "达伽马终点。", "scene": {"title": "新航路示意", "pts": [[190, 155, 0, "里斯本"], [235, 260, 0, "好望角"], [360, 175, 1, "加勒比"], [390, 215, 1, "印度卡里库特"]], "routes": [[190, 155, 235, 260, ""], [235, 260, 390, 215, ""], [190, 155, 360, 175, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，航线仅示相对走向，非现代行政区划或国界。", "stage": 3}}]}, {"id": "14·条件-layers-15", "sec": "14·条件", "title": "远洋航行的技术与思想条件", "core": "把「为什么此时能远航」分层说明。", "memory": "思想：地圆说与「东方富庶」的想象激励向西寻路；航海技术：罗盘传入、星盘测纬、象限仪与海图绘制进步；造船：多桅多帆帆船可逆风远航、载货与耐久提升；政治：葡萄牙与西班牙王权集中、地处大西洋沿岸，愿以王室财力资助航海家并授予特许。", "note": "地圆说与罗盘是必要条件，但真正推动仍是商品经济需求；中国指南针经阿拉伯人西传，为欧洲远航提供关键工具。", "pitfall": "把「蒸汽机」误作新航路条件，或认为「只有地圆说」即可完成远航。", "steps": [{"title": "思想", "eq": "地圆说·东方想象", "text": "向西可抵东方。", "scene": {"title": "远洋条件四层", "items": [["思想", "地圆说·东方富庶想象"], ["导航", "罗盘·星盘·海图"], ["造船", "多桅帆船·货舱与武装"], ["政治", "西葡王室资助与特许"]], "sum": "思想、技术、造船与国家支持齐备，远航才由可能变为现实", "k": "layers", "note": "地圆说与罗盘是必要条件，但真正推动仍是商品经济需求；中国指南针经阿拉伯人西传，为欧洲远航提供关键工具。", "stage": 0}}, {"title": "导航", "eq": "罗盘·星盘·海图", "text": "辨向定位与绘航线。", "scene": {"title": "远洋条件四层", "items": [["思想", "地圆说·东方富庶想象"], ["导航", "罗盘·星盘·海图"], ["造船", "多桅帆船·货舱与武装"], ["政治", "西葡王室资助与特许"]], "sum": "思想、技术、造船与国家支持齐备，远航才由可能变为现实", "k": "layers", "note": "地圆说与罗盘是必要条件，但真正推动仍是商品经济需求；中国指南针经阿拉伯人西传，为欧洲远航提供关键工具。", "stage": 1}}, {"title": "造船", "eq": "多桅帆船·火炮", "text": "逆风远航与武装自保。", "scene": {"title": "远洋条件四层", "items": [["思想", "地圆说·东方富庶想象"], ["导航", "罗盘·星盘·海图"], ["造船", "多桅帆船·货舱与武装"], ["政治", "西葡王室资助与特许"]], "sum": "思想、技术、造船与国家支持齐备，远航才由可能变为现实", "k": "layers", "note": "地圆说与罗盘是必要条件，但真正推动仍是商品经济需求；中国指南针经阿拉伯人西传，为欧洲远航提供关键工具。", "stage": 2}}, {"title": "政治", "eq": "西葡王室资助", "text": "资金、特许与组织。", "scene": {"title": "远洋条件四层", "items": [["思想", "地圆说·东方富庶想象"], ["导航", "罗盘·星盘·海图"], ["造船", "多桅帆船·货舱与武装"], ["政治", "西葡王室资助与特许"]], "sum": "思想、技术、造船与国家支持齐备，远航才由可能变为现实", "k": "layers", "note": "地圆说与罗盘是必要条件，但真正推动仍是商品经济需求；中国指南针经阿拉伯人西传，为欧洲远航提供关键工具。", "stage": 3}}]}, {"id": "14·考点-matrix-16", "sec": "14·考点", "title": "新航路开辟高频速记", "core": "四航线、两国家、两革命一一锁定。", "memory": "根本：商品经济与资本主义萌芽；直接：奥斯曼控陆路；条件：地圆说、罗盘、造船、王室支持；航线：迪亚士好望角、达·伽马印度、哥伦布美洲、麦哲伦船队环球；影响：世界连为整体、商业革命与价格革命、物种交流、殖民灾难。", "note": "「商业革命」与「价格革命」并重；「世界市场开始形成」不等于「已完全形成」。", "pitfall": "把「世界市场最终形成」提前到15世纪末（应在第二次工业革命后）。", "steps": [{"title": "根本", "eq": "商品经济·萌芽", "text": "寻黄金香料市场", "scene": {"title": "新航路四考点", "center": "新航路", "items": [["根本原因", "商品经济与资本主义萌芽"], ["直接原因", "奥斯曼控制传统陆路"], ["四条航线", "好望角·印度·美洲·环球"], ["双重影响", "世界联系＋殖民灾难"]], "sum": "因果—航线—影响成链，辩证评价不片面", "k": "matrix", "note": "「商业革命」与「价格革命」并重；「世界市场开始形成」不等于「已完全形成」。", "stage": 0}}, {"title": "直接", "eq": "奥斯曼控陆路", "text": "商路受阻税重", "scene": {"title": "新航路四考点", "center": "新航路", "items": [["根本原因", "商品经济与资本主义萌芽"], ["直接原因", "奥斯曼控制传统陆路"], ["四条航线", "好望角·印度·美洲·环球"], ["双重影响", "世界联系＋殖民灾难"]], "sum": "因果—航线—影响成链，辩证评价不片面", "k": "matrix", "note": "「商业革命」与「价格革命」并重；「世界市场开始形成」不等于「已完全形成」。", "stage": 1}}, {"title": "航线", "eq": "迪亚士·达伽马·哥伦布·麦哲伦", "text": "四线对应", "scene": {"title": "新航路四考点", "center": "新航路", "items": [["根本原因", "商品经济与资本主义萌芽"], ["直接原因", "奥斯曼控制传统陆路"], ["四条航线", "好望角·印度·美洲·环球"], ["双重影响", "世界联系＋殖民灾难"]], "sum": "因果—航线—影响成链，辩证评价不片面", "k": "matrix", "note": "「商业革命」与「价格革命」并重；「世界市场开始形成」不等于「已完全形成」。", "stage": 2}}, {"title": "影响", "eq": "整体世界·商业价格革命", "text": "兼殖民灾难", "scene": {"title": "新航路四考点", "center": "新航路", "items": [["根本原因", "商品经济与资本主义萌芽"], ["直接原因", "奥斯曼控制传统陆路"], ["四条航线", "好望角·印度·美洲·环球"], ["双重影响", "世界联系＋殖民灾难"]], "sum": "因果—航线—影响成链，辩证评价不片面", "k": "matrix", "note": "「商业革命」与「价格革命」并重；「世界市场开始形成」不等于「已完全形成」。", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "1·基础", "title": "根本", "q": "新航路开辟的根本原因是？A. 奥斯曼阻断商路　B. 欧洲商品经济发展与资本主义萌芽　C. 地圆说流行　D. 马可·波罗游记", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「根本原因」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：根本原因"}, {"title": "提信息", "eq": "经济需求与资本主义萌芽是根本动力", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：经济需求与资本主义萌"}, {"title": "辨干扰", "eq": "奥斯曼是直接原因，地圆说是条件", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：奥斯曼是直接原因，地"}, {"title": "定结论", "eq": "选 B（B）。经济需求与资本主义萌芽是根本动力", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 2, "s": "1·基础", "title": "航线", "q": "首次开辟欧洲到印度新海路的航海家是？A. 迪亚士　B. 哥伦布　C. 达·伽马　D. 麦哲伦", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「达·伽马」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：达·伽马"}, {"title": "提信息", "eq": "1497—1498年达·伽马绕好望角抵卡里库特", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：1497—1498年"}, {"title": "辨干扰", "eq": "迪亚士只到好望角，哥伦布西航抵美洲", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：迪亚士只到好望角，哥"}, {"title": "定结论", "eq": "选 C（C）。1497—1498年达·伽马绕好望角抵卡里库特", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 C"}], "type": "选择题", "score": 2, "subj": false}, {"n": 3, "s": "1·基础", "title": "美洲", "q": "1492年横渡大西洋抵达美洲的航海家是？A. 哥伦布　B. 达·伽马　C. 迪亚士　D. 郑和", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「哥伦布」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：哥伦布"}, {"title": "提信息", "eq": "哥伦布奉西班牙之命西航抵加勒比", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：哥伦布奉西班牙之命西"}, {"title": "辨干扰", "eq": "郑和1405—1433下西洋，未至美洲", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：郑和1405—143"}, {"title": "定结论", "eq": "选 A（A）。哥伦布奉西班牙之命西航抵加勒比", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 A"}], "type": "选择题", "score": 2, "subj": false}, {"n": 4, "s": "1·基础", "title": "环球", "q": "首次完成环球航行（由船队完成）的是？A. 哥伦布　B. 麦哲伦船队　C. 达·伽马　D. 迪亚士", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「麦哲伦船队」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：麦哲伦船队"}, {"title": "提信息", "eq": "1519—1522年麦哲伦船队完成，实证地圆说", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：1519—1522年"}, {"title": "辨干扰", "eq": "麦哲伦本人死于菲律宾，未返航", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：麦哲伦本人死于菲律宾"}, {"title": "定结论", "eq": "选 B（B）。1519—1522年麦哲伦船队完成，实证地圆说", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 5, "s": "1·基础", "title": "中心", "q": "新航路开辟后欧洲商业中心逐渐转移到？A. 地中海沿岸　B. 大西洋沿岸　C. 波罗的海　D. 黑海", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「大西洋沿岸」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：大西洋沿岸"}, {"title": "提信息", "eq": "里斯本、安特卫普、伦敦等大西洋港口兴起", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：里斯本、安特卫普、伦"}, {"title": "辨干扰", "eq": "地中海中心地位相对衰落", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：地中海中心地位相对衰"}, {"title": "定结论", "eq": "选 B（B）。里斯本、安特卫普、伦敦等大西洋港口兴起", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 6, "s": "1·基础", "title": "物种", "q": "下列哪组作物是经新航路从美洲传向旧大陆的？A. 小麦水稻　B. 玉米马铃薯番茄　C. 大麦粟　D. 咖啡甘蔗", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「美洲作物」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：美洲作物"}, {"title": "提信息", "eq": "美洲原产玉米、马铃薯、番茄、可可", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：美洲原产玉米、马铃薯"}, {"title": "辨干扰", "eq": "小麦大麦源于西亚，甘蔗旧大陆早有", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：小麦大麦源于西亚，甘"}, {"title": "定结论", "eq": "选 B（B）。美洲原产玉米、马铃薯、番茄、可可", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 7, "s": "1·基础", "title": "动因与条件", "q": "新航路开辟为何在15世纪末的西欧成为可能？", "d": 1, "steps": [{"title": "审设问", "eq": "分「需求—障碍—思想—技术—政治」五层。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "需求", "eq": "商品经济与资本主义萌芽渴求黄金、香料、原料与市场。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "需求"}, {"title": "障碍", "eq": "奥斯曼控制陆路使东方商品税重价高。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "障碍"}, {"title": "条件", "eq": "地圆说与航海图、罗盘星盘、多桅帆船进步，西葡王室资助。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "条件"}], "type": "简答题", "score": 4, "subj": true}, {"n": 8, "s": "1·基础", "title": "双重影响", "q": "新航路开辟对世界历史产生了哪些双重影响？", "d": 1, "steps": [{"title": "审设问", "eq": "从「世界联系与经济」和「殖民灾难」两面并陈。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "积极", "eq": "欧亚非美建立长期联系，商业与价格革命推动资本主义，物种交流改善饮食。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "积极"}, {"title": "消极", "eq": "开启欧洲殖民扩张、掠夺与黑奴贸易，亚非拉人民蒙受深重灾难。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "消极"}, {"title": "认识", "eq": "是世界整体化起点，但伴随不平等与暴力，不能单向歌颂。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "简答题", "score": 4, "subj": true}, {"n": 9, "s": "2·材料", "title": "《马可·波罗行纪》材料", "q": "《行纪》描写东方「黄金遍地、香料盈野」，15世纪奥斯曼控制陆路后欧洲香料价格大涨。据此分析航海探索的动因。", "d": 2, "steps": [{"title": "审设问", "eq": "区分「真实经济需求」与「想象夸张」两层。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "经济", "eq": "香料与黄金利润丰厚，陆路受阻后直接寻找海上通道。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "经济"}, {"title": "观念", "eq": "《行纪》与地圆说激发对东方的向往与冒险精神。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "观念"}, {"title": "辨析", "eq": "行纪有夸张想象，不能当作东方实际富庶程度的精确证据。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "辨析"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 10, "s": "2·材料", "title": "哥伦布日志材料", "q": "哥伦布记1492年抵陆地「以为到达亚洲附近」，称居民为印第安人。据此说明应如何理解「发现美洲」。", "d": 2, "steps": [{"title": "审设问", "eq": "从「欧洲视角」「原住民文明」「命名局限」三层作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "视角", "eq": "「发现」指欧洲人首次抵达并纳入其航海与世界体系。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "视角"}, {"title": "事实", "eq": "美洲原住民早已生活并创造玛雅、阿兹特克、印加文明。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "事实"}, {"title": "结论", "eq": "命名源于地理误判，应表述为「哥伦布抵达美洲（从欧洲视角）」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 11, "s": "2·材料", "title": "价格革命材料", "q": "16世纪美洲白银大量流入西班牙，再扩散欧洲，物价持续上涨，收取固定货币地租的封建贵族实际收入锐减，工商业资产阶级获利。据此分析价格革命的影响。", "d": 2, "steps": [{"title": "审设问", "eq": "从「白银流入—物价—阶级升降」链条作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "原因", "eq": "新航路后美洲金银经殖民掠夺大量涌入欧洲。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "原因"}, {"title": "影响", "eq": "货币贬值、物价上涨，固定地租贵族衰落，雇佣工人与资产阶级力量变化。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "影响"}, {"title": "认识", "eq": "加速封建经济解体和资本主义发展，与商业革命并称。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 12, "s": "2·材料", "title": "郑和与新航路材料", "q": "郑和1405—1433年七下西洋，船队规模巨大、远达东非；哥伦布1492年三船西航。据此比较两者的目的与后果。", "d": 2, "steps": [{"title": "审设问", "eq": "从「规模—目的—经济后果」三层对照。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "郑和", "eq": "规模大、官方朝贡贸易与宣扬国威，未持续殖民与改变世界市场。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "郑和"}, {"title": "哥伦布", "eq": "规模小但以寻找黄金香料与殖民扩张为目的，开启长期全球联系。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "哥伦布"}, {"title": "认识", "eq": "规模大小不等于历史影响，制度动机与后续经济机制决定后果。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 13, "s": "2·比较", "title": "葡萄牙与西班牙", "q": "比较葡萄牙与西班牙在新航路开辟中的航线方向与殖民侧重。", "d": 2, "steps": [{"title": "审设问", "eq": "按「支持国—方向—代表—殖民区域」对照。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "葡萄牙", "eq": "向东绕非洲：迪亚士、达·伽马；据印度洋据点、巴西与澳门。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "葡萄牙"}, {"title": "西班牙", "eq": "向西渡大西洋：哥伦布、麦哲伦船队；殖民美洲大部与菲律宾。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "西班牙"}, {"title": "认识", "eq": "两国凭借地缘与王室支持抢先，后遭荷兰、英国挑战。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 14, "s": "2·比较", "title": "商业革命与价格革命", "q": "说明新航路开辟引发的「商业革命」与「价格革命」的内容及影响。", "d": 2, "steps": [{"title": "审设问", "eq": "分两个概念各述「表现—影响」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "商业革命", "eq": "商路中心转大西洋、股份公司与交易所出现、商品种类增多、世界市场雏形。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "商业革命"}, {"title": "价格革命", "eq": "美洲金银涌入致物价上涨、货币贬值，封建地主衰落、资产阶级壮大。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "价格革命"}, {"title": "共同", "eq": "均利于资本主义发展，加速西欧社会转型。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "共同"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 15, "s": "2·比较", "title": "地圆说与实证", "q": "地圆说如何推动并验证新航路开辟？", "d": 2, "steps": [{"title": "审设问", "eq": "分「思想推动」「航海实践验证」两环。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "推动", "eq": "地圆说使向西亦可抵东方的设想成立，支撑哥伦布与麦哲伦计划。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "推动"}, {"title": "实证", "eq": "麦哲伦船队1519—1522年首次环球返回，以实践证实地圆说。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "实证"}, {"title": "认识", "eq": "科学观念与航海实践相互促进，但当时地理认知仍有误判。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 16, "s": "2·比较", "title": "全球物种交流", "q": "新航路开辟后的物种跨洋交流如何改变世界？", "d": 2, "steps": [{"title": "审设问", "eq": "按「美洲→旧大陆」「旧大陆→美洲」「总体影响」作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "美洲输出", "eq": "玉米、马铃薯、番茄、可可传向欧亚非，提高粮食产量、丰富饮食。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "美洲输出"}, {"title": "旧大陆输入", "eq": "小麦、甘蔗、咖啡、马牛羊传入美洲，改变农业与生态。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "旧大陆输入"}, {"title": "总体", "eq": "全球生态与饮食一体化，也伴随单一作物扩张与殖民经济。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "总体"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 17, "s": "3·综合", "title": "历史转折论述", "q": "围绕「新航路开辟使世界开始连为一个整体」展开论述，至少用三个史实。", "d": 3, "steps": [{"title": "审设问", "eq": "观点明确，四条航线、商业与物种、殖民代价结合。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "史实一", "eq": "迪亚士、达·伽马东绕非洲与哥伦布西渡美洲、麦哲伦船队环球，建立持续跨洋航线。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实一"}, {"title": "史实二", "eq": "大西洋商业中心兴起、股份公司与物种跨洋交流，世界市场雏形出现。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实二"}, {"title": "结论", "eq": "殖民掠夺与三角贸易同步展开，说明长期隔绝被打破、整体世界形成与不平等殖民体系相伴而生。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "论述小论文", "score": 10, "subj": true}, {"n": 18, "s": "3·综合", "title": "史料展板探究", "q": "给你《马可·波罗行纪》摘录、哥伦布日志、麦哲伦船队返航记载三则材料，设计「探寻新航路」展板提纲。", "d": 3, "steps": [{"title": "审设问", "eq": "按「动因—抵达—实证」三栏，材料与结论对应。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "动因栏", "eq": "《行纪》与陆路受阻证经济动机，注明想象与真实之别。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "动因栏"}, {"title": "抵达栏", "eq": "哥伦布日志证欧洲视角命名与认知局限。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "抵达栏"}, {"title": "实证栏", "eq": "麦哲伦船队返航证地圆说，注明麦哲伦本人未返。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "实证栏"}], "type": "探究题", "score": 8, "subj": true}, {"n": 19, "s": "3·综合", "title": "比较材料", "q": "材料显示郑和下西洋规模远超哥伦布却未带来持续世界联系，而哥伦布航行开启殖民与全球贸易。据此分析影响差异的原因。", "d": 3, "steps": [{"title": "审设问", "eq": "从「目的」「经济机制」「后续政策」对比。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "郑和", "eq": "朝贡贸易与宣扬国威，耗费巨大，后遭海禁中断，未形成资本积累。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "郑和"}, {"title": "哥伦布", "eq": "追求黄金香料与殖民市场，触发商业革命、价格革命与持续移民贸易。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "哥伦布"}, {"title": "认识", "eq": "航行的历史后果取决于背后的经济动力与制度持续性。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "综合材料", "score": 8, "subj": true}, {"n": 20, "s": "3·综合", "title": "双重评价论述", "q": "论述新航路开辟的「进步意义」与「殖民灾难」为何并存。", "d": 3, "steps": [{"title": "审设问", "eq": "两面各举史实，最后作辩证总结。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "史实一", "eq": "四条航线连通世界、商业革命与物种交流推动近代化与人口增长。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实一"}, {"title": "史实二", "eq": "西葡等国在美洲、非洲与亚洲掠夺金银、贩奴与占领据点，原住民文明遭重创。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实二"}, {"title": "结论", "eq": "地理大发现从欧洲出发，以世界整体化为客观结果，却以亚非拉人民牺牲为代价。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "论述小论文", "score": 10, "subj": true}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><button class="zoom-btn" data-act="zoom">放大看图</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="历史知识动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'历史题引导 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st,unlocked=i<=st;
+  if(unlocked){
+   out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+tc(70,y+23,String(i+1),11,'#fff')+
+    TX(90,y+24,p.steps[i].hint||p.steps[i].eq,12,C.ink);
+  }else{
+   out+=BX(50,y,500,38,'#f8faf8',C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="#dce4df"/>'+tc(70,y+23,String(i+1),11,C.muted)+
+    TX(90,y+24,'点击「下一步」获取第 '+(i+1)+' 步引导',11,C.muted);
+  }
+ }
+ return frame(out,a.note||'先审设问，再据材料与所学分点作答');
+}
+function sceneTimeline(a){
+ const st=a.stage,evs=a.evs||[],title=a.title||'时间轴定位';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=evs.length,step=Math.min(110,480/Math.max(1,n-1));
+ const x0=300-(n-1)*step/2;
+ out+='<line x1="'+(x0-24)+'" y1="158" x2="'+(x0+(n-1)*step+24)+'" y2="158" stroke="'+C.line+'" stroke-width="4"/>';
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=x0+i*step,up=i%2===0;
+  out+='<circle cx="'+x+'" cy="158" r="'+(on?8:5)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(x,up?128:196,evs[i][0],11,on?C.orange:C.muted)+
+   tc(x,up?108:216,evs[i][1].length>11?evs[i][1].slice(0,10)+'…':evs[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,244,480,32,C.mint,C.green,7)+tc(300,265,a.sum||'按时间先后定位，约数与确切年份要区分',11,C.green);
+ return out;
+}
+function sceneChain(a){
+ const st=a.stage,items=a.items||[],title=a.title||'因果链推演';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length);
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=50+i*128,col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=BX(x,110,116,120,on?'#fff':'#f6f8f5',on?col:C.line,9)+
+   BX(x,110,116,28,on?col:'#e5ebe6',null,9)+tc(x+58,130,items[i][0],12,on?'#fff':C.muted);
+  const lines=String(items[i][1]).split('|');
+  for(let j=0;j<Math.min(3,lines.length);j++)out+=tc(x+58,158+j*22,lines[j].length>9?lines[j].slice(0,8)+'…':lines[j],10,on?C.ink:C.muted);
+  if(i<n-1)out+=ARROW(x+118,170,x+126,170,on?C.orange:C.line,2);
+ }
+ if(st>=3)out+=BX(60,244,480,32,'#fff0ce',C.orange,7)+tc(300,265,a.sum||'因果有序：背景→原因→经过→结果→影响',11,C.orange);
+ return out;
+}
+function sceneCompare(a){
+ const st=a.stage,rows=a.rows||[],cols=a.cols||['比较项','甲','乙'],title=a.title||'多维对照';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const cw=480/cols.length,y0=98,rh=Math.min(42,168/Math.max(1,rows.length));
+ for(let j=0;j<cols.length;j++)out+=BX(60+j*cw,y0,cw-4,30,C.green,null,6)+tc(60+j*cw+(cw-4)/2,y0+20,cols[j],11,'#fff');
+ for(let i=0;i<rows.length;i++){
+  const on=st>=i,y=y0+38+i*rh;
+  for(let j=0;j<cols.length;j++){
+   const v=String(rows[i][j]||'');
+   out+=BX(60+j*cw,y,cw-4,rh-4,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?C.line:null,5)+
+    tc(60+j*cw+(cw-4)/2,y+(rh-4)/2+4,v.length>Math.floor(cw/11)?v.slice(0,Math.floor(cw/11)-1)+'…':v,10,on?C.ink:C.muted);
+  }
+ }
+ if(st>=3)out+=BX(60,252,480,28,'#fff0ce',C.orange,7)+tc(300,271,a.sum||'横看异同，纵看变化，术语对应准确',11,C.orange);
+ return out;
+}
+function sceneMap(a){
+ const st=a.stage,pts=a.pts||[],routes=a.routes||[],title=a.title||'历史形势示意';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(55,90,490,166,'#fbfaf4',C.line,10);
+ for(const p of pts){
+  const on=st>=Math.min(2,p[2]||0);
+  out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?6:4)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(p[0],p[1]-11,p[3]||'',10,on?C.ink:C.muted);
+ }
+ for(let i=0;i<Math.min(st,routes.length);i++){
+  const r=routes[i];
+  out+=ARROW(r[0],r[1],r[2],r[3],[C.blue,C.orange,C.purple][i%3],3)+
+   tc((r[0]+r[2])/2,(r[1]+r[3])/2-10,r[4]||'',10,[C.blue,C.orange,C.purple][i%3]);
+ }
+ if(st>=3)out+=BX(60,262,480,26,'#fff0ce',C.orange,6)+tc(300,280,a.sum||'历史结构示意：地点仅示相对位置，非现代行政区划或国界',10,C.orange);
+ return out;
+}
+function sceneLayers(a){
+ const st=a.stage,items=a.items||[],title=a.title||'结构分层';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),h=34,y0=98;
+ for(let i=0;i<n;i++){
+  const on=st>=i,y=y0+i*(h+6),col=[C.green,C.blue,C.orange,C.purple][i];
+  out+=BX(60,y,480,h,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?col:C.line,8)+
+   BX(60,y,8,h,on?col:C.line,null,3)+
+   TX(82,y+h/2+4,items[i][0],12,on?col:C.muted)+
+   TX(210,y+h/2+4,items[i][1].length>30?items[i][1].slice(0,29)+'…':items[i][1],11,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,258,480,28,C.mint,C.green,7)+tc(300,277,a.sum||'由上到下逐层辨识各自职责与关系',11,C.green);
+ return out;
+}
+function sceneSource(a){
+ const st=a.stage,title=a.title||'史料 ↔ 推论';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(50,96,285,150,'#fffaf0',C.gold,9)+TX(64,120,'史料原文',12,C.orange);
+ const lines=a.quote||[];
+ for(let i=0;i<Math.min(4,lines.length);i++)out+=TX(64,146+i*24,lines[i].length>22?lines[i].slice(0,21)+'…':lines[i],10,C.ink);
+ if(st>=1)out+=BX(348,96,202,68,C.mint,C.green,9)+TX(360,118,'能推出',12,C.green)+
+   TX(360,140,(a.yes||'').length>17?(a.yes||'').slice(0,16)+'…':(a.yes||''),10,C.ink);
+ if(st>=2)out+=BX(348,178,202,68,'#fff0ce',C.orange,9)+TX(360,200,'不能推出',12,C.orange)+
+   TX(360,222,(a.no||'').length>17?(a.no||'').slice(0,16)+'…':(a.no||''),10,C.ink);
+ if(st>=3)out+=BX(50,258,500,28,'#fff',C.line,7)+tc(300,277,a.sum||'论从史出：区分材料直接证据与过度推论',11,C.green);
+ return out;
+}
+function sceneFlow(a){
+ const st=a.stage,items=a.items||[],title=a.title||'制度与流程';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),w=480/n;
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=60+i*w;
+  out+=BX(x,104,w-10,58,on?(i===st?'#fff0ce':C.mint):'#f8faf8',on?(i===st?C.orange:C.green):C.line,9)+
+   tc(x+(w-10)/2,128,items[i][0],12,on?C.ink:C.muted)+
+   tc(x+(w-10)/2,150,items[i][1],10,on?C.green:C.muted);
+  if(i<n-1)out+=ARROW(x+w-8,133,x+w+2,133,on?C.orange:C.line,2);
+ }
+ if(st>=1)out+=BX(60,186,480,76,'#fff',C.line,9)+TX(76,212,'当前要点：'+items[Math.min(st,n-1)][0],12,C.orange)+
+  TX(76,238,String(items[Math.min(st,n-1)][2]||'').length>36?String(items[Math.min(st,n-1)][2]||'').slice(0,35)+'…':String(items[Math.min(st,n-1)][2]||''),11,C.ink);
+ if(st>=3)out+=BX(60,268,480,22,C.mint,C.green,6)+tc(300,283,a.sum||'按顺序记忆各环节及其相互作用',10,C.green);
+ return out;
+}
+function sceneMatrix(a){
+ const st=a.stage,items=a.items||[],title=a.title||'核心要素';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=AT(300,172,44,a.center||'核心',C.green);
+ const pos=[[70,104],[350,104],[70,206],[350,206]];
+ for(let i=0;i<Math.min(4,items.length);i++){
+  const on=st>=i,x=pos[i][0],y=pos[i][1],col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=ARROW(x+100,y+28,300+(x<300?-44:44),172,on?col:C.line,2)+
+   BX(x,y,180,56,on?'#fff':'#f8faf8',on?col:C.line,8)+
+   TX(x+12,y+22,items[i][0],12,on?col:C.muted)+
+   TX(x+12,y+44,items[i][1].length>17?items[i][1].slice(0,16)+'…':items[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,272,480,20,C.mint,C.green,5)+tc(300,286,a.sum||'四个要素相互联系，不可孤立记忆',10,C.green);
+ return out;
+}
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'timeline': return frame(sceneTimeline(a),a.note);
+  case 'chain': return frame(sceneChain(a),a.note);
+  case 'compare': return frame(sceneCompare(a),a.note);
+  case 'map': return frame(sceneMap(a),a.note);
+  case 'layers': return frame(sceneLayers(a),a.note);
+  case 'source': return frame(sceneSource(a),a.note);
+  case 'flow': return frame(sceneFlow(a),a.note);
+  case 'matrix': return frame(sceneMatrix(a),a.note);
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步答案">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='zoom'){const z=p.root.classList.toggle('zoomed');b.textContent=z?'适应宽度':'放大看图';return}stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtype'+(q.subj?' subj':'')+'">'+esc(q.type)+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="score">'+q.score+'分</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='hist-2026-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第19课 第一次工业革命 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+
+.chapter-nav span{color:#8aa79a;border:1px solid #ffffff1c;border-radius:7px;padding:5px 10px;font-size:12px;opacity:.55}
+.source-card{background:#fffaf0;border:1px solid #efd7a5;border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;margin:14px 0;color:#5b432a}
+.source-card b{display:block;color:var(--orange);font-size:13px;margin-bottom:6px}
+.source-card p{margin:0;font-size:14px;line-height:1.8}
+.hist-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.hist-link{display:block;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none;transition:.2s}
+.hist-link:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+.hist-link b{display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.hist-link span{font-size:12px;color:var(--muted)}
+.qtype{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--mint);color:var(--green);margin-right:6px;font-weight:600}
+.qtype.subj{background:#fff0ce;color:#a15a1c}
+.score{font-size:11px;color:var(--muted);margin-left:6px}
+.zoom-btn{display:none}
+@media(max-width:640px){
+  .source-card{padding:12px}
+  .hist-links{grid-template-columns:1fr}
+  .visual{overflow:visible}
+  .visual svg{min-width:0!important;width:100%!important;height:auto!important}
+  .zoom-btn{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--green)}
+  .zoomed .visual{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .zoomed .visual svg{min-width:460px!important;width:460px!important}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html">← 栏目导览</a><a href="../../index.html#/2027初三上/历史">返回2027初三上 · 历史课程</a><a href="../../../history/index.html">全局历史库</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">HISTORY LAB / 动画讲义 19</div>
+<h1><small>统编人教版（2024）· 九年级上册 · 第七单元 工业革命和马克思主义的诞生 · 第19课</small>第一次工业革命</h1>
+<p>第一次工业革命：从工场手工业到机器大工业</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道混合分层题</span><span>28 个分步演示</span><span>8 个全局库入口</span></div>
+<div class="chapter-nav" aria-label="本册课程切换（仅试点课可打开）"><span title="待制作">第1课 从原始社会到奴隶社会</span><span title="待制作">第2课 古代两河流域</span><span title="待制作">第3课 古代埃及</span><span title="待制作">第4课 古代印度</span><span title="待制作">第5课 古代希腊</span><span title="待制作">第6课 古代罗马</span><span title="待制作">第7课 法兰克王国和西欧封建制度</span><span title="待制作">第8课 西欧的城市和大学</span><span title="待制作">第9课 拜占庭帝国</span><span title="待制作">第10课 封建时代的日本</span><span title="待制作">第11课 阿拉伯帝国</span><span title="待制作">第12课 中古时期的非洲和美洲</span><span title="待制作">第13课 西欧经济社会发展与文艺复兴运动</span><span title="待制作">第14课 探寻新航路</span><span title="待制作">第15课 早期殖民掠夺</span><span title="待制作">第16课 英国资产阶级革命</span><span title="待制作">第17课 美国的独立</span><span title="待制作">第18课 法国大革命和拿破仑帝国</span><a href="历史-第19课-第一次工业革命.html" aria-current="page">第19课 第一次工业革命</a><span title="待制作">第20课 马克思主义的诞生</span><span title="待制作">第21课 第一国际和巴黎公社</span><span title="待制作">第22课 活动课 唱响《国际歌》</span></div>
+</div></header>
+<nav class="nav" aria-label="本课导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道分层例题</a><a href="#global">全局历史库</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>第七单元 工业革命和马克思主义的诞生 · 第19课</strong><p>先定时空，再看因果与史料，最后用采分点规范作答；地图与形势图均为历史结构示意，非现代行政区划或国界。</p></div><div class="route">① 定时空 → ② 读史料 → ③ 分层练 → ④ 全局查</div></div>
+<div class="source-card"><b>史料一 · 1765年珍妮纺纱机记载</b><p>「哈格里夫斯发明一次可纺八根纱的珍妮机，纺纱效率大增，引发棉纺织业连锁发明。」据此说明工业革命为何先从棉纺织业起步。<br><small>设问提示：珍妮机是工业革命开始的标志，但不是「蒸汽机」；瓦特是改良而非发明蒸汽机。</small></p></div>
+<div class="source-card"><b>史料二 · 瓦特改良蒸汽机与工厂史料</b><p>「1780年代旋转蒸汽机用于纺织、采煤与冶铁，工厂不必再依河设址，集中大机器生产取代手工工场。」据此分析动力革新对生产组织的影响。<br><small>设问提示：蒸汽机使人类进入「蒸汽时代」，工厂制度随之确立。</small></p></div>
+<div class="source-card"><b>史料三 · 1830—1850年英国工人状况调查</b><p>「曼彻斯特等工业城市人口激增、厂房烟囱林立、工人每日工作十四至十六小时，童工与贫民窟问题严重。」据此辩证评价工业革命。<br><small>设问提示：生产力飞跃与工人苦难、环境污染并存，评价须两面。</small></p></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把这一课看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一课</h2><p>必须背★ · 先说时间与主体，再说因果与影响</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 必须背★</b><p>18世纪60年代第一次工业革命首先发生在英国，从棉纺织业开始；1765年哈格里夫斯发明珍妮机（开始标志），瓦特改良蒸汽机（关键革新），人类进入「蒸汽时代」。</p></div>
+<div class="cheat"><b>必须背★ / 必须背★</b><p>1825年斯蒂芬森「旅行者号」蒸汽机车在斯托克顿—达灵顿铁路试车成功，开启铁路时代；19世纪中期英国率先完成工业革命，成为「世界工厂」，后扩展至法、美、德等国。</p></div>
+<div class="cheat"><b>必须背★ / 易错提醒</b><p>瓦特是「改良」蒸汽机而非「发明」；工业革命「开始标志」是珍妮机，「主要标志」常答改良蒸汽机广泛使用；「蒸汽时代」≠「电气时代」。</p></div>
+<div class="cheat"><b>必须背★ / 中外同期</b><p>18世纪60年代—19世纪中期工业革命时，中国处于清乾隆后期至道光、咸丰年间，仍以传统农耕与手工业为主，1840年鸦片战争后被动卷入世界市场。</p></div>
+<div class="cheat"><b>必须背★ / 主观题答题法</b><p>「工业革命率先在英国发生的原因」按「政治（君主立宪）—资本（殖民与贸易）—劳动力（圈地）—市场（殖民地与国内）—技术（工场积累）」五层；「影响」分生产力、社会结构、城市化、世界格局与代价。</p></div>
+<div class="cheat"><b>必须背★ / 概念辨析</b><p>「工厂制度」以机器生产、集中劳动、严格纪律与分工为特征，区别于手工工场；「工业资产阶级」与「工业无产阶级」是工业革命催生的两大新阶级。</p></div>
+<div class="cheat"><b>必须背★ / 人物对应</b><p>哈格里夫斯→珍妮机；阿克莱特→水力纺纱机与工厂；瓦特→改良蒸汽机；富尔顿→蒸汽轮船；斯蒂芬森→蒸汽机车与铁路。</p></div>
+<div class="cheat"><b>必须背★ / 连锁发明</b><p>珍妮机→水力纺纱机、骡机、水力织布机→棉纱布匹激增带动动力革新→蒸汽机推广至采煤、冶铁、交通运输，形成机器制造机器的产业闭环。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道混合分层题·一步一步推</h2><p>基础8（选择6+简答2）/ 中档8（材料4+简答4）/ 综合4（探究·论述）</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">选择题按「审设问→提信息→辨干扰→定结论」推进；主观题按「审设问→读材料/定范围→分点列采分点→规范自检」推进，开放题不设唯一答案。</p></section>
+<section id="global"><div class="section-head"><span class="no">04</span><h2>联动顶层全局历史库</h2><p>从这一课直达通史年表、条约速查、人物档案与易错辨析</p></div>
+<div class="hist-links"><a class="hist-link" href="../../../history/world-history.html#industrial_rev1"><b>第一次工业革命</b><span>18世纪60年代起，蒸汽时代</span></a>
+<a class="hist-link" href="../../../history/world-history.html#person-hub"><b>哈格里夫斯 · 瓦特 · 斯蒂芬森</b><span>珍妮机、改良蒸汽机、蒸汽机车</span></a>
+<a class="hist-link" href="../../../history/world-history.html#compareTable"><b>中外同期对照</b><span>与鸦片战争前后中国比较</span></a>
+<a class="hist-link" href="../../../history/world-history.html#exam-hub"><b>世界史专题速查</b><span>中外同期对照、重要帝国与易错辨析</span></a>
+<a class="hist-link" href="../../../history/world-history.html#compareTable"><b>中外同期横向对照</b><span>材料题高频：同一时期中国与世界的对照</span></a>
+<a class="hist-link" href="../../../history/world-history.html#empireTable"><b>重要帝国速查</b><span>古代与中古帝国的时空脉络</span></a>
+<a class="hist-link" href="../../../history/world-history.html#pitfallCards"><b>世界史易错辨析</b><span>高频概念、程度词与人物混淆点</span></a></div>
+<p class="note">顶层 <a href="../../../history/index.html">history/ 全局历史栏目</a> 是跨年级通史资料库；本讲义为教材同步课内训练，二者口径一致、互为补充。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>九年级上册 · 第七单元 工业革命和马克思主义的诞生 · 第19课《第一次工业革命》<br>统编人教版（2024）· 2027初三上</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="../../index.html#/2027初三上/历史">返回本学期历史课程</a><a href="../../../history/index.html">全局历史库</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=19;
+const lessons=[{"id": "19·时空-timeline-1", "sec": "19·时空", "title": "第一次工业革命时间轴", "core": "把棉纺织、动力与交通三段排清。", "memory": "18世纪60年代工业革命在英国棉纺织业起步；1765年哈格里夫斯发明珍妮机；1769年后阿克莱特水力纺纱机与厂房兴起；1760s—1780s瓦特改良蒸汽机并获广泛应用，工厂摆脱河流限制；1807年富尔顿蒸汽轮船；1825年斯蒂芬森「旅行者号」机车试车，铁路时代开启；19世纪中期英国完成工业革命，并向法、美、德、俄扩展。", "note": "「18世纪60年代开始」「19世纪中期英国完成」，勿把完成时间提前到瓦特改良时。", "pitfall": "把「蒸汽轮船」与「蒸汽机车」发明者或年份互换，或把第一次工业革命当作「电力革命」。", "steps": [{"title": "18世纪60年代", "eq": "棉纺织起步", "text": "珍妮机1765。", "scene": {"title": "第一次工业革命时间轴", "evs": [["18世纪60年代", "珍妮机·棉纺织"], ["1780年代", "改良蒸汽机"], ["1825年", "蒸汽机车"], ["19世纪中期", "英国完成"]], "sum": "轻工业起步→动力革新→交通飞跃→产业完成", "k": "timeline", "note": "「18世纪60年代开始」「19世纪中期英国完成」，勿把完成时间提前到瓦特改良时。", "stage": 0}}, {"title": "1780年代", "eq": "瓦特蒸汽机", "text": "蒸汽时代·工厂制。", "scene": {"title": "第一次工业革命时间轴", "evs": [["18世纪60年代", "珍妮机·棉纺织"], ["1780年代", "改良蒸汽机"], ["1825年", "蒸汽机车"], ["19世纪中期", "英国完成"]], "sum": "轻工业起步→动力革新→交通飞跃→产业完成", "k": "timeline", "note": "「18世纪60年代开始」「19世纪中期英国完成」，勿把完成时间提前到瓦特改良时。", "stage": 1}}, {"title": "1825", "eq": "斯蒂芬森机车", "text": "铁路时代开启。", "scene": {"title": "第一次工业革命时间轴", "evs": [["18世纪60年代", "珍妮机·棉纺织"], ["1780年代", "改良蒸汽机"], ["1825年", "蒸汽机车"], ["19世纪中期", "英国完成"]], "sum": "轻工业起步→动力革新→交通飞跃→产业完成", "k": "timeline", "note": "「18世纪60年代开始」「19世纪中期英国完成」，勿把完成时间提前到瓦特改良时。", "stage": 2}}, {"title": "19世纪中期", "eq": "英国完成", "text": "扩展法美德。", "scene": {"title": "第一次工业革命时间轴", "evs": [["18世纪60年代", "珍妮机·棉纺织"], ["1780年代", "改良蒸汽机"], ["1825年", "蒸汽机车"], ["19世纪中期", "英国完成"]], "sum": "轻工业起步→动力革新→交通飞跃→产业完成", "k": "timeline", "note": "「18世纪60年代开始」「19世纪中期英国完成」，勿把完成时间提前到瓦特改良时。", "stage": 3}}]}, {"id": "19·因果-layers-2", "sec": "19·因果", "title": "为什么工业革命首先发生在英国", "core": "把政治、资本、劳动力、市场与技术分层。", "memory": "政治：1689年《权利法案》后君主立宪稳定、产权与专利受保护；资本：海外殖民、三角贸易与商业积累提供巨额资金；劳动力：圈地运动使大量农民脱离土地、成为自由雇工；市场：国内统一市场与广阔殖民地需求拉动商品生产；技术：工场手工业长期积累分工与机械技术，专利制度鼓励发明。五因叠加，使英国率先突破。", "note": "政治前提与市场需求是关键，技术积累提供可能，非单一因素决定。", "pitfall": "把「圈地运动」误作「工业革命的结果」，它早于并为工业提供劳动力。", "steps": [{"title": "政治", "eq": "君主立宪·专利保护", "text": "产权与制度保障。", "scene": {"title": "英国率先开展工业革命五因", "items": [["政治前提", "君主立宪·法律护产权"], ["资本", "殖民贸易·原始积累"], ["劳动力", "圈地运动·自由雇工"], ["市场与技术", "广阔市场·工场技术积累"]], "sum": "制度、资本、劳动力、市场与技术齐备，构成英国先发条件", "k": "layers", "note": "政治前提与市场需求是关键，技术积累提供可能，非单一因素决定。", "stage": 0}}, {"title": "资本", "eq": "殖民贸易·原始积累", "text": "投资机器与工厂。", "scene": {"title": "英国率先开展工业革命五因", "items": [["政治前提", "君主立宪·法律护产权"], ["资本", "殖民贸易·原始积累"], ["劳动力", "圈地运动·自由雇工"], ["市场与技术", "广阔市场·工场技术积累"]], "sum": "制度、资本、劳动力、市场与技术齐备，构成英国先发条件", "k": "layers", "note": "政治前提与市场需求是关键，技术积累提供可能，非单一因素决定。", "stage": 1}}, {"title": "劳动力", "eq": "圈地运动·自由雇工", "text": "摆脱行会束缚。", "scene": {"title": "英国率先开展工业革命五因", "items": [["政治前提", "君主立宪·法律护产权"], ["资本", "殖民贸易·原始积累"], ["劳动力", "圈地运动·自由雇工"], ["市场与技术", "广阔市场·工场技术积累"]], "sum": "制度、资本、劳动力、市场与技术齐备，构成英国先发条件", "k": "layers", "note": "政治前提与市场需求是关键，技术积累提供可能，非单一因素决定。", "stage": 2}}, {"title": "市场技术", "eq": "殖民地需求·工场积累", "text": "拉动发明与改良。", "scene": {"title": "英国率先开展工业革命五因", "items": [["政治前提", "君主立宪·法律护产权"], ["资本", "殖民贸易·原始积累"], ["劳动力", "圈地运动·自由雇工"], ["市场与技术", "广阔市场·工场技术积累"]], "sum": "制度、资本、劳动力、市场与技术齐备，构成英国先发条件", "k": "layers", "note": "政治前提与市场需求是关键，技术积累提供可能，非单一因素决定。", "stage": 3}}]}, {"id": "19·chain-chain-3", "sec": "19·chain", "title": "从珍妮机到工厂制度的连锁", "core": "看技术如何改变生产组织。", "memory": "棉纱供不应求 → 珍妮机、水力纺纱机等提高纺纱效率，织布又成瓶颈 → 机器与棉布产量激增，水力受地域季节限制、急需稳定强动力 → 瓦特改良蒸汽机提供不受地理限制的旋转动力 → 机器与动力集中于大厂房，工厂制度取代手工工场，工业城市与铁路随之兴起。", "note": "技术连锁与市场需求相互催化，「需求—发明—新瓶颈—再发明」是工业革命的推进机制。", "pitfall": "把「工厂制度」说成「自古就有」，或认为珍妮机本身使用蒸汽动力。", "steps": [{"title": "需求", "eq": "棉布畅销·供不应求", "text": "纺纱效率瓶颈。", "scene": {"title": "工业革命连锁链", "items": [["市场需求", "棉布畅销|供不应求"], ["机器发明", "珍妮机|水力纺纱织布"], ["动力革新", "瓦特改良蒸汽机"], ["组织变革", "大工厂制度|铁路"]], "sum": "市场需求牵引技术连锁，动力革新最终确立工厂制度", "k": "chain", "note": "技术连锁与市场需求相互催化，「需求—发明—新瓶颈—再发明」是工业革命的推进机制。", "stage": 0}}, {"title": "轻机", "eq": "珍妮机·水力纺纱机", "text": "纺织连锁发明。", "scene": {"title": "工业革命连锁链", "items": [["市场需求", "棉布畅销|供不应求"], ["机器发明", "珍妮机|水力纺纱织布"], ["动力革新", "瓦特改良蒸汽机"], ["组织变革", "大工厂制度|铁路"]], "sum": "市场需求牵引技术连锁，动力革新最终确立工厂制度", "k": "chain", "note": "技术连锁与市场需求相互催化，「需求—发明—新瓶颈—再发明」是工业革命的推进机制。", "stage": 1}}, {"title": "动力", "eq": "瓦特改良蒸汽机", "text": "摆脱水力限制。", "scene": {"title": "工业革命连锁链", "items": [["市场需求", "棉布畅销|供不应求"], ["机器发明", "珍妮机|水力纺纱织布"], ["动力革新", "瓦特改良蒸汽机"], ["组织变革", "大工厂制度|铁路"]], "sum": "市场需求牵引技术连锁，动力革新最终确立工厂制度", "k": "chain", "note": "技术连锁与市场需求相互催化，「需求—发明—新瓶颈—再发明」是工业革命的推进机制。", "stage": 2}}, {"title": "组织", "eq": "大机器工厂制度", "text": "集中生产·铁路时代。", "scene": {"title": "工业革命连锁链", "items": [["市场需求", "棉布畅销|供不应求"], ["机器发明", "珍妮机|水力纺纱织布"], ["动力革新", "瓦特改良蒸汽机"], ["组织变革", "大工厂制度|铁路"]], "sum": "市场需求牵引技术连锁，动力革新最终确立工厂制度", "k": "chain", "note": "技术连锁与市场需求相互催化，「需求—发明—新瓶颈—再发明」是工业革命的推进机制。", "stage": 3}}]}, {"id": "19·对照-compare-4", "sec": "19·对照", "title": "手工工场与机器大工厂比较", "core": "把「手工＋分工」与「机器＋纪律」分清。", "memory": "手工工场：以手工劳动与分工协作为主，工具简单、规模较小、产量有限，作坊主或商人管理；机器大工厂：以蒸汽机带动机器生产为核心，集中厂房、严格作息与纪律、细密分工、资本密集，产量暴涨并面向全国与世界市场，形成工业资产阶级与产业无产者。", "note": "手工工场属资本主义萌芽阶段，机器大工厂才是工业革命后的近代企业形态。", "pitfall": "把「手工工场」与「大工厂」都当作「工业革命产物」，忽略机器动力这一分界。", "steps": [{"title": "动力", "eq": "人力水力·手工", "text": "蒸汽机·机器", "scene": {"title": "手工工场与机器工厂对照", "cols": ["比较项", "手工工场", "机器大工厂"], "rows": [["动力", "人力·水力·手工", "蒸汽机带动机器"], ["规模", "较小·分散", "集中大厂房"], ["劳动", "分工协作·手工", "严格纪律·机器"], ["市场", "局部市场", "国内与世界市场"]], "sum": "机器动力与集中纪律是分水岭，生产力实现质的飞跃", "k": "compare", "note": "手工工场属资本主义萌芽阶段，机器大工厂才是工业革命后的近代企业形态。", "stage": 0}}, {"title": "规模", "eq": "较小·分散", "text": "集中大厂房", "scene": {"title": "手工工场与机器工厂对照", "cols": ["比较项", "手工工场", "机器大工厂"], "rows": [["动力", "人力·水力·手工", "蒸汽机带动机器"], ["规模", "较小·分散", "集中大厂房"], ["劳动", "分工协作·手工", "严格纪律·机器"], ["市场", "局部市场", "国内与世界市场"]], "sum": "机器动力与集中纪律是分水岭，生产力实现质的飞跃", "k": "compare", "note": "手工工场属资本主义萌芽阶段，机器大工厂才是工业革命后的近代企业形态。", "stage": 1}}, {"title": "管理", "eq": "师徒行会残余", "text": "严格纪律与作息", "scene": {"title": "手工工场与机器工厂对照", "cols": ["比较项", "手工工场", "机器大工厂"], "rows": [["动力", "人力·水力·手工", "蒸汽机带动机器"], ["规模", "较小·分散", "集中大厂房"], ["劳动", "分工协作·手工", "严格纪律·机器"], ["市场", "局部市场", "国内与世界市场"]], "sum": "机器动力与集中纪律是分水岭，生产力实现质的飞跃", "k": "compare", "note": "手工工场属资本主义萌芽阶段，机器大工厂才是工业革命后的近代企业形态。", "stage": 2}}, {"title": "产量", "eq": "有限·成本高", "text": "批量·面向世界市场", "scene": {"title": "手工工场与机器工厂对照", "cols": ["比较项", "手工工场", "机器大工厂"], "rows": [["动力", "人力·水力·手工", "蒸汽机带动机器"], ["规模", "较小·分散", "集中大厂房"], ["劳动", "分工协作·手工", "严格纪律·机器"], ["市场", "局部市场", "国内与世界市场"]], "sum": "机器动力与集中纪律是分水岭，生产力实现质的飞跃", "k": "compare", "note": "手工工场属资本主义萌芽阶段，机器大工厂才是工业革命后的近代企业形态。", "stage": 3}}]}, {"id": "19·史料-source-5", "sec": "19·史料", "title": "史料 ↔ 推论：工厂与工人状况调查", "core": "从生产力与代价两面读材料。", "memory": "英国议会调查与恩格斯《英国工人阶级状况》记载工业城市人口激增、机器昼夜运转、工人长工时、童工与贫民窟、河流污染；可推出工业革命带来城市化、生产力暴涨与资本积累，同时造成工人劳动条件恶劣、阶级分化与环境问题；但不能据此推出「工业革命毫无进步意义」或「工人生活始终无任何改善」。", "note": "工业革命的历史评价须分「生产力与制度进步」和「社会代价」两面，并注意材料时段的阶段性。", "pitfall": "仅据早期惨状断言「工业革命使工人绝对生活水平永远下降」，属以偏概全。", "steps": [{"title": "城市", "eq": "曼彻斯特等工业城市人口急剧膨胀", "text": "定位材料出处与关键信息。", "scene": {"title": "工业革命社会代价推论", "quote": ["工业城市人口激增", "长工时·童工·贫民窟", "烟囱与河流污染", "工厂法与工人运动逐步改善"], "yes": "早期工业化伴随严重社会与生态代价", "no": "不能推出工业革命全无进步或工人状况永不变", "sum": "论从史出：生产力飞跃与社会代价并行评价", "k": "source", "note": "工业革命的历史评价须分「生产力与制度进步」和「社会代价」两面，并注意材料时段的阶段性。", "stage": 0}}, {"title": "劳动", "eq": "工人每日十四至十六小时、童工普遍", "text": "把材料信息对应到所学史实。", "scene": {"title": "工业革命社会代价推论", "quote": ["工业城市人口激增", "长工时·童工·贫民窟", "烟囱与河流污染", "工厂法与工人运动逐步改善"], "yes": "早期工业化伴随严重社会与生态代价", "no": "不能推出工业革命全无进步或工人状况永不变", "sum": "论从史出：生产力飞跃与社会代价并行评价", "k": "source", "note": "工业革命的历史评价须分「生产力与制度进步」和「社会代价」两面，并注意材料时段的阶段性。", "stage": 1}}, {"title": "环境", "eq": "烟囱林立、河流污染、贫民窟拥挤", "text": "区分直接证据与延伸推论。", "scene": {"title": "工业革命社会代价推论", "quote": ["工业城市人口激增", "长工时·童工·贫民窟", "烟囱与河流污染", "工厂法与工人运动逐步改善"], "yes": "早期工业化伴随严重社会与生态代价", "no": "不能推出工业革命全无进步或工人状况永不变", "sum": "论从史出：生产力飞跃与社会代价并行评价", "k": "source", "note": "工业革命的历史评价须分「生产力与制度进步」和「社会代价」两面，并注意材料时段的阶段性。", "stage": 2}}, {"title": "边界", "eq": "可证早期代价，不能否定生产力飞跃", "text": "限定结论范围，防止过度外推。", "scene": {"title": "工业革命社会代价推论", "quote": ["工业城市人口激增", "长工时·童工·贫民窟", "烟囱与河流污染", "工厂法与工人运动逐步改善"], "yes": "早期工业化伴随严重社会与生态代价", "no": "不能推出工业革命全无进步或工人状况永不变", "sum": "论从史出：生产力飞跃与社会代价并行评价", "k": "source", "note": "工业革命的历史评价须分「生产力与制度进步」和「社会代价」两面，并注意材料时段的阶段性。", "stage": 3}}]}, {"id": "19·flow-flow-6", "sec": "19·flow", "title": "工业革命的世界扩展链", "core": "从英国一国到世界市场。", "memory": "英国率先完成（19世纪中期，世界工厂）→ 机器与蒸汽技术向法、美、德、俄扩散，各国先后开展工业革命 → 蒸汽轮船与铁路大幅降低运输成本，原料与商品跨洋流动加速 → 亚非拉被卷入资本主义世界市场，成为原料产地与商品销售地 → 19世纪中后期世界市场初步形成，东方从属于西方的格局加深。", "note": "「世界市场初步形成」在工业革命后，「最终形成」在第二次工业革命后，勿混阶段。", "pitfall": "把「世界市场」说成「建立于新航路开辟时」，新航路只是雏形开端。", "steps": [{"title": "英国", "eq": "18世纪60—19世纪中期", "text": "世界工厂。", "scene": {"title": "工业革命世界扩展链", "items": [["英国率先", "19世纪中期完成·世界工厂"], ["技术扩展", "法·美·德·俄"], ["交通革命", "轮船与铁路·降成本"], ["世界格局", "市场初步形成·东西落差"]], "sum": "技术扩散＋交通革新推动世界市场初步形成与不平等格局", "k": "flow", "note": "「世界市场初步形成」在工业革命后，「最终形成」在第二次工业革命后，勿混阶段。", "stage": 0}}, {"title": "扩展", "eq": "法美德俄相继", "text": "多国工业化。", "scene": {"title": "工业革命世界扩展链", "items": [["英国率先", "19世纪中期完成·世界工厂"], ["技术扩展", "法·美·德·俄"], ["交通革命", "轮船与铁路·降成本"], ["世界格局", "市场初步形成·东西落差"]], "sum": "技术扩散＋交通革新推动世界市场初步形成与不平等格局", "k": "flow", "note": "「世界市场初步形成」在工业革命后，「最终形成」在第二次工业革命后，勿混阶段。", "stage": 1}}, {"title": "交通", "eq": "轮船·铁路", "text": "运价降、市场连。", "scene": {"title": "工业革命世界扩展链", "items": [["英国率先", "19世纪中期完成·世界工厂"], ["技术扩展", "法·美·德·俄"], ["交通革命", "轮船与铁路·降成本"], ["世界格局", "市场初步形成·东西落差"]], "sum": "技术扩散＋交通革新推动世界市场初步形成与不平等格局", "k": "flow", "note": "「世界市场初步形成」在工业革命后，「最终形成」在第二次工业革命后，勿混阶段。", "stage": 2}}, {"title": "格局", "eq": "世界市场初步形成", "text": "东方从属西方。", "scene": {"title": "工业革命世界扩展链", "items": [["英国率先", "19世纪中期完成·世界工厂"], ["技术扩展", "法·美·德·俄"], ["交通革命", "轮船与铁路·降成本"], ["世界格局", "市场初步形成·东西落差"]], "sum": "技术扩散＋交通革新推动世界市场初步形成与不平等格局", "k": "flow", "note": "「世界市场初步形成」在工业革命后，「最终形成」在第二次工业革命后，勿混阶段。", "stage": 3}}]}, {"id": "19·map-map-7", "sec": "19·map", "title": "英国工业城市与铁路示意", "core": "看煤铁产区、港口与工业带。", "memory": "英国工业革命依托英格兰中部与北部煤铁产区（伯明翰、曼彻斯特、谢菲尔德、纽卡斯尔）与港口（利物浦、伦敦、格拉斯哥）；曼彻斯特为棉纺织中心、伯明翰为金属制造、谢菲尔德为钢铁；1825年斯托克顿—达灵顿铁路、1830年利物浦—曼彻斯特铁路推动原料与产品快速流通，铁路网迅速扩展。", "note": "本图为历史结构示意，地点仅示相对位置，非现代行政区划或国界。", "pitfall": "把「曼彻斯特」误作「钢铁中心」或认为工厂必须沿河而建（蒸汽机后摆脱水力限制）。", "steps": [{"title": "曼彻斯特", "eq": "英格兰西北", "text": "棉纺织中心。", "scene": {"title": "英国工业带示意", "pts": [[185, 170, 0, "曼彻斯特"], [225, 205, 0, "伯明翰"], [230, 150, 1, "谢菲尔德"], [140, 185, 2, "利物浦"], [265, 230, 2, "伦敦"]], "routes": [[140, 185, 185, 170, ""], [185, 170, 225, 205, ""], [225, 205, 265, 230, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，地点仅示相对位置，非现代行政区划或国界。", "stage": 0}}, {"title": "伯明翰", "eq": "英格兰中部", "text": "金属与机械。", "scene": {"title": "英国工业带示意", "pts": [[185, 170, 0, "曼彻斯特"], [225, 205, 0, "伯明翰"], [230, 150, 1, "谢菲尔德"], [140, 185, 2, "利物浦"], [265, 230, 2, "伦敦"]], "routes": [[140, 185, 185, 170, ""], [185, 170, 225, 205, ""], [225, 205, 265, 230, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，地点仅示相对位置，非现代行政区划或国界。", "stage": 1}}, {"title": "谢菲尔德", "eq": "英格兰北部", "text": "钢铁与煤铁。", "scene": {"title": "英国工业带示意", "pts": [[185, 170, 0, "曼彻斯特"], [225, 205, 0, "伯明翰"], [230, 150, 1, "谢菲尔德"], [140, 185, 2, "利物浦"], [265, 230, 2, "伦敦"]], "routes": [[140, 185, 185, 170, ""], [185, 170, 225, 205, ""], [225, 205, 265, 230, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，地点仅示相对位置，非现代行政区划或国界。", "stage": 2}}, {"title": "利物浦·伦敦", "eq": "港口", "text": "原料进口与商品出口。", "scene": {"title": "英国工业带示意", "pts": [[185, 170, 0, "曼彻斯特"], [225, 205, 0, "伯明翰"], [230, 150, 1, "谢菲尔德"], [140, 185, 2, "利物浦"], [265, 230, 2, "伦敦"]], "routes": [[140, 185, 185, 170, ""], [185, 170, 225, 205, ""], [225, 205, 265, 230, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，地点仅示相对位置，非现代行政区划或国界。", "stage": 3}}]}, {"id": "19·考点-matrix-8", "sec": "19·考点", "title": "中考高频与易错速记", "core": "标志、人物、时代与影响一一锁定。", "memory": "开始：18世纪60年代英国棉纺织业；开始标志：1765珍妮机（哈格里夫斯）；关键：瓦特改良蒸汽机→「蒸汽时代」；交通：1825斯蒂芬森蒸汽机车→铁路时代；完成：19世纪中期英国成为世界工厂。", "note": "「改良蒸汽机」不是「发明蒸汽机」；「开始标志」不是「蒸汽机」，答选择题须看清设问。", "pitfall": "把「电气时代」「内燃机」误归第一次工业革命，或把「垄断组织」提前至此。", "steps": [{"title": "开始", "eq": "18世纪60年代·英国", "text": "棉纺织·珍妮机", "scene": {"title": "工业革命四考点", "center": "蒸汽时代", "items": [["发端", "英国·棉纺织·珍妮机"], ["关键动力", "瓦特改良蒸汽机"], ["交通", "1825年蒸汽机车"], ["影响", "工厂制度·两阶级·世界市场"]], "sum": "标志、人物、时代与影响配套记忆，注意限定词", "k": "matrix", "note": "「改良蒸汽机」不是「发明蒸汽机」；「开始标志」不是「蒸汽机」，答选择题须看清设问。", "stage": 0}}, {"title": "关键", "eq": "瓦特改良蒸汽机", "text": "蒸汽时代·工厂制", "scene": {"title": "工业革命四考点", "center": "蒸汽时代", "items": [["发端", "英国·棉纺织·珍妮机"], ["关键动力", "瓦特改良蒸汽机"], ["交通", "1825年蒸汽机车"], ["影响", "工厂制度·两阶级·世界市场"]], "sum": "标志、人物、时代与影响配套记忆，注意限定词", "k": "matrix", "note": "「改良蒸汽机」不是「发明蒸汽机」；「开始标志」不是「蒸汽机」，答选择题须看清设问。", "stage": 1}}, {"title": "交通", "eq": "1825斯蒂芬森机车", "text": "铁路时代", "scene": {"title": "工业革命四考点", "center": "蒸汽时代", "items": [["发端", "英国·棉纺织·珍妮机"], ["关键动力", "瓦特改良蒸汽机"], ["交通", "1825年蒸汽机车"], ["影响", "工厂制度·两阶级·世界市场"]], "sum": "标志、人物、时代与影响配套记忆，注意限定词", "k": "matrix", "note": "「改良蒸汽机」不是「发明蒸汽机」；「开始标志」不是「蒸汽机」，答选择题须看清设问。", "stage": 2}}, {"title": "影响", "eq": "生产力·两阶级·世界市场", "text": "兼社会代价", "scene": {"title": "工业革命四考点", "center": "蒸汽时代", "items": [["发端", "英国·棉纺织·珍妮机"], ["关键动力", "瓦特改良蒸汽机"], ["交通", "1825年蒸汽机车"], ["影响", "工厂制度·两阶级·世界市场"]], "sum": "标志、人物、时代与影响配套记忆，注意限定词", "k": "matrix", "note": "「改良蒸汽机」不是「发明蒸汽机」；「开始标志」不是「蒸汽机」，答选择题须看清设问。", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "1·基础", "title": "发端", "q": "第一次工业革命最早开始于18世纪60年代的哪个国家与行业？A. 英国棉纺织业　B. 法国冶铁业　C. 美国机器制造　D. 德国化学", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「英国棉纺织」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：英国棉纺织"}, {"title": "提信息", "eq": "英国棉纺织业因市场广阔率先机器化", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：英国棉纺织业因市场广"}, {"title": "辨干扰", "eq": "法美德多在19世纪后跟进", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：法美德多在19世纪后"}, {"title": "定结论", "eq": "选 A（A）。英国棉纺织业因市场广阔率先机器化", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 A"}], "type": "选择题", "score": 2, "subj": false}, {"n": 2, "s": "1·基础", "title": "开始标志", "q": "第一次工业革命开始的标志是？A. 瓦特改良蒸汽机　B. 1765年珍妮机发明　C. 蒸汽机车试车　D. 工厂法颁布", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「珍妮机」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：珍妮机"}, {"title": "提信息", "eq": "哈格里夫斯1765年发明珍妮机被视为开始标志", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：哈格里夫斯1765年"}, {"title": "辨干扰", "eq": "瓦特改良蒸汽机是主要标志与关键革新", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：瓦特改良蒸汽机是主要"}, {"title": "定结论", "eq": "选 B（B）。哈格里夫斯1765年发明珍妮机被视为开始标志", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 3, "s": "1·基础", "title": "关键人物", "q": "改良蒸汽机、推动人类进入「蒸汽时代」的是？A. 哈格里夫斯　B. 瓦特　C. 斯蒂芬森　D. 富尔顿", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「瓦特」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：瓦特"}, {"title": "提信息", "eq": "瓦特改良纽科门蒸汽机并提高热效率与实用性", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：瓦特改良纽科门蒸汽机"}, {"title": "辨干扰", "eq": "斯蒂芬森造机车，哈格里夫斯发明珍妮机", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：斯蒂芬森造机车，哈格"}, {"title": "定结论", "eq": "选 B（B）。瓦特改良纽科门蒸汽机并提高热效率与实用性", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 4, "s": "1·基础", "title": "交通", "q": "1825年制成「旅行者号」蒸汽机车并开启铁路时代的是？A. 富尔顿　B. 斯蒂芬森　C. 瓦特　D. 阿克莱特", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「斯蒂芬森」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：斯蒂芬森"}, {"title": "提信息", "eq": "斯蒂芬森在斯托克顿—达灵顿铁路试车成功", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：斯蒂芬森在斯托克顿—"}, {"title": "辨干扰", "eq": "富尔顿造蒸汽轮船", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：富尔顿造蒸汽轮船"}, {"title": "定结论", "eq": "选 B（B）。斯蒂芬森在斯托克顿—达灵顿铁路试车成功", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 5, "s": "1·基础", "title": "生产组织", "q": "工业革命后取代手工工场的主要生产组织形式是？A. 庄园　B. 行会作坊　C. 大机器工厂　D. 家庭副业", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「大工厂」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：大工厂"}, {"title": "提信息", "eq": "蒸汽动力与机器集中形成大工厂制度", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：蒸汽动力与机器集中形"}, {"title": "辨干扰", "eq": "庄园与行会属前工业时代", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：庄园与行会属前工业时"}, {"title": "定结论", "eq": "选 C（C）。蒸汽动力与机器集中形成大工厂制度", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 C"}], "type": "选择题", "score": 2, "subj": false}, {"n": 6, "s": "1·基础", "title": "社会结构", "q": "工业革命催生的两大对立阶级是？A. 贵族与农奴　B. 工业资产阶级与工业无产阶级　C. 教士与信徒　D. 领主与佃户", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「两大新阶级」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：两大新阶级"}, {"title": "提信息", "eq": "工厂主与产业工人成为新社会两大阶级", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：工厂主与产业工人成为"}, {"title": "辨干扰", "eq": "其余属封建或宗教关系", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：其余属封建或宗教关系"}, {"title": "定结论", "eq": "选 B（B）。工厂主与产业工人成为新社会两大阶级", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 7, "s": "1·基础", "title": "英国条件", "q": "第一次工业革命为什么首先发生在英国？", "d": 1, "steps": [{"title": "审设问", "eq": "按政治、资本、劳动力、市场、技术五层作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "政治", "eq": "君主立宪制确立，产权与专利受法律保护。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "政治"}, {"title": "资本劳动力", "eq": "殖民贸易与三角贸易积累资本，圈地运动提供自由雇工。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "资本劳动力"}, {"title": "市场技术", "eq": "国内外市场广阔，工场手工业积累了技术与分工经验。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "市场技术"}], "type": "简答题", "score": 4, "subj": true}, {"n": 8, "s": "1·基础", "title": "工业革命影响", "q": "第一次工业革命带来了哪些重大影响？应如何辩证评价？", "d": 1, "steps": [{"title": "审设问", "eq": "分生产力、社会结构、世界格局与代价四层。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "生产力", "eq": "机器大生产取代手工劳动，人类进入蒸汽时代，英国成世界工厂。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "生产力"}, {"title": "社会", "eq": "工厂制度确立、城市化加快，形成工业资产阶级与无产阶级。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "社会"}, {"title": "世界与代价", "eq": "世界市场初步形成、东方从属西方；早期工人苦难与环境污染严重。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "世界与代价"}], "type": "简答题", "score": 4, "subj": true}, {"n": 9, "s": "2·材料", "title": "珍妮机材料", "q": "「珍妮机一次可纺八根纱，此后水力纺纱机、骡机与水力织布机相继问世，棉布产量骤增。」据此说明工业革命为何从棉纺织业突破并形成连锁。", "d": 2, "steps": [{"title": "审设问", "eq": "从「市场需求—瓶颈—连锁发明」三层说明。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "需求", "eq": "国内外棉布市场广阔、手工产量供不应求。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "需求"}, {"title": "突破", "eq": "珍妮机先突破纺纱瓶颈，又倒逼织布与动力革新。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "突破"}, {"title": "连锁", "eq": "轻工业投资少、见效快，连锁发明带动机器制造与蒸汽动力。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "连锁"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 10, "s": "2·材料", "title": "工厂与工人材料", "q": "「曼彻斯特人口数十年间剧增，工厂昼夜开工，工人工时十四小时以上，童工与污染问题突出。」据此评价工业革命的双重影响。", "d": 2, "steps": [{"title": "审设问", "eq": "分别提炼「进步」与「代价」，并作总体定性。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "进步", "eq": "机器生产与工厂制度大幅提高产量、推动城市化与交通便利。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "进步"}, {"title": "代价", "eq": "早期工人长工时、童工、贫民窟与环境污染，阶级矛盾激化。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "代价"}, {"title": "结论", "eq": "生产力跃升伴随社会成本，后来经工厂法与工人运动逐步调整。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 11, "s": "2·材料", "title": "蒸汽机材料", "q": "「瓦特改良蒸汽机提供稳定旋转动力，工厂不再必须建于河边，铁路与轮船随之发展。」据此分析动力革新的意义。", "d": 2, "steps": [{"title": "审设问", "eq": "从「摆脱地理限制—工厂布局—交通与世界市场」作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "布局", "eq": "摆脱水力对河流与季节的依赖，工厂可向煤铁与城市集中。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "布局"}, {"title": "效率", "eq": "连续稳定动力带动纺织、采矿、冶铁与机器制造。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "效率"}, {"title": "交通", "eq": "蒸汽机车与轮船降低运输成本，推动铁路时代与世界市场。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "交通"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 12, "s": "2·材料", "title": "中外对照材料", "q": "19世纪中期英国完成工业革命、成为世界工厂；同期中国仍处于清朝道光、咸丰年间，1840年鸦片战争后被动开放。比较两国差异。", "d": 2, "steps": [{"title": "审设问", "eq": "从「制度—经济—对外关系」三层对照。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "英国", "eq": "君主立宪、机器工厂与殖民扩张，主动开拓世界市场。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "英国"}, {"title": "中国", "eq": "君主专制、小农与家庭手工业为主，闭关自守后在战败中被卷入。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "中国"}, {"title": "认识", "eq": "工业与制度代差决定近代国际格局，落后就要挨打须以史实论证。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 13, "s": "2·比较", "title": "生产组织变革", "q": "手工工场与机器大工厂有何本质区别？这一变革带来了哪些社会后果？", "d": 2, "steps": [{"title": "审设问", "eq": "先给出动力与组织差异，再谈阶级与城市化后果。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "本质", "eq": "手工工场靠手工分工，机器大工厂以蒸汽动力与机器体系为核心。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "本质"}, {"title": "组织", "eq": "集中厂房、严格作息纪律、资本密集、面向世界市场。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "组织"}, {"title": "后果", "eq": "生产力暴涨、城市化与工业资产阶级／无产阶级形成，工人运动兴起。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "后果"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 14, "s": "2·比较", "title": "世界市场", "q": "第一次工业革命如何推动资本主义世界市场初步形成？", "d": 2, "steps": [{"title": "审设问", "eq": "从「产能—交通—殖民扩张」三环作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "产能", "eq": "机器大生产使英国等国有大量工业品需外销、原料需进口。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "产能"}, {"title": "交通", "eq": "蒸汽轮船与铁路大幅降低跨洋与内陆运输成本。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "交通"}, {"title": "扩张", "eq": "列强以武力打开亚非拉市场，使其沦为原料产地与商品市场。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "扩张"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 15, "s": "2·比较", "title": "蒸汽时代", "q": "为什么瓦特改良蒸汽机被视为工业革命的关键革新？", "d": 2, "steps": [{"title": "审设问", "eq": "从「动力限制」「应用范围」「连锁影响」作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "突破", "eq": "摆脱水力、风力等地理与季节限制，提供稳定可移动动力。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "突破"}, {"title": "普及", "eq": "广泛用于纺织、采矿、冶铁与机器制造，促成大工厂制度。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "普及"}, {"title": "延伸", "eq": "催生蒸汽机车、轮船，开启铁路与远洋运输革命。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "延伸"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 16, "s": "2·比较", "title": "社会代价", "q": "工业革命早期为何出现工人抗议与卢德运动？如何看待这些现象？", "d": 2, "steps": [{"title": "审设问", "eq": "从「机器替代」「劳动条件」「历史评价」三层作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "原因", "eq": "机器替代部分手工劳动者、 工资被压低、工时漫长且童工充斥。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "原因"}, {"title": "表现", "eq": "工人破坏机器（卢德运动）与组织罢工、争取十小时工作制。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "表现"}, {"title": "认识", "eq": "反映生产关系与分配失衡，推动工厂立法与工人运动发展。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 17, "s": "3·综合", "title": "英国先发论述", "q": "围绕「多种条件叠加使英国率先发生工业革命」展开论述，至少用三个史实。", "d": 3, "steps": [{"title": "审设问", "eq": "观点明确，政治、资本劳动力、市场技术分例论证。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "史实一", "eq": "1689年后君主立宪稳定，专利与产权保护鼓励发明。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实一"}, {"title": "史实二", "eq": "殖民贸易与三角贸易积累资本，圈地运动提供自由雇佣劳动力。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实二"}, {"title": "结论", "eq": "广阔国内外市场与工场手工业技术积累催生珍妮机与蒸汽机改良。；制度、资本、劳动力、市场与技术共同具备，英国率先迈入机器大工业。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "论述小论文", "score": 10, "subj": true}, {"n": 18, "s": "3·综合", "title": "史料展板探究", "q": "给你珍妮机发明记载、瓦特蒸汽机应用说明、曼彻斯特工人状况材料，设计「第一次工业革命」展板提纲。", "d": 3, "steps": [{"title": "审设问", "eq": "按「起步—动力—代价」三栏，材料与结论绑定。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "起步栏", "eq": "珍妮机证棉纺织突破，注明1765年与开始标志。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "起步栏"}, {"title": "动力栏", "eq": "蒸汽机证摆脱水力与工厂制度，强调「改良」措辞。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "动力栏"}, {"title": "代价栏", "eq": "工人材料证城市化与早期社会问题，两面评价。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "代价栏"}], "type": "探究题", "score": 8, "subj": true}, {"n": 19, "s": "3·综合", "title": "比较材料", "q": "材料显示手工工场依河而设、规模有限，蒸汽机普及后工厂集中于煤铁城市并建铁路。据此说明动力变革与工业布局的关系。", "d": 3, "steps": [{"title": "审设问", "eq": "从「水力约束」到「蒸汽自由」再到「城市铁路网」作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "旧布局", "eq": "水力纺纱依赖河流落差与稳定水量，厂址受限。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "旧布局"}, {"title": "新布局", "eq": "蒸汽机可用煤炭，工厂靠近煤铁、港口与劳动力集中的城市。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "新布局"}, {"title": "结果", "eq": "工业城市崛起、铁路连接原料与市场，形成工业带。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结果"}], "type": "综合材料", "score": 8, "subj": true}, {"n": 20, "s": "3·综合", "title": "双重影响论述", "q": "论述第一次工业革命如何同时推动现代化与制造社会问题。", "d": 3, "steps": [{"title": "审设问", "eq": "生产力与社会代价两面各举史实，最后辩证总结。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "史实一", "eq": "珍妮机、改良蒸汽机与铁路使产量激增、人类进入蒸汽时代、世界市场初步形成。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实一"}, {"title": "史实二", "eq": "早期工人长工时、童工、贫民窟与污染，殖民扩张加剧东方从属西方。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实二"}, {"title": "结论", "eq": "工业革命是生产力飞跃与利益分配调整并行的过程，其成果与代价共同塑造现代社会。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "论述小论文", "score": 10, "subj": true}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><button class="zoom-btn" data-act="zoom">放大看图</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="历史知识动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'历史题引导 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st,unlocked=i<=st;
+  if(unlocked){
+   out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+tc(70,y+23,String(i+1),11,'#fff')+
+    TX(90,y+24,p.steps[i].hint||p.steps[i].eq,12,C.ink);
+  }else{
+   out+=BX(50,y,500,38,'#f8faf8',C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="#dce4df"/>'+tc(70,y+23,String(i+1),11,C.muted)+
+    TX(90,y+24,'点击「下一步」获取第 '+(i+1)+' 步引导',11,C.muted);
+  }
+ }
+ return frame(out,a.note||'先审设问，再据材料与所学分点作答');
+}
+function sceneTimeline(a){
+ const st=a.stage,evs=a.evs||[],title=a.title||'时间轴定位';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=evs.length,step=Math.min(110,480/Math.max(1,n-1));
+ const x0=300-(n-1)*step/2;
+ out+='<line x1="'+(x0-24)+'" y1="158" x2="'+(x0+(n-1)*step+24)+'" y2="158" stroke="'+C.line+'" stroke-width="4"/>';
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=x0+i*step,up=i%2===0;
+  out+='<circle cx="'+x+'" cy="158" r="'+(on?8:5)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(x,up?128:196,evs[i][0],11,on?C.orange:C.muted)+
+   tc(x,up?108:216,evs[i][1].length>11?evs[i][1].slice(0,10)+'…':evs[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,244,480,32,C.mint,C.green,7)+tc(300,265,a.sum||'按时间先后定位，约数与确切年份要区分',11,C.green);
+ return out;
+}
+function sceneChain(a){
+ const st=a.stage,items=a.items||[],title=a.title||'因果链推演';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length);
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=50+i*128,col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=BX(x,110,116,120,on?'#fff':'#f6f8f5',on?col:C.line,9)+
+   BX(x,110,116,28,on?col:'#e5ebe6',null,9)+tc(x+58,130,items[i][0],12,on?'#fff':C.muted);
+  const lines=String(items[i][1]).split('|');
+  for(let j=0;j<Math.min(3,lines.length);j++)out+=tc(x+58,158+j*22,lines[j].length>9?lines[j].slice(0,8)+'…':lines[j],10,on?C.ink:C.muted);
+  if(i<n-1)out+=ARROW(x+118,170,x+126,170,on?C.orange:C.line,2);
+ }
+ if(st>=3)out+=BX(60,244,480,32,'#fff0ce',C.orange,7)+tc(300,265,a.sum||'因果有序：背景→原因→经过→结果→影响',11,C.orange);
+ return out;
+}
+function sceneCompare(a){
+ const st=a.stage,rows=a.rows||[],cols=a.cols||['比较项','甲','乙'],title=a.title||'多维对照';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const cw=480/cols.length,y0=98,rh=Math.min(42,168/Math.max(1,rows.length));
+ for(let j=0;j<cols.length;j++)out+=BX(60+j*cw,y0,cw-4,30,C.green,null,6)+tc(60+j*cw+(cw-4)/2,y0+20,cols[j],11,'#fff');
+ for(let i=0;i<rows.length;i++){
+  const on=st>=i,y=y0+38+i*rh;
+  for(let j=0;j<cols.length;j++){
+   const v=String(rows[i][j]||'');
+   out+=BX(60+j*cw,y,cw-4,rh-4,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?C.line:null,5)+
+    tc(60+j*cw+(cw-4)/2,y+(rh-4)/2+4,v.length>Math.floor(cw/11)?v.slice(0,Math.floor(cw/11)-1)+'…':v,10,on?C.ink:C.muted);
+  }
+ }
+ if(st>=3)out+=BX(60,252,480,28,'#fff0ce',C.orange,7)+tc(300,271,a.sum||'横看异同，纵看变化，术语对应准确',11,C.orange);
+ return out;
+}
+function sceneMap(a){
+ const st=a.stage,pts=a.pts||[],routes=a.routes||[],title=a.title||'历史形势示意';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(55,90,490,166,'#fbfaf4',C.line,10);
+ for(const p of pts){
+  const on=st>=Math.min(2,p[2]||0);
+  out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?6:4)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(p[0],p[1]-11,p[3]||'',10,on?C.ink:C.muted);
+ }
+ for(let i=0;i<Math.min(st,routes.length);i++){
+  const r=routes[i];
+  out+=ARROW(r[0],r[1],r[2],r[3],[C.blue,C.orange,C.purple][i%3],3)+
+   tc((r[0]+r[2])/2,(r[1]+r[3])/2-10,r[4]||'',10,[C.blue,C.orange,C.purple][i%3]);
+ }
+ if(st>=3)out+=BX(60,262,480,26,'#fff0ce',C.orange,6)+tc(300,280,a.sum||'历史结构示意：地点仅示相对位置，非现代行政区划或国界',10,C.orange);
+ return out;
+}
+function sceneLayers(a){
+ const st=a.stage,items=a.items||[],title=a.title||'结构分层';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),h=34,y0=98;
+ for(let i=0;i<n;i++){
+  const on=st>=i,y=y0+i*(h+6),col=[C.green,C.blue,C.orange,C.purple][i];
+  out+=BX(60,y,480,h,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?col:C.line,8)+
+   BX(60,y,8,h,on?col:C.line,null,3)+
+   TX(82,y+h/2+4,items[i][0],12,on?col:C.muted)+
+   TX(210,y+h/2+4,items[i][1].length>30?items[i][1].slice(0,29)+'…':items[i][1],11,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,258,480,28,C.mint,C.green,7)+tc(300,277,a.sum||'由上到下逐层辨识各自职责与关系',11,C.green);
+ return out;
+}
+function sceneSource(a){
+ const st=a.stage,title=a.title||'史料 ↔ 推论';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(50,96,285,150,'#fffaf0',C.gold,9)+TX(64,120,'史料原文',12,C.orange);
+ const lines=a.quote||[];
+ for(let i=0;i<Math.min(4,lines.length);i++)out+=TX(64,146+i*24,lines[i].length>22?lines[i].slice(0,21)+'…':lines[i],10,C.ink);
+ if(st>=1)out+=BX(348,96,202,68,C.mint,C.green,9)+TX(360,118,'能推出',12,C.green)+
+   TX(360,140,(a.yes||'').length>17?(a.yes||'').slice(0,16)+'…':(a.yes||''),10,C.ink);
+ if(st>=2)out+=BX(348,178,202,68,'#fff0ce',C.orange,9)+TX(360,200,'不能推出',12,C.orange)+
+   TX(360,222,(a.no||'').length>17?(a.no||'').slice(0,16)+'…':(a.no||''),10,C.ink);
+ if(st>=3)out+=BX(50,258,500,28,'#fff',C.line,7)+tc(300,277,a.sum||'论从史出：区分材料直接证据与过度推论',11,C.green);
+ return out;
+}
+function sceneFlow(a){
+ const st=a.stage,items=a.items||[],title=a.title||'制度与流程';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),w=480/n;
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=60+i*w;
+  out+=BX(x,104,w-10,58,on?(i===st?'#fff0ce':C.mint):'#f8faf8',on?(i===st?C.orange:C.green):C.line,9)+
+   tc(x+(w-10)/2,128,items[i][0],12,on?C.ink:C.muted)+
+   tc(x+(w-10)/2,150,items[i][1],10,on?C.green:C.muted);
+  if(i<n-1)out+=ARROW(x+w-8,133,x+w+2,133,on?C.orange:C.line,2);
+ }
+ if(st>=1)out+=BX(60,186,480,76,'#fff',C.line,9)+TX(76,212,'当前要点：'+items[Math.min(st,n-1)][0],12,C.orange)+
+  TX(76,238,String(items[Math.min(st,n-1)][2]||'').length>36?String(items[Math.min(st,n-1)][2]||'').slice(0,35)+'…':String(items[Math.min(st,n-1)][2]||''),11,C.ink);
+ if(st>=3)out+=BX(60,268,480,22,C.mint,C.green,6)+tc(300,283,a.sum||'按顺序记忆各环节及其相互作用',10,C.green);
+ return out;
+}
+function sceneMatrix(a){
+ const st=a.stage,items=a.items||[],title=a.title||'核心要素';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=AT(300,172,44,a.center||'核心',C.green);
+ const pos=[[70,104],[350,104],[70,206],[350,206]];
+ for(let i=0;i<Math.min(4,items.length);i++){
+  const on=st>=i,x=pos[i][0],y=pos[i][1],col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=ARROW(x+100,y+28,300+(x<300?-44:44),172,on?col:C.line,2)+
+   BX(x,y,180,56,on?'#fff':'#f8faf8',on?col:C.line,8)+
+   TX(x+12,y+22,items[i][0],12,on?col:C.muted)+
+   TX(x+12,y+44,items[i][1].length>17?items[i][1].slice(0,16)+'…':items[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,272,480,20,C.mint,C.green,5)+tc(300,286,a.sum||'四个要素相互联系，不可孤立记忆',10,C.green);
+ return out;
+}
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'timeline': return frame(sceneTimeline(a),a.note);
+  case 'chain': return frame(sceneChain(a),a.note);
+  case 'compare': return frame(sceneCompare(a),a.note);
+  case 'map': return frame(sceneMap(a),a.note);
+  case 'layers': return frame(sceneLayers(a),a.note);
+  case 'source': return frame(sceneSource(a),a.note);
+  case 'flow': return frame(sceneFlow(a),a.note);
+  case 'matrix': return frame(sceneMatrix(a),a.note);
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步答案">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='zoom'){const z=p.root.classList.toggle('zoomed');b.textContent=z?'适应宽度':'放大看图';return}stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtype'+(q.subj?' subj':'')+'">'+esc(q.type)+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="score">'+q.score+'分</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='hist-2026-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>

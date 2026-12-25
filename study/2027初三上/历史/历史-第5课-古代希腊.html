@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第5课 古代希腊 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+
+.chapter-nav span{color:#8aa79a;border:1px solid #ffffff1c;border-radius:7px;padding:5px 10px;font-size:12px;opacity:.55}
+.source-card{background:#fffaf0;border:1px solid #efd7a5;border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;margin:14px 0;color:#5b432a}
+.source-card b{display:block;color:var(--orange);font-size:13px;margin-bottom:6px}
+.source-card p{margin:0;font-size:14px;line-height:1.8}
+.hist-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.hist-link{display:block;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none;transition:.2s}
+.hist-link:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+.hist-link b{display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.hist-link span{font-size:12px;color:var(--muted)}
+.qtype{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--mint);color:var(--green);margin-right:6px;font-weight:600}
+.qtype.subj{background:#fff0ce;color:#a15a1c}
+.score{font-size:11px;color:var(--muted);margin-left:6px}
+.zoom-btn{display:none}
+@media(max-width:640px){
+  .source-card{padding:12px}
+  .hist-links{grid-template-columns:1fr}
+  .visual{overflow:visible}
+  .visual svg{min-width:0!important;width:100%!important;height:auto!important}
+  .zoom-btn{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--green)}
+  .zoomed .visual{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .zoomed .visual svg{min-width:460px!important;width:460px!important}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html">← 栏目导览</a><a href="../../index.html#/2027初三上/历史">返回2027初三上 · 历史课程</a><a href="../../../history/index.html">全局历史库</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">HISTORY LAB / 动画讲义 5</div>
+<h1><small>统编人教版（2024）· 九年级上册 · 第二单元 古代欧洲文明 · 第5课</small>古代希腊</h1>
+<p>古代希腊：城邦、雅典民主与亚历山大东征</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道混合分层题</span><span>28 个分步演示</span><span>8 个全局库入口</span></div>
+<div class="chapter-nav" aria-label="本册课程切换（仅试点课可打开）"><span title="待制作">第1课 从原始社会到奴隶社会</span><span title="待制作">第2课 古代两河流域</span><span title="待制作">第3课 古代埃及</span><span title="待制作">第4课 古代印度</span><a href="历史-第5课-古代希腊.html" aria-current="page">第5课 古代希腊</a><span title="待制作">第6课 古代罗马</span><span title="待制作">第7课 法兰克王国和西欧封建制度</span><span title="待制作">第8课 西欧的城市和大学</span><span title="待制作">第9课 拜占庭帝国</span><span title="待制作">第10课 封建时代的日本</span><span title="待制作">第11课 阿拉伯帝国</span><span title="待制作">第12课 中古时期的非洲和美洲</span><span title="待制作">第13课 西欧经济社会发展与文艺复兴运动</span><span title="待制作">第14课 探寻新航路</span><span title="待制作">第15课 早期殖民掠夺</span><span title="待制作">第16课 英国资产阶级革命</span><span title="待制作">第17课 美国的独立</span><span title="待制作">第18课 法国大革命和拿破仑帝国</span><span title="待制作">第19课 第一次工业革命</span><span title="待制作">第20课 马克思主义的诞生</span><span title="待制作">第21课 第一国际和巴黎公社</span><span title="待制作">第22课 活动课 唱响《国际歌》</span></div>
+</div></header>
+<nav class="nav" aria-label="本课导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道分层例题</a><a href="#global">全局历史库</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>第二单元 古代欧洲文明 · 第5课</strong><p>先定时空，再看因果与史料，最后用采分点规范作答；地图与形势图均为历史结构示意，非现代行政区划或国界。</p></div><div class="route">① 定时空 → ② 读史料 → ③ 分层练 → ④ 全局查</div></div>
+<div class="source-card"><b>史料一 · 伯里克利《葬礼演说》</b><p>「我们的制度之所以称为民主政治，因为政权不在少数人手里，而在多数人手里。」据此概括雅典民主的特点，并指出其适用边界。<br><small>设问提示：「多数人」仅指成年男性公民，勿泛化为全体居民。</small></p></div>
+<div class="source-card"><b>史料二 · 亚里士多德《政治学》</b><p>「人是政治的动物。」结合希腊城邦小国寡民与公民直接参政，说明城邦制度与公民观念的关系。<br><small>设问提示：区分「公民」与「居民」「奴隶」「外邦人」。</small></p></div>
+<div class="source-card"><b>史料三 · 史料：雅典陶片放逐</b><p>考古出土刻有地米斯托克利等名字的陶片，反映公民大会以投票放逐威胁民主的人物。据此分析陶片放逐法的双重作用。<br><small>设问提示：既防个人专权，也可能沦为党争工具。</small></p></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把这一课看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一课</h2><p>必须背★ · 先说时间与主体，再说因果与影响</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 必须背★</b><p>希腊地理多山、多岛、环海，形成小国寡民的城邦；前8世纪起城邦兴起，雅典与斯巴达是代表。</p></div>
+<div class="cheat"><b>必须背★ / 必须背★</b><p>雅典民主经梭伦改革（奠基）、克里斯提尼改革（确立）、伯里克利时期（黄金时代）发展；公民大会是最高权力机构，津贴制保障贫民参政。</p></div>
+<div class="cheat"><b>必须背★ / 易错提醒</b><p>雅典民主只是成年男性公民的民主，妇女、奴隶、外邦人无政治权利；「全体居民民主」是常见错项。</p></div>
+<div class="cheat"><b>必须背★ / 中外同期</b><p>伯里克利时代（约前461—前429）大致与战国初年同期；亚历山大东征（前334—前324）与秦统一前后相望，东西方交流扩大。</p></div>
+<div class="cheat"><b>必须背★ / 主观题答题法</b><p>「雅典民主评价」按「积极影响（公民参政、文化繁荣、制度创新）＋局限（狭隘、直接民主易滥用、建立在奴隶制之上）」两面作答。</p></div>
+<div class="cheat"><b>必须背★ / 概念辨析</b><p>城邦＝以城市为中心、连同周边村落的小国，公民直接参政；「民主」原义「人民当家作主」，在雅典有严格身份限定。</p></div>
+<div class="cheat"><b>必须背★ / 人物对应</b><p>梭伦→奠基（财产等级、解负令）；克里斯提尼→确立（十个部落、陶片放逐）；伯里克利→顶峰（津贴、公民大会全权）。</p></div>
+<div class="cheat"><b>必须背★ / 东西交流</b><p>亚历山大东征虽具侵略性，却打通欧亚商路，促希腊文化与埃及、波斯、印度文化交融，开启希腊化时代。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道混合分层题·一步一步推</h2><p>基础8（选择6+简答2）/ 中档8（材料4+简答4）/ 综合4（探究·论述）</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">选择题按「审设问→提信息→辨干扰→定结论」推进；主观题按「审设问→读材料/定范围→分点列采分点→规范自检」推进，开放题不设唯一答案。</p></section>
+<section id="global"><div class="section-head"><span class="no">04</span><h2>联动顶层全局历史库</h2><p>从这一课直达通史年表、条约速查、人物档案与易错辨析</p></div>
+<div class="hist-links"><a class="hist-link" href="../../../history/world-history.html#greece_polis"><b>古希腊城邦与雅典民主</b><span>前8世纪起、公民大会与伯里克利</span></a>
+<a class="hist-link" href="../../../history/world-history.html#persia_greece"><b>希波战争</b><span>前492—前449年，希腊城邦自卫</span></a>
+<a class="hist-link" href="../../../history/world-history.html#alexander"><b>亚历山大东征</b><span>前334年起，东西方文化交融</span></a>
+<a class="hist-link" href="../../../history/world-history.html#person-hub"><b>苏格拉底 · 柏拉图 · 亚里士多德</b><span>希腊哲学三杰</span></a>
+<a class="hist-link" href="../../../history/world-history.html#exam-hub"><b>世界史专题速查</b><span>中外同期对照、重要帝国与易错辨析</span></a>
+<a class="hist-link" href="../../../history/world-history.html#compareTable"><b>中外同期横向对照</b><span>材料题高频：同一时期中国与世界的对照</span></a>
+<a class="hist-link" href="../../../history/world-history.html#empireTable"><b>重要帝国速查</b><span>古代与中古帝国的时空脉络</span></a>
+<a class="hist-link" href="../../../history/world-history.html#pitfallCards"><b>世界史易错辨析</b><span>高频概念、程度词与人物混淆点</span></a></div>
+<p class="note">顶层 <a href="../../../history/index.html">history/ 全局历史栏目</a> 是跨年级通史资料库；本讲义为教材同步课内训练，二者口径一致、互为补充。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>九年级上册 · 第二单元 古代欧洲文明 · 第5课《古代希腊》<br>统编人教版（2024）· 2027初三上</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="../../index.html#/2027初三上/历史">返回本学期历史课程</a><a href="../../../history/index.html">全局历史库</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=5;
+const lessons=[{"id": "5·时空-timeline-1", "sec": "5·时空", "title": "古希腊时间轴与城邦兴起", "core": "把爱琴文明、城邦、民主与东征串起来。", "memory": "约前2000年爱琴文明（克里特、迈锡尼）兴起；前12世纪多利亚人南下，进入荷马时代；前8世纪起城邦大量出现，雅典、斯巴达形成；前6世纪梭伦、克里斯提尼改革奠定民主；前5世纪希波战争胜利、伯里克利时代民主鼎盛；前4世纪马其顿崛起，前334—前324年亚历山大东征，希腊化时代开始。", "note": "「古希腊」是城邦时代的文明总称，并非统一帝国；马其顿统一希腊后已非典型城邦政治。", "pitfall": "把爱琴文明与雅典民主混作同一时期，或把亚历山大当作雅典民主推动者。", "steps": [{"title": "约前2000年", "eq": "爱琴文明", "text": "克里特·迈锡尼。", "scene": {"title": "古希腊时间轴", "evs": [["约前2000年", "爱琴文明"], ["前8世纪", "城邦兴起"], ["前5世纪", "雅典民主鼎盛"], ["前334年", "亚历山大东征"]], "sum": "城邦并立是希腊政治底色，前4世纪后为马其顿与希腊化时代", "k": "timeline", "note": "「古希腊」是城邦时代的文明总称，并非统一帝国；马其顿统一希腊后已非典型城邦政治。", "stage": 0}}, {"title": "前8世纪", "eq": "城邦兴起", "text": "雅典·斯巴达。", "scene": {"title": "古希腊时间轴", "evs": [["约前2000年", "爱琴文明"], ["前8世纪", "城邦兴起"], ["前5世纪", "雅典民主鼎盛"], ["前334年", "亚历山大东征"]], "sum": "城邦并立是希腊政治底色，前4世纪后为马其顿与希腊化时代", "k": "timeline", "note": "「古希腊」是城邦时代的文明总称，并非统一帝国；马其顿统一希腊后已非典型城邦政治。", "stage": 1}}, {"title": "前5世纪", "eq": "民主鼎盛", "text": "希波战争·伯里克利。", "scene": {"title": "古希腊时间轴", "evs": [["约前2000年", "爱琴文明"], ["前8世纪", "城邦兴起"], ["前5世纪", "雅典民主鼎盛"], ["前334年", "亚历山大东征"]], "sum": "城邦并立是希腊政治底色，前4世纪后为马其顿与希腊化时代", "k": "timeline", "note": "「古希腊」是城邦时代的文明总称，并非统一帝国；马其顿统一希腊后已非典型城邦政治。", "stage": 2}}, {"title": "前334年", "eq": "亚历山大东征", "text": "希腊化时代开启。", "scene": {"title": "古希腊时间轴", "evs": [["约前2000年", "爱琴文明"], ["前8世纪", "城邦兴起"], ["前5世纪", "雅典民主鼎盛"], ["前334年", "亚历山大东征"]], "sum": "城邦并立是希腊政治底色，前4世纪后为马其顿与希腊化时代", "k": "timeline", "note": "「古希腊」是城邦时代的文明总称，并非统一帝国；马其顿统一希腊后已非典型城邦政治。", "stage": 3}}]}, {"id": "5·地理-layers-2", "sec": "5·地理", "title": "多山环海与城邦制度", "core": "看地理如何塑造小国寡民与海外活动。", "memory": "希腊半岛多山、平原狭小、海岸曲折、岛屿众多，陆路阻隔使各谷地形成独立小国寡民城邦；良港与海洋便利推动航海、海外贸易与殖民，形成开放的商品经济与公民共同体；山多地瘠也限制大规模统一农业帝国。", "note": "地理环境影响城邦形态与海外贸易，但制度与人为选择同样重要，非地理决定论。", "pitfall": "把「小国寡民」说成「经济落后」，忽略希腊工商业与海外殖民的活跃。", "steps": [{"title": "地形", "eq": "多山·平原狭小", "text": "陆路阻隔、城邦分立。", "scene": {"title": "希腊地理与城邦四层", "items": [["地形", "多山·平原狭小·陆路阻隔"], ["海洋", "海岸曲折·良港·岛屿众多"], ["经济", "工商业·海外贸易与殖民"], ["政治", "小国寡民·公民直接参政"]], "sum": "山海环境利于城邦分立与海洋交流，制度由人民实践创造", "k": "layers", "note": "地理环境影响城邦形态与海外贸易，但制度与人为选择同样重要，非地理决定论。", "stage": 0}}, {"title": "海洋", "eq": "海岸曲折·良港众多", "text": "航海、贸易与殖民。", "scene": {"title": "希腊地理与城邦四层", "items": [["地形", "多山·平原狭小·陆路阻隔"], ["海洋", "海岸曲折·良港·岛屿众多"], ["经济", "工商业·海外贸易与殖民"], ["政治", "小国寡民·公民直接参政"]], "sum": "山海环境利于城邦分立与海洋交流，制度由人民实践创造", "k": "layers", "note": "地理环境影响城邦形态与海外贸易，但制度与人为选择同样重要，非地理决定论。", "stage": 1}}, {"title": "经济", "eq": "工商业与海外交流", "text": "公民阶层与契约意识。", "scene": {"title": "希腊地理与城邦四层", "items": [["地形", "多山·平原狭小·陆路阻隔"], ["海洋", "海岸曲折·良港·岛屿众多"], ["经济", "工商业·海外贸易与殖民"], ["政治", "小国寡民·公民直接参政"]], "sum": "山海环境利于城邦分立与海洋交流，制度由人民实践创造", "k": "layers", "note": "地理环境影响城邦形态与海外贸易，但制度与人为选择同样重要，非地理决定论。", "stage": 2}}, {"title": "政治", "eq": "小国寡民·直接参政", "text": "城邦公民共同体。", "scene": {"title": "希腊地理与城邦四层", "items": [["地形", "多山·平原狭小·陆路阻隔"], ["海洋", "海岸曲折·良港·岛屿众多"], ["经济", "工商业·海外贸易与殖民"], ["政治", "小国寡民·公民直接参政"]], "sum": "山海环境利于城邦分立与海洋交流，制度由人民实践创造", "k": "layers", "note": "地理环境影响城邦形态与海外贸易，但制度与人为选择同样重要，非地理决定论。", "stage": 3}}]}, {"id": "5·对照-compare-3", "sec": "5·对照", "title": "雅典与斯巴达城邦比较", "core": "把两种制度与生活方式并列。", "memory": "雅典位于阿提卡，以工商业与海外贸易著称，经民主改革形成公民大会、五百人议事会与陪审法庭，重视教育、哲学与艺术；斯巴达位于伯罗奔尼撒，以农业与军事为主，实行寡头政治，双王、元老院与监察官掌权，公民自幼接受严酷军事训练（agoge），尚武而文化相对单一。", "note": "「斯巴达式训练」属军事寡头体制，勿与雅典民主混为一谈。", "pitfall": "把「斯巴达」误作民主典范，或把「陶片放逐法」安给斯巴达。", "steps": [{"title": "经济", "eq": "工商业·海外贸易", "text": "农业·军事化", "scene": {"title": "雅典与斯巴达对照", "cols": ["比较项", "雅典", "斯巴达"], "rows": [["经济", "工商业·海外贸易", "农业·尚武"], ["政体", "民主政治", "寡头政治"], ["机构", "公民大会·陪审法庭", "双王·元老院"], ["教育", "辩论·文法·体育", "军事化训练"]], "sum": "同属希腊城邦而制度迥异，经济与价值观塑造不同道路", "k": "compare", "note": "「斯巴达式训练」属军事寡头体制，勿与雅典民主混为一谈。", "stage": 0}}, {"title": "政体", "eq": "民主政治", "text": "寡头政治", "scene": {"title": "雅典与斯巴达对照", "cols": ["比较项", "雅典", "斯巴达"], "rows": [["经济", "工商业·海外贸易", "农业·尚武"], ["政体", "民主政治", "寡头政治"], ["机构", "公民大会·陪审法庭", "双王·元老院"], ["教育", "辩论·文法·体育", "军事化训练"]], "sum": "同属希腊城邦而制度迥异，经济与价值观塑造不同道路", "k": "compare", "note": "「斯巴达式训练」属军事寡头体制，勿与雅典民主混为一谈。", "stage": 1}}, {"title": "权力", "eq": "公民大会·议事会", "text": "双王·元老院·监察官", "scene": {"title": "雅典与斯巴达对照", "cols": ["比较项", "雅典", "斯巴达"], "rows": [["经济", "工商业·海外贸易", "农业·尚武"], ["政体", "民主政治", "寡头政治"], ["机构", "公民大会·陪审法庭", "双王·元老院"], ["教育", "辩论·文法·体育", "军事化训练"]], "sum": "同属希腊城邦而制度迥异，经济与价值观塑造不同道路", "k": "compare", "note": "「斯巴达式训练」属军事寡头体制，勿与雅典民主混为一谈。", "stage": 2}}, {"title": "风尚", "eq": "教育文化与辩论", "text": "严酷军事训练", "scene": {"title": "雅典与斯巴达对照", "cols": ["比较项", "雅典", "斯巴达"], "rows": [["经济", "工商业·海外贸易", "农业·尚武"], ["政体", "民主政治", "寡头政治"], ["机构", "公民大会·陪审法庭", "双王·元老院"], ["教育", "辩论·文法·体育", "军事化训练"]], "sum": "同属希腊城邦而制度迥异，经济与价值观塑造不同道路", "k": "compare", "note": "「斯巴达式训练」属军事寡头体制，勿与雅典民主混为一谈。", "stage": 3}}]}, {"id": "5·因果-chain-4", "sec": "5·因果", "title": "雅典民主改革的因果链", "core": "从贵族专权到公民参政。", "memory": "前6世纪贵族专权、债务奴隶与平民不满 → 梭伦改革颁布「解负令」、按财产分四等级，缓和矛盾并奠定民主基础 → 克里斯提尼以地域部落取代血缘部落、设五百人议事会与陶片放逐法，确立民主 → 前5世纪伯里克利扩大公民权利、发放参政津贴，民主达黄金时代；希波战争胜利与提洛同盟贡金提供物质条件。", "note": "改革是平民与贵族长期斗争的结果，非某位统治者的单次恩赐。", "pitfall": "把三次改革的作用顺序颠倒，或把「解负令」归给伯里克利。", "steps": [{"title": "矛盾", "eq": "贵族专权·债务奴役", "text": "平民要求政治权利。", "scene": {"title": "雅典民主演进链", "items": [["社会矛盾", "贵族专权|平民抗争"], ["梭伦改革", "解负令|财产等级"], ["克里斯提尼", "地域部落|陶片放逐"], ["伯里克利", "津贴制度|公民全权"]], "sum": "改革逐步扩大公民权，经济与战争环境提供支撑", "k": "chain", "note": "改革是平民与贵族长期斗争的结果，非某位统治者的单次恩赐。", "stage": 0}}, {"title": "梭伦", "eq": "解负令·财产等级", "text": "奠定民主基础。", "scene": {"title": "雅典民主演进链", "items": [["社会矛盾", "贵族专权|平民抗争"], ["梭伦改革", "解负令|财产等级"], ["克里斯提尼", "地域部落|陶片放逐"], ["伯里克利", "津贴制度|公民全权"]], "sum": "改革逐步扩大公民权，经济与战争环境提供支撑", "k": "chain", "note": "改革是平民与贵族长期斗争的结果，非某位统治者的单次恩赐。", "stage": 1}}, {"title": "克里斯提尼", "eq": "地域部落·陶片放逐", "text": "确立民主制度。", "scene": {"title": "雅典民主演进链", "items": [["社会矛盾", "贵族专权|平民抗争"], ["梭伦改革", "解负令|财产等级"], ["克里斯提尼", "地域部落|陶片放逐"], ["伯里克利", "津贴制度|公民全权"]], "sum": "改革逐步扩大公民权，经济与战争环境提供支撑", "k": "chain", "note": "改革是平民与贵族长期斗争的结果，非某位统治者的单次恩赐。", "stage": 2}}, {"title": "伯里克利", "eq": "津贴制·公民大会", "text": "民主黄金时代。", "scene": {"title": "雅典民主演进链", "items": [["社会矛盾", "贵族专权|平民抗争"], ["梭伦改革", "解负令|财产等级"], ["克里斯提尼", "地域部落|陶片放逐"], ["伯里克利", "津贴制度|公民全权"]], "sum": "改革逐步扩大公民权，经济与战争环境提供支撑", "k": "chain", "note": "改革是平民与贵族长期斗争的结果，非某位统治者的单次恩赐。", "stage": 3}}]}, {"id": "5·史料-source-5", "sec": "5·史料", "title": "史料 ↔ 推论：《葬礼演说》与民主边界", "core": "读宣言，也读被排除者。", "memory": "伯里克利称政权「不在少数人手里，而在多数人手里」，又规定只有父母均为雅典公民的成年男子才有完整公民权；雅典约30万人口中公民仅约4万—6万，妇女、奴隶与外邦人被排除在外。故「多数人」是公民内部的多数，而非全体居民的多数。", "note": "评价雅典民主必须同时看到「公民内部平等」与「社会范围狭隘」两面。", "pitfall": "仅凭演说断言「雅典实现全民民主」，或以局限否定其制度创新价值。", "steps": [{"title": "《葬礼演说》", "eq": "政权不在少数人手里，而在多数人手里", "text": "定位材料出处与关键信息。", "scene": {"title": "雅典民主的边界", "quote": ["政权在多数人手里", "公民限父母均为雅典公民成年男子", "妇女·奴隶·外邦人无政治权", "陶片放逐防专权亦可能被滥用"], "yes": "公民内部实行直接民主与轮番而治", "no": "不能推出全体居民平等参政", "sum": "论从史出：把理想宣示与资格限定对照，两面评价", "k": "source", "note": "评价雅典民主必须同时看到「公民内部平等」与「社会范围狭隘」两面。", "stage": 0}}, {"title": "公民资格", "eq": "父母均为雅典公民的成年男性", "text": "把材料信息对应到所学史实。", "scene": {"title": "雅典民主的边界", "quote": ["政权在多数人手里", "公民限父母均为雅典公民成年男子", "妇女·奴隶·外邦人无政治权", "陶片放逐防专权亦可能被滥用"], "yes": "公民内部实行直接民主与轮番而治", "no": "不能推出全体居民平等参政", "sum": "论从史出：把理想宣示与资格限定对照，两面评价", "k": "source", "note": "评价雅典民主必须同时看到「公民内部平等」与「社会范围狭隘」两面。", "stage": 1}}, {"title": "人口结构", "eq": "妇女·奴隶·外邦人无政治权利", "text": "区分直接证据与延伸推论。", "scene": {"title": "雅典民主的边界", "quote": ["政权在多数人手里", "公民限父母均为雅典公民成年男子", "妇女·奴隶·外邦人无政治权", "陶片放逐防专权亦可能被滥用"], "yes": "公民内部实行直接民主与轮番而治", "no": "不能推出全体居民平等参政", "sum": "论从史出：把理想宣示与资格限定对照，两面评价", "k": "source", "note": "评价雅典民主必须同时看到「公民内部平等」与「社会范围狭隘」两面。", "stage": 2}}, {"title": "推论边界", "eq": "「多数」仅限公民内部，非全体居民", "text": "限定结论范围，防止过度外推。", "scene": {"title": "雅典民主的边界", "quote": ["政权在多数人手里", "公民限父母均为雅典公民成年男子", "妇女·奴隶·外邦人无政治权", "陶片放逐防专权亦可能被滥用"], "yes": "公民内部实行直接民主与轮番而治", "no": "不能推出全体居民平等参政", "sum": "论从史出：把理想宣示与资格限定对照，两面评价", "k": "source", "note": "评价雅典民主必须同时看到「公民内部平等」与「社会范围狭隘」两面。", "stage": 3}}]}, {"id": "5·流程-flow-6", "sec": "5·流程", "title": "雅典民主机构运作", "core": "把公民大会到陪审法庭的链条理清。", "memory": "公民大会（最高权力机关，决定战争、立法与官员任免）→ 五百人议事会（由十个部落抽签产生，准备议案、执行大会决议）→ 陪审法庭（抽签产生陪审员，审理案件并监督官员）→ 将军等官职由选举或抽签产生、任期一年并接受审查；参政津贴使贫民公民得以履职。", "note": "「抽签」体现公民轮番而治，「选举」多用于将军等需专长的职位，二者勿混。", "pitfall": "把「元老院」当作雅典最高权力机构（元老院属罗马与斯巴达）。", "steps": [{"title": "公民大会", "eq": "最高权力机关", "text": "立法·战争·任免。", "scene": {"title": "雅典民主运作流程", "items": [["公民大会", "最高权力机关", "决定战争·立法·任免"], ["五百人议事会", "十部落抽签", "准备议案·执行决议"], ["陪审法庭", "抽签陪审员", "审判与监督官员"], ["津贴与审查", "发放参政津贴", "保障参政、卸任受查"]], "sum": "直接民主以公民资格为前提，抽签与津贴体现轮番而治", "k": "flow", "note": "「抽签」体现公民轮番而治，「选举」多用于将军等需专长的职位，二者勿混。", "stage": 0}}, {"title": "五百人议事会", "eq": "抽签产生", "text": "拟定议案·日常执行。", "scene": {"title": "雅典民主运作流程", "items": [["公民大会", "最高权力机关", "决定战争·立法·任免"], ["五百人议事会", "十部落抽签", "准备议案·执行决议"], ["陪审法庭", "抽签陪审员", "审判与监督官员"], ["津贴与审查", "发放参政津贴", "保障参政、卸任受查"]], "sum": "直接民主以公民资格为前提，抽签与津贴体现轮番而治", "k": "flow", "note": "「抽签」体现公民轮番而治，「选举」多用于将军等需专长的职位，二者勿混。", "stage": 1}}, {"title": "陪审法庭", "eq": "陪审员审案", "text": "司法与监督。", "scene": {"title": "雅典民主运作流程", "items": [["公民大会", "最高权力机关", "决定战争·立法·任免"], ["五百人议事会", "十部落抽签", "准备议案·执行决议"], ["陪审法庭", "抽签陪审员", "审判与监督官员"], ["津贴与审查", "发放参政津贴", "保障参政、卸任受查"]], "sum": "直接民主以公民资格为前提，抽签与津贴体现轮番而治", "k": "flow", "note": "「抽签」体现公民轮番而治，「选举」多用于将军等需专长的职位，二者勿混。", "stage": 2}}, {"title": "津贴与审查", "eq": "参政津贴·卸任审查", "text": "保障贫民参政、防滥用。", "scene": {"title": "雅典民主运作流程", "items": [["公民大会", "最高权力机关", "决定战争·立法·任免"], ["五百人议事会", "十部落抽签", "准备议案·执行决议"], ["陪审法庭", "抽签陪审员", "审判与监督官员"], ["津贴与审查", "发放参政津贴", "保障参政、卸任受查"]], "sum": "直接民主以公民资格为前提，抽签与津贴体现轮番而治", "k": "flow", "note": "「抽签」体现公民轮番而治，「选举」多用于将军等需专长的职位，二者勿混。", "stage": 3}}]}, {"id": "5·地图-map-7", "sec": "5·地图", "title": "希腊城邦与亚历山大东征示意", "core": "看爱琴海、城邦与东征路线。", "memory": "希腊半岛与爱琴海诸岛分布雅典（阿提卡）、斯巴达（伯罗奔尼撒）、科林斯、底比斯等城邦；前334年马其顿王亚历山大率军渡赫勒斯滂海峡，经小亚细亚、叙利亚、埃及、两河流域、波斯，东达印度河流域，建立地跨欧亚非的大帝国；亚历山大死后帝国分裂为托勒密、塞琉古与安提柯等王国。", "note": "本图为历史结构示意，地点与路线仅示相对位置，非现代行政区划或国界。", "pitfall": "把亚历山大东征起点误作「雅典」，实际由马其顿出发。", "steps": [{"title": "马其顿", "eq": "希腊北部", "text": "东征出发地。", "scene": {"title": "希腊城邦与东征示意", "pts": [[220, 140, 0, "马其顿"], [265, 185, 0, "雅典"], [240, 218, 0, "斯巴达"], [470, 165, 2, "印度河"]], "routes": [[220, 140, 470, 165, ""], [265, 185, 220, 140, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，地点与路线仅示相对位置，非现代行政区划或国界。", "stage": 0}}, {"title": "雅典", "eq": "阿提卡", "text": "民主城邦。", "scene": {"title": "希腊城邦与东征示意", "pts": [[220, 140, 0, "马其顿"], [265, 185, 0, "雅典"], [240, 218, 0, "斯巴达"], [470, 165, 2, "印度河"]], "routes": [[220, 140, 470, 165, ""], [265, 185, 220, 140, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，地点与路线仅示相对位置，非现代行政区划或国界。", "stage": 1}}, {"title": "斯巴达", "eq": "伯罗奔尼撒", "text": "军事寡头城邦。", "scene": {"title": "希腊城邦与东征示意", "pts": [[220, 140, 0, "马其顿"], [265, 185, 0, "雅典"], [240, 218, 0, "斯巴达"], [470, 165, 2, "印度河"]], "routes": [[220, 140, 470, 165, ""], [265, 185, 220, 140, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，地点与路线仅示相对位置，非现代行政区划或国界。", "stage": 2}}, {"title": "印度河", "eq": "东征最东端", "text": "欧亚非帝国边界。", "scene": {"title": "希腊城邦与东征示意", "pts": [[220, 140, 0, "马其顿"], [265, 185, 0, "雅典"], [240, 218, 0, "斯巴达"], [470, 165, 2, "印度河"]], "routes": [[220, 140, 470, 165, ""], [265, 185, 220, 140, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，地点与路线仅示相对位置，非现代行政区划或国界。", "stage": 3}}]}, {"id": "5·文化-layers-8", "sec": "5·文化", "title": "希腊哲学与科学成就", "core": "把哲人、主张与领域一一对应。", "memory": "苏格拉底主张「认识你自己」、美德即知识，以诘问法追问真理，被雅典法庭判处死刑；柏拉图创「理念论」、创办阿卡德米学园，著《理想国》；亚里士多德是百科全书式学者，创立逻辑学、研究政治与生物，提出「人是政治的动物」；史学有希罗多德《历史》、修昔底德《伯罗奔尼撒战争史》，建筑有帕特农神庙与奥林匹克精神。", "note": "苏格拉底、柏拉图、亚里士多德为师生三代，主张各有侧重，勿张冠李戴。", "pitfall": "把「认识你自己」安给柏拉图，或把《理想国》安给亚里士多德。", "steps": [{"title": "苏格拉底", "eq": "认识你自己·诘问法", "text": "伦理与美德即知识。", "scene": {"title": "希腊文化四层", "items": [["苏格拉底", "认识你自己·美德即知识"], ["柏拉图", "理念论·《理想国》·学园"], ["亚里士多德", "逻辑学·人是政治的动物"], ["史学建筑", "《历史》·帕特农神庙"]], "sum": "城邦自由辩论与海外交流孕育哲学、史学与古典艺术", "k": "layers", "note": "苏格拉底、柏拉图、亚里士多德为师生三代，主张各有侧重，勿张冠李戴。", "stage": 0}}, {"title": "柏拉图", "eq": "理念论·《理想国》", "text": "学园与哲学教育。", "scene": {"title": "希腊文化四层", "items": [["苏格拉底", "认识你自己·美德即知识"], ["柏拉图", "理念论·《理想国》·学园"], ["亚里士多德", "逻辑学·人是政治的动物"], ["史学建筑", "《历史》·帕特农神庙"]], "sum": "城邦自由辩论与海外交流孕育哲学、史学与古典艺术", "k": "layers", "note": "苏格拉底、柏拉图、亚里士多德为师生三代，主张各有侧重，勿张冠李戴。", "stage": 1}}, {"title": "亚里士多德", "eq": "逻辑学·政治动物", "text": "百科全书式研究。", "scene": {"title": "希腊文化四层", "items": [["苏格拉底", "认识你自己·美德即知识"], ["柏拉图", "理念论·《理想国》·学园"], ["亚里士多德", "逻辑学·人是政治的动物"], ["史学建筑", "《历史》·帕特农神庙"]], "sum": "城邦自由辩论与海外交流孕育哲学、史学与古典艺术", "k": "layers", "note": "苏格拉底、柏拉图、亚里士多德为师生三代，主张各有侧重，勿张冠李戴。", "stage": 2}}, {"title": "史学建筑", "eq": "《历史》·帕特农神庙", "text": "求实精神与古典艺术。", "scene": {"title": "希腊文化四层", "items": [["苏格拉底", "认识你自己·美德即知识"], ["柏拉图", "理念论·《理想国》·学园"], ["亚里士多德", "逻辑学·人是政治的动物"], ["史学建筑", "《历史》·帕特农神庙"]], "sum": "城邦自由辩论与海外交流孕育哲学、史学与古典艺术", "k": "layers", "note": "苏格拉底、柏拉图、亚里士多德为师生三代，主张各有侧重，勿张冠李戴。", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "1·基础", "title": "地理", "q": "古希腊城邦「小国寡民」的形成与哪一地理特征关系最密切？A. 大平原连片　B. 多山、多岛、海岸曲折　C. 沙漠广布　D. 大河定期泛滥", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「城邦地理」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：城邦地理"}, {"title": "提信息", "eq": "多山阻隔与海洋岛屿促成各城邦独立", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：多山阻隔与海洋岛屿促"}, {"title": "辨干扰", "eq": "大平原与大河利于统一大帝国，非希腊", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：大平原与大河利于统一"}, {"title": "定结论", "eq": "选 B（B）。多山阻隔与海洋岛屿促成各城邦独立", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 2, "s": "1·基础", "title": "机构", "q": "雅典民主政治中最高权力机构是？A. 元老院　B. 公民大会　C. 五百人议事会　D. 陪审法庭", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「公民大会」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：公民大会"}, {"title": "提信息", "eq": "公民大会决定战争、立法与任免", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：公民大会决定战争、立"}, {"title": "辨干扰", "eq": "议事会与法庭由公民大会授权，元老院属罗马", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：议事会与法庭由公民大"}, {"title": "定结论", "eq": "选 B（B）。公民大会决定战争、立法与任免", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 3, "s": "1·基础", "title": "改革", "q": "奠定雅典民主基础、颁布「解负令」的是？A. 梭伦　B. 克里斯提尼　C. 伯里克利　D. 亚历山大", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「梭伦」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：梭伦"}, {"title": "提信息", "eq": "梭伦改革缓和债务奴役，奠基民主", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：梭伦改革缓和债务奴役"}, {"title": "辨干扰", "eq": "克里斯提尼确立、伯里克利推向顶峰", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：克里斯提尼确立、伯里"}, {"title": "定结论", "eq": "选 A（A）。梭伦改革缓和债务奴役，奠基民主", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 A"}], "type": "选择题", "score": 2, "subj": false}, {"n": 4, "s": "1·基础", "title": "民主范围", "q": "雅典民主享有政治权利的群体是？A. 全体居民　B. 成年男性公民　C. 所有自由民　D. 公民与外邦人", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「民主范围」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：民主范围"}, {"title": "提信息", "eq": "仅父母均为雅典公民的成年男子享有完整公民权", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：仅父母均为雅典公民的"}, {"title": "辨干扰", "eq": "妇女、奴隶、外邦人均被排除", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：妇女、奴隶、外邦人均"}, {"title": "定结论", "eq": "选 B（B）。仅父母均为雅典公民的成年男子享有完整公民权", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 5, "s": "1·基础", "title": "城邦对照", "q": "以严酷军事训练、寡头政治著称的希腊城邦是？A. 雅典　B. 斯巴达　C. 科林斯　D. 底比斯", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「斯巴达」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：斯巴达"}, {"title": "提信息", "eq": "斯巴达尚武、双王与元老院掌权", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：斯巴达尚武、双王与元"}, {"title": "辨干扰", "eq": "雅典以民主与文化著称", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：雅典以民主与文化著称"}, {"title": "定结论", "eq": "选 B（B）。斯巴达尚武、双王与元老院掌权", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 6, "s": "1·基础", "title": "东西交流", "q": "亚历山大东征在文化上的客观影响是？A. 完全毁灭东方文明　B. 促进东西方文化交流与融合　C. 传播雅典民主　D. 结束希腊化时代", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「亚历山大」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：亚历山大"}, {"title": "提信息", "eq": "东征打通欧亚商路，开启希腊化时代", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：东征打通欧亚商路，开"}, {"title": "辨干扰", "eq": "东征并非传播民主，且开启而非结束希腊化", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：东征并非传播民主，且"}, {"title": "定结论", "eq": "选 B（B）。东征打通欧亚商路，开启希腊化时代", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 7, "s": "1·基础", "title": "雅典民主评价", "q": "结合雅典民主机构与公民资格，评价其历史进步性与局限。", "d": 1, "steps": [{"title": "审设问", "eq": "分「进步性」「局限」两面，须有具体制度与数据支撑。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "进步性", "eq": "公民大会、抽签轮番与津贴制使公民直接参政，激发政治参与与文化创造，开西方民主先河。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "进步性"}, {"title": "局限", "eq": "仅成年男性公民享有权利，妇女、奴隶、外邦人被排除；直接民主易受演说煽动，建立在奴隶劳动基础上。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "局限"}, {"title": "认识", "eq": "是奴隶制下公民内部的民主，评价须避免「全民民主」或「一无是处」两种极端。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "简答题", "score": 4, "subj": true}, {"n": 8, "s": "1·基础", "title": "希腊地理与城邦", "q": "说明希腊自然环境对城邦制度与海外贸易的影响。", "d": 1, "steps": [{"title": "审设问", "eq": "从地形、海洋、经济与政治四层依次展开。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "地形", "eq": "多山、平原狭小，陆路不便，形成小国寡民、独立自治的城邦。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "地形"}, {"title": "海洋", "eq": "海岸曲折、良港与岛屿众多，推动航海、工商业与海外殖民。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "海洋"}, {"title": "政治", "eq": "公民共同体与直接参政成为可能，也形成开放争霸的城邦格局。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "政治"}], "type": "简答题", "score": 4, "subj": true}, {"n": 9, "s": "2·材料", "title": "《葬礼演说》材料", "q": "伯里克利称「政权不在少数人手里，而在多数人手里」，而雅典法律限定公民须为父母均为雅典公民的成年男子。据此应如何理解「多数人」？", "d": 2, "steps": [{"title": "审设问", "eq": "把演说的政治理想与公民资格限定对照，别望文生义。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "字面", "eq": "「多数人」指公民群体内部的多数，而非城邦全部人口。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "字面"}, {"title": "限定", "eq": "妇女、奴隶、外邦人无公民权，实际参政者占人口少数。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "限定"}, {"title": "结论", "eq": "反映公民内部平等与轮番而治，同时暴露奴隶制民主的狭隘性。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 10, "s": "2·材料", "title": "陶片放逐材料", "q": "考古出土大量刻有政治家名字的陶片；文献记公民大会投票放逐威胁城邦者。据此评价陶片放逐法。", "d": 2, "steps": [{"title": "审设问", "eq": "从目的、运作与风险三层评价， 两面并陈。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "目的", "eq": "防止个人专权与僭主政治，守护公民集体权力。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "目的"}, {"title": "运作", "eq": "公民在陶片上刻名投票，超过一定票数即被放逐十年。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "运作"}, {"title": "风险", "eq": "无需正式罪名、易受煽动与党争操纵，可能放逐功臣（如地米斯托克利）。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "风险"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 11, "s": "2·材料", "title": "希波战争材料", "q": "前5世纪希腊城邦联合击败波斯大军，此后雅典海上力量壮大、提洛同盟贡金充裕，公民津贴得以发放。据此分析战争与民主鼎盛的关系。", "d": 2, "steps": [{"title": "审设问", "eq": "抓「战争胜利→同盟与资源→津贴→参政」链条。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "军事", "eq": "希波战争胜利保卫城邦独立，提升雅典威望与海权。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "军事"}, {"title": "经济", "eq": "提洛同盟转移金库至雅典，贡金支撑海军与参政津贴。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "经济"}, {"title": "政治", "eq": "津贴使贫民公民能脱离生产参会任官，民主进入黄金时代。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "政治"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 12, "s": "2·材料", "title": "哲学材料", "q": "苏格拉底以街头诘问追问「什么是正义」，被控腐蚀青年而获死刑；亚里士多德则系统分类整理知识。据此说明希腊哲学的特色。", "d": 2, "steps": [{"title": "审设问", "eq": "从关注对象、方法与学术制度三方面概括。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "关注", "eq": "由自然本原转向人与社会伦理、政治与知识本身。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "关注"}, {"title": "方法", "eq": "苏格拉底诘问与定义、柏拉图理念推演、亚里士多德逻辑分类。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "方法"}, {"title": "环境", "eq": "城邦公民辩论、学园与自由探讨提供了思想土壤。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "环境"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 13, "s": "2·比较", "title": "三次改革比较", "q": "比较梭伦、克里斯提尼与伯里克利改革在雅典民主进程中的作用。", "d": 2, "steps": [{"title": "审设问", "eq": "按时间顺序逐一说明「奠基—确立—顶峰」及关键措施。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "梭伦", "eq": "解负令、财产等级制，缓和贵族与平民矛盾，奠定基础。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "梭伦"}, {"title": "克里斯提尼", "eq": "地域部落取代血缘部落、五百人议事会、陶片放逐法，确立民主。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "克里斯提尼"}, {"title": "伯里克利", "eq": "扩大公民权、发放参政津贴、公民大会全权，民主达鼎盛。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "伯里克利"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 14, "s": "2·比较", "title": "直接民主利弊", "q": "结合雅典民主运作方式，分析直接民主的优势与风险。", "d": 2, "steps": [{"title": "审设问", "eq": "从「小国寡民」条件切入，分别列举优势与风险。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "优势", "eq": "公民直接参会表决、轮番而治，责任感和政治参与度高。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "优势"}, {"title": "风险", "eq": "易受演说家煽动、多数决可能压制少数，缺乏代议制的审慎过滤。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "风险"}, {"title": "条件", "eq": "仅适合小国寡民，且须有公民资格限定与奴隶劳动支撑。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "条件"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 15, "s": "2·比较", "title": "斯巴达与雅典", "q": "为什么斯巴达与雅典同属希腊城邦却形成不同的政治与生活道路？", "d": 2, "steps": [{"title": "审设问", "eq": "从经济、地理、社会控制与价值目标四层对照。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "雅典", "eq": "工商业与海外贸易活跃，公民辩论与参政，制度走向民主。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "雅典"}, {"title": "斯巴达", "eq": "农业与对希洛人控制需要强军事机器，公民自幼军事化，形成寡头。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "斯巴达"}, {"title": "认识", "eq": "城邦制度由经济基础、社会结构与历史选择共同塑造。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 16, "s": "2·比较", "title": "希腊文化成就", "q": "结合史实说明古希腊在哲学、史学与建筑方面的成就及其时代背景。", "d": 2, "steps": [{"title": "审设问", "eq": "分领域列举人物与作品，再点明城邦背景。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "哲学", "eq": "苏格拉底、柏拉图、亚里士多德奠基西方哲学与逻辑学。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "哲学"}, {"title": "史学建筑", "eq": "希罗多德《历史》、修昔底德战史、帕特农神庙与奥林匹克。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史学建筑"}, {"title": "背景", "eq": "城邦辩论风气、公民教育与海外交流提供自由探讨空间。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "背景"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 17, "s": "3·综合", "title": "民主制度演进论述", "q": "围绕「雅典民主是平民与贵族斗争并逐步制度化的结果」展开论述，至少用三次改革说明。", "d": 3, "steps": [{"title": "审设问", "eq": "观点明确、三改革时序与措施准确、结论升华。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "史实一", "eq": "梭伦解负令与财产等级打破贵族对政治的垄断，奠定民主基础。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实一"}, {"title": "史实二", "eq": "克里斯提尼以地域部落与陶片放逐确立民主；伯里克利以津贴制扩大平民参政。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实二"}, {"title": "结论", "eq": "民主非一次赐予，而是经济社会矛盾推动下的渐进制度创新，但始终限于公民内部。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "论述小论文", "score": 10, "subj": true}, {"n": 18, "s": "3·综合", "title": "史料综合探究", "q": "材料一为《葬礼演说》，材料二为公民资格法，材料三为陶片放逐考古。请设计「雅典民主两面观」展板提纲。", "d": 3, "steps": [{"title": "审设问", "eq": "分「理想」「制度」「局限」三栏，材料与结论一一绑定。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "理想栏", "eq": "《葬礼演说》呈现公民参政与城邦共同体意识。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "理想栏"}, {"title": "制度栏", "eq": "公民大会、议事会、陪审法庭、陶片放逐与津贴制构成运作体系。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "制度栏"}, {"title": "局限栏", "eq": "公民资格排除妇女奴隶外邦人，陶片放逐易被滥用，注明各史料类型与局限。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "局限栏"}], "type": "探究题", "score": 8, "subj": true}, {"n": 19, "s": "3·综合", "title": "比较材料", "q": "材料显示雅典公民在公民大会辩论表决，斯巴达公民则终身服兵役、由双王与元老院决策。据此概括两种城邦模式并分析成因。", "d": 3, "steps": [{"title": "审设问", "eq": "先列制度差异，再从经济与社会控制分析成因。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "差异", "eq": "雅典民主、重工商与文化；斯巴达寡头、重农业与军事。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "差异"}, {"title": "成因", "eq": "雅典海外贸易造就公民阶层，斯巴达须以高压控制希洛人并尚武。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "成因"}, {"title": "认识", "eq": "城邦形态多样，均根植各自社会结构与生存环境。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "综合材料", "score": 8, "subj": true}, {"n": 20, "s": "3·综合", "title": "文明交流论述", "q": "结合亚历山大东征与希腊化时代，论述战争与文明交流的复杂关系。", "d": 3, "steps": [{"title": "审设问", "eq": "兼顾侵略破坏与客观交流两面，至少两例论证。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "史实一", "eq": "东征灭波斯、掠杀占领，给东方人民带来深重灾难。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实一"}, {"title": "史实二", "eq": "打通欧亚商路，希腊语与艺术传入埃及、中亚与印度，犍陀罗艺术等融合新生。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实二"}, {"title": "结论", "eq": "战争不是文明传播的理想方式，但客观上扩大交流；评价须分明动机与后果。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "论述小论文", "score": 10, "subj": true}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><button class="zoom-btn" data-act="zoom">放大看图</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="历史知识动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'历史题引导 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st,unlocked=i<=st;
+  if(unlocked){
+   out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+tc(70,y+23,String(i+1),11,'#fff')+
+    TX(90,y+24,p.steps[i].hint||p.steps[i].eq,12,C.ink);
+  }else{
+   out+=BX(50,y,500,38,'#f8faf8',C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="#dce4df"/>'+tc(70,y+23,String(i+1),11,C.muted)+
+    TX(90,y+24,'点击「下一步」获取第 '+(i+1)+' 步引导',11,C.muted);
+  }
+ }
+ return frame(out,a.note||'先审设问，再据材料与所学分点作答');
+}
+function sceneTimeline(a){
+ const st=a.stage,evs=a.evs||[],title=a.title||'时间轴定位';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=evs.length,step=Math.min(110,480/Math.max(1,n-1));
+ const x0=300-(n-1)*step/2;
+ out+='<line x1="'+(x0-24)+'" y1="158" x2="'+(x0+(n-1)*step+24)+'" y2="158" stroke="'+C.line+'" stroke-width="4"/>';
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=x0+i*step,up=i%2===0;
+  out+='<circle cx="'+x+'" cy="158" r="'+(on?8:5)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(x,up?128:196,evs[i][0],11,on?C.orange:C.muted)+
+   tc(x,up?108:216,evs[i][1].length>11?evs[i][1].slice(0,10)+'…':evs[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,244,480,32,C.mint,C.green,7)+tc(300,265,a.sum||'按时间先后定位，约数与确切年份要区分',11,C.green);
+ return out;
+}
+function sceneChain(a){
+ const st=a.stage,items=a.items||[],title=a.title||'因果链推演';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length);
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=50+i*128,col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=BX(x,110,116,120,on?'#fff':'#f6f8f5',on?col:C.line,9)+
+   BX(x,110,116,28,on?col:'#e5ebe6',null,9)+tc(x+58,130,items[i][0],12,on?'#fff':C.muted);
+  const lines=String(items[i][1]).split('|');
+  for(let j=0;j<Math.min(3,lines.length);j++)out+=tc(x+58,158+j*22,lines[j].length>9?lines[j].slice(0,8)+'…':lines[j],10,on?C.ink:C.muted);
+  if(i<n-1)out+=ARROW(x+118,170,x+126,170,on?C.orange:C.line,2);
+ }
+ if(st>=3)out+=BX(60,244,480,32,'#fff0ce',C.orange,7)+tc(300,265,a.sum||'因果有序：背景→原因→经过→结果→影响',11,C.orange);
+ return out;
+}
+function sceneCompare(a){
+ const st=a.stage,rows=a.rows||[],cols=a.cols||['比较项','甲','乙'],title=a.title||'多维对照';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const cw=480/cols.length,y0=98,rh=Math.min(42,168/Math.max(1,rows.length));
+ for(let j=0;j<cols.length;j++)out+=BX(60+j*cw,y0,cw-4,30,C.green,null,6)+tc(60+j*cw+(cw-4)/2,y0+20,cols[j],11,'#fff');
+ for(let i=0;i<rows.length;i++){
+  const on=st>=i,y=y0+38+i*rh;
+  for(let j=0;j<cols.length;j++){
+   const v=String(rows[i][j]||'');
+   out+=BX(60+j*cw,y,cw-4,rh-4,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?C.line:null,5)+
+    tc(60+j*cw+(cw-4)/2,y+(rh-4)/2+4,v.length>Math.floor(cw/11)?v.slice(0,Math.floor(cw/11)-1)+'…':v,10,on?C.ink:C.muted);
+  }
+ }
+ if(st>=3)out+=BX(60,252,480,28,'#fff0ce',C.orange,7)+tc(300,271,a.sum||'横看异同，纵看变化，术语对应准确',11,C.orange);
+ return out;
+}
+function sceneMap(a){
+ const st=a.stage,pts=a.pts||[],routes=a.routes||[],title=a.title||'历史形势示意';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(55,90,490,166,'#fbfaf4',C.line,10);
+ for(const p of pts){
+  const on=st>=Math.min(2,p[2]||0);
+  out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?6:4)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(p[0],p[1]-11,p[3]||'',10,on?C.ink:C.muted);
+ }
+ for(let i=0;i<Math.min(st,routes.length);i++){
+  const r=routes[i];
+  out+=ARROW(r[0],r[1],r[2],r[3],[C.blue,C.orange,C.purple][i%3],3)+
+   tc((r[0]+r[2])/2,(r[1]+r[3])/2-10,r[4]||'',10,[C.blue,C.orange,C.purple][i%3]);
+ }
+ if(st>=3)out+=BX(60,262,480,26,'#fff0ce',C.orange,6)+tc(300,280,a.sum||'历史结构示意：地点仅示相对位置，非现代行政区划或国界',10,C.orange);
+ return out;
+}
+function sceneLayers(a){
+ const st=a.stage,items=a.items||[],title=a.title||'结构分层';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),h=34,y0=98;
+ for(let i=0;i<n;i++){
+  const on=st>=i,y=y0+i*(h+6),col=[C.green,C.blue,C.orange,C.purple][i];
+  out+=BX(60,y,480,h,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?col:C.line,8)+
+   BX(60,y,8,h,on?col:C.line,null,3)+
+   TX(82,y+h/2+4,items[i][0],12,on?col:C.muted)+
+   TX(210,y+h/2+4,items[i][1].length>30?items[i][1].slice(0,29)+'…':items[i][1],11,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,258,480,28,C.mint,C.green,7)+tc(300,277,a.sum||'由上到下逐层辨识各自职责与关系',11,C.green);
+ return out;
+}
+function sceneSource(a){
+ const st=a.stage,title=a.title||'史料 ↔ 推论';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(50,96,285,150,'#fffaf0',C.gold,9)+TX(64,120,'史料原文',12,C.orange);
+ const lines=a.quote||[];
+ for(let i=0;i<Math.min(4,lines.length);i++)out+=TX(64,146+i*24,lines[i].length>22?lines[i].slice(0,21)+'…':lines[i],10,C.ink);
+ if(st>=1)out+=BX(348,96,202,68,C.mint,C.green,9)+TX(360,118,'能推出',12,C.green)+
+   TX(360,140,(a.yes||'').length>17?(a.yes||'').slice(0,16)+'…':(a.yes||''),10,C.ink);
+ if(st>=2)out+=BX(348,178,202,68,'#fff0ce',C.orange,9)+TX(360,200,'不能推出',12,C.orange)+
+   TX(360,222,(a.no||'').length>17?(a.no||'').slice(0,16)+'…':(a.no||''),10,C.ink);
+ if(st>=3)out+=BX(50,258,500,28,'#fff',C.line,7)+tc(300,277,a.sum||'论从史出：区分材料直接证据与过度推论',11,C.green);
+ return out;
+}
+function sceneFlow(a){
+ const st=a.stage,items=a.items||[],title=a.title||'制度与流程';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),w=480/n;
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=60+i*w;
+  out+=BX(x,104,w-10,58,on?(i===st?'#fff0ce':C.mint):'#f8faf8',on?(i===st?C.orange:C.green):C.line,9)+
+   tc(x+(w-10)/2,128,items[i][0],12,on?C.ink:C.muted)+
+   tc(x+(w-10)/2,150,items[i][1],10,on?C.green:C.muted);
+  if(i<n-1)out+=ARROW(x+w-8,133,x+w+2,133,on?C.orange:C.line,2);
+ }
+ if(st>=1)out+=BX(60,186,480,76,'#fff',C.line,9)+TX(76,212,'当前要点：'+items[Math.min(st,n-1)][0],12,C.orange)+
+  TX(76,238,String(items[Math.min(st,n-1)][2]||'').length>36?String(items[Math.min(st,n-1)][2]||'').slice(0,35)+'…':String(items[Math.min(st,n-1)][2]||''),11,C.ink);
+ if(st>=3)out+=BX(60,268,480,22,C.mint,C.green,6)+tc(300,283,a.sum||'按顺序记忆各环节及其相互作用',10,C.green);
+ return out;
+}
+function sceneMatrix(a){
+ const st=a.stage,items=a.items||[],title=a.title||'核心要素';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=AT(300,172,44,a.center||'核心',C.green);
+ const pos=[[70,104],[350,104],[70,206],[350,206]];
+ for(let i=0;i<Math.min(4,items.length);i++){
+  const on=st>=i,x=pos[i][0],y=pos[i][1],col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=ARROW(x+100,y+28,300+(x<300?-44:44),172,on?col:C.line,2)+
+   BX(x,y,180,56,on?'#fff':'#f8faf8',on?col:C.line,8)+
+   TX(x+12,y+22,items[i][0],12,on?col:C.muted)+
+   TX(x+12,y+44,items[i][1].length>17?items[i][1].slice(0,16)+'…':items[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,272,480,20,C.mint,C.green,5)+tc(300,286,a.sum||'四个要素相互联系，不可孤立记忆',10,C.green);
+ return out;
+}
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'timeline': return frame(sceneTimeline(a),a.note);
+  case 'chain': return frame(sceneChain(a),a.note);
+  case 'compare': return frame(sceneCompare(a),a.note);
+  case 'map': return frame(sceneMap(a),a.note);
+  case 'layers': return frame(sceneLayers(a),a.note);
+  case 'source': return frame(sceneSource(a),a.note);
+  case 'flow': return frame(sceneFlow(a),a.note);
+  case 'matrix': return frame(sceneMatrix(a),a.note);
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步答案">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='zoom'){const z=p.root.classList.toggle('zoomed');b.textContent=z?'适应宽度':'放大看图';return}stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtype'+(q.subj?' subj':'')+'">'+esc(q.type)+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="score">'+q.score+'分</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='hist-2026-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>

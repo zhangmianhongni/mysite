@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第6课 古代罗马 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+
+.chapter-nav span{color:#8aa79a;border:1px solid #ffffff1c;border-radius:7px;padding:5px 10px;font-size:12px;opacity:.55}
+.source-card{background:#fffaf0;border:1px solid #efd7a5;border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;margin:14px 0;color:#5b432a}
+.source-card b{display:block;color:var(--orange);font-size:13px;margin-bottom:6px}
+.source-card p{margin:0;font-size:14px;line-height:1.8}
+.hist-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.hist-link{display:block;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none;transition:.2s}
+.hist-link:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+.hist-link b{display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.hist-link span{font-size:12px;color:var(--muted)}
+.qtype{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--mint);color:var(--green);margin-right:6px;font-weight:600}
+.qtype.subj{background:#fff0ce;color:#a15a1c}
+.score{font-size:11px;color:var(--muted);margin-left:6px}
+.zoom-btn{display:none}
+@media(max-width:640px){
+  .source-card{padding:12px}
+  .hist-links{grid-template-columns:1fr}
+  .visual{overflow:visible}
+  .visual svg{min-width:0!important;width:100%!important;height:auto!important}
+  .zoom-btn{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--green)}
+  .zoomed .visual{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .zoomed .visual svg{min-width:460px!important;width:460px!important}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html">← 栏目导览</a><a href="../../index.html#/2027初三上/历史">返回2027初三上 · 历史课程</a><a href="../../../history/index.html">全局历史库</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">HISTORY LAB / 动画讲义 6</div>
+<h1><small>统编人教版（2024）· 九年级上册 · 第二单元 古代欧洲文明 · 第6课</small>古代罗马</h1>
+<p>古代罗马：共和国、帝国与罗马法</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道混合分层题</span><span>28 个分步演示</span><span>8 个全局库入口</span></div>
+<div class="chapter-nav" aria-label="本册课程切换（仅试点课可打开）"><span title="待制作">第1课 从原始社会到奴隶社会</span><span title="待制作">第2课 古代两河流域</span><span title="待制作">第3课 古代埃及</span><span title="待制作">第4课 古代印度</span><span title="待制作">第5课 古代希腊</span><a href="历史-第6课-古代罗马.html" aria-current="page">第6课 古代罗马</a><span title="待制作">第7课 法兰克王国和西欧封建制度</span><span title="待制作">第8课 西欧的城市和大学</span><span title="待制作">第9课 拜占庭帝国</span><span title="待制作">第10课 封建时代的日本</span><span title="待制作">第11课 阿拉伯帝国</span><span title="待制作">第12课 中古时期的非洲和美洲</span><span title="待制作">第13课 西欧经济社会发展与文艺复兴运动</span><span title="待制作">第14课 探寻新航路</span><span title="待制作">第15课 早期殖民掠夺</span><span title="待制作">第16课 英国资产阶级革命</span><span title="待制作">第17课 美国的独立</span><span title="待制作">第18课 法国大革命和拿破仑帝国</span><span title="待制作">第19课 第一次工业革命</span><span title="待制作">第20课 马克思主义的诞生</span><span title="待制作">第21课 第一国际和巴黎公社</span><span title="待制作">第22课 活动课 唱响《国际歌》</span></div>
+</div></header>
+<nav class="nav" aria-label="本课导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道分层例题</a><a href="#global">全局历史库</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>第二单元 古代欧洲文明 · 第6课</strong><p>先定时空，再看因果与史料，最后用采分点规范作答；地图与形势图均为历史结构示意，非现代行政区划或国界。</p></div><div class="route">① 定时空 → ② 读史料 → ③ 分层练 → ④ 全局查</div></div>
+<div class="source-card"><b>史料一 · 《十二铜表法》条文</b><p>「凡依照法律，不得擅自伤害他人人身……债务人不偿还可被拘押。」据此说明成文法相对习惯法的进步与局限。<br><small>设问提示：成文法限制贵族随意解释，但仍维护贵族与债务奴隶制。</small></p></div>
+<div class="source-card"><b>史料二 · 西塞罗《论共和国》</b><p>「共和国是人民的事业，但须由法律与元老院、执政官共同维系。」结合罗马政体，说明共和制中的权力制衡。<br><small>设问提示：罗马共和国非现代民主，元老院由贵族掌控。</small></p></div>
+<div class="source-card"><b>史料三 · 罗马法后世影响材料</b><p>《罗马民法大全》被拜占庭查士丁尼编纂，后成为欧洲大陆法系重要渊源。据此分析法典的历史地位。<br><small>设问提示：区分《十二铜表法》（共和国早期）与《罗马民法大全》（拜占庭时期）。</small></p></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把这一课看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一课</h2><p>必须背★ · 先说时间与主体，再说因果与影响</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 必须背★</b><p>前509年罗马建立共和国，元老院掌实权、执政官执行行政、公民大会形式表决；前450年前后颁布《十二铜表法》，是罗马第一部成文法。</p></div>
+<div class="cheat"><b>必须背★ / 必须背★</b><p>前27年屋大维创「元首制」，罗马进入帝国；395年帝国分裂为东西两部分，476年西罗马灭亡，标志西欧奴隶制终结与古代欧洲结束。</p></div>
+<div class="cheat"><b>必须背★ / 易错提醒</b><p>「罗马建城」传说为前753年，「共和国建立」前509年，「帝国建立」前27年，三年份勿混。</p></div>
+<div class="cheat"><b>必须背★ / 中外同期</b><p>罗马共和国中后期与战国秦汉同期；西罗马灭亡（476年）时中国处于南北朝，东罗马（拜占庭）延续至1453年。</p></div>
+<div class="cheat"><b>必须背★ / 主观题答题法</b><p>「罗马法评价」按「背景（平民斗争）—进步（成文、限制贵族、影响后世）—局限（维护奴隶主、男女不平）」作答；「共和国衰亡」从扩张、奴隶制危机与军事将领崛起分析。</p></div>
+<div class="cheat"><b>必须背★ / 概念辨析</b><p>「元首制」是屋大维保留共和名义、实掌最高权力的隐蔽君主制，非现代共和制。</p></div>
+<div class="cheat"><b>必须背★ / 人物对应</b><p>斯巴达克→奴隶起义；凯撒→共和国末期独裁者；屋大维→元首制开创者、奥古斯都；查士丁尼→东罗马编纂《罗马民法大全》。</p></div>
+<div class="cheat"><b>必须背★ / 法律脉络</b><p>习惯法→《十二铜表法》（第一部成文法）→公民法→万民法→《罗马民法大全》（查士丁尼汇编），体现适用范围扩大与体系化。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道混合分层题·一步一步推</h2><p>基础8（选择6+简答2）/ 中档8（材料4+简答4）/ 综合4（探究·论述）</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">选择题按「审设问→提信息→辨干扰→定结论」推进；主观题按「审设问→读材料/定范围→分点列采分点→规范自检」推进，开放题不设唯一答案。</p></section>
+<section id="global"><div class="section-head"><span class="no">04</span><h2>联动顶层全局历史库</h2><p>从这一课直达通史年表、条约速查、人物档案与易错辨析</p></div>
+<div class="hist-links"><a class="hist-link" href="../../../history/world-history.html#rome_republic"><b>罗马共和国与布匿战争</b><span>前509年、元老院与《十二铜表法》</span></a>
+<a class="hist-link" href="../../../history/world-history.html#rome_empire"><b>罗马帝国分裂与西罗马灭亡</b><span>395年、476年与古代欧洲结束</span></a>
+<a class="hist-link" href="../../../history/world-history.html#person-hub"><b>凯撒 · 屋大维 · 斯巴达克</b><span>共和国到帝国的关键人物</span></a>
+<a class="hist-link" href="../../../history/world-history.html#exam-hub"><b>世界史专题速查</b><span>中外同期对照、重要帝国与易错辨析</span></a>
+<a class="hist-link" href="../../../history/world-history.html#compareTable"><b>中外同期横向对照</b><span>材料题高频：同一时期中国与世界的对照</span></a>
+<a class="hist-link" href="../../../history/world-history.html#empireTable"><b>重要帝国速查</b><span>古代与中古帝国的时空脉络</span></a>
+<a class="hist-link" href="../../../history/world-history.html#pitfallCards"><b>世界史易错辨析</b><span>高频概念、程度词与人物混淆点</span></a></div>
+<p class="note">顶层 <a href="../../../history/index.html">history/ 全局历史栏目</a> 是跨年级通史资料库；本讲义为教材同步课内训练，二者口径一致、互为补充。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>九年级上册 · 第二单元 古代欧洲文明 · 第6课《古代罗马》<br>统编人教版（2024）· 2027初三上</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="../../index.html#/2027初三上/历史">返回本学期历史课程</a><a href="../../../history/index.html">全局历史库</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=6;
+const lessons=[{"id": "6·时空-timeline-9", "sec": "6·时空", "title": "古罗马时间轴", "core": "把王政、共和国、帝国与分裂灭亡排清。", "memory": "传说前753年罗慕路斯建城；前509年驱逐塔克文王，建共和国；前450年前后颁《十二铜表法》；前264—前146年布匿战争击败迦太基，称霸西地中海；前73—前71年斯巴达克起义；前27年屋大维获「奥古斯都」尊号，元首制开启帝国；395年狄奥多西一世死后帝国分裂；476年西罗马被日耳曼人灭亡；1453年东罗马（拜占庭）被奥斯曼攻陷。", "note": "西罗马灭亡（476年）是西欧古代史终点，东罗马仍延续近千年。", "pitfall": "把「帝国分裂」与「西罗马灭亡」当作同年，或把1453年误作西罗马灭亡。", "steps": [{"title": "前509年", "eq": "共和国建立", "text": "元老院·执政官。", "scene": {"title": "古罗马时间轴", "evs": [["前509年", "共和国建立"], ["前450年", "十二铜表法"], ["前27年", "帝国开启"], ["476年", "西罗马灭亡"]], "sum": "共和国约五百年、帝国约四百年，395年分裂、476年西亡", "k": "timeline", "note": "西罗马灭亡（476年）是西欧古代史终点，东罗马仍延续近千年。", "stage": 0}}, {"title": "前450年", "eq": "十二铜表法", "text": "第一部成文法。", "scene": {"title": "古罗马时间轴", "evs": [["前509年", "共和国建立"], ["前450年", "十二铜表法"], ["前27年", "帝国开启"], ["476年", "西罗马灭亡"]], "sum": "共和国约五百年、帝国约四百年，395年分裂、476年西亡", "k": "timeline", "note": "西罗马灭亡（476年）是西欧古代史终点，东罗马仍延续近千年。", "stage": 1}}, {"title": "前27年", "eq": "屋大维元首制", "text": "罗马帝国开启。", "scene": {"title": "古罗马时间轴", "evs": [["前509年", "共和国建立"], ["前450年", "十二铜表法"], ["前27年", "帝国开启"], ["476年", "西罗马灭亡"]], "sum": "共和国约五百年、帝国约四百年，395年分裂、476年西亡", "k": "timeline", "note": "西罗马灭亡（476年）是西欧古代史终点，东罗马仍延续近千年。", "stage": 2}}, {"title": "476年", "eq": "西罗马灭亡", "text": "西欧进入中世纪。", "scene": {"title": "古罗马时间轴", "evs": [["前509年", "共和国建立"], ["前450年", "十二铜表法"], ["前27年", "帝国开启"], ["476年", "西罗马灭亡"]], "sum": "共和国约五百年、帝国约四百年，395年分裂、476年西亡", "k": "timeline", "note": "西罗马灭亡（476年）是西欧古代史终点，东罗马仍延续近千年。", "stage": 3}}]}, {"id": "6·因果-chain-10", "sec": "6·因果", "title": "共和国扩张与衰亡因果链", "core": "从布匿胜利到元首制。", "memory": "布匿战争等对外扩张使罗马获得大量土地、财富与奴隶 → 大地产与奴隶制经济膨胀、小农破产、社会矛盾激化 → 斯巴达克起义动摇统治，军事将领握兵自重、内战频仍 → 凯撒独裁后屋大维击败对手，前27年建元首制，共和制名存实亡、帝国取而代之。", "note": "共和国灭亡的根本原因是奴隶制经济与扩张引发的社会结构危机，非单一人物野心。", "pitfall": "把「斯巴达克起义直接推翻罗马共和国」当作结论，起义实际被镇压。", "steps": [{"title": "扩张", "eq": "布匿战争胜利", "text": "土地财富与奴隶涌入。", "scene": {"title": "共和国到帝国因果链", "items": [["对外扩张", "布匿战争|奴隶与土地"], ["社会矛盾", "大地产|小农破产"], ["军事内战", "斯巴达克起义|将领争权"], ["制度转型", "屋大维元首制|帝国"]], "sum": "扩张带来奴隶制危机，军事集权终结共和", "k": "chain", "note": "共和国灭亡的根本原因是奴隶制经济与扩张引发的社会结构危机，非单一人物野心。", "stage": 0}}, {"title": "矛盾", "eq": "大地产·小农破产", "text": "阶级与社会危机。", "scene": {"title": "共和国到帝国因果链", "items": [["对外扩张", "布匿战争|奴隶与土地"], ["社会矛盾", "大地产|小农破产"], ["军事内战", "斯巴达克起义|将领争权"], ["制度转型", "屋大维元首制|帝国"]], "sum": "扩张带来奴隶制危机，军事集权终结共和", "k": "chain", "note": "共和国灭亡的根本原因是奴隶制经济与扩张引发的社会结构危机，非单一人物野心。", "stage": 1}}, {"title": "动荡", "eq": "斯巴达克起义·内战", "text": "军队拥立将领。", "scene": {"title": "共和国到帝国因果链", "items": [["对外扩张", "布匿战争|奴隶与土地"], ["社会矛盾", "大地产|小农破产"], ["军事内战", "斯巴达克起义|将领争权"], ["制度转型", "屋大维元首制|帝国"]], "sum": "扩张带来奴隶制危机，军事集权终结共和", "k": "chain", "note": "共和国灭亡的根本原因是奴隶制经济与扩张引发的社会结构危机，非单一人物野心。", "stage": 2}}, {"title": "转型", "eq": "屋大维元首制", "text": "共和国转入帝国。", "scene": {"title": "共和国到帝国因果链", "items": [["对外扩张", "布匿战争|奴隶与土地"], ["社会矛盾", "大地产|小农破产"], ["军事内战", "斯巴达克起义|将领争权"], ["制度转型", "屋大维元首制|帝国"]], "sum": "扩张带来奴隶制危机，军事集权终结共和", "k": "chain", "note": "共和国灭亡的根本原因是奴隶制经济与扩张引发的社会结构危机，非单一人物野心。", "stage": 3}}]}, {"id": "6·对照-compare-11", "sec": "6·对照", "title": "共和国与帝国政治体制比较", "core": "把权力来源与机构变化对照清楚。", "memory": "共和国（前509—前27）：元老院为最高权力与决策机关，两名执政官任期一年、互相制约，保民官维护平民，公民大会表决但受贵族操控；帝国（前27年起）：屋大维称「奥古斯都」「元首」，集军政、宗教与保民官权力于一身，元老院与执政官保留形式，实为君主集权，戴克里先以后公开君主专制。", "note": "「元首制」是披着共和外衣的君主制，不能因保留元老院而说帝国仍是共和。", "pitfall": "把「保民官」误作帝国官职，或把「执政官」当作帝国最高实权者。", "steps": [{"title": "元首/执政官", "eq": "两名执政官·一年任期", "text": "屋大维元首·终身实权", "scene": {"title": "共和国与帝国对照", "cols": ["比较项", "共和国", "帝国"], "rows": [["最高实权", "元老院·执政官", "元首（皇帝）"], ["任期", "执政官一年", "元首终身"], ["平民机构", "保民官·公民大会", "形式保留"], ["政体性质", "贵族共和", "元首制集权"]], "sum": "名义机构延续而实权转移，是理解罗马政体演变关键", "k": "compare", "note": "「元首制」是披着共和外衣的君主制，不能因保留元老院而说帝国仍是共和。", "stage": 0}}, {"title": "元老院", "eq": "实际决策核心", "text": "保留名义、听命元首", "scene": {"title": "共和国与帝国对照", "cols": ["比较项", "共和国", "帝国"], "rows": [["最高实权", "元老院·执政官", "元首（皇帝）"], ["任期", "执政官一年", "元首终身"], ["平民机构", "保民官·公民大会", "形式保留"], ["政体性质", "贵族共和", "元首制集权"]], "sum": "名义机构延续而实权转移，是理解罗马政体演变关键", "k": "compare", "note": "「元首制」是披着共和外衣的君主制，不能因保留元老院而说帝国仍是共和。", "stage": 1}}, {"title": "平民机构", "eq": "保民官·公民大会", "text": "形式化", "scene": {"title": "共和国与帝国对照", "cols": ["比较项", "共和国", "帝国"], "rows": [["最高实权", "元老院·执政官", "元首（皇帝）"], ["任期", "执政官一年", "元首终身"], ["平民机构", "保民官·公民大会", "形式保留"], ["政体性质", "贵族共和", "元首制集权"]], "sum": "名义机构延续而实权转移，是理解罗马政体演变关键", "k": "compare", "note": "「元首制」是披着共和外衣的君主制，不能因保留元老院而说帝国仍是共和。", "stage": 2}}, {"title": "权力性质", "eq": "贵族共和", "text": "元首制君主集权", "scene": {"title": "共和国与帝国对照", "cols": ["比较项", "共和国", "帝国"], "rows": [["最高实权", "元老院·执政官", "元首（皇帝）"], ["任期", "执政官一年", "元首终身"], ["平民机构", "保民官·公民大会", "形式保留"], ["政体性质", "贵族共和", "元首制集权"]], "sum": "名义机构延续而实权转移，是理解罗马政体演变关键", "k": "compare", "note": "「元首制」是披着共和外衣的君主制，不能因保留元老院而说帝国仍是共和。", "stage": 3}}]}, {"id": "6·史料-source-12", "sec": "6·史料", "title": "史料 ↔ 推论：《十二铜表法》", "core": "从成文法看平民斗争的成果与边界。", "memory": "《十二铜表法》将以往由祭司贵族口头解释的习惯法刻于十二块铜板公示，使审判「有文可依」，限制贵族任意曲解；但条文仍确认债务拘押、家长权与奴隶为财产，男女权利不平，本质维护奴隶主贵族利益。", "note": "「第一部成文法」是平民斗争的重要成果，但不等于「法律面前人人平等」。", "pitfall": "由「成文公示」推出「平民获得与贵族同等权利」，属过度推论。", "steps": [{"title": "背景", "eq": "平民不满贵族垄断习惯法解释权", "text": "定位材料出处与关键信息。", "scene": {"title": "十二铜表法推论", "quote": ["平民抗争要求成文法", "十二铜表刻文公示", "有文可依·限制贵族曲解", "债务奴役与奴隶制仍在"], "yes": "成文法限制贵族任意解释，是法制史里程碑", "no": "不能推出奴隶与平民获得平等权利", "sum": "论从史出：进步性与阶级局限须同时看到", "k": "source", "note": "「第一部成文法」是平民斗争的重要成果，但不等于「法律面前人人平等」。", "stage": 0}}, {"title": "条文", "eq": "刻十二铜表公示，债务与伤害有法定处置", "text": "把材料信息对应到所学史实。", "scene": {"title": "十二铜表法推论", "quote": ["平民抗争要求成文法", "十二铜表刻文公示", "有文可依·限制贵族曲解", "债务奴役与奴隶制仍在"], "yes": "成文法限制贵族任意解释，是法制史里程碑", "no": "不能推出奴隶与平民获得平等权利", "sum": "论从史出：进步性与阶级局限须同时看到", "k": "source", "note": "「第一部成文法」是平民斗争的重要成果，但不等于「法律面前人人平等」。", "stage": 1}}, {"title": "进步", "eq": "审判有据可查，限制贵族随意裁判", "text": "区分直接证据与延伸推论。", "scene": {"title": "十二铜表法推论", "quote": ["平民抗争要求成文法", "十二铜表刻文公示", "有文可依·限制贵族曲解", "债务奴役与奴隶制仍在"], "yes": "成文法限制贵族任意解释，是法制史里程碑", "no": "不能推出奴隶与平民获得平等权利", "sum": "论从史出：进步性与阶级局限须同时看到", "k": "source", "note": "「第一部成文法」是平民斗争的重要成果，但不等于「法律面前人人平等」。", "stage": 2}}, {"title": "局限", "eq": "维护债务奴役、家长权与奴隶制", "text": "限定结论范围，防止过度外推。", "scene": {"title": "十二铜表法推论", "quote": ["平民抗争要求成文法", "十二铜表刻文公示", "有文可依·限制贵族曲解", "债务奴役与奴隶制仍在"], "yes": "成文法限制贵族任意解释，是法制史里程碑", "no": "不能推出奴隶与平民获得平等权利", "sum": "论从史出：进步性与阶级局限须同时看到", "k": "source", "note": "「第一部成文法」是平民斗争的重要成果，但不等于「法律面前人人平等」。", "stage": 3}}]}, {"id": "6·流程-flow-13", "sec": "6·流程", "title": "罗马法的发展脉络", "core": "把习惯法到《罗马民法大全》四步理清。", "memory": "早期习惯法（贵族祭司垄断解释）→ 前450年前后《十二铜表法》（第一部成文法，主要调整罗马公民关系）→ 共和国后期至帝国扩张，为处理外邦人与跨地域纠纷形成「万民法」，并发展出契约、财产与诉讼规则 → 529—534年拜占庭查士丁尼汇编《查士丁尼法典》《法学汇纂》《法理概要》《新律》为《罗马民法大全》，集罗马法之大成。", "note": "「公民法」与「万民法」适用范围不同，不要与「十二铜表法」混作一部法典。", "pitfall": "把《罗马民法大全》误作「罗马共和国颁布」，其实由东罗马皇帝查士丁尼编纂。", "steps": [{"title": "习惯法", "eq": "贵族垄断解释", "text": "任意裁判、平民不满。", "scene": {"title": "罗马法演进四步", "items": [["习惯法", "贵族垄断·任意解释"], ["十二铜表法", "前450年·首部成文法"], ["万民法", "适用于外邦与跨区纠纷"], ["罗马民法大全", "查士丁尼·集大成"]], "sum": "由习惯到成文、由公民到万民，法律随帝国与社会演进而完善", "k": "flow", "note": "「公民法」与「万民法」适用范围不同，不要与「十二铜表法」混作一部法典。", "stage": 0}}, {"title": "十二铜表法", "eq": "第一部成文法", "text": "公示限权、公民法起点。", "scene": {"title": "罗马法演进四步", "items": [["习惯法", "贵族垄断·任意解释"], ["十二铜表法", "前450年·首部成文法"], ["万民法", "适用于外邦与跨区纠纷"], ["罗马民法大全", "查士丁尼·集大成"]], "sum": "由习惯到成文、由公民到万民，法律随帝国与社会演进而完善", "k": "flow", "note": "「公民法」与「万民法」适用范围不同，不要与「十二铜表法」混作一部法典。", "stage": 1}}, {"title": "万民法", "eq": "帝国扩张需要", "text": "调整外邦人与商贸关系。", "scene": {"title": "罗马法演进四步", "items": [["习惯法", "贵族垄断·任意解释"], ["十二铜表法", "前450年·首部成文法"], ["万民法", "适用于外邦与跨区纠纷"], ["罗马民法大全", "查士丁尼·集大成"]], "sum": "由习惯到成文、由公民到万民，法律随帝国与社会演进而完善", "k": "flow", "note": "「公民法」与「万民法」适用范围不同，不要与「十二铜表法」混作一部法典。", "stage": 2}}, {"title": "民法大全", "eq": "查士丁尼汇编", "text": "体系化、影响后世。", "scene": {"title": "罗马法演进四步", "items": [["习惯法", "贵族垄断·任意解释"], ["十二铜表法", "前450年·首部成文法"], ["万民法", "适用于外邦与跨区纠纷"], ["罗马民法大全", "查士丁尼·集大成"]], "sum": "由习惯到成文、由公民到万民，法律随帝国与社会演进而完善", "k": "flow", "note": "「公民法」与「万民法」适用范围不同，不要与「十二铜表法」混作一部法典。", "stage": 3}}]}, {"id": "6·地图-map-14", "sec": "6·地图", "title": "罗马帝国扩张与两分示意", "core": "看地中海如何成为「内湖」。", "memory": "罗马起于意大利半岛拉丁姆平原，经布匿战争控制西地中海，向东征服希腊、马其顿、小亚细亚、叙利亚与埃及，公元前2世纪至公元2世纪版图环抱地中海，不列颠、高卢、西班牙、北非、巴尔干与西亚皆入版图；395年分裂为西罗马（都拉文纳/罗马）与东罗马（都君士坦丁堡），476年西罗马亡，1453年东罗马亡。", "note": "本图为历史结构示意，疆域仅示大致范围，非现代行政区划或国界。", "pitfall": "把「罗马帝国」与「拜占庭帝国」视为完全无关的两个国家（实为东罗马延续）。", "steps": [{"title": "意大利·罗马", "eq": "半岛中部", "text": "共和国与帝国核心。", "scene": {"title": "罗马帝国形势示意", "pts": [[250, 170, 0, "意大利·罗马"], [210, 225, 0, "迦太基"], [385, 175, 1, "君士坦丁堡"], [180, 105, 2, "不列颠"]], "routes": [[250, 170, 210, 225, ""], [250, 170, 385, 175, ""], [250, 170, 180, 105, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，疆域仅示大致范围，非现代行政区划或国界。", "stage": 0}}, {"title": "迦太基", "eq": "北非·西地中海", "text": "布匿战争对手。", "scene": {"title": "罗马帝国形势示意", "pts": [[250, 170, 0, "意大利·罗马"], [210, 225, 0, "迦太基"], [385, 175, 1, "君士坦丁堡"], [180, 105, 2, "不列颠"]], "routes": [[250, 170, 210, 225, ""], [250, 170, 385, 175, ""], [250, 170, 180, 105, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，疆域仅示大致范围，非现代行政区划或国界。", "stage": 1}}, {"title": "君士坦丁堡", "eq": "东地中海", "text": "东罗马都城。", "scene": {"title": "罗马帝国形势示意", "pts": [[250, 170, 0, "意大利·罗马"], [210, 225, 0, "迦太基"], [385, 175, 1, "君士坦丁堡"], [180, 105, 2, "不列颠"]], "routes": [[250, 170, 210, 225, ""], [250, 170, 385, 175, ""], [250, 170, 180, 105, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，疆域仅示大致范围，非现代行政区划或国界。", "stage": 2}}, {"title": "不列颠", "eq": "帝国西北边", "text": "哈德良长城防务。", "scene": {"title": "罗马帝国形势示意", "pts": [[250, 170, 0, "意大利·罗马"], [210, 225, 0, "迦太基"], [385, 175, 1, "君士坦丁堡"], [180, 105, 2, "不列颠"]], "routes": [[250, 170, 210, 225, ""], [250, 170, 385, 175, ""], [250, 170, 180, 105, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，疆域仅示大致范围，非现代行政区划或国界。", "stage": 3}}]}, {"id": "6·人物-layers-15", "sec": "6·人物", "title": "斯巴达克、凯撒与屋大维", "core": "把三类人物与历史阶段对号入座。", "memory": "斯巴达克：前73—前71年领导角斗士与奴隶起义，沉重打击罗马奴隶制，起义被克拉苏镇压；凯撒：征服高卢、渡卢比孔河夺权，前44年遇刺，加速共和瓦解；屋大维：凯撒养子，击败安东尼与克利奥帕特拉，前27年获「奥古斯都」称号，创元首制，开启罗马帝国与「罗马和平」。", "note": "斯巴达克起义并未直接推翻共和国；屋大维才是帝国体制的奠基者。", "pitfall": "把「凯撒」误作「第一位罗马皇帝」，正式元首制由屋大维确立。", "steps": [{"title": "斯巴达克", "eq": "奴隶起义·前73—前71年", "text": "动摇奴隶制统治。", "scene": {"title": "罗马关键人物四层", "items": [["斯巴达克", "奴隶起义·前73—前71年"], ["凯撒", "高卢·独裁·前44年遇刺"], ["屋大维", "前27年元首制·奥古斯都"], ["查士丁尼", "东罗马·罗马民法大全"]], "sum": "分清阶段：起义者、共和终结者、帝国开创者与法典编纂者", "k": "layers", "note": "斯巴达克起义并未直接推翻共和国；屋大维才是帝国体制的奠基者。", "stage": 0}}, {"title": "凯撒", "eq": "高卢战功·终身独裁", "text": "加速共和制瓦解。", "scene": {"title": "罗马关键人物四层", "items": [["斯巴达克", "奴隶起义·前73—前71年"], ["凯撒", "高卢·独裁·前44年遇刺"], ["屋大维", "前27年元首制·奥古斯都"], ["查士丁尼", "东罗马·罗马民法大全"]], "sum": "分清阶段：起义者、共和终结者、帝国开创者与法典编纂者", "k": "layers", "note": "斯巴达克起义并未直接推翻共和国；屋大维才是帝国体制的奠基者。", "stage": 1}}, {"title": "屋大维", "eq": "奥古斯都·元首制", "text": "开创帝国与罗马和平。", "scene": {"title": "罗马关键人物四层", "items": [["斯巴达克", "奴隶起义·前73—前71年"], ["凯撒", "高卢·独裁·前44年遇刺"], ["屋大维", "前27年元首制·奥古斯都"], ["查士丁尼", "东罗马·罗马民法大全"]], "sum": "分清阶段：起义者、共和终结者、帝国开创者与法典编纂者", "k": "layers", "note": "斯巴达克起义并未直接推翻共和国；屋大维才是帝国体制的奠基者。", "stage": 2}}, {"title": "查士丁尼", "eq": "东罗马皇帝", "text": "编纂《罗马民法大全》。", "scene": {"title": "罗马关键人物四层", "items": [["斯巴达克", "奴隶起义·前73—前71年"], ["凯撒", "高卢·独裁·前44年遇刺"], ["屋大维", "前27年元首制·奥古斯都"], ["查士丁尼", "东罗马·罗马民法大全"]], "sum": "分清阶段：起义者、共和终结者、帝国开创者与法典编纂者", "k": "layers", "note": "斯巴达克起义并未直接推翻共和国；屋大维才是帝国体制的奠基者。", "stage": 3}}]}, {"id": "6·考点-matrix-16", "sec": "6·考点", "title": "中考高频与易错速记", "core": "时间、人物、法律与结局一一对应。", "memory": "前509共和国、前450《十二铜表法》、前27屋大维元首制、395帝国分裂、476西罗马灭亡；《十二铜表法》是罗马第一部成文法，《罗马民法大全》集罗马法大成；元老院是共和国权力核心；西罗马灭亡标志西欧奴隶制与古代史终结。", "note": "「罗马第一部成文法」＝《十二铜表法》；「欧洲大陆法系渊源」＝罗马法整体与《民法大全》。", "pitfall": "把「西罗马灭亡」与「东罗马灭亡」年份互换，或把「罗马和平」安给共和国。", "steps": [{"title": "前509", "eq": "共和国建立", "text": "元老院掌权", "scene": {"title": "罗马四年份", "center": "古罗马", "items": [["前509年", "共和国建立"], ["前450年", "十二铜表法"], ["前27年", "屋大维元首制"], ["476年", "西罗马灭亡"]], "sum": "四个年份串起兴亡，法律与政体配套记忆", "k": "matrix", "note": "「罗马第一部成文法」＝《十二铜表法》；「欧洲大陆法系渊源」＝罗马法整体与《民法大全》。", "stage": 0}}, {"title": "前450", "eq": "十二铜表法", "text": "首部成文法", "scene": {"title": "罗马四年份", "center": "古罗马", "items": [["前509年", "共和国建立"], ["前450年", "十二铜表法"], ["前27年", "屋大维元首制"], ["476年", "西罗马灭亡"]], "sum": "四个年份串起兴亡，法律与政体配套记忆", "k": "matrix", "note": "「罗马第一部成文法」＝《十二铜表法》；「欧洲大陆法系渊源」＝罗马法整体与《民法大全》。", "stage": 1}}, {"title": "前27", "eq": "屋大维元首制", "text": "帝国开启", "scene": {"title": "罗马四年份", "center": "古罗马", "items": [["前509年", "共和国建立"], ["前450年", "十二铜表法"], ["前27年", "屋大维元首制"], ["476年", "西罗马灭亡"]], "sum": "四个年份串起兴亡，法律与政体配套记忆", "k": "matrix", "note": "「罗马第一部成文法」＝《十二铜表法》；「欧洲大陆法系渊源」＝罗马法整体与《民法大全》。", "stage": 2}}, {"title": "476", "eq": "西罗马灭亡", "text": "西欧古代终结", "scene": {"title": "罗马四年份", "center": "古罗马", "items": [["前509年", "共和国建立"], ["前450年", "十二铜表法"], ["前27年", "屋大维元首制"], ["476年", "西罗马灭亡"]], "sum": "四个年份串起兴亡，法律与政体配套记忆", "k": "matrix", "note": "「罗马第一部成文法」＝《十二铜表法》；「欧洲大陆法系渊源」＝罗马法整体与《民法大全》。", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "1·基础", "title": "建国", "q": "罗马共和国建立于？A. 前753年　B. 前509年　C. 前27年　D. 476年", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「前509年」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：前509年"}, {"title": "提信息", "eq": "前509年驱逐王政、建立共和国", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：前509年驱逐王政、"}, {"title": "辨干扰", "eq": "前753是建城传说，前27是帝国开启", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：前753是建城传说，"}, {"title": "定结论", "eq": "选 B（B）。前509年驱逐王政、建立共和国", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 2, "s": "1·基础", "title": "法律", "q": "罗马第一部成文法是？A. 《汉谟拉比法典》　B. 《十二铜表法》　C. 《罗马民法大全》　D. 《查士丁尼法典》", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「十二铜表法」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：十二铜表法"}, {"title": "提信息", "eq": "前450年前后颁布《十二铜表法》", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：前450年前后颁布《"}, {"title": "辨干扰", "eq": "《民法大全》为拜占庭汇编，晚得多", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：《民法大全》为拜占庭"}, {"title": "定结论", "eq": "选 B（B）。前450年前后颁布《十二铜表法》", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 3, "s": "1·基础", "title": "政体", "q": "罗马共和国实际权力核心是？A. 公民大会　B. 元老院　C. 保民官　D. 执政官", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「元老院」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：元老院"}, {"title": "提信息", "eq": "元老院由贵族掌控，掌握决策与财政实权", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：元老院由贵族掌控，掌"}, {"title": "辨干扰", "eq": "公民大会受贵族操控，保民官维护平民", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：公民大会受贵族操控，"}, {"title": "定结论", "eq": "选 B（B）。元老院由贵族掌控，掌握决策与财政实权", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 4, "s": "1·基础", "title": "帝国", "q": "开创「元首制」、标志罗马进入帝国时代的是？A. 凯撒　B. 屋大维　C. 斯巴达克　D. 查士丁尼", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「屋大维」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：屋大维"}, {"title": "提信息", "eq": "前27年屋大维获奥古斯都称号，建元首制", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：前27年屋大维获奥古"}, {"title": "辨干扰", "eq": "凯撒遇刺于共和末期，未正式建帝制", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：凯撒遇刺于共和末期，"}, {"title": "定结论", "eq": "选 B（B）。前27年屋大维获奥古斯都称号，建元首制", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 5, "s": "1·基础", "title": "终结", "q": "西罗马帝国灭亡、标志西欧奴隶制与古代史终结的年份是？A. 395年　B. 476年　C. 1453年　D. 前27年", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「476年」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：476年"}, {"title": "提信息", "eq": "476年西罗马被日耳曼人灭亡", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：476年西罗马被日耳"}, {"title": "辨干扰", "eq": "395年是帝国分裂，1453年是东罗马灭亡", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：395年是帝国分裂，"}, {"title": "定结论", "eq": "选 B（B）。476年西罗马被日耳曼人灭亡", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 6, "s": "1·基础", "title": "起义", "q": "前73—前71年领导罗马奴隶起义的是？A. 斯巴达克　B. 汉尼拔　C. 伯里克利　D. 屋大维", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「斯巴达克」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：斯巴达克"}, {"title": "提信息", "eq": "斯巴达克领导角斗士与奴隶起义", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：斯巴达克领导角斗士与"}, {"title": "辨干扰", "eq": "汉尼拔为迦太基将领，伯里克利属雅典", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：汉尼拔为迦太基将领，"}, {"title": "定结论", "eq": "选 A（A）。斯巴达克领导角斗士与奴隶起义", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 A"}], "type": "选择题", "score": 2, "subj": false}, {"n": 7, "s": "1·基础", "title": "《十二铜表法》评价", "q": "为什么说《十二铜表法》既是平民的胜利，又仍有明显局限？", "d": 1, "steps": [{"title": "审设问", "eq": "按「成果—实质—局限」三层作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "成果", "eq": "成文刻板公示，限制贵族对习惯法的任意解释，审判有据可依。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "成果"}, {"title": "实质", "eq": "仍是维护奴隶主贵族与债务奴役的法律，维护家长权与私有财产。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "实质"}, {"title": "局限", "eq": "奴隶与平民未获平等地位，妇女权利受限，远非现代法治。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "局限"}], "type": "简答题", "score": 4, "subj": true}, {"n": 8, "s": "1·基础", "title": "共和国衰亡", "q": "结合扩张、奴隶制与社会矛盾，分析罗马共和国为何转向帝国。", "d": 1, "steps": [{"title": "审设问", "eq": "从外部扩张到内部危机再到军事集权，因果有序。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "扩张", "eq": "布匿战争等带来土地财富与大量奴隶，大地产兴起、小农破产。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "扩张"}, {"title": "危机", "eq": "阶级矛盾激化、斯巴达克起义与内战不断，共和机构失灵。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "危机"}, {"title": "转型", "eq": "军事将领拥兵自重，凯撒独裁后屋大维以元首制终结共和。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "转型"}], "type": "简答题", "score": 4, "subj": true}, {"n": 9, "s": "2·材料", "title": "十二铜表法材料", "q": "《十二铜表法》规定债务人不偿还可被拘押，同时把诉讼程序刻板公示。据此说明成文法的双重性。", "d": 2, "steps": [{"title": "审设问", "eq": "分别提炼「程序公开」与「内容等级」两层信息。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "进步", "eq": "法律条文公开，贵族不能再随意解释习惯法，平民维权有据。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "进步"}, {"title": "局限", "eq": "仍确认债务拘押与身份差别，维护债权人、贵族与奴隶主利益。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "局限"}, {"title": "认识", "eq": "法制进步与阶级局限可并存，评价须回到具体条文。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 10, "s": "2·材料", "title": "元首制材料", "q": "屋大维保留元老院、执政官等共和名义，却自称「元首」并独掌军权与最高权力。据此判断罗马政体实质。", "d": 2, "steps": [{"title": "审设问", "eq": "区分「名义形式」与「权力实质」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "名义", "eq": "元老院与执政官照旧存在，延续共和外壳。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "名义"}, {"title": "实质", "eq": "屋大维终身握军政与宗教最高权，实为君主集权。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "实质"}, {"title": "结论", "eq": "元首制是共和国向帝国的过渡形式，前27年标志帝国开始。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 11, "s": "2·材料", "title": "罗马法影响材料", "q": "中世纪后期意大利法学家重新研究《罗马民法大全》，其契约、物权与诉讼原则成为欧洲大陆法系基础。据此说明罗马法的历史影响。", "d": 2, "steps": [{"title": "审设问", "eq": "从当时作用与后世影响两个时间维度作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "当时", "eq": "维系庞大帝国的财产、交易与统治秩序，万民法适应多民族交往。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "当时"}, {"title": "后世", "eq": "查士丁尼汇编保存系统法律文本，成为欧洲大陆法系与近代法学渊源。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "后世"}, {"title": "辨析", "eq": "影响深远不等于其本身现代平等，须区分历史价值与阶级实质。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "辨析"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 12, "s": "2·材料", "title": "东西同期材料", "q": "前221年秦统一中国、前27年屋大维建元首制。比较秦汉帝国与罗马帝国在治理方式上的异同。", "d": 2, "steps": [{"title": "审设问", "eq": "从「统一规模—制度—法律—共同本质」四维对照。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "秦汉", "eq": "皇帝制度、郡县制、统一文字度量衡、以律令与儒法治国。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "秦汉"}, {"title": "罗马", "eq": "元首制、行省制、罗马法与军团，承袭城邦名义而实为集权。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "罗马"}, {"title": "共同", "eq": "均建立跨地域官僚与军队体系，以法律与制度维系奴隶制大帝国。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "共同"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 13, "s": "2·比较", "title": "共和与帝国", "q": "比较罗马共和国与罗马帝国在权力结构、法律发展与对外关系上的变化。", "d": 2, "steps": [{"title": "审设问", "eq": "分权力、法律与对外三栏对照，突出演变。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "权力", "eq": "元老院执政官共和 → 元首终身集权。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "权力"}, {"title": "法律", "eq": "《十二铜表法》公民法 → 万民法与《民法大全》。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "法律"}, {"title": "对外", "eq": "布匿战争争霸西地中海 → 环抱地中海、与帕提亚等长期对峙。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "对外"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 14, "s": "2·比较", "title": "罗马法演进", "q": "概述罗马法从习惯法到《罗马民法大全》的演进过程及推动因素。", "d": 2, "steps": [{"title": "审设问", "eq": "按四阶段列史实，再点明推动因素。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "阶段", "eq": "习惯法→《十二铜表法》→万民法→查士丁尼汇编《罗马民法大全》。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "阶段"}, {"title": "因素", "eq": "平民斗争、哲人与法学家贡献、帝国扩张与多民族治理需要。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "因素"}, {"title": "认识", "eq": "法律随社会经济与统治范围演进而体系化。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 15, "s": "2·比较", "title": "斯巴达克起义", "q": "斯巴达克起义虽被镇压，为什么仍被视为罗马史上的重要事件？", "d": 2, "steps": [{"title": "审设问", "eq": "从打击奴隶制、暴露危机与历史影响作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "规模", "eq": "前73—前71年数万奴隶与角斗士起事，多次击败罗马军。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "规模"}, {"title": "影响", "eq": "沉重打击奴隶制经济，迫使统治阶级调整剥削方式与军事部署。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "影响"}, {"title": "认识", "eq": "起义未直接推翻共和国，但加速社会矛盾暴露与制度转型。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 16, "s": "2·比较", "title": "西罗马灭亡", "q": "476年西罗马灭亡为何被看作西欧古代史的终结？", "d": 2, "steps": [{"title": "审设问", "eq": "从政治、经济、文化与东罗马延续四层说明。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "政治", "eq": "日耳曼人废黜末帝，西罗马中央集权政权与行省体系瓦解。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "政治"}, {"title": "经济社会", "eq": "奴隶制大地产与城市商业衰退，封建庄园与教会势力上升。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "经济社会"}, {"title": "边界", "eq": "东罗马（拜占庭）延续至1453年，故「终结」特指西欧。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "边界"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 17, "s": "3·综合", "title": "共和国到帝国论述", "q": "围绕「罗马帝国是共和国扩张与社会危机的产物」展开论述，至少用三个史实。", "d": 3, "steps": [{"title": "审设问", "eq": "观点明确，扩张、危机、制度转型三环相扣。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "史实一", "eq": "布匿战争胜利使罗马称霸西地中海，奴隶与财富大量涌入。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实一"}, {"title": "史实二", "eq": "大地产扩张、小农破产与斯巴达克起义暴露奴隶制危机，内战频仍。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实二"}, {"title": "结论", "eq": "凯撒独裁后屋大维前27年建元首制，说明帝国是扩张引发社会结构与权力重组的必然结果。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "论述小论文", "score": 10, "subj": true}, {"n": 18, "s": "3·综合", "title": "罗马法探究", "q": "给你三则材料：平民要求成文法、《十二铜表法》债务条文、查士丁尼《民法大全》序言。设计「罗马法两千年」展板提纲。", "d": 3, "steps": [{"title": "审设问", "eq": "按「起源—成文—体系化—影响」四栏，材料与史论对应。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "起源栏", "eq": "习惯法由贵族垄断解释，说明成文法的社会动因。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "起源栏"}, {"title": "成文栏", "eq": "《十二铜表法》公示限权，但仍维护债务奴役，两面评价。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "成文栏"}, {"title": "体系栏", "eq": "《民法大全》集大成并影响欧洲大陆法系，注明史料类型。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "体系栏"}], "type": "探究题", "score": 8, "subj": true}, {"n": 19, "s": "3·综合", "title": "比较材料", "q": "材料显示罗马公民法仅适用于罗马公民，帝国扩张后形成适用于各族的万民法。据此分析法律变化的原因与意义。", "d": 3, "steps": [{"title": "审设问", "eq": "从统治范围、经济交往与法制适应作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "原因", "eq": "版图横跨欧亚非、外邦人口与跨区域商贸增多，公民法不敷使用。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "原因"}, {"title": "变化", "eq": "万民法突破身份壁垒，规范财产、契约与纠纷处理。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "变化"}, {"title": "意义", "eq": "提升帝国治理弹性，成为后世国际法与民法的重要思想资源。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "意义"}], "type": "综合材料", "score": 8, "subj": true}, {"n": 20, "s": "3·综合", "title": "罗马遗产论述", "q": "从政治、法律、文化三个角度论述古罗马对后世欧洲的影响。", "d": 3, "steps": [{"title": "审设问", "eq": "分领域举例，兼及「制度实体」与「思想遗产」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "政治", "eq": "元老院、行省、军团与集权治理经验影响后世国家组织。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "政治"}, {"title": "法律", "eq": "《十二铜表法》到《罗马民法大全》奠定欧洲大陆法系基础。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "法律"}, {"title": "文化", "eq": "拉丁语衍生罗曼语族，道路、拱券、竞技与历法（儒略历）延续至今。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "文化"}], "type": "论述小论文", "score": 10, "subj": true}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><button class="zoom-btn" data-act="zoom">放大看图</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="历史知识动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'历史题引导 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st,unlocked=i<=st;
+  if(unlocked){
+   out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+tc(70,y+23,String(i+1),11,'#fff')+
+    TX(90,y+24,p.steps[i].hint||p.steps[i].eq,12,C.ink);
+  }else{
+   out+=BX(50,y,500,38,'#f8faf8',C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="#dce4df"/>'+tc(70,y+23,String(i+1),11,C.muted)+
+    TX(90,y+24,'点击「下一步」获取第 '+(i+1)+' 步引导',11,C.muted);
+  }
+ }
+ return frame(out,a.note||'先审设问，再据材料与所学分点作答');
+}
+function sceneTimeline(a){
+ const st=a.stage,evs=a.evs||[],title=a.title||'时间轴定位';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=evs.length,step=Math.min(110,480/Math.max(1,n-1));
+ const x0=300-(n-1)*step/2;
+ out+='<line x1="'+(x0-24)+'" y1="158" x2="'+(x0+(n-1)*step+24)+'" y2="158" stroke="'+C.line+'" stroke-width="4"/>';
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=x0+i*step,up=i%2===0;
+  out+='<circle cx="'+x+'" cy="158" r="'+(on?8:5)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(x,up?128:196,evs[i][0],11,on?C.orange:C.muted)+
+   tc(x,up?108:216,evs[i][1].length>11?evs[i][1].slice(0,10)+'…':evs[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,244,480,32,C.mint,C.green,7)+tc(300,265,a.sum||'按时间先后定位，约数与确切年份要区分',11,C.green);
+ return out;
+}
+function sceneChain(a){
+ const st=a.stage,items=a.items||[],title=a.title||'因果链推演';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length);
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=50+i*128,col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=BX(x,110,116,120,on?'#fff':'#f6f8f5',on?col:C.line,9)+
+   BX(x,110,116,28,on?col:'#e5ebe6',null,9)+tc(x+58,130,items[i][0],12,on?'#fff':C.muted);
+  const lines=String(items[i][1]).split('|');
+  for(let j=0;j<Math.min(3,lines.length);j++)out+=tc(x+58,158+j*22,lines[j].length>9?lines[j].slice(0,8)+'…':lines[j],10,on?C.ink:C.muted);
+  if(i<n-1)out+=ARROW(x+118,170,x+126,170,on?C.orange:C.line,2);
+ }
+ if(st>=3)out+=BX(60,244,480,32,'#fff0ce',C.orange,7)+tc(300,265,a.sum||'因果有序：背景→原因→经过→结果→影响',11,C.orange);
+ return out;
+}
+function sceneCompare(a){
+ const st=a.stage,rows=a.rows||[],cols=a.cols||['比较项','甲','乙'],title=a.title||'多维对照';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const cw=480/cols.length,y0=98,rh=Math.min(42,168/Math.max(1,rows.length));
+ for(let j=0;j<cols.length;j++)out+=BX(60+j*cw,y0,cw-4,30,C.green,null,6)+tc(60+j*cw+(cw-4)/2,y0+20,cols[j],11,'#fff');
+ for(let i=0;i<rows.length;i++){
+  const on=st>=i,y=y0+38+i*rh;
+  for(let j=0;j<cols.length;j++){
+   const v=String(rows[i][j]||'');
+   out+=BX(60+j*cw,y,cw-4,rh-4,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?C.line:null,5)+
+    tc(60+j*cw+(cw-4)/2,y+(rh-4)/2+4,v.length>Math.floor(cw/11)?v.slice(0,Math.floor(cw/11)-1)+'…':v,10,on?C.ink:C.muted);
+  }
+ }
+ if(st>=3)out+=BX(60,252,480,28,'#fff0ce',C.orange,7)+tc(300,271,a.sum||'横看异同，纵看变化，术语对应准确',11,C.orange);
+ return out;
+}
+function sceneMap(a){
+ const st=a.stage,pts=a.pts||[],routes=a.routes||[],title=a.title||'历史形势示意';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(55,90,490,166,'#fbfaf4',C.line,10);
+ for(const p of pts){
+  const on=st>=Math.min(2,p[2]||0);
+  out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?6:4)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(p[0],p[1]-11,p[3]||'',10,on?C.ink:C.muted);
+ }
+ for(let i=0;i<Math.min(st,routes.length);i++){
+  const r=routes[i];
+  out+=ARROW(r[0],r[1],r[2],r[3],[C.blue,C.orange,C.purple][i%3],3)+
+   tc((r[0]+r[2])/2,(r[1]+r[3])/2-10,r[4]||'',10,[C.blue,C.orange,C.purple][i%3]);
+ }
+ if(st>=3)out+=BX(60,262,480,26,'#fff0ce',C.orange,6)+tc(300,280,a.sum||'历史结构示意：地点仅示相对位置，非现代行政区划或国界',10,C.orange);
+ return out;
+}
+function sceneLayers(a){
+ const st=a.stage,items=a.items||[],title=a.title||'结构分层';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),h=34,y0=98;
+ for(let i=0;i<n;i++){
+  const on=st>=i,y=y0+i*(h+6),col=[C.green,C.blue,C.orange,C.purple][i];
+  out+=BX(60,y,480,h,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?col:C.line,8)+
+   BX(60,y,8,h,on?col:C.line,null,3)+
+   TX(82,y+h/2+4,items[i][0],12,on?col:C.muted)+
+   TX(210,y+h/2+4,items[i][1].length>30?items[i][1].slice(0,29)+'…':items[i][1],11,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,258,480,28,C.mint,C.green,7)+tc(300,277,a.sum||'由上到下逐层辨识各自职责与关系',11,C.green);
+ return out;
+}
+function sceneSource(a){
+ const st=a.stage,title=a.title||'史料 ↔ 推论';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(50,96,285,150,'#fffaf0',C.gold,9)+TX(64,120,'史料原文',12,C.orange);
+ const lines=a.quote||[];
+ for(let i=0;i<Math.min(4,lines.length);i++)out+=TX(64,146+i*24,lines[i].length>22?lines[i].slice(0,21)+'…':lines[i],10,C.ink);
+ if(st>=1)out+=BX(348,96,202,68,C.mint,C.green,9)+TX(360,118,'能推出',12,C.green)+
+   TX(360,140,(a.yes||'').length>17?(a.yes||'').slice(0,16)+'…':(a.yes||''),10,C.ink);
+ if(st>=2)out+=BX(348,178,202,68,'#fff0ce',C.orange,9)+TX(360,200,'不能推出',12,C.orange)+
+   TX(360,222,(a.no||'').length>17?(a.no||'').slice(0,16)+'…':(a.no||''),10,C.ink);
+ if(st>=3)out+=BX(50,258,500,28,'#fff',C.line,7)+tc(300,277,a.sum||'论从史出：区分材料直接证据与过度推论',11,C.green);
+ return out;
+}
+function sceneFlow(a){
+ const st=a.stage,items=a.items||[],title=a.title||'制度与流程';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),w=480/n;
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=60+i*w;
+  out+=BX(x,104,w-10,58,on?(i===st?'#fff0ce':C.mint):'#f8faf8',on?(i===st?C.orange:C.green):C.line,9)+
+   tc(x+(w-10)/2,128,items[i][0],12,on?C.ink:C.muted)+
+   tc(x+(w-10)/2,150,items[i][1],10,on?C.green:C.muted);
+  if(i<n-1)out+=ARROW(x+w-8,133,x+w+2,133,on?C.orange:C.line,2);
+ }
+ if(st>=1)out+=BX(60,186,480,76,'#fff',C.line,9)+TX(76,212,'当前要点：'+items[Math.min(st,n-1)][0],12,C.orange)+
+  TX(76,238,String(items[Math.min(st,n-1)][2]||'').length>36?String(items[Math.min(st,n-1)][2]||'').slice(0,35)+'…':String(items[Math.min(st,n-1)][2]||''),11,C.ink);
+ if(st>=3)out+=BX(60,268,480,22,C.mint,C.green,6)+tc(300,283,a.sum||'按顺序记忆各环节及其相互作用',10,C.green);
+ return out;
+}
+function sceneMatrix(a){
+ const st=a.stage,items=a.items||[],title=a.title||'核心要素';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=AT(300,172,44,a.center||'核心',C.green);
+ const pos=[[70,104],[350,104],[70,206],[350,206]];
+ for(let i=0;i<Math.min(4,items.length);i++){
+  const on=st>=i,x=pos[i][0],y=pos[i][1],col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=ARROW(x+100,y+28,300+(x<300?-44:44),172,on?col:C.line,2)+
+   BX(x,y,180,56,on?'#fff':'#f8faf8',on?col:C.line,8)+
+   TX(x+12,y+22,items[i][0],12,on?col:C.muted)+
+   TX(x+12,y+44,items[i][1].length>17?items[i][1].slice(0,16)+'…':items[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,272,480,20,C.mint,C.green,5)+tc(300,286,a.sum||'四个要素相互联系，不可孤立记忆',10,C.green);
+ return out;
+}
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'timeline': return frame(sceneTimeline(a),a.note);
+  case 'chain': return frame(sceneChain(a),a.note);
+  case 'compare': return frame(sceneCompare(a),a.note);
+  case 'map': return frame(sceneMap(a),a.note);
+  case 'layers': return frame(sceneLayers(a),a.note);
+  case 'source': return frame(sceneSource(a),a.note);
+  case 'flow': return frame(sceneFlow(a),a.note);
+  case 'matrix': return frame(sceneMatrix(a),a.note);
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步答案">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='zoom'){const z=p.root.classList.toggle('zoomed');b.textContent=z?'适应宽度':'放大看图';return}stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtype'+(q.subj?' subj':'')+'">'+esc(q.type)+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="score">'+q.score+'分</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='hist-2026-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>
