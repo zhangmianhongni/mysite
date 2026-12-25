@@ -1,0 +1,404 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第22课 实现第一个百年奋斗目标 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+
+.chapter-nav span{color:#8aa79a;border:1px solid #ffffff1c;border-radius:7px;padding:5px 10px;font-size:12px;opacity:.55}
+.source-card{background:#fffaf0;border:1px solid #efd7a5;border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;margin:14px 0;color:#5b432a}
+.source-card b{display:block;color:var(--orange);font-size:13px;margin-bottom:6px}
+.source-card p{margin:0;font-size:14px;line-height:1.8}
+.hist-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.hist-link{display:block;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none;transition:.2s}
+.hist-link:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+.hist-link b{display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.hist-link span{font-size:12px;color:var(--muted)}
+.qtype{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--mint);color:var(--green);margin-right:6px;font-weight:600}
+.qtype.subj{background:#fff0ce;color:#a15a1c}
+.score{font-size:11px;color:var(--muted);margin-left:6px}
+.zoom-btn{display:none}
+@media(max-width:640px){
+  .source-card{padding:12px}
+  .hist-links{grid-template-columns:1fr}
+  .visual{overflow:visible}
+  .visual svg{min-width:0!important;width:100%!important;height:auto!important}
+  .zoom-btn{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--green)}
+  .zoomed .visual{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .zoomed .visual svg{min-width:460px!important;width:460px!important}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html">← 栏目导览</a><a href="../../index.html#/2026初二下/历史">返回2026初二下 · 历史课程</a><a href="../../../history/index.html">全局历史库</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">HISTORY LAB / 动画讲义 22</div>
+<h1><small>统编人教版（2024）· 八年级下册 · 第七单元 全面建设社会主义现代化国家 · 第22课</small>实现第一个百年奋斗目标</h1>
+<p>从1921年建党到2021年全面建成小康社会、党的百年奋斗第三个历史决议，理解第一个百年奋斗目标实现的历史纵深与「十个坚持」经验。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道混合分层题</span><span>28 个分步演示</span><span>8 个全局库入口</span></div>
+<div class="chapter-nav" aria-label="本册课程切换（仅试点课可打开）"><span title="待制作">第1课 中华人民共和国成立</span><span title="待制作">第2课 巩固人民民主政权</span><span title="待制作">第3课 社会主义制度建立</span><span title="待制作">第4课 独立自主的和平外交</span><span title="待制作">第5课 艰辛探索与曲折发展</span><span title="待制作">第6课 社会主义建设的巨大成就和先锋模范</span><span title="待制作">第7课 国防现代化起步和外交工作新突破</span><span title="待制作">第8课 伟大的历史转折</span><span title="待制作">第9课 改革开放的起步</span><span title="待制作">第10课 改革开放和社会主义现代化建设的全面展开</span><span title="待制作">第11课 社会主义初级阶段基本路线</span><span title="待制作">第12课 加快改革开放和社会主义现代化建设步伐</span><span title="待制作">第13课 中国特色社会主义事业取得新成就</span><span title="待制作">第14课 国防和外交工作新局面</span><span title="待制作">第15课 开始全面建设小康社会</span><span title="待制作">第16课 夺取全面建设小康社会新胜利</span><span title="待制作">第17课 推进国防军队建设和外交工作</span><span title="待制作">第18课 擘画中国梦宏伟蓝图</span><span title="待制作">第19课 决胜全面建成小康社会</span><span title="待制作">第20课 维护国家安全和推进祖国统一</span><span title="待制作">第21课 构建人类命运共同体与中国特色大国外交</span><a href="历史-第22课-实现第一个百年奋斗目标.html" aria-current="page">第22课 实现第一个百年奋斗目标</a><span title="待制作">第23课 开启全面建设社会主义现代化国家新征程</span><span title="待制作">第24课 活动课 新时代社会生活的巨大变化</span></div>
+</div></header>
+<nav class="nav" aria-label="本课导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道分层例题</a><a href="#global">全局历史库</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>第七单元 全面建设社会主义现代化国家 · 第22课</strong><p>先定时空，再看因果与史料，最后用采分点规范作答；地图与形势图均为历史结构示意，非现代行政区划或国界。</p></div><div class="route">① 定时空 → ② 读史料 → ③ 分层练 → ④ 全局查</div></div>
+<div class="source-card"><b>史料一 · 百年宣告</b><p>「今天，我们在这里隆重集会，庆祝中国共产党成立一百周年……我们实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会。」——2021年7月1日习近平在庆祝中国共产党成立100周年大会上的讲话。<br><small>设问提示：为什么「全面建成小康社会」被称为第一个百年奋斗目标？</small></p></div>
+<div class="source-card"><b>史料二 · 第三个历史决议</b><p>2021年11月中共十九届六中全会通过《中共中央关于党的百年奋斗重大成就和历史经验的决议》，总结「十个坚持」历史经验，是党历史上第三个历史决议。<br><small>设问提示：前两个历史决议分别是什么？三个历史决议有何共同的方法论？</small></p></div>
+<div class="source-card"><b>史料三 · 十个坚持</b><p>坚持党的领导、坚持人民至上、坚持理论创新、坚持独立自主、坚持中国道路、坚持胸怀天下、坚持开拓创新、坚持敢于斗争、坚持统一战线、坚持自我革命。<br><small>设问提示：「十个坚持」中哪一条最根本？为什么「自我革命」意义特殊？</small></p></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把这一课看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一课</h2><p>必须背★ · 先说时间与主体，再说因果与影响</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 百年奋斗历程</b><p>1921年中国共产党成立，团结带领中国人民经过28年浴血奋斗，1949年建立中华人民共和国、中国人民站起来；1956年三大改造完成、社会主义制度建立；1978年十一届三中全会开启改革开放、中国人民逐渐富起来；2012年中国特色社会主义进入新时代，脱贫攻坚、全面建成小康社会，2021年宣告实现第一个百年奋斗目标、中国人民强起来，中华民族迎来从站起来、富起来到强起来的伟大飞跃。</p></div>
+<div class="cheat"><b>必须背★ / 第一个百年目标实现</b><p>2021年7月1日庆祝中国共产党成立100周年大会上，习近平庄严宣告：我国实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会，历史性地解决了绝对贫困问题（现行标准下9899万农村贫困人口全部脱贫），正在意气风发向着全面建成社会主义现代化强国的第二个百年奋斗目标迈进；实现第一个百年目标是中华民族伟大复兴的关键一步，是党向人民、向历史作出的庄严承诺的兑现。</p></div>
+<div class="cheat"><b>必须背★ / 第三个历史决议</b><p>1945年中共六届七中全会通过《关于若干历史问题的决议》、1981年十一届六中全会通过《关于建国以来党的若干历史问题的决议》，2021年11月十九届六中全会通过《中共中央关于党的百年奋斗重大成就和历史经验的决议》；第三个决议重点总结新时代党和国家事业取得的历史性成就、发生的历史性变革，总结百年奋斗「十个坚持」历史经验，坚持实事求是、一分为二、以史为鉴、开创未来，与前两个决议一脉相承，共同体现党勇于自我革命与总结历史规律的政治品格。</p></div>
+<div class="cheat"><b>必须背★ / 十个坚持</b><p>「十个坚持」：坚持党的领导（根本保证）、坚持人民至上（根本立场）、坚持理论创新、坚持独立自主、坚持中国道路、坚持胸怀天下、坚持开拓创新、坚持敢于斗争、坚持统一战线、坚持自我革命；其中党的领导是速度最快、最根本的保证，人民至上是价值根基，自我革命是党跳出治乱兴衰历史周期率的第二个答案（第一个答案是让人民监督政府），体现党永葆先进性的自觉。</p></div>
+<div class="cheat"><b>必须背★ / 全面小康的里程碑意义</b><p>从2000年总体小康（低水平、不全面、不平衡）到2020年全面建成小康社会，历经十六大提出、十七大新要求、十八大升级「全面建成」、十九大决胜部署，到2021年庄严宣告，一百年来党带领人民使中国从积贫积弱、半殖民地半封建走向经济总量世界第二、数亿人口脱贫、民生与生态全面改善，创造了经济快速发展和社会长期稳定两大奇迹，在中华民族发展史、人类减贫史上具有里程碑意义。</p></div>
+<div class="cheat"><b>必须背★ / 两个历史周期率答案</b><p>1945年黄炎培在延安向毛泽东提出「其兴也勃焉，其亡也忽焉」的历史周期率之问，毛泽东回答「让人民来监督政府，人人起来负责」（第一个答案）；新时代习近平提出「勇于自我革命」是第二个答案，以全面从严治党、反腐败斗争、自我净化自我完善自我革新自我提高，确保党不变质不变色不变味，与「坚持党的领导」「坚持人民至上」共同构成百年经验的核心。</p></div>
+<div class="cheat"><b>必须背★ / 从第一个百年到第二个百年</b><p>第一个百年目标实现后，我国开启全面建设社会主义现代化国家新征程：到2035年基本实现社会主义现代化，到本世纪中叶（新中国成立100年）建成富强民主文明和谐美丽的社会主义现代化强国，实现第二个百年奋斗目标与中华民族伟大复兴；全面小康是「小康」而非「现代化」，仍须脚踏实地、接续奋斗（第23课展开）。</p></div>
+<div class="cheat"><b>必须背★ / 历史认识</b><p>百年奋斗证明：没有共产党就没有新中国，就没有中华民族伟大复兴；党的领导、人民至上、中国道路、理论创新与自我革命是历史经验的集中凝练；实现第一个百年目标是新的起点，必须以史为鉴、开创未来，把个人奋斗融入第二个百年新征程。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道混合分层题·一步一步推</h2><p>基础8（选择6+简答2）/ 中档8（材料4+简答4）/ 综合4（探究·论述）</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">选择题按「审设问→提信息→辨干扰→定结论」推进；主观题按「审设问→读材料/定范围→分点列采分点→规范自检」推进，开放题不设唯一答案。</p></section>
+<section id="global"><div class="section-head"><span class="no">04</span><h2>联动顶层全局历史库</h2><p>从这一课直达通史年表、条约速查、人物档案与易错辨析</p></div>
+<div class="hist-links"><a class="hist-link" href="../../../history/modern-china.html#semiTable"><b>半殖民地化进程表</b><span>百年巨变：从半殖民地到第一个百年奋斗目标</span></a>
+<a class="hist-link" href="../../../history/world-history.html"><b>世界史 40 事件</b><span>2020 年前后世界发展对照</span></a>
+<a class="hist-link" href="../../../history/modern-china.html#exam-hub"><b>近代史中考考点速查</b><span>1949 年前后的历史分界与近代线索对照</span></a>
+<a class="hist-link" href="../../../history/modern-china.html#person-hub"><b>近现代人物速查</b><span>毛泽东、周恩来、彭德怀等人物事迹与评价</span></a>
+<a class="hist-link" href="../../../history/modern-china.html#pitfallCards"><b>近代史易错辨析</b><span>阶段划分与程度词口径对照</span></a>
+<a class="hist-link" href="../../../history/modern-china.html#semiTable"><b>半殖民地化进程表</b><span>从半殖民地半封建到独立自主的历史对照</span></a></div>
+<p class="note">顶层 <a href="../../../history/index.html">history/ 全局历史栏目</a> 是跨年级通史资料库；本讲义为教材同步课内训练，二者口径一致、互为补充。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>八年级下册 · 第七单元 全面建设社会主义现代化国家 · 第22课《实现第一个百年奋斗目标》<br>统编人教版（2024）· 2026初二下</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="../../index.html#/2026初二下/历史">返回本学期历史课程</a><a href="../../../history/index.html">全局历史库</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=22;
+const lessons=[{"id": "22·时空-timeline-1", "sec": "22·时空", "title": "时间轴：百年奋斗到第一个百年", "core": "把1921—2021年的关键节点排清。", "memory": "1921年中国共产党成立→1949年中华人民共和国成立→1956年社会主义制度建立→1978年十一届三中全会改革开放→2000年总体小康→2012年新时代历史起点→2020年全面建成小康社会、脱贫攻坚胜利→2021年7月1日庄严宣告实现第一个百年奋斗目标→2021年11月十九届六中全会通过第三个历史决议。", "note": "「1921、1949、1956、1978、2020建成、2021宣告与决议」六个节点须准确。", "pitfall": "把2020年「建成」与2021年「宣告」混作同一表述，或把第三个历史决议误记为1981年。", "steps": [{"title": "1921", "eq": "中国共产党成立", "text": "开天辟地。", "scene": {"title": "百年奋斗关键节点", "evs": [["1921", "建党"], ["1949/56", "建国·制度"], ["1978", "改革开放"], ["2020/21", "全面小康"]], "sum": "2020建成、2021宣告，2021年11月通过第三个历史决议", "k": "timeline", "note": "「1921、1949、1956、1978、2020建成、2021宣告与决议」六个节点须准确。", "stage": 0}}, {"title": "1949/56", "eq": "建国／制度建立", "text": "站起来、进入社会主义。", "scene": {"title": "百年奋斗关键节点", "evs": [["1921", "建党"], ["1949/56", "建国·制度"], ["1978", "改革开放"], ["2020/21", "全面小康"]], "sum": "2020建成、2021宣告，2021年11月通过第三个历史决议", "k": "timeline", "note": "「1921、1949、1956、1978、2020建成、2021宣告与决议」六个节点须准确。", "stage": 1}}, {"title": "1978", "eq": "改革开放", "text": "富起来起点。", "scene": {"title": "百年奋斗关键节点", "evs": [["1921", "建党"], ["1949/56", "建国·制度"], ["1978", "改革开放"], ["2020/21", "全面小康"]], "sum": "2020建成、2021宣告，2021年11月通过第三个历史决议", "k": "timeline", "note": "「1921、1949、1956、1978、2020建成、2021宣告与决议」六个节点须准确。", "stage": 2}}, {"title": "2020/21", "eq": "全面小康／庄严宣告", "text": "第一个百年目标实现。", "scene": {"title": "百年奋斗关键节点", "evs": [["1921", "建党"], ["1949/56", "建国·制度"], ["1978", "改革开放"], ["2020/21", "全面小康"]], "sum": "2020建成、2021宣告，2021年11月通过第三个历史决议", "k": "timeline", "note": "「1921、1949、1956、1978、2020建成、2021宣告与决议」六个节点须准确。", "stage": 3}}]}, {"id": "22·宣告-flow-2", "sec": "22·宣告", "title": "第一个百年目标的实现", "core": "从「承诺」到「兑现」的百年逻辑。", "memory": "1921年建党即肩负为中国人民谋幸福、为中华民族谋复兴的初心使命；2002年十六大确定到建党100年全面建成小康社会；2020年底脱贫攻坚全面胜利、现行标准下9899万农村贫困人口全部脱贫，全面建成小康社会；2021年7月1日习近平在建党百年大会上庄严宣告第一个百年奋斗目标实现，中华民族伟大复兴迈出关键一步，历史性解决绝对贫困问题，兑现党向人民与历史的庄严承诺。", "note": "「2020年建成、2021年7月1日宣告」「全面小康≠现代化强国」两处须分清。", "pitfall": "把第一个百年目标误记为「建成社会主义现代化强国」（那是第二个百年），或把宣告时间写成2020年。", "steps": [{"title": "初心", "eq": "1921建党·民族复兴", "text": "百年使命起点。", "scene": {"title": "第一个百年目标实现链", "items": [["初心", "1921年·为民族复兴"], ["定标", "十六大·2021年全面小康"], ["达成", "2020年·脱贫与全面小康"], ["宣告", "2021年7月1日"]], "sum": "第一个百年＝全面建成小康社会，第二个百年＝建成现代化强国", "k": "flow", "note": "「2020年建成、2021年7月1日宣告」「全面小康≠现代化强国」两处须分清。", "stage": 0}}, {"title": "目标", "eq": "2002十六大·建党百年全面小康", "text": "两个一百年之首。", "scene": {"title": "第一个百年目标实现链", "items": [["初心", "1921年·为民族复兴"], ["定标", "十六大·2021年全面小康"], ["达成", "2020年·脱贫与全面小康"], ["宣告", "2021年7月1日"]], "sum": "第一个百年＝全面建成小康社会，第二个百年＝建成现代化强国", "k": "flow", "note": "「2020年建成、2021年7月1日宣告」「全面小康≠现代化强国」两处须分清。", "stage": 1}}, {"title": "建成", "eq": "2020脱贫胜利·全面小康", "text": "9899万人脱贫。", "scene": {"title": "第一个百年目标实现链", "items": [["初心", "1921年·为民族复兴"], ["定标", "十六大·2021年全面小康"], ["达成", "2020年·脱贫与全面小康"], ["宣告", "2021年7月1日"]], "sum": "第一个百年＝全面建成小康社会，第二个百年＝建成现代化强国", "k": "flow", "note": "「2020年建成、2021年7月1日宣告」「全面小康≠现代化强国」两处须分清。", "stage": 2}}, {"title": "宣告", "eq": "2021.7.1庄严宣告", "text": "第一个百年目标兑现。", "scene": {"title": "第一个百年目标实现链", "items": [["初心", "1921年·为民族复兴"], ["定标", "十六大·2021年全面小康"], ["达成", "2020年·脱贫与全面小康"], ["宣告", "2021年7月1日"]], "sum": "第一个百年＝全面建成小康社会，第二个百年＝建成现代化强国", "k": "flow", "note": "「2020年建成、2021年7月1日宣告」「全面小康≠现代化强国」两处须分清。", "stage": 3}}]}, {"id": "22·分期-flow-3", "sec": "22·分期", "title": "百年奋斗四个历史时期", "core": "按第三个历史决议的权威分期记忆。", "memory": "第三个历史决议把党的百年奋斗划分为四个历史时期：①新民主主义革命时期（1921—1949，浴血奋战、百折不挠，建立中华人民共和国，实现民族独立与人民解放）；②社会主义革命和建设时期（1949—1978，自力更生、发愤图强，确立社会主义基本制度，推进社会主义建设）；③改革开放和社会主义现代化建设新时期（1978—2012，解放思想、锐意进取，开创发展中国特色社会主义，实现总体小康与全面小康推进）；④中国特色社会主义新时代（2012年以来，自信自强、守正创新，全面建成小康社会、开启全面建设社会主义现代化国家新征程）。", "note": "四个时期关键词「浴血奋战、自力更生、解放思想、自信自强」须与时期一一对应。", "pitfall": "把「社会主义革命和建设时期」与「改革开放新时期」时间界线记错（1978年十一届三中全会为界）。", "steps": [{"title": "1921—49", "eq": "新民主主义革命", "text": "浴血奋战·建国。", "scene": {"title": "百年奋斗四个时期", "items": [["1921—1949", "新民主主义革命·浴血奋战"], ["1949—1978", "社会主义革命和建设·自力更生"], ["1978—2012", "改革开放新时期·解放思想"], ["2012年以来", "新时代·自信自强"]], "sum": "四个时期接续奋斗，主题贯穿实现中华民族伟大复兴", "k": "flow", "note": "四个时期关键词「浴血奋战、自力更生、解放思想、自信自强」须与时期一一对应。", "stage": 0}}, {"title": "1949—78", "eq": "社会主义革命和建设", "text": "自力更生·制度建立。", "scene": {"title": "百年奋斗四个时期", "items": [["1921—1949", "新民主主义革命·浴血奋战"], ["1949—1978", "社会主义革命和建设·自力更生"], ["1978—2012", "改革开放新时期·解放思想"], ["2012年以来", "新时代·自信自强"]], "sum": "四个时期接续奋斗，主题贯穿实现中华民族伟大复兴", "k": "flow", "note": "四个时期关键词「浴血奋战、自力更生、解放思想、自信自强」须与时期一一对应。", "stage": 1}}, {"title": "1978—2012", "eq": "改革开放新时期", "text": "解放思想·富起来。", "scene": {"title": "百年奋斗四个时期", "items": [["1921—1949", "新民主主义革命·浴血奋战"], ["1949—1978", "社会主义革命和建设·自力更生"], ["1978—2012", "改革开放新时期·解放思想"], ["2012年以来", "新时代·自信自强"]], "sum": "四个时期接续奋斗，主题贯穿实现中华民族伟大复兴", "k": "flow", "note": "四个时期关键词「浴血奋战、自力更生、解放思想、自信自强」须与时期一一对应。", "stage": 2}}, {"title": "2012以来", "eq": "中国特色社会主义新时代", "text": "自信自强·强起来。", "scene": {"title": "百年奋斗四个时期", "items": [["1921—1949", "新民主主义革命·浴血奋战"], ["1949—1978", "社会主义革命和建设·自力更生"], ["1978—2012", "改革开放新时期·解放思想"], ["2012年以来", "新时代·自信自强"]], "sum": "四个时期接续奋斗，主题贯穿实现中华民族伟大复兴", "k": "flow", "note": "四个时期关键词「浴血奋战、自力更生、解放思想、自信自强」须与时期一一对应。", "stage": 3}}]}, {"id": "22·决议-compare-4", "sec": "22·决议", "title": "三个历史决议对照", "core": "1945、1981、2021一脉相承。", "memory": "1945年六届七中全会《关于若干历史问题的决议》总结建党以来特别是左倾错误教训，确立实事求是、为七大奠基；1981年十一届六中全会《关于建国以来党的若干历史问题的决议》彻底否定文革、科学评价毛泽东，完成指导思想拨乱反正；2021年十九届六中全会《中共中央关于党的百年奋斗重大成就和历史经验的决议》重点总结新时代成就与「十个坚持」经验，共同坚持实事求是、以史为鉴、开创未来。", "note": "三个决议年份与会议须一一绑定：1945六届七中、1981十一届六中、2021十九届六中。", "pitfall": "把第三次历史决议误记为「2021年十九大」，或把「彻底否定文革」归给2021年决议。", "steps": [{"title": "1945", "eq": "六届七中全会", "text": "建党以来历史问题·为七大奠基。", "scene": {"title": "三个历史决议对照", "cols": ["时间", "会议", "侧重"], "rows": [["1945", "六届七中全会", "总结建党以来·纠左"], ["1981", "十一届六中全会", "否定文革·评价毛泽东"], ["2021", "十九届六中全会", "百年成就·十个坚持"], ["共同点", "实事求是", "以史为鉴·开创未来"]], "sum": "三次决议分别服务抗战胜利、改革开放与民族复兴，方法论一脉相承", "k": "compare", "note": "三个决议年份与会议须一一绑定：1945六届七中、1981十一届六中、2021十九届六中。", "stage": 0}}, {"title": "1981", "eq": "十一届六中全会", "text": "否定文革·科学评价毛泽东。", "scene": {"title": "三个历史决议对照", "cols": ["时间", "会议", "侧重"], "rows": [["1945", "六届七中全会", "总结建党以来·纠左"], ["1981", "十一届六中全会", "否定文革·评价毛泽东"], ["2021", "十九届六中全会", "百年成就·十个坚持"], ["共同点", "实事求是", "以史为鉴·开创未来"]], "sum": "三次决议分别服务抗战胜利、改革开放与民族复兴，方法论一脉相承", "k": "compare", "note": "三个决议年份与会议须一一绑定：1945六届七中、1981十一届六中、2021十九届六中。", "stage": 1}}, {"title": "2021", "eq": "十九届六中全会", "text": "百年成就与「十个坚持」经验。", "scene": {"title": "三个历史决议对照", "cols": ["时间", "会议", "侧重"], "rows": [["1945", "六届七中全会", "总结建党以来·纠左"], ["1981", "十一届六中全会", "否定文革·评价毛泽东"], ["2021", "十九届六中全会", "百年成就·十个坚持"], ["共同点", "实事求是", "以史为鉴·开创未来"]], "sum": "三次决议分别服务抗战胜利、改革开放与民族复兴，方法论一脉相承", "k": "compare", "note": "三个决议年份与会议须一一绑定：1945六届七中、1981十一届六中、2021十九届六中。", "stage": 2}}, {"title": "共同", "eq": "实事求是、以史为鉴", "text": "总结历史、开创未来。", "scene": {"title": "三个历史决议对照", "cols": ["时间", "会议", "侧重"], "rows": [["1945", "六届七中全会", "总结建党以来·纠左"], ["1981", "十一届六中全会", "否定文革·评价毛泽东"], ["2021", "十九届六中全会", "百年成就·十个坚持"], ["共同点", "实事求是", "以史为鉴·开创未来"]], "sum": "三次决议分别服务抗战胜利、改革开放与民族复兴，方法论一脉相承", "k": "compare", "note": "三个决议年份与会议须一一绑定：1945六届七中、1981十一届六中、2021十九届六中。", "stage": 3}}]}, {"id": "22·经验-layers-5", "sec": "22·经验", "title": "「十个坚持」与两个答案", "core": "把根本保证、根本立场与自我革命定位说清。", "memory": "「十个坚持」：坚持党的领导（根本保证）、人民至上（根本立场）、理论创新、独立自主、中国道路、胸怀天下、开拓创新、敢于斗争、统一战线、自我革命；其中「坚持党的领导」是百年奋斗最根本的保证，「坚持人民至上」体现初心与立场，「坚持自我革命」是跳出治乱兴衰历史周期率的第二个答案（第一个答案为1945年毛泽东提出的「让人民监督政府」），二者结合确保党长期执政不变质。", "note": "「党的领导＝根本保证」「人民至上＝根本立场」「自我革命＝第二个答案」三处定位须准。", "pitfall": "把「人民至上」误作「根本保证」，或把「让人民监督政府」与「自我革命」两个答案顺序颠倒。", "steps": [{"title": "根本保证", "eq": "坚持党的领导", "text": "总揽全局、协调各方。", "scene": {"title": "十个坚持核心定位", "items": [["根本保证", "坚持党的领导"], ["根本立场", "坚持人民至上"], ["理论路径", "理论创新·独立自主·中国道路"], ["历史答案", "自我革命（第二个答案）"]], "sum": "两个答案外部监督与自我革命结合，永葆党的先进性", "k": "layers", "note": "「党的领导＝根本保证」「人民至上＝根本立场」「自我革命＝第二个答案」三处定位须准。", "stage": 0}}, {"title": "根本立场", "eq": "坚持人民至上", "text": "依靠人民、造福人民。", "scene": {"title": "十个坚持核心定位", "items": [["根本保证", "坚持党的领导"], ["根本立场", "坚持人民至上"], ["理论路径", "理论创新·独立自主·中国道路"], ["历史答案", "自我革命（第二个答案）"]], "sum": "两个答案外部监督与自我革命结合，永葆党的先进性", "k": "layers", "note": "「党的领导＝根本保证」「人民至上＝根本立场」「自我革命＝第二个答案」三处定位须准。", "stage": 1}}, {"title": "路径理论", "eq": "理论创新·独立自主·中国道路", "text": "走自己的路。", "scene": {"title": "十个坚持核心定位", "items": [["根本保证", "坚持党的领导"], ["根本立场", "坚持人民至上"], ["理论路径", "理论创新·独立自主·中国道路"], ["历史答案", "自我革命（第二个答案）"]], "sum": "两个答案外部监督与自我革命结合，永葆党的先进性", "k": "layers", "note": "「党的领导＝根本保证」「人民至上＝根本立场」「自我革命＝第二个答案」三处定位须准。", "stage": 2}}, {"title": "自我革命", "eq": "跳出历史周期率第二个答案", "text": "第一个答案是让人民监督政府。", "scene": {"title": "十个坚持核心定位", "items": [["根本保证", "坚持党的领导"], ["根本立场", "坚持人民至上"], ["理论路径", "理论创新·独立自主·中国道路"], ["历史答案", "自我革命（第二个答案）"]], "sum": "两个答案外部监督与自我革命结合，永葆党的先进性", "k": "layers", "note": "「党的领导＝根本保证」「人民至上＝根本立场」「自我革命＝第二个答案」三处定位须准。", "stage": 3}}]}, {"id": "22·奇迹-matrix-6", "sec": "22·奇迹", "title": "经济快速发展与社会长期稳定", "core": "从百年成就看「两大奇迹」与制度优势。", "memory": "百年奋斗特别是改革开放以来，中国创造了经济快速发展和社会长期稳定两大奇迹：经济总量跃居世界第二、建成完整工业体系、基础设施与科技跨越，同时保持数亿人口脱贫、民族团结、社会安定与抗击重大风险（地震、疫情）的能力；根本原因在于党的集中统一领导、中国特色社会主义道路与制度优势、以人民为中心与实事求是，为发展中国家走向现代化提供新选择。", "note": "「两大奇迹」是规范表述，须与党的领导、中国道路、制度优势关联论证。", "pitfall": "把两大奇迹仅归于「人口红利」或「资源禀赋」，忽略制度与道路因素。", "steps": [{"title": "奇迹一", "eq": "经济快速发展", "text": "世界第二大经济体、完整工业体系。", "scene": {"title": "两大奇迹与归因", "center": "中国之治", "items": [["经济奇迹", "快速发展·世界第二"], ["社会奇迹", "长期稳定·扶贫抗灾"], ["根本原因", "党的领导·中国道路·制度优势"], ["世界意义", "现代化新路·中国方案"]], "sum": "两大奇迹互为条件，共同印证中国共产党为什么能、中国特色社会主义为什么好", "k": "matrix", "note": "「两大奇迹」是规范表述，须与党的领导、中国道路、制度优势关联论证。", "stage": 0}}, {"title": "奇迹二", "eq": "社会长期稳定", "text": "脱贫、民族团结、抗灾抗疫韧性。", "scene": {"title": "两大奇迹与归因", "center": "中国之治", "items": [["经济奇迹", "快速发展·世界第二"], ["社会奇迹", "长期稳定·扶贫抗灾"], ["根本原因", "党的领导·中国道路·制度优势"], ["世界意义", "现代化新路·中国方案"]], "sum": "两大奇迹互为条件，共同印证中国共产党为什么能、中国特色社会主义为什么好", "k": "matrix", "note": "「两大奇迹」是规范表述，须与党的领导、中国道路、制度优势关联论证。", "stage": 1}}, {"title": "根本", "eq": "党的领导＋中国道路", "text": "集中统一领导与实事求是。", "scene": {"title": "两大奇迹与归因", "center": "中国之治", "items": [["经济奇迹", "快速发展·世界第二"], ["社会奇迹", "长期稳定·扶贫抗灾"], ["根本原因", "党的领导·中国道路·制度优势"], ["世界意义", "现代化新路·中国方案"]], "sum": "两大奇迹互为条件，共同印证中国共产党为什么能、中国特色社会主义为什么好", "k": "matrix", "note": "「两大奇迹」是规范表述，须与党的领导、中国道路、制度优势关联论证。", "stage": 2}}, {"title": "世界", "eq": "拓展发展中国家现代化路径", "text": "中国方案与世界意义。", "scene": {"title": "两大奇迹与归因", "center": "中国之治", "items": [["经济奇迹", "快速发展·世界第二"], ["社会奇迹", "长期稳定·扶贫抗灾"], ["根本原因", "党的领导·中国道路·制度优势"], ["世界意义", "现代化新路·中国方案"]], "sum": "两大奇迹互为条件，共同印证中国共产党为什么能、中国特色社会主义为什么好", "k": "matrix", "note": "「两大奇迹」是规范表述，须与党的领导、中国道路、制度优势关联论证。", "stage": 3}}]}, {"id": "22·史料-source-7", "sec": "22·史料", "title": "史料 ↔ 推论：百年宣告与历史决议", "core": "从两份文献看「从哪里来、到哪里去」。", "memory": "2021年7月1日「实现了第一个百年奋斗目标，全面建成了小康社会」与2021年11月「十个坚持」历史决议相互印证：前者以事实宣告百年奋斗阶段性成果，后者以理论凝练成果何以可能，指向「坚持党的领导、人民至上、中国道路、自我革命」；两份文献合证「以史为鉴、开创未来」，但单凭宣告不能推出「第二个百年目标已实现」或「已建成现代化强国」。", "note": "「事实宣告」与「经验总结」互证，严守第二个百年尚未完成的时间边界。", "pitfall": "把「第一个百年」与「第二个百年」目标混同，或据历史决议推出「任务已全部完成」。", "steps": [{"title": "读宣告", "eq": "实现第一个百年·全面小康", "text": "百年奋斗事实成果。", "scene": {"title": "史料 ↔ 推论", "quote": ["我们实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会", "坚持党的领导、坚持人民至上、坚持中国道路、坚持自我革命", "以史为鉴、开创未来，埋头苦干、勇毅前行"], "yes": "第一个百年目标如期实现，百年经验为第二个百年奋斗提供根本遵循", "no": "不能推出第二个百年目标或社会主义现代化强国已建成", "sum": "论从史出：事实成果与历史经验互证，完成度按目标严格区分", "k": "source", "note": "「事实宣告」与「经验总结」互证，严守第二个百年尚未完成的时间边界。", "stage": 0}}, {"title": "读决议", "eq": "十个坚持·以史为鉴", "text": "百年经验理论凝练。", "scene": {"title": "史料 ↔ 推论", "quote": ["我们实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会", "坚持党的领导、坚持人民至上、坚持中国道路、坚持自我革命", "以史为鉴、开创未来，埋头苦干、勇毅前行"], "yes": "第一个百年目标如期实现，百年经验为第二个百年奋斗提供根本遵循", "no": "不能推出第二个百年目标或社会主义现代化强国已建成", "sum": "论从史出：事实成果与历史经验互证，完成度按目标严格区分", "k": "source", "note": "「事实宣告」与「经验总结」互证，严守第二个百年尚未完成的时间边界。", "stage": 1}}, {"title": "看关系", "eq": "事实与经验互证", "text": "说明「为什么能」。", "scene": {"title": "史料 ↔ 推论", "quote": ["我们实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会", "坚持党的领导、坚持人民至上、坚持中国道路、坚持自我革命", "以史为鉴、开创未来，埋头苦干、勇毅前行"], "yes": "第一个百年目标如期实现，百年经验为第二个百年奋斗提供根本遵循", "no": "不能推出第二个百年目标或社会主义现代化强国已建成", "sum": "论从史出：事实成果与历史经验互证，完成度按目标严格区分", "k": "source", "note": "「事实宣告」与「经验总结」互证，严守第二个百年尚未完成的时间边界。", "stage": 2}}, {"title": "定边界", "eq": "第二个百年仍须奋斗", "text": "2035／2049接续推进。", "scene": {"title": "史料 ↔ 推论", "quote": ["我们实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会", "坚持党的领导、坚持人民至上、坚持中国道路、坚持自我革命", "以史为鉴、开创未来，埋头苦干、勇毅前行"], "yes": "第一个百年目标如期实现，百年经验为第二个百年奋斗提供根本遵循", "no": "不能推出第二个百年目标或社会主义现代化强国已建成", "sum": "论从史出：事实成果与历史经验互证，完成度按目标严格区分", "k": "source", "note": "「事实宣告」与「经验总结」互证，严守第二个百年尚未完成的时间边界。", "stage": 3}}]}, {"id": "22·意义-matrix-8", "sec": "22·意义", "title": "历史坐标与新时代启示", "core": "把「站起来、富起来、强起来」与百年经验合一。", "memory": "从1921年建党到2021年全面小康，中华民族迎来从站起来、富起来到强起来的伟大飞跃，实现第一个百年奋斗目标；「十个坚持」与两个历史周期率答案揭示党永葆生机、带领人民不断胜利的根本原因，为第二个百年新征程提供历史定力与行动遵循；实现祖国完全统一、建成现代化强国与民族复兴仍须全社会团结奋斗，把个人理想融入国家前途命运。", "note": "「里程碑而非终点」「历史经验转化为未来遵循」是落脚点。", "pitfall": "把「强起来」理解为「已经完成民族复兴」，忽略第二个百年与祖国统一任务。", "steps": [{"title": "飞跃", "eq": "站起来·富起来·强起来", "text": "百年历史性跨越。", "scene": {"title": "百年坐标四要素", "center": "以史为鉴", "items": [["历史飞跃", "站起来·富起来·强起来"], ["阶段成果", "第一个百年目标实现"], ["根本经验", "十个坚持·两个答案"], ["未来方向", "第二个百年·民族复兴"]], "sum": "以史为鉴开创未来，把百年经验化为接续奋斗力量", "k": "matrix", "note": "「里程碑而非终点」「历史经验转化为未来遵循」是落脚点。", "stage": 0}}, {"title": "成果", "eq": "第一个百年目标实现", "text": "全面小康、消除绝对贫困。", "scene": {"title": "百年坐标四要素", "center": "以史为鉴", "items": [["历史飞跃", "站起来·富起来·强起来"], ["阶段成果", "第一个百年目标实现"], ["根本经验", "十个坚持·两个答案"], ["未来方向", "第二个百年·民族复兴"]], "sum": "以史为鉴开创未来，把百年经验化为接续奋斗力量", "k": "matrix", "note": "「里程碑而非终点」「历史经验转化为未来遵循」是落脚点。", "stage": 1}}, {"title": "经验", "eq": "十个坚持·两个答案", "text": "党永葆先进性的密码。", "scene": {"title": "百年坐标四要素", "center": "以史为鉴", "items": [["历史飞跃", "站起来·富起来·强起来"], ["阶段成果", "第一个百年目标实现"], ["根本经验", "十个坚持·两个答案"], ["未来方向", "第二个百年·民族复兴"]], "sum": "以史为鉴开创未来，把百年经验化为接续奋斗力量", "k": "matrix", "note": "「里程碑而非终点」「历史经验转化为未来遵循」是落脚点。", "stage": 2}}, {"title": "新程", "eq": "第二个百年·民族复兴", "text": "现代化强国、祖国完全统一。", "scene": {"title": "百年坐标四要素", "center": "以史为鉴", "items": [["历史飞跃", "站起来·富起来·强起来"], ["阶段成果", "第一个百年目标实现"], ["根本经验", "十个坚持·两个答案"], ["未来方向", "第二个百年·民族复兴"]], "sum": "以史为鉴开创未来，把百年经验化为接续奋斗力量", "k": "matrix", "note": "「里程碑而非终点」「历史经验转化为未来遵循」是落脚点。", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "1·基础", "title": "庄严宣告", "q": "习近平在庆祝中国共产党成立100周年大会上庄严宣告实现第一个百年奋斗目标是在", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「宣告」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：宣告"}, {"title": "提信息", "eq": "宣告全面建成小康社会、历史性解决绝对贫困问题。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：宣告全面建成小康社会"}, {"title": "辨干扰", "eq": "2020年是全面建成小康社会之年，2021年7月1日是庄严宣告之日。", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：2020年是全面建成"}, {"title": "定结论", "eq": "选 C（2021年7月1日）。宣告全面建成小康社会、历史性解决绝对贫困问题。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 C"}], "type": "选择题", "score": 2, "subj": false}, {"n": 2, "s": "1·基础", "title": "第一个百年", "q": "「第一个百年奋斗目标」指的是", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「第一个百年」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：第一个百年"}, {"title": "提信息", "eq": "2021年实现，2021年7月1日庄严宣告。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：2021年实现，20"}, {"title": "辨干扰", "eq": "建成社会主义现代化强国是新中国成立100年（第二个百年）目标。", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：建成社会主义现代化强"}, {"title": "定结论", "eq": "选 A（到中国共产党成立100年时全面建成小康社会）。2021年实现，2021年7月1日庄严宣告。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 A"}], "type": "选择题", "score": 2, "subj": false}, {"n": 3, "s": "1·基础", "title": "第三个历史决议", "q": "中共十九届六中全会通过《中共中央关于党的百年奋斗重大成就和历史经验的决议》是在", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「2021」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：2021"}, {"title": "提信息", "eq": "总结「十个坚持」历史经验，是党史上第三个历史决议。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：总结「十个坚持」历史"}, {"title": "辨干扰", "eq": "1945年、1981年分别是第一、第二个历史决议。", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：1945年、1981"}, {"title": "定结论", "eq": "选 D（2021年11月）。总结「十个坚持」历史经验，是党史上第三个历史决议。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 D"}], "type": "选择题", "score": 2, "subj": false}, {"n": 4, "s": "1·基础", "title": "第一个答案", "q": "1945年毛泽东回答黄炎培历史周期率之问提出的「第一个答案」是", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「第一个答案」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：第一个答案"}, {"title": "提信息", "eq": "「勇于自我革命」是新时代提出的第二个答案。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：「勇于自我革命」是新"}, {"title": "辨干扰", "eq": "两个答案不可互换，外部人民监督与自我革命相结合。", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：两个答案不可互换，外"}, {"title": "定结论", "eq": "选 B（让人民来监督政府，人人起来负责）。「勇于自我革命」是新时代提出的第二个答案。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 5, "s": "1·基础", "title": "根本保证", "q": "「十个坚持」中，党百年奋斗最根本的保证是", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「根本保证」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：根本保证"}, {"title": "提信息", "eq": "党的领导总揽全局、协调各方，是历史和人民的选择。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：党的领导总揽全局、协"}, {"title": "辨干扰", "eq": "人民至上是根本立场，理论创新、独立自主等是重要经验，但根本保证是党的领导。", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：人民至上是根本立场，"}, {"title": "定结论", "eq": "选 A（坚持党的领导）。党的领导总揽全局、协调各方，是历史和人民的选择。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 A"}], "type": "选择题", "score": 2, "subj": false}, {"n": 6, "s": "1·基础", "title": "两大奇迹", "q": "中国共产党带领人民创造的「两大奇迹」是", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「两大奇迹」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：两大奇迹"}, {"title": "提信息", "eq": "彰显党的领导和中国特色社会主义制度优势。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：彰显党的领导和中国特"}, {"title": "辨干扰", "eq": "不是「人口最多与面积最大」，也不是「高速增长与同步富裕」。", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：不是「人口最多与面积"}, {"title": "定结论", "eq": "选 C（经济快速发展和社会长期稳定）。彰显党的领导和中国特色社会主义制度优势。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 C"}], "type": "选择题", "score": 2, "subj": false}, {"n": 7, "s": "1·基础", "title": "第一个百年", "q": "2021年实现第一个百年奋斗目标的史实依据与历史意义是什么？", "d": 1, "steps": [{"title": "审设问", "eq": "依据（数据）与意义两层。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "依据", "eq": "2020年底现行标准下9899万农村贫困人口全部脱贫、832县摘帽，全面建成小康社会；2021年7月1日庄严宣告。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "依据"}, {"title": "意义", "eq": "中华民族伟大复兴关键一步，兑现党向人民与历史的承诺，历史性解决绝对贫困，创造人类减贫史奇迹。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "意义"}, {"title": "边界", "eq": "全面小康不是终点，第二个百年目标仍需接续奋斗。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "边界"}], "type": "简答题", "score": 4, "subj": true}, {"n": 8, "s": "1·基础", "title": "十个坚持", "q": "「十个坚持」历史经验的内容是什么？「两个答案」指什么？", "d": 1, "steps": [{"title": "审设问", "eq": "经验内容与两个答案分答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "十个坚持", "eq": "党的领导、人民至上、理论创新、独立自主、中国道路、胸怀天下、开拓创新、敢于斗争、统一战线、自我革命。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "十个坚持"}, {"title": "两个答案", "eq": "1945年毛泽东提出「让人民监督政府」是第一个答案；新时代「勇于自我革命」是第二个答案。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "两个答案"}, {"title": "关系", "eq": "党的领导是根本保证、人民至上是根本立场，内外监督结合确保党长盛不衰。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "关系"}], "type": "简答题", "score": 4, "subj": true}, {"n": 9, "s": "2·材料", "title": "百年宣告研读", "q": "材料：「我们实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会。」据此分析其历史纵深。", "d": 2, "steps": [{"title": "审设问", "eq": "据材料结合1921—2021百年历程作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "历程", "eq": "建党→建国→社会主义制度建立→改革开放→新时代全面小康，中华民族从站起来、富起来到强起来。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "历程"}, {"title": "依据", "eq": "9899万农村贫困人口脱贫、综合国力跃升、民生与生态全面改善。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "依据"}, {"title": "意义", "eq": "第一个百年目标兑现，为第二个百年与民族复兴奠基，但非终点。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "意义"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 10, "s": "2·材料", "title": "三个决议研读", "q": "材料：1945、1981、2021年党先后通过三个历史决议。据此概括其共同方法论。", "d": 2, "steps": [{"title": "审设问", "eq": "据材料逐一定位，再提炼方法论。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "三个", "eq": "1945六届七中全会（纠左、为七大奠基）、1981十一届六中全会（否定文革、评价毛泽东）、2021十九届六中全会（百年成就与十个坚持）。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "三个"}, {"title": "方法", "eq": "实事求是、一分为二、以史为鉴、开创未来，尊重历史规律与人民选择。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "方法"}, {"title": "品格", "eq": "体现党勇于自我革命、善于总结经验的政治成熟。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "品格"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 11, "s": "2·材料", "title": "两个答案材料", "q": "材料：黄炎培历史周期率之问，毛泽东答「让人民监督政府」，习近平提出「勇于自我革命」是第二个答案。据此理解二者关系。", "d": 2, "steps": [{"title": "审设问", "eq": "据材料从外部监督与自我革命两线作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "第一个", "eq": "1945年提出，以人民民主与人民监督约束权力，是外部约束。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "第一个"}, {"title": "第二个", "eq": "新时代提出，以全面从严治党、自我净化自我革新保持党的先进性，是内在约束。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "第二个"}, {"title": "统一", "eq": "外因与内因结合，共同回答「如何跳出治乱兴衰历史周期率」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "统一"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 12, "s": "2·材料", "title": "两大奇迹材料", "q": "材料：党带领人民创造经济快速发展和社会长期稳定两大奇迹。据此分析其根本原因。", "d": 2, "steps": [{"title": "审设问", "eq": "据材料从领导、道路与制度三层归因。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "政治", "eq": "党的集中统一领导与科学理论指导，总揽全局、协调各方。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "政治"}, {"title": "道路", "eq": "中国特色社会主义道路与改革开放，解放发展生产力。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "道路"}, {"title": "制度", "eq": "以人民为中心、集中力量办大事，兼顾发展与安全稳定。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "制度"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 13, "s": "2·比较", "title": "三个决议", "q": "比较1945年、1981年、2021年三个历史决议的会议与主要侧重。", "d": 2, "steps": [{"title": "1945", "eq": "六届七中全会·《关于若干历史问题的决议》，总结建党以来左倾教训、为七大奠基。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "1945"}, {"title": "1981", "eq": "十一届六中全会·《关于建国以来党的若干历史问题的决议》，彻底否定文革、科学评价毛泽东。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "1981"}, {"title": "2021", "eq": "十九届六中全会·《百年奋斗重大成就和历史经验的决议》，总结新时代成就与十个坚持。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "2021"}, {"title": "共同", "eq": "实事求是、以史为鉴、开创未来。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "共同"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 14, "s": "2·比较", "title": "两个答案", "q": "「历史周期率」的两个答案分别是什么？二者如何相辅相成？", "d": 2, "steps": [{"title": "第一个", "eq": "1945年毛泽东答黄炎培：让人民监督政府，人人起来负责（外部人民民主监督）。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "第一个"}, {"title": "第二个", "eq": "新时代习近平提出：勇于自我革命（内部自我净化、自我完善、自我革新、自我提高）。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "第二个"}, {"title": "关系", "eq": "外部监督与自我革命内外结合，共同确保党不变质不变色不变味。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "关系"}, {"title": "依据", "eq": "坚持党的领导、人民至上与全面从严治党。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "依据"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 15, "s": "2·比较", "title": "百年经验", "q": "结合「十个坚持」，说明为什么「坚持党的领导」是根本保证、「坚持人民至上」是根本立场。", "d": 2, "steps": [{"title": "党的领导", "eq": "百年历程证明没有共产党就没有新中国与民族复兴，党总揽全局协调各方，是各项事业的根本政治保证。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "党的领导"}, {"title": "人民至上", "eq": "党来自人民、依靠人民、造福人民，全面小康与消除绝对贫困以人民幸福为归宿。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "人民至上"}, {"title": "互动", "eq": "党的领导保障人民利益实现，人民拥护支撑党长期执政，二者统一。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "互动"}, {"title": "延伸", "eq": "自我革命确保党始终成为坚强领导核心。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "延伸"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 16, "s": "2·比较", "title": "论述小论文", "q": "围绕「第一个百年奋斗目标实现是中华民族复兴的关键一步」撰写短文，至少两则史实。", "d": 2, "steps": [{"title": "观点", "eq": "全面小康把百年夙愿变为现实，为第二个百年提供物质、制度与精神基础。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "观点"}, {"title": "史实一", "eq": "1921建党到1949建国、1956制度建立、1978改革开放，2020年底9899万农村贫困人口脱贫、全面建成小康社会。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实一"}, {"title": "史实二", "eq": "2021年7月1日庄严宣告第一个百年目标实现，2021年11月十九届六中全会总结「十个坚持」历史经验。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实二"}, {"title": "结论", "eq": "以史为鉴开创未来，开启全面建设社会主义现代化国家新征程。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 17, "s": "3·综合", "title": "全局梳理", "q": "实现第一个百年奋斗目标知识框架", "d": 3, "steps": [{"title": "历程", "eq": "1921建党→1949建国→1956制度→1978改革开放→2020全面小康→2021宣告。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "历程"}, {"title": "成就", "eq": "第一个百年目标实现、现行标准下消除绝对贫困、两大奇迹。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "成就"}, {"title": "决议", "eq": "1945、1981、2021三个历史决议；2021十九届六中全会总结十个坚持。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "决议"}, {"title": "经验", "eq": "党的领导根本保证、人民至上根本立场、两个历史周期率答案。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "经验"}], "type": "综合梳理", "score": 8, "subj": true}, {"n": 18, "s": "3·综合", "title": "阶段衔接", "q": "从第一个百年到第二个百年", "d": 3, "steps": [{"title": "2021.7.1", "eq": "宣告全面建成小康社会、第一个百年目标实现。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "2021.7.1"}, {"title": "2021.11", "eq": "十九届六中全会总结百年经验，凝聚第二个百年共识。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "2021.11"}, {"title": "2035", "eq": "基本实现社会主义现代化（第二阶段第一步）。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "2035"}, {"title": "2049", "eq": "建成社会主义现代化强国，实现第二个百年目标。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "2049"}], "type": "因果梳理", "score": 8, "subj": true}, {"n": 19, "s": "3·综合", "title": "史料实证", "q": "用百年宣告与历史决议互证「历史与经验」", "d": 3, "steps": [{"title": "事实", "eq": "2021年7月1日宣告全面小康、实现第一个百年目标。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "事实"}, {"title": "经验", "eq": "2021年11月决议凝练十个坚持与两个答案。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "经验"}, {"title": "互证", "eq": "成果证明道路正确，经验指引未来方向。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "互证"}, {"title": "结论", "eq": "以史为鉴、开创未来，迈向第二个百年奋斗目标。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "材料探究", "score": 8, "subj": true}, {"n": 20, "s": "3·综合", "title": "开放论述", "q": "「第一个百年目标实现后，为什么还说「中华民族伟大复兴绝不是轻轻松松就能实现的」？」请结合史实论述。", "d": 3, "steps": [{"title": "观点", "eq": "全面小康是重要里程碑，但现代化强国、祖国统一与全球挑战仍须长期奋斗。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "观点"}, {"title": "史实", "eq": "我国仍是世界最大发展中国家，发展不平衡不充分问题突出，台湾尚未统一，外部遏制与风险挑战并存。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实"}, {"title": "论证", "eq": "2035基本实现现代化、2049建成强国，还需科技自立自强、共同富裕与国家安全体系支撑。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "论证"}, {"title": "结论", "eq": "以「十个坚持」为遵循，脚踏实地、勇毅前行，方能实现第二个百年与民族复兴。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "论述小论文", "score": 10, "subj": true}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><button class="zoom-btn" data-act="zoom">放大看图</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="历史知识动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'历史题引导 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st,unlocked=i<=st;
+  if(unlocked){
+   out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+tc(70,y+23,String(i+1),11,'#fff')+
+    TX(90,y+24,p.steps[i].hint||p.steps[i].eq,12,C.ink);
+  }else{
+   out+=BX(50,y,500,38,'#f8faf8',C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="#dce4df"/>'+tc(70,y+23,String(i+1),11,C.muted)+
+    TX(90,y+24,'点击「下一步」获取第 '+(i+1)+' 步引导',11,C.muted);
+  }
+ }
+ return frame(out,a.note||'先审设问，再据材料与所学分点作答');
+}
+function sceneTimeline(a){
+ const st=a.stage,evs=a.evs||[],title=a.title||'时间轴定位';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=evs.length,step=Math.min(110,480/Math.max(1,n-1));
+ const x0=300-(n-1)*step/2;
+ out+='<line x1="'+(x0-24)+'" y1="158" x2="'+(x0+(n-1)*step+24)+'" y2="158" stroke="'+C.line+'" stroke-width="4"/>';
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=x0+i*step,up=i%2===0;
+  out+='<circle cx="'+x+'" cy="158" r="'+(on?8:5)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(x,up?128:196,evs[i][0],11,on?C.orange:C.muted)+
+   tc(x,up?108:216,evs[i][1].length>11?evs[i][1].slice(0,10)+'…':evs[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,244,480,32,C.mint,C.green,7)+tc(300,265,a.sum||'按时间先后定位，约数与确切年份要区分',11,C.green);
+ return out;
+}
+function sceneChain(a){
+ const st=a.stage,items=a.items||[],title=a.title||'因果链推演';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length);
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=50+i*128,col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=BX(x,110,116,120,on?'#fff':'#f6f8f5',on?col:C.line,9)+
+   BX(x,110,116,28,on?col:'#e5ebe6',null,9)+tc(x+58,130,items[i][0],12,on?'#fff':C.muted);
+  const lines=String(items[i][1]).split('|');
+  for(let j=0;j<Math.min(3,lines.length);j++)out+=tc(x+58,158+j*22,lines[j].length>9?lines[j].slice(0,8)+'…':lines[j],10,on?C.ink:C.muted);
+  if(i<n-1)out+=ARROW(x+118,170,x+126,170,on?C.orange:C.line,2);
+ }
+ if(st>=3)out+=BX(60,244,480,32,'#fff0ce',C.orange,7)+tc(300,265,a.sum||'因果有序：背景→原因→经过→结果→影响',11,C.orange);
+ return out;
+}
+function sceneCompare(a){
+ const st=a.stage,rows=a.rows||[],cols=a.cols||['比较项','甲','乙'],title=a.title||'多维对照';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const cw=480/cols.length,y0=98,rh=Math.min(42,168/Math.max(1,rows.length));
+ for(let j=0;j<cols.length;j++)out+=BX(60+j*cw,y0,cw-4,30,C.green,null,6)+tc(60+j*cw+(cw-4)/2,y0+20,cols[j],11,'#fff');
+ for(let i=0;i<rows.length;i++){
+  const on=st>=i,y=y0+38+i*rh;
+  for(let j=0;j<cols.length;j++){
+   const v=String(rows[i][j]||'');
+   out+=BX(60+j*cw,y,cw-4,rh-4,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?C.line:null,5)+
+    tc(60+j*cw+(cw-4)/2,y+(rh-4)/2+4,v.length>Math.floor(cw/11)?v.slice(0,Math.floor(cw/11)-1)+'…':v,10,on?C.ink:C.muted);
+  }
+ }
+ if(st>=3)out+=BX(60,252,480,28,'#fff0ce',C.orange,7)+tc(300,271,a.sum||'横看异同，纵看变化，术语对应准确',11,C.orange);
+ return out;
+}
+function sceneMap(a){
+ const st=a.stage,pts=a.pts||[],routes=a.routes||[],title=a.title||'历史形势示意';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(55,90,490,166,'#fbfaf4',C.line,10);
+ for(const p of pts){
+  const on=st>=Math.min(2,p[2]||0);
+  out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?6:4)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(p[0],p[1]-11,p[3]||'',10,on?C.ink:C.muted);
+ }
+ for(let i=0;i<Math.min(st,routes.length);i++){
+  const r=routes[i];
+  out+=ARROW(r[0],r[1],r[2],r[3],[C.blue,C.orange,C.purple][i%3],3)+
+   tc((r[0]+r[2])/2,(r[1]+r[3])/2-10,r[4]||'',10,[C.blue,C.orange,C.purple][i%3]);
+ }
+ if(st>=3)out+=BX(60,262,480,26,'#fff0ce',C.orange,6)+tc(300,280,a.sum||'历史结构示意：地点仅示相对位置，非现代行政区划或国界',10,C.orange);
+ return out;
+}
+function sceneLayers(a){
+ const st=a.stage,items=a.items||[],title=a.title||'结构分层';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),h=34,y0=98;
+ for(let i=0;i<n;i++){
+  const on=st>=i,y=y0+i*(h+6),col=[C.green,C.blue,C.orange,C.purple][i];
+  out+=BX(60,y,480,h,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?col:C.line,8)+
+   BX(60,y,8,h,on?col:C.line,null,3)+
+   TX(82,y+h/2+4,items[i][0],12,on?col:C.muted)+
+   TX(210,y+h/2+4,items[i][1].length>30?items[i][1].slice(0,29)+'…':items[i][1],11,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,258,480,28,C.mint,C.green,7)+tc(300,277,a.sum||'由上到下逐层辨识各自职责与关系',11,C.green);
+ return out;
+}
+function sceneSource(a){
+ const st=a.stage,title=a.title||'史料 ↔ 推论';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(50,96,285,150,'#fffaf0',C.gold,9)+TX(64,120,'史料原文',12,C.orange);
+ const lines=a.quote||[];
+ for(let i=0;i<Math.min(4,lines.length);i++)out+=TX(64,146+i*24,lines[i].length>22?lines[i].slice(0,21)+'…':lines[i],10,C.ink);
+ if(st>=1)out+=BX(348,96,202,68,C.mint,C.green,9)+TX(360,118,'能推出',12,C.green)+
+   TX(360,140,(a.yes||'').length>17?(a.yes||'').slice(0,16)+'…':(a.yes||''),10,C.ink);
+ if(st>=2)out+=BX(348,178,202,68,'#fff0ce',C.orange,9)+TX(360,200,'不能推出',12,C.orange)+
+   TX(360,222,(a.no||'').length>17?(a.no||'').slice(0,16)+'…':(a.no||''),10,C.ink);
+ if(st>=3)out+=BX(50,258,500,28,'#fff',C.line,7)+tc(300,277,a.sum||'论从史出：区分材料直接证据与过度推论',11,C.green);
+ return out;
+}
+function sceneFlow(a){
+ const st=a.stage,items=a.items||[],title=a.title||'制度与流程';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),w=480/n;
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=60+i*w;
+  out+=BX(x,104,w-10,58,on?(i===st?'#fff0ce':C.mint):'#f8faf8',on?(i===st?C.orange:C.green):C.line,9)+
+   tc(x+(w-10)/2,128,items[i][0],12,on?C.ink:C.muted)+
+   tc(x+(w-10)/2,150,items[i][1],10,on?C.green:C.muted);
+  if(i<n-1)out+=ARROW(x+w-8,133,x+w+2,133,on?C.orange:C.line,2);
+ }
+ if(st>=1)out+=BX(60,186,480,76,'#fff',C.line,9)+TX(76,212,'当前要点：'+items[Math.min(st,n-1)][0],12,C.orange)+
+  TX(76,238,String(items[Math.min(st,n-1)][2]||'').length>36?String(items[Math.min(st,n-1)][2]||'').slice(0,35)+'…':String(items[Math.min(st,n-1)][2]||''),11,C.ink);
+ if(st>=3)out+=BX(60,268,480,22,C.mint,C.green,6)+tc(300,283,a.sum||'按顺序记忆各环节及其相互作用',10,C.green);
+ return out;
+}
+function sceneMatrix(a){
+ const st=a.stage,items=a.items||[],title=a.title||'核心要素';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=AT(300,172,44,a.center||'核心',C.green);
+ const pos=[[70,104],[350,104],[70,206],[350,206]];
+ for(let i=0;i<Math.min(4,items.length);i++){
+  const on=st>=i,x=pos[i][0],y=pos[i][1],col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=ARROW(x+100,y+28,300+(x<300?-44:44),172,on?col:C.line,2)+
+   BX(x,y,180,56,on?'#fff':'#f8faf8',on?col:C.line,8)+
+   TX(x+12,y+22,items[i][0],12,on?col:C.muted)+
+   TX(x+12,y+44,items[i][1].length>17?items[i][1].slice(0,16)+'…':items[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,272,480,20,C.mint,C.green,5)+tc(300,286,a.sum||'四个要素相互联系，不可孤立记忆',10,C.green);
+ return out;
+}
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'timeline': return frame(sceneTimeline(a),a.note);
+  case 'chain': return frame(sceneChain(a),a.note);
+  case 'compare': return frame(sceneCompare(a),a.note);
+  case 'map': return frame(sceneMap(a),a.note);
+  case 'layers': return frame(sceneLayers(a),a.note);
+  case 'source': return frame(sceneSource(a),a.note);
+  case 'flow': return frame(sceneFlow(a),a.note);
+  case 'matrix': return frame(sceneMatrix(a),a.note);
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步答案">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='zoom'){const z=p.root.classList.toggle('zoomed');b.textContent=z?'适应宽度':'放大看图';return}stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtype'+(q.subj?' subj':'')+'">'+esc(q.type)+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="score">'+q.score+'分</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='hist-2026-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>
