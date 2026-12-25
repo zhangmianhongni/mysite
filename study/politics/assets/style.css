@@ -87,6 +87,19 @@ footer{border-top:1px solid var(--line);margin-top:34px;background:rgba(255,255,
 .wb-backtop-btn:hover{background:#0891b2;color:#fff}
 .wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
 .wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pair{border:1px solid var(--line);border-radius:13px;background:#fff;margin-bottom:11px;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.pair-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 15px;cursor:pointer;background:linear-gradient(90deg,rgba(18,106,92,.06),rgba(255,255,255,0));transition:background .16s}
+.pair-head:hover{background:rgba(18,106,92,.1)}
+.pair-head b{font-size:15px;color:var(--deep);padding:3px 11px;border-radius:7px;background:#fff;border:1px solid #c9dfd0}
+.pair-head .vs{font-size:10.5px;font-weight:800;letter-spacing:.5px;color:#fff;background:var(--orange);padding:2px 7px;border-radius:999px;flex:none}
+.pair-head .src{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.pair-body{padding:14px 16px 16px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:11px;background:#fafbf8}
+.pair-body .box{padding:11px 13px;border-radius:10px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--green);font-size:13.5px;line-height:1.85;color:var(--ink)}
+.pair-body .box:nth-child(2){border-left-color:var(--orange)}
+.pair-body .box b{display:block;font-size:13px;color:var(--green);margin-bottom:5px;font-weight:700}
+.pair-body .box:nth-child(2) b{color:var(--orange)}
+.pair-key{grid-column:1/-1;padding:10px 13px;border-radius:9px;background:#fdf6ec;border:1px solid #f0d8b3;font-size:13px;line-height:1.8;color:#8a531c}
+.pair-key b{color:#a34b1c}
 @media(max-width:640px){
   .wrap,.topbar,.footer-inner{width:calc(100% - 28px)}
   .topbar{border-radius:14px;gap:5px;padding:8px 10px}
@@ -96,5 +109,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;background:rgba(255,255,
   .card{padding:14px}
   .tpl-grid{grid-template-columns:1fr}
   .ans-slots{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px}
+  .pair-head{padding:10px 12px}.pair-head .src{margin-left:0;width:100%;white-space:normal}
+  .pair-body{grid-template-columns:1fr;padding:11px 12px 13px}
   .wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}
 }

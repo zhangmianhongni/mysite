@@ -109,7 +109,7 @@ var UNIT={"sem":"2027初三下","book":"九下","no":3,"name":"争做时代新�
     return '<div class="pair"><div class="pair-head" data-p="'+i+'"><b>'+esc(p.a)+'</b><span class="vs">VS</span><b>'+esc(p.b)+'</b><span class="src">'+esc(p.src)+'　展开 ▼</span></div>'+
      '<div class="pair-body hidden" id="pb'+i+'"><div class="box"><b>'+esc(p.a)+'</b>'+esc(p.aDef)+'</div><div class="box"><b>'+esc(p.b)+'</b>'+esc(p.bDef)+'</div><div class="pair-key"><b>辨析关键：</b>'+esc(p.key)+'</div></div></div>';
   }).join(''):'<div class="note">本单元无单独易混概念组，可到<a href="../../politics/discrimination.html">概念与干扰项辨析</a>集中查阅。</div>';
-  $('pairArea').addEventListener('click',function(e){var h=e.target.closest('[data-p]');if(!h)return;var b=$('pb'+h.getAttribute('data-p'));if(b)b.classList.toggle('hidden');});
+  $('pairArea').addEventListener('click',function(e){var h=e.target.closest('[data-p]');if(!h)return;var b=$('pb'+h.getAttribute('data-p'));if(!b)return;b.classList.toggle('hidden');var t=h.querySelector('.src');if(t)t.textContent=b.classList.contains('hidden')?t.textContent.replace('收起 ▲','展开 ▼'):t.textContent.replace('展开 ▼','收起 ▲');});
   function renderQ(){
     var list=UNIT.qs.filter(function(q,i){return filter==='all'||q.d===+filter;});
     $('qArea').innerHTML=list.map(function(q){
