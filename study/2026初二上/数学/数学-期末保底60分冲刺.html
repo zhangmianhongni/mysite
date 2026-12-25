@@ -49,9 +49,11 @@ button,input,select{font:inherit;color:inherit;-webkit-tap-highlight-color:trans
 .ans-input{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;outline:none;font-size:14px;background:#fff}
 .ans-input:focus{border-color:var(--green)}
 .explain{padding:9px 12px;border-radius:8px;background:#f7f9f6;border-left:3px solid var(--green);font-size:13px;margin-top:8px;line-height:1.8}
-.formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}
-.formula{padding:10px 12px;border-radius:10px;background:#f7f9f6;border:1px solid var(--line);font-size:13px;line-height:1.75}
-.formula b{display:block;color:var(--green);font-size:12.5px;margin-bottom:3px}
+.formula-list{display:flex;flex-direction:column;gap:8px}
+.formula{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:11px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);font-size:15.5px;line-height:1.9}
+.formula .fch{flex:none;font-size:12px;font-weight:700;color:var(--green);background:var(--mint);border:1px solid #c9dfd0;padding:2px 9px;border-radius:6px;min-width:112px;text-align:center;margin-top:3px}
+.formula .ft{flex:1}
+.formula b{color:var(--deep);font-weight:700}
 .chk{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;padding:5px 0;cursor:pointer}
 .chk input{margin-top:5px}
 table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
@@ -63,7 +65,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
 .wb-backtop-btn:hover{background:#0891b2;color:#fff}.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
 .wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:640px){.wrap,.topbar,.footer-inner{width:calc(100% - 28px)}.topbar{border-radius:14px;gap:5px;padding:8px 10px}.topbar .brand{width:100%;margin-right:0}.topbar a{font-size:12px;padding:3px 8px}.hero{padding:22px 0 10px}.card{padding:14px}.list-row{flex-direction:column;gap:5px}.list-row .ch{min-width:0}.q-card{padding:11px 12px}.table-wrap{overflow-x:auto}.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+@media(max-width:640px){.wrap,.topbar,.footer-inner{width:calc(100% - 28px)}.topbar{border-radius:14px;gap:5px;padding:8px 10px}.topbar .brand{width:100%;margin-right:0}.topbar a{font-size:12px;padding:3px 8px}.hero{padding:22px 0 10px}.card{padding:14px}.list-row{flex-direction:column;gap:5px}.list-row .ch{min-width:0}.formula{flex-direction:column;gap:4px;font-size:14.5px;padding:10px 12px}.formula .fch{min-width:0}.q-card{padding:11px 12px}.table-wrap{overflow-x:auto}.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
 </style>
 </head>
 <body data-page="math-sprint-8a">
@@ -91,14 +93,27 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
   <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><button type="button" class="btn ghost" id="resetBtn">清空作答重做</button><span class="mini muted" id="qScore"></span></div>
   <div id="qArea" style="margin-top:12px"></div>
 
-  <div class="section-head"><h2>三、公式与规则速查<span class="must">必须背★</span></h2><p>考前进考场前过一遍，错因多来自这些规则没记牢</p></div>
-  <div class="formula-grid">
-    <div class="formula"><b>第13章 三角形</b>内角和 180°；外角 = 与它不相邻两内角之和；任意两边和 &gt; 第三边；n 边形内角和 (n−2)×180°。</div>
-    <div class="formula"><b>第14章 全等判定</b>SSS、SAS、ASA、AAS、直角三角形 HL。<b>SSA 与 AAA 不能判定全等。</b>写证明必先列对应条件，再写判定与对应顶点顺序。</div>
-    <div class="formula"><b>第15章 轴对称</b>对称点连线被对称轴垂直平分；等腰两底角相等、三线合一；等边三角形每角 60°、3 条对称轴；等腰题遇边长或角度要分类讨论。</div>
-    <div class="formula"><b>第16章 幂与乘法公式</b>aᵐ·aⁿ=aᵐ⁺ⁿ；(aᵐ)ⁿ=aᵐⁿ；(ab)ⁿ=aⁿbⁿ；aᵐ÷aⁿ=aᵐ⁻ⁿ；(a+b)(a−b)=a²−b²；(a±b)²=a²±2ab+b²。</div>
-    <div class="formula"><b>第16章 因式分解</b>一提（公因式）→ 二套（平方差 / 完全平方）→ 三检查（每个因式不能再分）。分解到不能再分为止。</div>
-    <div class="formula"><b>第17章 分式</b>有意义：分母 ≠ 0；值为 0：分子 = 0 且分母 ≠ 0；分式方程去分母后<b>必须验根</b>；异分母相加先找最简公分母。</div>
+  <div class="section-head"><h2>三、公式与规则速查<span class="must">必须背★</span></h2><p>一行一个定理，进考场前逐条过一遍</p></div>
+  <div class="formula-list">
+    <div class="formula"><span class="fch">第13章</span><span class="ft"><b>三角形内角和</b>：三个内角之和恒等于 180°。</span></div>
+    <div class="formula"><span class="fch">第13章</span><span class="ft"><b>三角形外角定理</b>：一个外角等于与它不相邻的两个内角之和。</span></div>
+    <div class="formula"><span class="fch">第13章</span><span class="ft"><b>三边关系</b>：任意两边之和大于第三边，任意两边之差小于第三边。</span></div>
+    <div class="formula"><span class="fch">第13章</span><span class="ft"><b>多边形内角和</b>：n 边形内角和 = (n−2)×180°。</span></div>
+    <div class="formula"><span class="fch">第14章</span><span class="ft"><b>全等三角形五种判定</b>：SSS、SAS、ASA、AAS，直角三角形还有 HL。</span></div>
+    <div class="formula"><span class="fch">第14章</span><span class="ft"><b>不能判定全等</b>：SSA 与 AAA 都不能判定两个三角形全等。</span></div>
+    <div class="formula"><span class="fch">第14章</span><span class="ft"><b>证明书写顺序</b>：先列齐对应条件 → 再写判定依据 → 最后按对应顶点顺序写结论。</span></div>
+    <div class="formula"><span class="fch">第15章</span><span class="ft"><b>轴对称性质</b>：对应点连线被对称轴垂直平分，对称轴上的点到两对应点距离相等。</span></div>
+    <div class="formula"><span class="fch">第15章</span><span class="ft"><b>等腰三角形性质</b>：两底角相等，顶角平分线、底边中线、底边高「三线合一」。</span></div>
+    <div class="formula"><span class="fch">第15章</span><span class="ft"><b>等腰分类讨论</b>：已知边长要检验三边关系，已知角要分清顶角与底角两种可能。</span></div>
+    <div class="formula"><span class="fch">第16章</span><span class="ft"><b>同底数幂乘除</b>：aᵐ·aⁿ = aᵐ⁺ⁿ；aᵐ÷aⁿ = aᵐ⁻ⁿ（a≠0）。</span></div>
+    <div class="formula"><span class="fch">第16章</span><span class="ft"><b>幂的乘方与积的乘方</b>：(aᵐ)ⁿ = aᵐⁿ；(ab)ⁿ = aⁿbⁿ。</span></div>
+    <div class="formula"><span class="fch">第16章</span><span class="ft"><b>平方差公式</b>：(a+b)(a−b) = a²−b²。</span></div>
+    <div class="formula"><span class="fch">第16章</span><span class="ft"><b>完全平方公式</b>：(a±b)² = a²±2ab+b²。</span></div>
+    <div class="formula"><span class="fch">第16章</span><span class="ft"><b>因式分解三步</b>：一提公因式 → 二套公式（平方差 / 完全平方）→ 三检查是否分到底。</span></div>
+    <div class="formula"><span class="fch">第17章</span><span class="ft"><b>分式有意义</b>：分母 ≠ 0。</span></div>
+    <div class="formula"><span class="fch">第17章</span><span class="ft"><b>分式值为 0</b>：分子 = 0 且分母 ≠ 0，两者缺一不可。</span></div>
+    <div class="formula"><span class="fch">第17章</span><span class="ft"><b>异分母分式加减</b>：先找最简公分母通分，再加减并约成最简。</span></div>
+    <div class="formula"><span class="fch">第17章</span><span class="ft"><b>分式方程验根</b>：去分母求出未知数后，必须代回最简公分母检验是否为增根。</span></div>
   </div>
 
   <div class="section-head"><h2>四、错因自查与考场检查单</h2><p>勾选记录本次考前自查，浏览器本地保存</p></div>
@@ -107,15 +122,12 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
     <div id="checkList"></div>
   </div>
 
-  <div class="section-head"><h2>五、7 天冲刺安排</h2><p>每天 30—40 分钟，只做基础题 + 订正，不贪多</p></div>
-  <div class="card table-wrap"><table><thead><tr><th style="width:80px">天数</th><th>任务（基础题优先）</th><th style="width:170px">达标标准</th></tr></thead><tbody>
-    <tr><td>第 1 天</td><td>第13章三角形：内角和、外角、三边关系、多边形内角和；做本章 4 题</td><td>公式不假思索写出，4 题全对</td></tr>
-    <tr><td>第 2 天</td><td>第14章全等：5 种判定 + 规范证明格式；做本章 4 题</td><td>能先列条件再写判定，不漏对应顺序</td></tr>
-    <tr><td>第 3 天</td><td>第15章轴对称：坐标对称、等腰性质与分类讨论；做本章 4 题</td><td>遇到等腰会主动想「两种可能」</td></tr>
-    <tr><td>第 4 天</td><td>第16章整式乘法与因式分解：幂运算、乘法公式、一提二套；做本章 5 题</td><td>因式分解每题检查是否分到底</td></tr>
-    <tr><td>第 5 天</td><td>第17章分式：有意义条件、化简求值、分式方程验根；做本章 6 题</td><td>去分母后必验根，化简不跳步</td></tr>
-    <tr><td>第 6 天</td><td>只重做前 5 天错题（按错因分类），每类各挑 1 题口述步骤</td><td>同类错因不再复发</td></tr>
-    <tr><td>第 7 天</td><td>限时做本页 24 题基础保底卷 + 过一遍公式卡与检查单</td><td>基础题正确率 ≥ 85%，再进考场</td></tr>
+  <div class="section-head"><h2>五、4 天冲刺安排</h2><p>每天 40—50 分钟，只做基础题 + 订正，不贪多</p></div>
+  <div class="card table-wrap"><table><thead><tr><th style="width:80px">天数</th><th>任务（基础题优先）</th><th style="width:180px">达标标准</th></tr></thead><tbody>
+    <tr><td>第 1 天</td><td>第13章三角形 + 第14章全等：内角和、外角、三边关系、多边形内角和；5 种判定与证明格式；做前 9 题</td><td>公式直接写出；证明先列条件再写判定，对应顺序不错位</td></tr>
+    <tr><td>第 2 天</td><td>第15章轴对称 + 第16章整式乘法与因式分解：坐标对称、等腰分类讨论、幂运算、乘法公式、一提二套；做第 10—18 题</td><td>遇到等腰主动想「两种可能」；因式分解分到底</td></tr>
+    <tr><td>第 3 天</td><td>第17章分式：有意义 / 值为 0、化简求值、分式方程验根；做第 19—24 题，并重做前两天错题</td><td>去分母后必验根；同类错因不再复发</td></tr>
+    <tr><td>第 4 天</td><td>限时 30 分钟做本页 24 题基础保底卷，再逐条过「公式与规则速查」和「错因自查」</td><td>基础题正确率 ≥ 85%，再进考场</td></tr>
   </tbody></table></div>
 </main>
 <footer><div class="footer-inner"><span>2026初二上 · 数学期末保底 60 分冲刺 · 人教版</span><span><a href="../../index.html#/semesters/2026初二上/数学">← 返回本学期数学目录</a> · <a href="../物理/物理-期末保底60分冲刺.html">物理冲刺包 →</a></span></div></footer>
