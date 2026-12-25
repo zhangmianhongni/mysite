@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>几何证明模板库 · 初中数学基础提分专题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="math-geometry">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>初中数学基础提分专题</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="calculation.html">计算保底</a>
+  <a href="geometry.html" class="here">几何证明模板</a>
+  <a href="functions.html">函数与方程基础</a>
+  <a href="formulas.html">公式速查</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">MATH · GEOMETRY PROOF TEMPLATES</div>
+    <h1><small>五大模型 · 按「已知 → 判定 → 规范格式」组织</small>几何证明模板库</h1>
+    <p class="lead">几何证明拿不到分，多半不是不会，而是「条件没列全、判定写错、对应顺序乱」。按模板套四步，配 6 道基础证明分步核对。</p>
+    <div class="badges"><span>5 大证明模型</span><span>4 步引导</span><span>规范书写示例</span><span>6 道分步核对</span><span>离线可用</span></div>
+  </header>
+
+  <div class="note">写证明的铁律：<b>先写「∵/∴」与依据，再下结论</b>；公共边、对顶角、由平行得到的角要主动列出；全等与四边形必须按对应顶点顺序书写。</div>
+
+  <div class="section-head"><h2>一、五大几何证明模板</h2><p>点击展开 4 步引导、规范格式与易错点</p></div>
+  <div id="tplList"></div>
+
+  <div class="section-head"><h2>二、基础证明分步核对（6 题）</h2><p>先自己想，再点「下一步」逐条解锁引导与采分点</p></div>
+  <div class="card">
+    <div class="controls" style="margin-top:0">
+      <label class="mini muted">选择题型</label>
+      <select id="drillSel" style="padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff"></select>
+      <button type="button" class="btn" id="nextBtn">下一步 →</button>
+      <button type="button" class="btn ghost" id="resetBtn">重置</button>
+      <span class="mini muted" id="prog"></span>
+    </div>
+    <div id="drillQ" style="margin-top:14px;padding:11px 14px;border-radius:10px;background:#f7f9f6;border:1px solid var(--line);font-size:14px"></div>
+    <div class="step-flow" id="guideFlow"></div>
+    <div id="drillAns"></div>
+  </div>
+</main>
+<footer><div class="footer-inner"><span>初中数学基础提分专题 · 几何证明模板库</span><span><a href="index.html">← 专题导览</a> · <a href="../index.html#/topics">返回专题列表</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-geometry.js"></script>
+<script>
+(function(){
+  var G=window.MATH_GEOM||{TPL:[],DRILL:[]},$=function(id){return document.getElementById(id);},esc=STU.esc;
+  var open=G.TPL.length?G.TPL[0].id:'',cur=0,step=0;
+  function tplName(id){var t=G.TPL.filter(function(x){return x.id===id;})[0];return t?t.name:id;}
+  $('tplList').innerHTML=G.TPL.map(function(t){
+    var on=t.id===open;
+    return '<div class="tpl-card"><div class="tpl-head" data-id="'+t.id+'"><b>'+esc(t.name)+'</b><span class="mini muted">'+esc(t.grade)+' · '+esc(t.cond)+'</span><span class="arrow">'+(on?'收起 ▲':'展开 ▼')+'</span></div>'+
+    (on?'<div class="tpl-body">'+
+      '<div class="step-flow">'+t.steps.map(function(s,i){return '<span><i>'+(i+1)+'.</i>'+esc(s)+'</span>';}).join('')+'</div>'+
+      '<div class="tpl-grid"><div class="tpl-box"><b>规范书写示例</b>'+esc(t.format)+'</div><div class="tpl-box"><b>常见失分点</b>'+esc(t.trap)+'</div></div>'+
+      '<div class="controls"><button type="button" class="btn ghost" data-drill="'+t.id+'">练本模型的基础证明 →</button></div></div>':'')+'</div>';
+  }).join('');
+  $('tplList').addEventListener('click',function(e){
+    var d=e.target.closest('[data-drill]');
+    if(d){var idx=G.DRILL.findIndex(function(x){return x.tpl===d.getAttribute('data-drill');});if(idx>=0){cur=idx;step=0;renderDrill();$('drillQ').scrollIntoView({block:'nearest'});}return;}
+    var h=e.target.closest('[data-id]');if(!h)return;open=(open===h.getAttribute('data-id'))?'':h.getAttribute('data-id');
+    $('tplList').innerHTML=G.TPL.map(function(t){var on=t.id===open;
+      return '<div class="tpl-card"><div class="tpl-head" data-id="'+t.id+'"><b>'+esc(t.name)+'</b><span class="mini muted">'+esc(t.grade)+' · '+esc(t.cond)+'</span><span class="arrow">'+(on?'收起 ▲':'展开 ▼')+'</span></div>'+
+      (on?'<div class="tpl-body"><div class="step-flow">'+t.steps.map(function(s,i){return '<span><i>'+(i+1)+'.</i>'+esc(s)+'</span>';}).join('')+'</div>'+
+      '<div class="tpl-grid"><div class="tpl-box"><b>规范书写示例</b>'+esc(t.format)+'</div><div class="tpl-box"><b>常见失分点</b>'+esc(t.trap)+'</div></div>'+
+      '<div class="controls"><button type="button" class="btn ghost" data-drill="'+t.id+'">练本模型的基础证明 →</button></div></div>':'')+'</div>';
+    }).join('');
+  });
+  $('drillSel').innerHTML=G.DRILL.map(function(d,i){return '<option value="'+i+'">'+(i+1)+'. '+esc(tplName(d.tpl))+'</option>';}).join('');
+  function renderDrill(){
+    var d=G.DRILL[cur];$('drillSel').value=cur;
+    $('drillQ').innerHTML='<b>['+esc(tplName(d.tpl))+']</b> '+esc(d.q);
+    $('prog').textContent='已解锁 '+step+' / '+d.steps.length+' 步';
+    $('guideFlow').innerHTML=d.steps.map(function(s,i){return '<span style="'+(i<step?'':'opacity:.45')+'"><i>'+(i+1)+'.</i>'+(i<step?esc(s):'点击「下一步」获取第 '+(i+1)+' 步引导')+'</span>';}).join('');
+    var h='';
+    for(var i=0;i<step;i++)h+='<div class="explain"><b>第 '+(i+1)+' 步</b> · '+esc(d.steps[i])+'</div>';
+    if(step>=d.steps.length)h+='<div class="explain" style="background:#fdf6ec;border-left-color:var(--orange)"><b>采分点自查</b><br>'+d.pts.map(function(p,i){return '（'+(i+1)+'）'+esc(p);}).join('<br>')+'</div>';
+    $('drillAns').innerHTML=h;
+    $('nextBtn').disabled=step>=d.steps.length;
+  }
+  $('drillSel').addEventListener('change',function(e){cur=+e.target.value;step=0;renderDrill();});
+  $('nextBtn').addEventListener('click',function(){if(step<G.DRILL[cur].steps.length){step++;renderDrill();}});
+  $('resetBtn').addEventListener('click',function(){step=0;renderDrill();});
+  renderDrill();
+})();
+STU.backTop();
+</script>
+</body>
+</html>

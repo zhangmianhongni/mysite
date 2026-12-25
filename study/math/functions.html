@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>函数与方程基础通关 · 初中数学基础提分专题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="math-functions">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>初中数学基础提分专题</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="calculation.html">计算保底</a>
+  <a href="geometry.html">几何证明模板</a>
+  <a href="functions.html" class="here">函数与方程基础</a>
+  <a href="formulas.html">公式速查</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">MATH · EQUATIONS &amp; FUNCTIONS</div>
+    <h1><small>七下至九下 · 只抓必考基础问法</small>函数与方程基础通关（24 题）</h1>
+    <p class="lead">方程与不等式是计算提分的延伸，三类函数是初三得分骨架。全部为基础题，先掌握「代入、交点、k/b 符号、顶点公式」四件事。</p>
+    <div class="badges"><span>24 道基础题</span><span>4 大主题</span><span>错因归类</span><span>错题重做</span><span>离线可用</span></div>
+  </header>
+
+  <div class="note"><b>使用建议：</b>函数题先画草图再判断象限与增减性；求交点牢记「与 x 轴令 y=0，与 y 轴令 x=0」；分式方程求出解后必验根。</div>
+
+  <div class="section-head"><h2>按主题训练</h2><p>默认全部，可只练某一类</p></div>
+  <div class="pill-row" id="topicTabs"></div>
+  <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><button type="button" class="btn ghost" id="resetBtn">清空作答重做</button><span class="mini muted" id="qScore"></span></div>
+  <div id="qArea" style="margin-top:12px"></div>
+
+  <div class="section-head"><h2>函数与方程基础规律<span class="must">必须背★</span></h2><p>一行一个，考前逐条核对</p></div>
+  <div class="formula-list">
+    <div class="formula"><span class="fch">方程</span><span class="ft"><b>移项与不等式变号</b>：移项必变号；不等式两边同乘或同除以负数，不等号方向改变。</span></div>
+    <div class="formula"><span class="fch">方程</span><span class="ft"><b>一元二次方程判别式</b>：Δ=b²−4ac；Δ&gt;0 两个不等实根，Δ=0 两个相等实根，Δ&lt;0 无实根。</span></div>
+    <div class="formula"><span class="fch">方程</span><span class="ft"><b>分式方程验根</b>：去分母后求出的解，必须代回最简公分母检验是否为增根。</span></div>
+    <div class="formula"><span class="fch">一次函数</span><span class="ft"><b>y=kx+b 的符号</b>：k&gt;0 递增、k&lt;0 递减；b 是与 y 轴交点的纵坐标（上移加、下移减）。</span></div>
+    <div class="formula"><span class="fch">一次函数</span><span class="ft"><b>交点求法</b>：与 x 轴交点令 y=0，与 y 轴交点令 x=0。</span></div>
+    <div class="formula"><span class="fch">反比例</span><span class="ft"><b>y=k/x</b>：k=xy；k&gt;0 图象在一、三象限，k&lt;0 在二、四象限；增减性须带「在每个象限内」。</span></div>
+    <div class="formula"><span class="fch">二次函数</span><span class="ft"><b>开口与对称轴</b>：a&gt;0 开口向上、a&lt;0 开口向下；对称轴 x=−b/(2a)。</span></div>
+    <div class="formula"><span class="fch">二次函数</span><span class="ft"><b>顶点与平移</b>：把对称轴代入求顶点纵坐标；左右平移「左加右减」，上下平移「上加下减」。</span></div>
+  </div>
+</main>
+<footer><div class="footer-inner"><span>初中数学基础提分专题 · 函数与方程基础</span><span><a href="index.html">← 专题导览</a> · <a href="../index.html#/topics">返回专题列表</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-functions.js"></script>
+<script>
+(function(){
+  var Q=window.MATH_FUNC||[],$=function(id){return document.getElementById(id);},esc=STU.esc;
+  var ans=STU.read('math_func_ans',{}),onlyWrong=false,cur='全部';
+  var topics=['全部'];Q.forEach(function(q){if(topics.indexOf(q.topic)<0)topics.push(q.topic);});
+  $('topicTabs').innerHTML=topics.map(function(t){return '<button type="button" class="pill'+(t===cur?' on':'')+'" data-t="'+esc(t)+'">'+esc(t)+'</button>';}).join('');
+  function render(){
+    var list=Q.map(function(q,i){return {q:q,i:i};}).filter(function(x){
+      if(cur!=='全部'&&x.q.topic!==cur)return false;
+      if(onlyWrong&&!(ans[x.i]&&!ans[x.i].ok))return false;
+      return true;
+    });
+    $('qArea').innerHTML=list.length?list.map(function(x){
+      var q=x.q,i=x.i,a=ans[i],done=!!a;
+      var h='<div class="q-card"><span class="tag">'+esc(q.tag)+'</span>'+(done?'<span class="etag">'+esc(q.err)+'</span>':'')+'<div class="qt">'+(i+1)+'. '+q.q+'</div>';
+      if(q.type==='选'){
+        h+=q.o.map(function(o,j){var c=done?(j===q.a?'ok':(j===a.got?'bad':'')):'';
+          return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+o+'</span></div>';}).join('');
+      }else{
+        h+='<input class="ans-input" data-i="'+i+'" placeholder="输入答案后点核对"'+(done?' disabled':'')+' value="'+(done?esc(a.got):'')+'">'+
+          '<div class="controls"><button type="button" class="btn" data-check="'+i+'"'+(done?' disabled':'')+'>核对答案</button><button type="button" class="btn ghost" data-show="'+i+'">'+(a&&a.show?'收起解析':'直接看解析')+'</button></div>';
+      }
+      if(done||(a&&a.show))h+='<div class="explain"><b>'+(done?(a.ok?'✓ 正确':'✗ 答错'):'标准答案')+'</b> · 答案：'+esc(q.a)+'<br>'+q.sol+'<br><span class="muted">错因提醒：'+esc(q.err)+'</span></div>';
+      return h+'</div>';
+    }).join(''):'<div class="note">当前筛选下没有题目。</div>';
+    var n=Object.keys(ans).length,ok=Object.values(ans).filter(function(x){return x.ok;}).length;
+    $('qScore').textContent='已作答 '+n+' / '+Q.length+' · 正确 '+ok+' · 正确率 '+(n?Math.round(ok/n*100):0)+'%';
+  }
+  $('topicTabs').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;cur=b.getAttribute('data-t');
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});render();});
+  $('wrongOnly').onclick=function(){onlyWrong=!onlyWrong;this.classList.toggle('on',onlyWrong);render();};
+  $('resetBtn').onclick=function(){if(!confirm('清空作答记录并重做？'))return;ans={};STU.save('math_func_ans',ans);render();};
+  $('qArea').addEventListener('click',function(e){
+    var o=e.target.closest('[data-o]');
+    if(o){var i=+o.getAttribute('data-i'),got=+o.getAttribute('data-o');ans[i]={got:got,ok:got===Q[i].a};STU.save('math_func_ans',ans);render();return;}
+    var c=e.target.closest('[data-check]');
+    if(c){var k=+c.getAttribute('data-check'),inp=document.querySelector('.ans-input[data-i="'+k+'"]'),v=inp?inp.value.trim():'';
+      ans[k]={got:v,ok:v.length>0&&STU.norm(v)===STU.norm(Q[k].a)};STU.save('math_func_ans',ans);render();return;}
+    var s=e.target.closest('[data-show]');
+    if(s){var t=+s.getAttribute('data-show');ans[t]=ans[t]||{got:'',ok:false};ans[t].show=!ans[t].show;STU.save('math_func_ans',ans);render();}
+  });
+  render();
+})();
+STU.backTop();
+</script>
+</body>
+</html>

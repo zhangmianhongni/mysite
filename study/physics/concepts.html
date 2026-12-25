@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>概念辨析与规律表 · 初中物理基础提分专题</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.pair{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px;overflow:hidden}
+.pair-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 15px;cursor:pointer;background:rgba(18,106,92,.04)}
+.pair-head b{font-size:15px;color:var(--deep)}
+.pair-head .vs{font-size:11px;color:var(--orange);font-weight:800}
+.pair-head .src{margin-left:auto;font-size:11px;color:var(--muted)}
+.pair-body{padding:12px 15px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair-body .box{padding:10px 12px;border-radius:9px;background:#f7f9f6;border:1px solid var(--line);font-size:13px;line-height:1.8}
+.pair-body .box b{color:var(--green);display:block;margin-bottom:4px}
+.pair-key{grid-column:1/-1;padding:9px 12px;border-radius:9px;background:#fdf6ec;border:1px solid #f0d8b3;font-size:13px;color:#8a531c}
+@media(max-width:640px){.pair-body{grid-template-columns:1fr}.pair-head .src{margin-left:0;width:100%}}
+</style>
+</head>
+<body data-page="physics-concepts">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>初中物理基础提分专题</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="formulas-units.html">公式与单位换算</a>
+  <a href="lab-reading.html">实验读数与作图</a>
+  <a href="concepts.html" class="here">概念辨析与规律表</a>
+  <a href="models.html">力学与电学模型</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">PHYSICS · CONCEPT DISCRIMINATION</div>
+    <h1><small>18 组易混概念 + 20 道四选一</small>概念辨析与规律表</h1>
+    <p class="lead">物理选择题与填空题的高频陷阱：音调/响度、质量/重力、平衡力/相互作用力、内能/热量、电功/电功率。先对照定义，再错题归类。</p>
+    <div class="badges"><span>18 组概念对照</span><span>20 道辨析题</span><span>错因归类</span><span>离线可用</span></div>
+  </header>
+
+  <div class="section-head"><h2>一、易混概念对照</h2><p>点击展开两侧定义与辨析关键</p></div>
+  <div id="pairList"></div>
+
+  <div class="section-head"><h2>二、四选一辨析训练（20 题）</h2><p>选后即判，给出错因归类与解析</p></div>
+  <div class="controls" style="margin-top:0"><button type="button" class="btn" id="resetBtn">重新开始</button><span class="mini muted" id="qScore"></span></div>
+  <div id="quizList" style="margin-top:12px"></div>
+</main>
+<footer><div class="footer-inner"><span>初中物理基础提分专题 · 概念辨析与规律表</span><span><a href="index.html">← 专题导览</a> · <a href="../index.html#/topics">返回专题列表</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-concepts.js"></script>
+<script>
+(function(){
+  var D=window.PHY_CONCEPTS||{PAIRS:[],QUIZ:[]},$=function(id){return document.getElementById(id);},esc=STU.esc;
+  var ans={},open=-1;
+  $('pairList').innerHTML=D.PAIRS.map(function(p,i){
+    return '<div class="pair"><div class="pair-head" data-p="'+i+'"><b>'+esc(p.a)+'</b><span class="vs">VS</span><b>'+esc(p.b)+'</b><span class="src">'+esc(p.g)+'　展开 ▼</span></div>'+
+      '<div class="pair-body hidden" id="pb'+i+'"><div class="box"><b>'+esc(p.a)+'</b>'+esc(p.aDef)+'</div><div class="box"><b>'+esc(p.b)+'</b>'+esc(p.bDef)+'</div><div class="pair-key"><b>辨析关键：</b>'+esc(p.key)+'</div></div></div>';
+  }).join('');
+  $('pairList').addEventListener('click',function(e){var h=e.target.closest('[data-p]');if(!h)return;var i=+h.getAttribute('data-p'),b=$('pb'+i);if(!b)return;b.classList.toggle('hidden');var t=h.querySelector('.src');if(t)t.textContent=t.textContent.indexOf('展开')>=0?t.textContent.replace('展开 ▼','收起 ▲'):t.textContent.replace('收起 ▲','展开 ▼');});
+  function render(){
+    $('quizList').innerHTML=D.QUIZ.map(function(q,i){
+      var a=ans[i],done=a!==undefined,right=done&&a===q.a;
+      return '<div class="q-card"><span class="tag">'+esc(q.tag)+'</span>'+(done?'<span class="etag">'+esc(q.tag)+'</span>':'')+'<div class="qt">'+(i+1)+'. '+esc(q.q)+'</div><div>'+
+        q.o.map(function(o,j){var c=done?(j===q.a?'ok':(j===a?'bad':'')):'';
+          return '<div class="opt '+c+'" data-q="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></div>';}).join('')+'</div>'+
+        (done?'<div class="explain"><b>'+(right?'✓ 正确':'✗ 答错')+'</b> · '+esc(q.e)+'</div>':'')+'</div>';
+    }).join('');
+    var n=Object.keys(ans).length,ok=D.QUIZ.filter(function(q,i){return ans[i]===q.a;}).length;
+    $('qScore').textContent='已答 '+n+' / '+D.QUIZ.length+' · 正确 '+ok;
+  }
+  $('quizList').addEventListener('click',function(e){var o=e.target.closest('[data-o]');if(!o)return;var i=+o.getAttribute('data-q');if(ans[i]!==undefined)return;ans[i]=+o.getAttribute('data-o');render();});
+  $('resetBtn').onclick=function(){ans={};render();};
+  render();
+})();
+STU.backTop();
+</script>
+</body>
+</html>

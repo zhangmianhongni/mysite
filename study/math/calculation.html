@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>计算保底训练 · 初中数学基础提分专题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="math-calculation">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>初中数学基础提分专题</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="calculation.html" class="here">计算保底</a>
+  <a href="geometry.html">几何证明模板</a>
+  <a href="functions.html">函数与方程基础</a>
+  <a href="formulas.html">公式速查</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">MATH · CALCULATION FOUNDATION</div>
+    <h1><small>六册计算主线 · 按错因归类</small>计算保底训练（32 题）</h1>
+    <p class="lead">有理数 → 整式与因式分解 → 分式 → 方程与不等式。40—50 分最常见的失分就是计算，每天 10 分钟，错题按错因重做两遍，见效最快。</p>
+    <div class="badges"><span>32 道基础计算</span><span>4 大主题</span><span>错因归类</span><span>错题重做</span><span>离线可用</span></div>
+  </header>
+
+  <div class="note"><b>使用建议：</b>先不看解析直接做；选择点选即判，填空输入后点「核对答案」。每道错题只看「错因标签 + 正确步骤首行」，并把同类题再练 1 道。</div>
+
+  <div class="section-head"><h2>按主题训练</h2><p>默认全部，可只练某一类计算</p></div>
+  <div class="pill-row" id="topicTabs"></div>
+  <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><button type="button" class="btn ghost" id="resetBtn">清空作答重做</button><span class="mini muted" id="qScore"></span></div>
+  <div id="qArea" style="margin-top:12px"></div>
+
+  <div class="section-head"><h2>四类高频错因速查</h2><p>对号入座，比多刷十道题更有用</p></div>
+  <div class="formula-list">
+    <div class="formula"><span class="fch">符号错</span><span class="ft"><b>负号与括号</b>：去括号前是「−」时括号内每一项都变号；−aⁿ 与 (−a)ⁿ 含义不同；异号相加取绝对值较大数的符号。</span></div>
+    <div class="formula"><span class="fch">通分错</span><span class="ft"><b>分式通分与约分</b>：先分解因式找最简公分母，分子同步乘；分式值为 0 必须同时满足「分子 = 0 且分母 ≠ 0」。</span></div>
+    <div class="formula"><span class="fch">公式错</span><span class="ft"><b>乘法与因式公式</b>：完全平方别漏中间项 2ab；平方差是 (a+b)(a−b)=a²−b²；因式分解按「一提二套三检查」。</span></div>
+    <div class="formula"><span class="fch">变号错</span><span class="ft"><b>移项与不等式</b>：移项必变号；不等式两边同乘或同除以负数，不等号方向必须改变；分式方程去分母后必须验根。</span></div>
+  </div>
+</main>
+<footer><div class="footer-inner"><span>初中数学基础提分专题 · 计算保底</span><span><a href="index.html">← 专题导览</a> · <a href="../index.html#/topics">返回专题列表</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-calculation.js"></script>
+<script>
+(function(){
+  var Q=window.MATH_CALC||[],$=function(id){return document.getElementById(id);},esc=STU.esc;
+  var ans=STU.read('math_calc_ans',{}),onlyWrong=false,cur='全部';
+  var topics=['全部'];Q.forEach(function(q){if(topics.indexOf(q.topic)<0)topics.push(q.topic);});
+  $('topicTabs').innerHTML=topics.map(function(t){return '<button type="button" class="pill'+(t===cur?' on':'')+'" data-t="'+esc(t)+'">'+esc(t)+'</button>';}).join('');
+  function render(){
+    var list=Q.map(function(q,i){return {q:q,i:i};}).filter(function(x){
+      if(cur!=='全部'&&x.q.topic!==cur)return false;
+      if(onlyWrong&&!(ans[x.i]&&!ans[x.i].ok))return false;
+      return true;
+    });
+    $('qArea').innerHTML=list.length?list.map(function(x){
+      var q=x.q,i=x.i,a=ans[i],done=!!a;
+      var h='<div class="q-card"><span class="tag">'+esc(q.tag)+'</span>'+(done?'<span class="etag">'+esc(q.err)+'</span>':'')+'<div class="qt">'+(i+1)+'. '+q.q+'</div>';
+      if(q.type==='选'){
+        h+=q.o.map(function(o,j){var c=done?(j===q.a?'ok':(j===a.got?'bad':'')):'';
+          return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+o+'</span></div>';}).join('');
+      }else{
+        h+='<input class="ans-input" data-i="'+i+'" placeholder="输入答案后点核对"'+(done?' disabled':'')+' value="'+(done?esc(a.got):'')+'">'+
+          '<div class="controls"><button type="button" class="btn" data-check="'+i+'"'+(done?' disabled':'')+'>核对答案</button><button type="button" class="btn ghost" data-show="'+i+'">'+(a&&a.show?'收起解析':'直接看解析')+'</button></div>';
+      }
+      if(done||(a&&a.show))h+='<div class="explain"><b>'+(done?(a.ok?'✓ 正确':'✗ 答错'):'标准答案')+'</b> · 答案：'+esc(q.a)+'<br>'+q.sol+'<br><span class="muted">错因提醒：'+esc(q.err)+'</span></div>';
+      return h+'</div>';
+    }).join(''):'<div class="note">当前筛选下没有题目。</div>';
+    var n=Object.keys(ans).length,ok=Object.values(ans).filter(function(x){return x.ok;}).length;
+    $('qScore').textContent='已作答 '+n+' / '+Q.length+' · 正确 '+ok+' · 正确率 '+(n?Math.round(ok/n*100):0)+'%';
+  }
+  $('topicTabs').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;cur=b.getAttribute('data-t');
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});render();});
+  $('wrongOnly').onclick=function(){onlyWrong=!onlyWrong;this.classList.toggle('on',onlyWrong);render();};
+  $('resetBtn').onclick=function(){if(!confirm('清空作答记录并重做？'))return;ans={};STU.save('math_calc_ans',ans);render();};
+  $('qArea').addEventListener('click',function(e){
+    var o=e.target.closest('[data-o]');
+    if(o){var i=+o.getAttribute('data-i'),got=+o.getAttribute('data-o');ans[i]={got:got,ok:got===Q[i].a};STU.save('math_calc_ans',ans);render();return;}
+    var c=e.target.closest('[data-check]');
+    if(c){var k=+c.getAttribute('data-check'),inp=document.querySelector('.ans-input[data-i="'+k+'"]'),v=inp?inp.value.trim():'';
+      ans[k]={got:v,ok:v.length>0&&STU.norm(v)===STU.norm(Q[k].a)};STU.save('math_calc_ans',ans);render();return;}
+    var s=e.target.closest('[data-show]');
+    if(s){var t=+s.getAttribute('data-show');ans[t]=ans[t]||{got:'',ok:false};ans[t].show=!ans[t].show;STU.save('math_calc_ans',ans);render();}
+  });
+  render();
+})();
+STU.backTop();
+</script>
+</body>
+</html>

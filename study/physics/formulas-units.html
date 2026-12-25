@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>公式与单位换算 · 初中物理基础提分专题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="physics-formulas">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>初中物理基础提分专题</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="formulas-units.html" class="here">公式与单位换算</a>
+  <a href="lab-reading.html">实验读数与作图</a>
+  <a href="concepts.html">概念辨析与规律表</a>
+  <a href="models.html">力学与电学模型</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">PHYSICS · FORMULAS &amp; UNITS</div>
+    <h1><small>全初中核心公式 + 单位换算一行一条</small>公式与单位换算</h1>
+    <p class="lead">物理计算丢分，「单位没换」比「不会公式」更常见。先背熟公式与换算，再做 24 道代入训练，养成「先统一单位，再写公式，最后代数」的习惯。</p>
+    <div class="badges"><span>21 条核心公式</span><span>11 条单位换算</span><span>24 道基础训练</span><span>错因归类</span><span>离线可用</span></div>
+  </header>
+
+  <div class="section-head"><h2>一、核心公式速查<span class="must">必须背★</span></h2><p>一行一个公式，附易错提醒</p></div>
+  <div id="formulaList"></div>
+
+  <div class="section-head"><h2>二、常用单位换算<span class="must">必须背★</span></h2><p>代入前先把单位统一到国际单位</p></div>
+  <div id="unitList"></div>
+
+  <div class="section-head"><h2>三、换算与公式代入训练（24 题）</h2><p>按主题筛选，答后给解析与错因标签</p></div>
+  <div class="pill-row" id="topicTabs"></div>
+  <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><button type="button" class="btn ghost" id="resetBtn">清空作答重做</button><span class="mini muted" id="qScore"></span></div>
+  <div id="qArea" style="margin-top:12px"></div>
+</main>
+<footer><div class="footer-inner"><span>初中物理基础提分专题 · 公式与单位换算</span><span><a href="index.html">← 专题导览</a> · <a href="../index.html#/topics">返回专题列表</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-formulas-units.js"></script>
+<script>
+(function(){
+  var D=window.PHY_FORMULAS||{FORMULAS:[],UNITS:[],QUIZ:[]},Q=D.QUIZ,$=function(id){return document.getElementById(id);},esc=STU.esc;
+  $('formulaList').innerHTML=D.FORMULAS.map(function(x){return '<div class="formula"><span class="fch">'+esc(x.g)+'</span><span class="ft"><b>'+esc(x.t)+'</b>：'+x.f+'<br><span class="mini" style="color:var(--orange)">易错：'+esc(x.e)+'</span></span></div>';}).join('');
+  $('unitList').innerHTML=D.UNITS.map(function(x){return '<div class="formula"><span class="fch">'+esc(x.g)+'</span><span class="ft">'+x.t+'<br><span class="mini" style="color:var(--orange)">易错：'+esc(x.e)+'</span></span></div>';}).join('');
+  var ans=STU.read('phy_units_ans',{}),onlyWrong=false,cur='全部';
+  var topics=['全部'];Q.forEach(function(q){if(topics.indexOf(q.topic)<0)topics.push(q.topic);});
+  $('topicTabs').innerHTML=topics.map(function(t){return '<button type="button" class="pill'+(t===cur?' on':'')+'" data-t="'+esc(t)+'">'+esc(t)+'</button>';}).join('');
+  function render(){
+    var list=Q.map(function(q,i){return {q:q,i:i};}).filter(function(x){
+      if(cur!=='全部'&&x.q.topic!==cur)return false;
+      if(onlyWrong&&!(ans[x.i]&&!ans[x.i].ok))return false;
+      return true;
+    });
+    $('qArea').innerHTML=list.length?list.map(function(x){
+      var q=x.q,i=x.i,a=ans[i],done=!!a;
+      var h='<div class="q-card"><span class="tag">'+esc(q.tag)+'</span>'+(done?'<span class="etag">'+esc(q.err)+'</span>':'')+'<div class="qt">'+(i+1)+'. '+q.q+'</div>';
+      if(q.type==='选'){
+        h+=q.o.map(function(o,j){var c=done?(j===q.a?'ok':(j===a.got?'bad':'')):'';
+          return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+o+'</span></div>';}).join('');
+      }else{
+        h+='<input class="ans-input" data-i="'+i+'" placeholder="输入答案后点核对"'+(done?' disabled':'')+' value="'+(done?esc(a.got):'')+'">'+
+          '<div class="controls"><button type="button" class="btn" data-check="'+i+'"'+(done?' disabled':'')+'>核对答案</button><button type="button" class="btn ghost" data-show="'+i+'">'+(a&&a.show?'收起解析':'直接看解析')+'</button></div>';
+      }
+      if(done||(a&&a.show))h+='<div class="explain"><b>'+(done?(a.ok?'✓ 正确':'✗ 答错'):'标准答案')+'</b> · 答案：'+esc(q.a)+'<br>'+q.sol+'<br><span class="muted">错因提醒：'+esc(q.err)+'</span></div>';
+      return h+'</div>';
+    }).join(''):'<div class="note">当前筛选下没有题目。</div>';
+    var n=Object.keys(ans).length,ok=Object.values(ans).filter(function(x){return x.ok;}).length;
+    $('qScore').textContent='已作答 '+n+' / '+Q.length+' · 正确 '+ok+' · 正确率 '+(n?Math.round(ok/n*100):0)+'%';
+  }
+  $('topicTabs').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;cur=b.getAttribute('data-t');
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});render();});
+  $('wrongOnly').onclick=function(){onlyWrong=!onlyWrong;this.classList.toggle('on',onlyWrong);render();};
+  $('resetBtn').onclick=function(){if(!confirm('清空作答记录并重做？'))return;ans={};STU.save('phy_units_ans',ans);render();};
+  $('qArea').addEventListener('click',function(e){
+    var o=e.target.closest('[data-o]');
+    if(o){var i=+o.getAttribute('data-i'),got=+o.getAttribute('data-o');ans[i]={got:got,ok:got===Q[i].a};STU.save('phy_units_ans',ans);render();return;}
+    var c=e.target.closest('[data-check]');
+    if(c){var k=+c.getAttribute('data-check'),inp=document.querySelector('.ans-input[data-i="'+k+'"]'),v=inp?inp.value.trim():'';
+      ans[k]={got:v,ok:v.length>0&&STU.norm(v)===STU.norm(Q[k].a)};STU.save('phy_units_ans',ans);render();return;}
+    var s=e.target.closest('[data-show]');
+    if(s){var t=+s.getAttribute('data-show');ans[t]=ans[t]||{got:'',ok:false};ans[t].show=!ans[t].show;STU.save('phy_units_ans',ans);render();}
+  });
+  render();
+})();
+STU.backTop();
+</script>
+</body>
+</html>

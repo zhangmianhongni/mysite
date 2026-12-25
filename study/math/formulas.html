@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>公式与易错点速查 · 初中数学基础提分专题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="math-formulas">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>初中数学基础提分专题</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="calculation.html">计算保底</a>
+  <a href="geometry.html">几何证明模板</a>
+  <a href="functions.html">函数与方程基础</a>
+  <a href="formulas.html" class="here">公式速查</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">MATH · FORMULAS &amp; PITFALLS</div>
+    <h1><small>七上至九下 · 一行一个定理</small>公式与易错点速查</h1>
+    <p class="lead">每条公式配一句高频易错提醒。按册次筛选或关键词检索，考前逐条过一遍，比盲目刷题更省时。</p>
+    <div class="badges" id="statBadges"></div>
+  </header>
+
+  <div class="card">
+    <div class="pill-row" id="gTabs"></div>
+    <div class="controls">
+      <input id="kw" type="search" placeholder="搜索定理或关键词，如：全等、判别式、勾股" style="flex:1;min-width:200px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;outline:none">
+      <span class="mini muted" id="cnt"></span>
+    </div>
+  </div>
+  <div id="list"></div>
+</main>
+<footer><div class="footer-inner"><span>初中数学基础提分专题 · 公式与易错点速查</span><span><a href="index.html">← 专题导览</a> · <a href="../index.html#/topics">返回专题列表</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-formulas.js"></script>
+<script>
+(function(){
+  var F=window.MATH_FORMULAS||[],$=function(id){return document.getElementById(id);},esc=STU.esc;
+  var cur='全部',kw='';
+  var gs=['全部'];F.forEach(function(x){if(gs.indexOf(x.g)<0)gs.push(x.g);});
+  $('gTabs').innerHTML=gs.map(function(g){return '<button type="button" class="pill'+(g===cur?' on':'')+'" data-g="'+esc(g)+'">'+esc(g)+'</button>';}).join('');
+  $('statBadges').innerHTML='<span>'+F.length+' 条核心公式</span><span>'+(gs.length-1)+' 个册次</span><span>逐条易错提醒</span><span>离线可用</span>';
+  function render(){
+    var q=kw.trim().toLowerCase();
+    var list=F.filter(function(x){return (cur==='全部'||x.g===cur)&&(!q||(x.t+x.f+x.e).toLowerCase().indexOf(q)>=0);});
+    $('cnt').textContent='共 '+list.length+' 条';
+    $('list').innerHTML=list.length?list.map(function(x){
+      return '<div class="formula"><span class="fch">'+esc(x.g)+'</span><span class="ft"><b>'+esc(x.t)+'</b>：'+x.f+'<br><span class="mini" style="color:var(--orange)">易错：'+esc(x.e)+'</span></span></div>';
+    }).join(''):'<div class="note">没有匹配的公式，请调整筛选。</div>';
+  }
+  $('gTabs').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;cur=b.getAttribute('data-g');
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});render();});
+  $('kw').addEventListener('input',function(e){kw=e.target.value;render();});
+  render();
+})();
+STU.backTop();
+</script>
+</body>
+</html>
