@@ -1,0 +1,404 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第5课 第二次工业革命 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+
+.chapter-nav span{color:#8aa79a;border:1px solid #ffffff1c;border-radius:7px;padding:5px 10px;font-size:12px;opacity:.55}
+.source-card{background:#fffaf0;border:1px solid #efd7a5;border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;margin:14px 0;color:#5b432a}
+.source-card b{display:block;color:var(--orange);font-size:13px;margin-bottom:6px}
+.source-card p{margin:0;font-size:14px;line-height:1.8}
+.hist-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.hist-link{display:block;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none;transition:.2s}
+.hist-link:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+.hist-link b{display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.hist-link span{font-size:12px;color:var(--muted)}
+.qtype{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--mint);color:var(--green);margin-right:6px;font-weight:600}
+.qtype.subj{background:#fff0ce;color:#a15a1c}
+.score{font-size:11px;color:var(--muted);margin-left:6px}
+.zoom-btn{display:none}
+@media(max-width:640px){
+  .source-card{padding:12px}
+  .hist-links{grid-template-columns:1fr}
+  .visual{overflow:visible}
+  .visual svg{min-width:0!important;width:100%!important;height:auto!important}
+  .zoom-btn{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--green)}
+  .zoomed .visual{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .zoomed .visual svg{min-width:460px!important;width:460px!important}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html">← 栏目导览</a><a href="../../index.html#/2027初三下/历史">返回2027初三下 · 历史课程</a><a href="../../../history/index.html">全局历史库</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">HISTORY LAB / 动画讲义 5</div>
+<h1><small>统编人教版（2024）· 九年级下册 · 第二单元 第二次工业革命和近代科学文化 · 第5课</small>第二次工业革命</h1>
+<p>第二次工业革命：电气时代与垄断组织</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道混合分层题</span><span>28 个分步演示</span><span>8 个全局库入口</span></div>
+<div class="chapter-nav" aria-label="本册课程切换（仅试点课可打开）"><span title="待制作">第1课 殖民地人民的反抗斗争</span><span title="待制作">第2课 俄国的改革</span><span title="待制作">第3课 美国内战</span><span title="待制作">第4课 日本明治维新</span><a href="历史-第5课-第二次工业革命.html" aria-current="page">第5课 第二次工业革命</a><span title="待制作">第6课 工业化国家的社会变化</span><span title="待制作">第7课 近代科学与文化</span><span title="待制作">第8课 第一次世界大战</span><span title="待制作">第9课 一战后的国际关系</span><span title="待制作">第10课 列宁与十月革命</span><span title="待制作">第11课 苏联的社会主义建设</span><span title="待制作">第12课 亚非拉民族民主运动的高涨</span><span title="待制作">第13课 资本主义经济大危机</span><span title="待制作">第14课 法西斯国家的侵略扩张</span><span title="待制作">第15课 第二次世界大战</span><span title="待制作">第16课 冷战的发生与两极格局的形成</span><span title="待制作">第17课 二战后资本主义国家的变化</span><span title="待制作">第18课 社会主义的曲折发展与奋起</span><span title="待制作">第19课 亚非拉国家的成长</span><span title="待制作">第20课 当代世界发展的基本特点</span><span title="待制作">第21课 和平发展合作共赢的历史潮流</span><span title="待制作">第22课 活动课 时事溯源</span></div>
+</div></header>
+<nav class="nav" aria-label="本课导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道分层例题</a><a href="#global">全局历史库</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>第二单元 第二次工业革命和近代科学文化 · 第5课</strong><p>先定时空，再看因果与史料，最后用采分点规范作答；地图与形势图均为历史结构示意，非现代行政区划或国界。</p></div><div class="route">① 定时空 → ② 读史料 → ③ 分层练 → ④ 全局查</div></div>
+<div class="source-card"><b>史料一 · 西门子发电机与爱迪生电灯</b><p>「1866年西门子制成实用发电机，1879年爱迪生改进耐用白炽灯并建中心电站。」据此说明电力如何成为新的通用动力。<br><small>设问提示：爱迪生是改进并推广电灯与供电系统，不是「发明电灯第一人」。</small></p></div>
+<div class="source-card"><b>史料二 · 本茨专利汽车与莱特飞行</b><p>「1885年本茨制成以内燃机为动力的三轮汽车，1903年莱特兄弟实现动力持续飞行。」据此概括内燃机带来的交通变革。<br><small>设问提示：卡尔·本茨与戈特利布·戴姆勒分别制成早期汽车，勿把「飞机」归给本茨。</small></p></div>
+<div class="source-card"><b>史料三 · 垄断组织与钢铁托拉斯材料</b><p>「少数大企业通过合并控制某行业大部分生产与价格，银行资本与工业资本融合形成金融资本。」据此分析垄断组织的形成与影响。<br><small>设问提示：垄断是生产力集中与竞争的结果，既提高效率又压制竞争、推动对外扩张。</small></p></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把这一课看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一课</h2><p>必须背★ · 先说时间与主体，再说因果与影响</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 必须背★</b><p>第二次工业革命19世纪70年代开始，以电力和内燃机广泛使用为标志，人类进入「电气时代」；美德走在前列，重要发明有西门子发电机、爱迪生电灯、本茨汽车、莱特兄弟飞机、诺贝尔现代炸药。</p></div>
+<div class="cheat"><b>必须背★ / 必须背★</b><p>第二次工业革命推动生产力飞跃与垄断组织（卡特尔、辛迪加、托拉斯）形成，主要资本主义国家于19世纪末20世纪初进入帝国主义阶段，资本主义世界市场最终形成。</p></div>
+<div class="cheat"><b>必须背★ / 易错提醒</b><p>第一次工业革命「蒸汽时代、英国领先、珍妮机/改良蒸汽机」；第二次「电气时代、美德领先、电力/内燃机」，勿混时代与标志。</p></div>
+<div class="cheat"><b>必须背★ / 中外同期</b><p>19世纪70年代—20世纪初，中国正处于洋务运动、甲午战败、戊戌变法与清末新政时期，两次工业革命成果叠加涌入，民族工业艰难起步。</p></div>
+<div class="cheat"><b>必须背★ / 主观题答题法</b><p>「第二次工业革命特点」答「科学与技术紧密结合、多国同时开展、美德领先、以电力内燃机为核心、重工业主导」；「影响」分生产力、生产组织、世界市场与帝国主义扩张。</p></div>
+<div class="cheat"><b>必须背★ / 概念辨析</b><p>「垄断组织」是大企业兼并联合以控制生产与市场的组织（托拉斯、卡特尔等），与自由竞争阶段的工厂不同；「金融资本」＝工业资本与银行资本融合。</p></div>
+<div class="cheat"><b>必须背★ / 人物对应</b><p>西门子→实用发电机；爱迪生→耐用白炽灯与发电站、留声机；贝尔→电话；本茨→内燃机汽车；莱特兄弟→飞机；诺贝尔→现代炸药与诺贝尔奖。</p></div>
+<div class="cheat"><b>必须背★ / 延续与区别</b><p>第二次工业革命并非否定第一次，而是在蒸汽与机器基础上以电力、内燃机、化学工业实现新跃升，并促成世界市场由「初步」到「最终」形成。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道混合分层题·一步一步推</h2><p>基础8（选择6+简答2）/ 中档8（材料4+简答4）/ 综合4（探究·论述）</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">选择题按「审设问→提信息→辨干扰→定结论」推进；主观题按「审设问→读材料/定范围→分点列采分点→规范自检」推进，开放题不设唯一答案。</p></section>
+<section id="global"><div class="section-head"><span class="no">04</span><h2>联动顶层全局历史库</h2><p>从这一课直达通史年表、条约速查、人物档案与易错辨析</p></div>
+<div class="hist-links"><a class="hist-link" href="../../../history/world-history.html#second_industrial"><b>第二次工业革命</b><span>电力、内燃机与垄断组织</span></a>
+<a class="hist-link" href="../../../history/world-history.html#person-hub"><b>西门子·爱迪生·本茨·莱特兄弟</b><span>第二次工业革命人物</span></a>
+<a class="hist-link" href="../../../history/world-history.html#exam-hub"><b>世界史专题速查</b><span>中外同期对照、重要帝国与易错辨析</span></a>
+<a class="hist-link" href="../../../history/world-history.html#compareTable"><b>中外同期横向对照</b><span>材料题高频：同一时期中国与世界的对照</span></a>
+<a class="hist-link" href="../../../history/world-history.html#pitfallCards"><b>世界史易错辨析</b><span>高频概念、程度词与人物混淆点</span></a>
+<a class="hist-link" href="../../../history/world-history.html#person-hub"><b>世界史人物速查</b><span>按时代与领域检索人物事迹与评价</span></a></div>
+<p class="note">顶层 <a href="../../../history/index.html">history/ 全局历史栏目</a> 是跨年级通史资料库；本讲义为教材同步课内训练，二者口径一致、互为补充。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>九年级下册 · 第二单元 第二次工业革命和近代科学文化 · 第5课《第二次工业革命》<br>统编人教版（2024）· 2027初三下</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="../../index.html#/2027初三下/历史">返回本学期历史课程</a><a href="../../../history/index.html">全局历史库</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=5;
+const lessons=[{"id": "5·时空-timeline-1", "sec": "5·时空", "title": "第二次工业革命时间轴", "core": "把电力、内燃机与垄断排清。", "memory": "19世纪70年代第二次工业革命兴起，电力作为新能源进入生产领域；1866年西门子制成实用发电机、1879年爱迪生改进白炽灯并建供电系统；1876年贝尔电话、1885年本茨汽车、1895年马可尼无线电、1903年莱特兄弟飞机；19世纪末化学工业（诺贝尔炸药、合成染料与化肥）与钢铁业大涨；19世纪末20世纪初垄断组织普遍形成，主要资本主义国家进入帝国主义阶段。", "note": "「19世纪70年代开始」与「19世纪末20世纪初完成/进入帝国主义」勿混；发电机1866略早于70年代。", "pitfall": "把「1903年飞机」当作「第二次工业革命开始标志」，或把「电气时代」提前到第一次工业革命。", "steps": [{"title": "1866/70s", "eq": "发电机·电力时代", "text": "美德领先起步。", "scene": {"title": "第二次工业革命时间轴", "evs": [["19世纪70年代", "电力广泛应用"], ["1879/85年", "电灯·汽车"], ["1903年", "飞机试飞"], ["20世纪初", "垄断与帝国主义"]], "sum": "以电力内燃机为标志，美德领先，最终定型帝国主义与世界市场", "k": "timeline", "note": "「19世纪70年代开始」与「19世纪末20世纪初完成/进入帝国主义」勿混；发电机1866略早于70年代。", "stage": 0}}, {"title": "1879/85", "eq": "电灯·内燃机汽车", "text": "生活与交通变革。", "scene": {"title": "第二次工业革命时间轴", "evs": [["19世纪70年代", "电力广泛应用"], ["1879/85年", "电灯·汽车"], ["1903年", "飞机试飞"], ["20世纪初", "垄断与帝国主义"]], "sum": "以电力内燃机为标志，美德领先，最终定型帝国主义与世界市场", "k": "timeline", "note": "「19世纪70年代开始」与「19世纪末20世纪初完成/进入帝国主义」勿混；发电机1866略早于70年代。", "stage": 1}}, {"title": "1903", "eq": "莱特兄弟飞机", "text": "立体重力突破。", "scene": {"title": "第二次工业革命时间轴", "evs": [["19世纪70年代", "电力广泛应用"], ["1879/85年", "电灯·汽车"], ["1903年", "飞机试飞"], ["20世纪初", "垄断与帝国主义"]], "sum": "以电力内燃机为标志，美德领先，最终定型帝国主义与世界市场", "k": "timeline", "note": "「19世纪70年代开始」与「19世纪末20世纪初完成/进入帝国主义」勿混；发电机1866略早于70年代。", "stage": 2}}, {"title": "19世纪末20初", "eq": "垄断·帝国主义", "text": "世界市场最终形成。", "scene": {"title": "第二次工业革命时间轴", "evs": [["19世纪70年代", "电力广泛应用"], ["1879/85年", "电灯·汽车"], ["1903年", "飞机试飞"], ["20世纪初", "垄断与帝国主义"]], "sum": "以电力内燃机为标志，美德领先，最终定型帝国主义与世界市场", "k": "timeline", "note": "「19世纪70年代开始」与「19世纪末20世纪初完成/进入帝国主义」勿混；发电机1866略早于70年代。", "stage": 3}}]}, {"id": "5·因果-layers-2", "sec": "5·因果", "title": "为什么第二次工业革命美德领先", "core": "把制度、资本、科技与市场分层。", "memory": "美国：内战废除奴隶制、维护统一，形成广阔国内市场与自由劳动力，资源丰富、移民带来技术与劳力；德国：1871年统一、确立君主立宪与专利保护，吸取第一次工业革命成果并重视大学与科研；两国较少受老牌英国殖民与旧设备包袱束缚，直接采用最新电力与化工技术；科学与生产紧密结合，实验室成果迅速转化为专利与产业。", "note": "制度统一、市场需求与「科学—技术—生产」紧密结合是美德领先的关键。", "pitfall": "把「英国完全停滞」当作事实，英国仍有发展但相对速度落后于美德。", "steps": [{"title": "美国", "eq": "统一市场·资源移民", "text": "内战后资本主义加速。", "scene": {"title": "美德领先四因", "items": [["美国", "统一·资源·移民·大市场"], ["德国", "统一·专利·科研教育"], ["科技机制", "科学与技术紧密结合"], ["后发优势", "少旧设备包袱·直接上新"]], "sum": "统一制度＋科研转化＋市场资源使美德后来居上", "k": "layers", "note": "制度统一、市场需求与「科学—技术—生产」紧密结合是美德领先的关键。", "stage": 0}}, {"title": "德国", "eq": "1871统一·专利科研", "text": "后发优势与大学体系。", "scene": {"title": "美德领先四因", "items": [["美国", "统一·资源·移民·大市场"], ["德国", "统一·专利·科研教育"], ["科技机制", "科学与技术紧密结合"], ["后发优势", "少旧设备包袱·直接上新"]], "sum": "统一制度＋科研转化＋市场资源使美德后来居上", "k": "layers", "note": "制度统一、市场需求与「科学—技术—生产」紧密结合是美德领先的关键。", "stage": 1}}, {"title": "科技", "eq": "科学理论紧密结合生产", "text": "实验室→专利→产业。", "scene": {"title": "美德领先四因", "items": [["美国", "统一·资源·移民·大市场"], ["德国", "统一·专利·科研教育"], ["科技机制", "科学与技术紧密结合"], ["后发优势", "少旧设备包袱·直接上新"]], "sum": "统一制度＋科研转化＋市场资源使美德后来居上", "k": "layers", "note": "制度统一、市场需求与「科学—技术—生产」紧密结合是美德领先的关键。", "stage": 2}}, {"title": "条件", "eq": "资本积累与后发优势", "text": "直接采用新设备。", "scene": {"title": "美德领先四因", "items": [["美国", "统一·资源·移民·大市场"], ["德国", "统一·专利·科研教育"], ["科技机制", "科学与技术紧密结合"], ["后发优势", "少旧设备包袱·直接上新"]], "sum": "统一制度＋科研转化＋市场资源使美德后来居上", "k": "layers", "note": "制度统一、市场需求与「科学—技术—生产」紧密结合是美德领先的关键。", "stage": 3}}]}, {"id": "5·对照-compare-3", "sec": "5·对照", "title": "两次工业革命比较", "core": "从标志、国家到生产组织逐项对照。", "memory": "第一次：18世纪60年代起，英国领先，蒸汽机与珍妮机，纺织与煤铁轻工业为主，工厂制度取代手工工场，世界市场初步形成，人类进入蒸汽时代；第二次：19世纪70年代起，美德领先，电力与内燃机，重工业、化工与钢铁为主，科学与技术紧密结合，垄断组织形成，世界市场最终形成，人类进入电气时代。", "note": "两次革命前后接续，第二次不是「推翻」第一次而是升级动力与产业结构。", "pitfall": "把「垄断组织」误作「第一次工业革命产物」，或把「世界市场最终形成」提前。", "steps": [{"title": "时间", "eq": "18世纪60年代起", "text": "19世纪70年代起", "scene": {"title": "两次工业革命对照", "cols": ["比较项", "第一次工业革命", "第二次工业革命"], "rows": [["时间", "18世纪60年代", "19世纪70年代"], ["领先国", "英国", "美·德"], ["标志与动力", "蒸汽时代", "电气时代"], ["组织与市场", "工厂·市场初步", "垄断·市场最终"]], "sum": "动力、产业、组织与市场层层升级，第二次更重科学与技术结合", "k": "compare", "note": "两次革命前后接续，第二次不是「推翻」第一次而是升级动力与产业结构。", "stage": 0}}, {"title": "领先", "eq": "英国", "text": "美国·德国", "scene": {"title": "两次工业革命对照", "cols": ["比较项", "第一次工业革命", "第二次工业革命"], "rows": [["时间", "18世纪60年代", "19世纪70年代"], ["领先国", "英国", "美·德"], ["标志与动力", "蒸汽时代", "电气时代"], ["组织与市场", "工厂·市场初步", "垄断·市场最终"]], "sum": "动力、产业、组织与市场层层升级，第二次更重科学与技术结合", "k": "compare", "note": "两次革命前后接续，第二次不是「推翻」第一次而是升级动力与产业结构。", "stage": 1}}, {"title": "标志", "eq": "蒸汽机·珍妮机", "text": "电力·内燃机", "scene": {"title": "两次工业革命对照", "cols": ["比较项", "第一次工业革命", "第二次工业革命"], "rows": [["时间", "18世纪60年代", "19世纪70年代"], ["领先国", "英国", "美·德"], ["标志与动力", "蒸汽时代", "电气时代"], ["组织与市场", "工厂·市场初步", "垄断·市场最终"]], "sum": "动力、产业、组织与市场层层升级，第二次更重科学与技术结合", "k": "compare", "note": "两次革命前后接续，第二次不是「推翻」第一次而是升级动力与产业结构。", "stage": 2}}, {"title": "组织", "eq": "工厂制度", "text": "垄断组织", "scene": {"title": "两次工业革命对照", "cols": ["比较项", "第一次工业革命", "第二次工业革命"], "rows": [["时间", "18世纪60年代", "19世纪70年代"], ["领先国", "英国", "美·德"], ["标志与动力", "蒸汽时代", "电气时代"], ["组织与市场", "工厂·市场初步", "垄断·市场最终"]], "sum": "动力、产业、组织与市场层层升级，第二次更重科学与技术结合", "k": "compare", "note": "两次革命前后接续，第二次不是「推翻」第一次而是升级动力与产业结构。", "stage": 3}}]}, {"id": "5·史料-source-4", "sec": "5·史料", "title": "史料 ↔ 推论：垄断组织与生产集中", "core": "从企业合并看资本形态变化。", "memory": "史料显示少数大企业通过兼并、联合控制某行业大部分产量与价格，银行与工业资本相互渗透；可推出自由竞争走向生产与资本集中，形成托拉斯等垄断组织，提高大企业组织与研发效率，但也压制中小竞争者、操纵价格并推动资本输出与殖民扩张；不能据此推出「垄断消灭了竞争」或「工人待遇普遍同步改善」。", "note": "垄断是资本主义生产关系的调整，竞争并未消失而是转入更大规模与国际层面。", "pitfall": "把「垄断组织」简单等同于「封建行会」，或认为垄断由政府计划指令产生。", "steps": [{"title": "现象", "eq": "大企业合并控制产量与价格，银行资本渗入工业", "text": "定位材料出处与关键信息。", "scene": {"title": "垄断组织推论", "quote": ["少数企业控制行业产量与价格", "工业资本与银行资本融合", "大企业研发与管理效率提升", "资本输出与殖民扩张加剧"], "yes": "自由竞争走向垄断，资本主义进入新阶段", "no": "不能推出竞争完全消失或工人同步受益", "sum": "论从史出：效率与压迫并存，垄断是生产集中的结果", "k": "source", "note": "垄断是资本主义生产关系的调整，竞争并未消失而是转入更大规模与国际层面。", "stage": 0}}, {"title": "效率", "eq": "大规模生产、研发与标准化管理", "text": "把材料信息对应到所学史实。", "scene": {"title": "垄断组织推论", "quote": ["少数企业控制行业产量与价格", "工业资本与银行资本融合", "大企业研发与管理效率提升", "资本输出与殖民扩张加剧"], "yes": "自由竞争走向垄断，资本主义进入新阶段", "no": "不能推出竞争完全消失或工人同步受益", "sum": "论从史出：效率与压迫并存，垄断是生产集中的结果", "k": "source", "note": "垄断是资本主义生产关系的调整，竞争并未消失而是转入更大规模与国际层面。", "stage": 1}}, {"title": "代价", "eq": "压制中小企业、操纵市场、推动对外扩张", "text": "区分直接证据与延伸推论。", "scene": {"title": "垄断组织推论", "quote": ["少数企业控制行业产量与价格", "工业资本与银行资本融合", "大企业研发与管理效率提升", "资本输出与殖民扩张加剧"], "yes": "自由竞争走向垄断，资本主义进入新阶段", "no": "不能推出竞争完全消失或工人同步受益", "sum": "论从史出：效率与压迫并存，垄断是生产集中的结果", "k": "source", "note": "垄断是资本主义生产关系的调整，竞争并未消失而是转入更大规模与国际层面。", "stage": 2}}, {"title": "边界", "eq": "竞争未消灭，工人权益仍靠斗争争取", "text": "限定结论范围，防止过度外推。", "scene": {"title": "垄断组织推论", "quote": ["少数企业控制行业产量与价格", "工业资本与银行资本融合", "大企业研发与管理效率提升", "资本输出与殖民扩张加剧"], "yes": "自由竞争走向垄断，资本主义进入新阶段", "no": "不能推出竞争完全消失或工人同步受益", "sum": "论从史出：效率与压迫并存，垄断是生产集中的结果", "k": "source", "note": "垄断是资本主义生产关系的调整，竞争并未消失而是转入更大规模与国际层面。", "stage": 3}}]}, {"id": "5·flow-flow-5", "sec": "5·flow", "title": "科技转化与产业连锁链", "core": "把「科学—发明—产业—垄断」连起来。", "memory": "电磁感应等科学理论突破 → 发电机、电动机、电灯与输电网络发明推广，电力成为通用动力 → 内燃机与石油开采炼制兴起，汽车、轮船、飞机相继问世，电话与无线电缩短时空距离 → 化工、钢铁等重工业与新兴工业崛起，生产规模与资本需求激增 → 银行与工业资本融合，垄断组织形成，列强加紧资本输出与瓜分世界，世界市场最终形成。", "note": "「科学理论先行、技术转化加速」是第二次工业革命与第一次最显著的区别。", "pitfall": "把「电力」与「内燃机」当成同一项发明，或认为石油工业早于内燃机大规模兴起。", "steps": [{"title": "科学", "eq": "电磁学·热力学", "text": "理论先行。", "scene": {"title": "第二次工业革命连锁链", "items": [["科学突破", "电磁学·热力学"], ["动力革新", "电力·内燃机"], ["新兴产业", "汽车·飞机·化工·钢铁"], ["资本形态", "垄断·资本输出·世界市场"]], "sum": "科学转化为技术、技术催生重工业、资本集中走向垄断", "k": "flow", "note": "「科学理论先行、技术转化加速」是第二次工业革命与第一次最显著的区别。", "stage": 0}}, {"title": "动力", "eq": "发电机·内燃机", "text": "电力与石油并用。", "scene": {"title": "第二次工业革命连锁链", "items": [["科学突破", "电磁学·热力学"], ["动力革新", "电力·内燃机"], ["新兴产业", "汽车·飞机·化工·钢铁"], ["资本形态", "垄断·资本输出·世界市场"]], "sum": "科学转化为技术、技术催生重工业、资本集中走向垄断", "k": "flow", "note": "「科学理论先行、技术转化加速」是第二次工业革命与第一次最显著的区别。", "stage": 1}}, {"title": "产业", "eq": "汽车·飞机·化工·钢铁", "text": "重工业主导。", "scene": {"title": "第二次工业革命连锁链", "items": [["科学突破", "电磁学·热力学"], ["动力革新", "电力·内燃机"], ["新兴产业", "汽车·飞机·化工·钢铁"], ["资本形态", "垄断·资本输出·世界市场"]], "sum": "科学转化为技术、技术催生重工业、资本集中走向垄断", "k": "flow", "note": "「科学理论先行、技术转化加速」是第二次工业革命与第一次最显著的区别。", "stage": 2}}, {"title": "资本", "eq": "垄断·资本输出", "text": "世界市场最终形成。", "scene": {"title": "第二次工业革命连锁链", "items": [["科学突破", "电磁学·热力学"], ["动力革新", "电力·内燃机"], ["新兴产业", "汽车·飞机·化工·钢铁"], ["资本形态", "垄断·资本输出·世界市场"]], "sum": "科学转化为技术、技术催生重工业、资本集中走向垄断", "k": "flow", "note": "「科学理论先行、技术转化加速」是第二次工业革命与第一次最显著的区别。", "stage": 3}}]}, {"id": "5·layers-layers-6", "sec": "5·layers", "title": "主要发明与人物对应", "core": "把能源、交通、通讯与化工分层。", "memory": "电力：西门子实用发电机、爱迪生耐用白炽灯与中心电站、电力机车与电车；内燃机与交通：本茨与戴姆勒汽车、狄塞尔柴油机、莱特兄弟飞机、内燃机轮船；通讯：贝尔电话、马可尼无线电；化学：诺贝尔现代炸药、合成染料、化肥与药品；材料：贝塞麦与西门子—马丁炼钢法推动钢铁时代。", "note": "「爱迪生改进电灯」而非首创；「诺贝尔」设奖源于炸药专利财富。", "pitfall": "把「电话」安给马可尼，或把「发电机」安给爱迪生。", "steps": [{"title": "电力", "eq": "西门子发电机·爱迪生电灯", "text": "电气时代基础。", "scene": {"title": "第二次工业革命发明四层", "items": [["电力", "西门子·爱迪生·电站"], ["交通", "本茨汽车·莱特飞机"], ["通讯", "贝尔电话·马可尼无线电"], ["化工", "诺贝尔炸药·合成染料·钢铁"]], "sum": "按能源—交通—通讯—化工分层记忆，人物发明一一对应", "k": "layers", "note": "「爱迪生改进电灯」而非首创；「诺贝尔」设奖源于炸药专利财富。", "stage": 0}}, {"title": "交通", "eq": "本茨汽车·莱特飞机", "text": "内燃机与石油。", "scene": {"title": "第二次工业革命发明四层", "items": [["电力", "西门子·爱迪生·电站"], ["交通", "本茨汽车·莱特飞机"], ["通讯", "贝尔电话·马可尼无线电"], ["化工", "诺贝尔炸药·合成染料·钢铁"]], "sum": "按能源—交通—通讯—化工分层记忆，人物发明一一对应", "k": "layers", "note": "「爱迪生改进电灯」而非首创；「诺贝尔」设奖源于炸药专利财富。", "stage": 1}}, {"title": "通讯", "eq": "贝尔电话·马可尼无线电", "text": "信息即时传递。", "scene": {"title": "第二次工业革命发明四层", "items": [["电力", "西门子·爱迪生·电站"], ["交通", "本茨汽车·莱特飞机"], ["通讯", "贝尔电话·马可尼无线电"], ["化工", "诺贝尔炸药·合成染料·钢铁"]], "sum": "按能源—交通—通讯—化工分层记忆，人物发明一一对应", "k": "layers", "note": "「爱迪生改进电灯」而非首创；「诺贝尔」设奖源于炸药专利财富。", "stage": 2}}, {"title": "化工材料", "eq": "诺贝尔炸药·合成染料·炼钢", "text": "重工业与日常生活。", "scene": {"title": "第二次工业革命发明四层", "items": [["电力", "西门子·爱迪生·电站"], ["交通", "本茨汽车·莱特飞机"], ["通讯", "贝尔电话·马可尼无线电"], ["化工", "诺贝尔炸药·合成染料·钢铁"]], "sum": "按能源—交通—通讯—化工分层记忆，人物发明一一对应", "k": "layers", "note": "「爱迪生改进电灯」而非首创；「诺贝尔」设奖源于炸药专利财富。", "stage": 3}}]}, {"id": "5·map-map-7", "sec": "5·map", "title": "美德工业与垄断中心示意", "core": "看美德与老牌英国的并立。", "memory": "美国工业中心集中于东北部与五大湖（纽约、芝加哥、匹兹堡钢铁、底特律汽车）并向西扩展；德国鲁尔区煤铁与莱茵河航运支撑钢铁、化工与电气（柏林、汉堡、慕尼黑）；英国曼彻斯特与伯明翰仍强但设备更新较慢；电力网、铁路与跨洋轮船把北美、欧洲与亚非拉市场联成一体。", "note": "本图为历史结构示意，地点仅示相对位置，非现代行政区划或国界。", "pitfall": "把「鲁尔区」误作「美国工业区」，或把「底特律」标在德国。", "steps": [{"title": "美国东北", "eq": "五大湖·纽约芝加哥", "text": "汽车钢铁与金融。", "scene": {"title": "美德工业中心示意", "pts": [[180, 175, 0, "美国东北"], [330, 155, 0, "德国鲁尔"], [285, 180, 1, "英国中部"], [235, 210, 2, "跨洋航线"]], "routes": [[180, 175, 235, 210, ""], [235, 210, 330, 155, ""], [330, 155, 285, 180, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，地点仅示相对位置，非现代行政区划或国界。", "stage": 0}}, {"title": "德国鲁尔", "eq": "莱茵河流域", "text": "煤铁化工电气。", "scene": {"title": "美德工业中心示意", "pts": [[180, 175, 0, "美国东北"], [330, 155, 0, "德国鲁尔"], [285, 180, 1, "英国中部"], [235, 210, 2, "跨洋航线"]], "routes": [[180, 175, 235, 210, ""], [235, 210, 330, 155, ""], [330, 155, 285, 180, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，地点仅示相对位置，非现代行政区划或国界。", "stage": 1}}, {"title": "英国中部", "eq": "曼彻斯特伯明翰", "text": "老牌工业相对放缓。", "scene": {"title": "美德工业中心示意", "pts": [[180, 175, 0, "美国东北"], [330, 155, 0, "德国鲁尔"], [285, 180, 1, "英国中部"], [235, 210, 2, "跨洋航线"]], "routes": [[180, 175, 235, 210, ""], [235, 210, 330, 155, ""], [330, 155, 285, 180, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，地点仅示相对位置，非现代行政区划或国界。", "stage": 2}}, {"title": "跨洋航线", "eq": "大西洋", "text": "资本与商品输出。", "scene": {"title": "美德工业中心示意", "pts": [[180, 175, 0, "美国东北"], [330, 155, 0, "德国鲁尔"], [285, 180, 1, "英国中部"], [235, 210, 2, "跨洋航线"]], "routes": [[180, 175, 235, 210, ""], [235, 210, 330, 155, ""], [330, 155, 285, 180, ""]], "sum": "历史结构示意：地点仅示相对位置，非现代行政区划或国界", "k": "map", "note": "本图为历史结构示意，地点仅示相对位置，非现代行政区划或国界。", "stage": 3}}]}, {"id": "5·考点-matrix-8", "sec": "5·考点", "title": "中考高频与易错速记", "core": "标志、国家、人物与阶段一一锁定。", "memory": "第二次工业革命19世纪70年代起、美德领先、电力与内燃机为标志、进入电气时代；发明：西门子发电机、爱迪生电灯、本茨汽车、莱特飞机、诺贝尔炸药；组织：垄断组织；结果：19世纪末20世纪初主要资本主义国家进入帝国主义，世界市场最终形成。", "note": "「世界市场最终形成」属第二次工业革命后；「垄断组织」不是第一次革命产物。", "pitfall": "把「蒸汽时代」与「电气时代」、把「英国领先」与「美德领先」错配。", "steps": [{"title": "标志", "eq": "电力·内燃机", "text": "电气时代", "scene": {"title": "第二次工业革命四考点", "center": "电气时代", "items": [["标志", "电力与内燃机"], ["领先国", "美国·德国"], ["代表发明", "发电机·电灯·汽车·飞机"], ["历史结果", "垄断·帝国主义·世界市场"]], "sum": "标志—国家—发明—结果四线对应，勿与第一次混淆", "k": "matrix", "note": "「世界市场最终形成」属第二次工业革命后；「垄断组织」不是第一次革命产物。", "stage": 0}}, {"title": "领先", "eq": "美国·德国", "text": "科技与生产结合", "scene": {"title": "第二次工业革命四考点", "center": "电气时代", "items": [["标志", "电力与内燃机"], ["领先国", "美国·德国"], ["代表发明", "发电机·电灯·汽车·飞机"], ["历史结果", "垄断·帝国主义·世界市场"]], "sum": "标志—国家—发明—结果四线对应，勿与第一次混淆", "k": "matrix", "note": "「世界市场最终形成」属第二次工业革命后；「垄断组织」不是第一次革命产物。", "stage": 1}}, {"title": "发明", "eq": "发电机·电灯·汽车·飞机", "text": "诺贝尔炸药", "scene": {"title": "第二次工业革命四考点", "center": "电气时代", "items": [["标志", "电力与内燃机"], ["领先国", "美国·德国"], ["代表发明", "发电机·电灯·汽车·飞机"], ["历史结果", "垄断·帝国主义·世界市场"]], "sum": "标志—国家—发明—结果四线对应，勿与第一次混淆", "k": "matrix", "note": "「世界市场最终形成」属第二次工业革命后；「垄断组织」不是第一次革命产物。", "stage": 2}}, {"title": "结果", "eq": "垄断·帝国主义", "text": "世界市场最终形成", "scene": {"title": "第二次工业革命四考点", "center": "电气时代", "items": [["标志", "电力与内燃机"], ["领先国", "美国·德国"], ["代表发明", "发电机·电灯·汽车·飞机"], ["历史结果", "垄断·帝国主义·世界市场"]], "sum": "标志—国家—发明—结果四线对应，勿与第一次混淆", "k": "matrix", "note": "「世界市场最终形成」属第二次工业革命后；「垄断组织」不是第一次革命产物。", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "1·基础", "title": "标志", "q": "第二次工业革命进入新时代的主要标志是？A. 珍妮机与蒸汽机　B. 电力与内燃机的广泛使用　C. 手工工场　D. 计算机", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「电力与内燃机」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：电力与内燃机"}, {"title": "提信息", "eq": "电力和内燃机广泛应用使人类进入电气时代", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：电力和内燃机广泛应用"}, {"title": "辨干扰", "eq": "A属第一次工业革命，D属第三次科技革命", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：A属第一次工业革命，"}, {"title": "定结论", "eq": "选 B（B）。电力和内燃机广泛应用使人类进入电气时代", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 2, "s": "1·基础", "title": "领先", "q": "第二次工业革命中走在前列的国家是？A. 英国与法国　B. 美国与德国　C. 葡萄牙与西班牙　D. 俄国与日本", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「美国与德国」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：美国与德国"}, {"title": "提信息", "eq": "美国与德国在电力、内燃机与化工领域领先", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：美国与德国在电力、内"}, {"title": "辨干扰", "eq": "英法相对放缓，美德后发先至", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：英法相对放缓，美德后"}, {"title": "定结论", "eq": "选 B（B）。美国与德国在电力、内燃机与化工领域领先", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 3, "s": "1·基础", "title": "人物", "q": "制成以内燃机为动力的早期汽车的是？A. 西门子　B. 爱迪生　C. 本茨　D. 诺贝尔", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「本茨」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：本茨"}, {"title": "提信息", "eq": "1885年本茨制成三轮汽车", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：1885年本茨制成三"}, {"title": "辨干扰", "eq": "西门子是发电机，爱迪生是电灯", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：西门子是发电机，爱迪"}, {"title": "定结论", "eq": "选 C（C）。1885年本茨制成三轮汽车", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 C"}], "type": "选择题", "score": 2, "subj": false}, {"n": 4, "s": "1·基础", "title": "组织", "q": "第二次工业革命后出现的生产与资本集中组织是？A. 手工工场　B. 垄断组织　C. 庄园　D. 行会", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「垄断组织」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：垄断组织"}, {"title": "提信息", "eq": "托拉斯等垄断组织控制行业产量与价格", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：托拉斯等垄断组织控制"}, {"title": "辨干扰", "eq": "手工工场与行会属前工业时代", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：手工工场与行会属前工"}, {"title": "定结论", "eq": "选 B（B）。托拉斯等垄断组织控制行业产量与价格", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 5, "s": "1·基础", "title": "世界市场", "q": "资本主义世界市场最终形成大约在？A. 新航路开辟时　B. 第一次工业革命后　C. 第二次工业革命后（19世纪末20世纪初）　D. 二战后", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「19世纪末20世纪初」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：19世纪末20世纪初"}, {"title": "提信息", "eq": "第二次工业革命后资本输出与瓜分世界完成，市场最终形成", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：第二次工业革命后资本"}, {"title": "辨干扰", "eq": "新航路是雏形，第一次是初步形成", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：新航路是雏形，第一次"}, {"title": "定结论", "eq": "选 C（C）。第二次工业革命后资本输出与瓜分世界完成，市场最终形成", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 C"}], "type": "选择题", "score": 2, "subj": false}, {"n": 6, "s": "1·基础", "title": "特点", "q": "与第一次工业革命相比，第二次工业革命最显著的特点是？A. 完全不用机器　B. 科学研究与工业生产紧密结合　C. 只在英国发生　D. 以纺织业为唯一中心", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「科技与生产结合」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：科技与生产结合"}, {"title": "提信息", "eq": "科学理论突破迅速转化为技术专利与产业", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：科学理论突破迅速转化"}, {"title": "辨干扰", "eq": "多国同时开展、重工业主导", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：多国同时开展、重工业"}, {"title": "定结论", "eq": "选 B（B）。科学理论突破迅速转化为技术专利与产业", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 7, "s": "1·基础", "title": "美德领先", "q": "第二次工业革命为什么由美国和德国走在前列？", "d": 1, "steps": [{"title": "审设问", "eq": "从「政治统一」「市场资源」「科技创新」三层作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "美国", "eq": "内战维护统一、废奴，国内市场广阔、资源丰富、移民带来劳动力与技术。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "美国"}, {"title": "德国", "eq": "1871年统一、专利保护与大学科研体系，后发优势直接采用新设备。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "德国"}, {"title": "科技", "eq": "两国都将电磁学、热力学等科学成果迅速转化为工业专利。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "科技"}], "type": "简答题", "score": 4, "subj": true}, {"n": 8, "s": "1·基础", "title": "历史影响", "q": "第二次工业革命带来了哪些重大影响？", "d": 1, "steps": [{"title": "审设问", "eq": "分「生产力」「生产组织」「世界格局」与「社会代价」作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "生产力", "eq": "电力、内燃机与化工推动重工业飞跃，人类进入电气时代。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "生产力"}, {"title": "组织", "eq": "垄断组织与金融资本形成，主要国家进入帝国主义阶段。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "组织"}, {"title": "世界", "eq": "资本输出与瓜分世界加速，资本主义世界市场最终形成。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "世界"}], "type": "简答题", "score": 4, "subj": true}, {"n": 9, "s": "2·材料", "title": "电灯材料", "q": "「1866年西门子制成实用发电机，1879年爱迪生改进耐用白炽灯并建中心电站，电力逐步进入工厂与家庭。」据此说明电力革命的意义。", "d": 2, "steps": [{"title": "审设问", "eq": "从「通用动力」「生产组织」「日常生活」三层分析。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "动力", "eq": "电力可集中生产、远距离输送并灵活分配给机器，突破水力与蒸汽局限。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "动力"}, {"title": "生产", "eq": "中心电站与电动机促成规模化流水线与新兴工业。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "生产"}, {"title": "生活", "eq": "电灯、电车与电话改变城市作息与生活方式，人类进入电气时代。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "生活"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 10, "s": "2·材料", "title": "汽车飞机材料", "q": "「1885年本茨制成汽车，1903年莱特兄弟动力飞行成功，石油开采与炼制迅速扩张。」据此说明内燃机的影响。", "d": 2, "steps": [{"title": "审设问", "eq": "从「能源结构」「交通革命」「工业带动」作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "能源", "eq": "内燃机以汽油柴油为燃料，推动石油成为关键能源。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "能源"}, {"title": "交通", "eq": "汽车、飞机、内燃机轮船缩短时空距离，改变物流与战争形态。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "交通"}, {"title": "产业", "eq": "带动钢铁、橡胶、石化与公路机场建设。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "产业"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 11, "s": "2·材料", "title": "垄断材料", "q": "「少数大企业控制某行业大部分生产与价格，银行资本与工业资本融合形成金融资本。」据此评价垄断组织。", "d": 2, "steps": [{"title": "审设问", "eq": "双面评价「效率」与「压迫扩张」。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "积极", "eq": "集中资本与研发、标准化大生产，提高管理与技术效率。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "积极"}, {"title": "消极", "eq": "压制中小企业、操纵价格，推动资本输出与殖民扩张，加剧贫富分化。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "消极"}, {"title": "定性", "eq": "是生产集中的资本主义组织调整，非消除竞争。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "定性"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 12, "s": "2·材料", "title": "中外对照材料", "q": "19世纪末美德电力与钢铁工业腾飞，同期中国洋务运动创办江南制造总局与北洋水师，1895年甲午战败。比较两种工业化路径。", "d": 2, "steps": [{"title": "审设问", "eq": "从「制度」「科技基础」「目标」三层对照。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "美德", "eq": "统一制度、专利与科研体系，民营资本与市场竞争驱动重工业。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "美德"}, {"title": "中国", "eq": "半殖民地半封建环境下官办为主、中体西用，未改制度且遭列强压制。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "中国"}, {"title": "认识", "eq": "技术引进须与制度、教育及市场机制配套，否则难以自强。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 13, "s": "2·比较", "title": "科学与工业关系", "q": "第二次工业革命为何体现「科学与技术紧密结合」？试举例说明。", "d": 2, "steps": [{"title": "审设问", "eq": "先概括机制，再举两例。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "机制", "eq": "电磁学、热力学等实验室理论直接指导发明，企业设研发机构推动专利转化。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "机制"}, {"title": "例一", "eq": "法拉第电磁感应理论→西门子发电机与电力工业。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "例一"}, {"title": "例二", "eq": "内燃机热效率研究→本茨汽车、莱特飞机与石油工业。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "例二"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 14, "s": "2·比较", "title": "垄断与帝国主义", "q": "垄断组织形成与主要资本主义国家进入帝国主义阶段有何联系？", "d": 2, "steps": [{"title": "审设问", "eq": "从「资本集中—资本输出—瓜分世界」展开。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "集中", "eq": "生产与资本集中形成垄断与金融资本，国内市场竞争受控。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "集中"}, {"title": "外扩", "eq": "垄断资本寻求海外原料、市场与投资场所，推动资本输出。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "外扩"}, {"title": "格局", "eq": "列强加紧瓜分亚非拉，19世纪末20世纪初世界殖民体系与资本主义世界市场最终形成。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "格局"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 15, "s": "2·比较", "title": "电力与内燃机", "q": "比较电力与内燃机在第二次工业革命中的不同作用。", "d": 2, "steps": [{"title": "审设问", "eq": "从「能源形式」「应用场景」「产业带动」对照。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "电力", "eq": "集中发电、远距离输送，适合工厂、城市照明与电车，带动电气与通讯。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "电力"}, {"title": "内燃机", "eq": "小型高效、移动灵活，驱动汽车、飞机与轮船，带动石油与橡胶。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "内燃机"}, {"title": "共同", "eq": "共同构成电气时代两大通用动力，推动重工业与交通革命。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "共同"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 16, "s": "2·比较", "title": "世界市场", "q": "第二次工业革命如何推动资本主义世界市场最终形成？", "d": 2, "steps": [{"title": "审设问", "eq": "从「产能资本」「交通通讯」「殖民瓜分」三环作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "产能资本", "eq": "垄断资本向外输出商品与资本，寻求原料和投资场所。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "产能资本"}, {"title": "交通通讯", "eq": "轮船、铁路、电报电话把各大洲紧密连接。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "交通通讯"}, {"title": "殖民", "eq": "列强瓜分亚非拉，世界被纳入统一的资本主义经济体系。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "殖民"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 17, "s": "3·综合", "title": "时代跃升论述", "q": "围绕「第二次工业革命以电力和内燃机把人类推进电气时代」展开论述，至少用三个史实。", "d": 3, "steps": [{"title": "审设问", "eq": "观点明确，科技、发明、产业与组织四环论证。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "史实一", "eq": "电磁学理论转化为西门子发电机与爱迪生供电系统，电力成为通用动力。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实一"}, {"title": "史实二", "eq": "内燃机催生本茨汽车与莱特飞机，石油与化工等重工业兴起。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实二"}, {"title": "结论", "eq": "科学与技术紧密结合、美德领先，垄断组织形成并推动世界市场最终形成。；动力与产业结构质变使人类进入电气时代并迈入帝国主义阶段。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "论述小论文", "score": 10, "subj": true}, {"n": 18, "s": "3·综合", "title": "史料展板探究", "q": "给你西门子发电机与爱迪生电站资料、本茨汽车与莱特飞行记载、垄断组织材料，设计「第二次工业革命」展板提纲。", "d": 3, "steps": [{"title": "审设问", "eq": "按「电力—内燃机—垄断」三栏，材料与结论绑定。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "电力栏", "eq": "发电机与电站证电气时代，区分「改进电灯」措辞。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "电力栏"}, {"title": "动力栏", "eq": "汽车与飞机证内燃机与石油交通革命。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "动力栏"}, {"title": "资本栏", "eq": "垄断材料证生产集中与帝国主义，注明两面评价。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "资本栏"}], "type": "探究题", "score": 8, "subj": true}, {"n": 19, "s": "3·综合", "title": "比较材料", "q": "材料显示第一次工业革命英国独先、以蒸汽纺织为主，第二次美德并进、电力化工并重。据此分析科技与制度条件的变化。", "d": 3, "steps": [{"title": "审设问", "eq": "从「领先国」「科技机制」「产业结构」对比。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "第一次", "eq": "英国君主立宪与殖民市场先发，工匠经验推动蒸汽与纺织。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "第一次"}, {"title": "第二次", "eq": "美德统一与科研体系使科学理论先行，重工业与化工资本密集。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "第二次"}, {"title": "认识", "eq": "后发国家可借科学教育与制度统一实现跨越，科学与技术关系愈发紧密。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "综合材料", "score": 8, "subj": true}, {"n": 20, "s": "3·综合", "title": "双重影响论述", "q": "论述第二次工业革命如何同时推动现代化与帝国主义扩张。", "d": 3, "steps": [{"title": "审设问", "eq": "生产力进步与资本扩张两面各举史实。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "史实一", "eq": "电力、内燃机、化工与钢铁使生产力跃升，城市生活与交通现代化。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实一"}, {"title": "史实二", "eq": "垄断与金融资本形成，列强资本输出、瓜分亚非拉，世界市场最终形成。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实二"}, {"title": "结论", "eq": "电气时代既是物质文明跃升，也是不平等世界殖民体系最终定型的过程。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "论述小论文", "score": 10, "subj": true}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><button class="zoom-btn" data-act="zoom">放大看图</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="历史知识动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'历史题引导 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st,unlocked=i<=st;
+  if(unlocked){
+   out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+tc(70,y+23,String(i+1),11,'#fff')+
+    TX(90,y+24,p.steps[i].hint||p.steps[i].eq,12,C.ink);
+  }else{
+   out+=BX(50,y,500,38,'#f8faf8',C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="#dce4df"/>'+tc(70,y+23,String(i+1),11,C.muted)+
+    TX(90,y+24,'点击「下一步」获取第 '+(i+1)+' 步引导',11,C.muted);
+  }
+ }
+ return frame(out,a.note||'先审设问，再据材料与所学分点作答');
+}
+function sceneTimeline(a){
+ const st=a.stage,evs=a.evs||[],title=a.title||'时间轴定位';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=evs.length,step=Math.min(110,480/Math.max(1,n-1));
+ const x0=300-(n-1)*step/2;
+ out+='<line x1="'+(x0-24)+'" y1="158" x2="'+(x0+(n-1)*step+24)+'" y2="158" stroke="'+C.line+'" stroke-width="4"/>';
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=x0+i*step,up=i%2===0;
+  out+='<circle cx="'+x+'" cy="158" r="'+(on?8:5)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(x,up?128:196,evs[i][0],11,on?C.orange:C.muted)+
+   tc(x,up?108:216,evs[i][1].length>11?evs[i][1].slice(0,10)+'…':evs[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,244,480,32,C.mint,C.green,7)+tc(300,265,a.sum||'按时间先后定位，约数与确切年份要区分',11,C.green);
+ return out;
+}
+function sceneChain(a){
+ const st=a.stage,items=a.items||[],title=a.title||'因果链推演';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length);
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=50+i*128,col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=BX(x,110,116,120,on?'#fff':'#f6f8f5',on?col:C.line,9)+
+   BX(x,110,116,28,on?col:'#e5ebe6',null,9)+tc(x+58,130,items[i][0],12,on?'#fff':C.muted);
+  const lines=String(items[i][1]).split('|');
+  for(let j=0;j<Math.min(3,lines.length);j++)out+=tc(x+58,158+j*22,lines[j].length>9?lines[j].slice(0,8)+'…':lines[j],10,on?C.ink:C.muted);
+  if(i<n-1)out+=ARROW(x+118,170,x+126,170,on?C.orange:C.line,2);
+ }
+ if(st>=3)out+=BX(60,244,480,32,'#fff0ce',C.orange,7)+tc(300,265,a.sum||'因果有序：背景→原因→经过→结果→影响',11,C.orange);
+ return out;
+}
+function sceneCompare(a){
+ const st=a.stage,rows=a.rows||[],cols=a.cols||['比较项','甲','乙'],title=a.title||'多维对照';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const cw=480/cols.length,y0=98,rh=Math.min(42,168/Math.max(1,rows.length));
+ for(let j=0;j<cols.length;j++)out+=BX(60+j*cw,y0,cw-4,30,C.green,null,6)+tc(60+j*cw+(cw-4)/2,y0+20,cols[j],11,'#fff');
+ for(let i=0;i<rows.length;i++){
+  const on=st>=i,y=y0+38+i*rh;
+  for(let j=0;j<cols.length;j++){
+   const v=String(rows[i][j]||'');
+   out+=BX(60+j*cw,y,cw-4,rh-4,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?C.line:null,5)+
+    tc(60+j*cw+(cw-4)/2,y+(rh-4)/2+4,v.length>Math.floor(cw/11)?v.slice(0,Math.floor(cw/11)-1)+'…':v,10,on?C.ink:C.muted);
+  }
+ }
+ if(st>=3)out+=BX(60,252,480,28,'#fff0ce',C.orange,7)+tc(300,271,a.sum||'横看异同，纵看变化，术语对应准确',11,C.orange);
+ return out;
+}
+function sceneMap(a){
+ const st=a.stage,pts=a.pts||[],routes=a.routes||[],title=a.title||'历史形势示意';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(55,90,490,166,'#fbfaf4',C.line,10);
+ for(const p of pts){
+  const on=st>=Math.min(2,p[2]||0);
+  out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?6:4)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(p[0],p[1]-11,p[3]||'',10,on?C.ink:C.muted);
+ }
+ for(let i=0;i<Math.min(st,routes.length);i++){
+  const r=routes[i];
+  out+=ARROW(r[0],r[1],r[2],r[3],[C.blue,C.orange,C.purple][i%3],3)+
+   tc((r[0]+r[2])/2,(r[1]+r[3])/2-10,r[4]||'',10,[C.blue,C.orange,C.purple][i%3]);
+ }
+ if(st>=3)out+=BX(60,262,480,26,'#fff0ce',C.orange,6)+tc(300,280,a.sum||'历史结构示意：地点仅示相对位置，非现代行政区划或国界',10,C.orange);
+ return out;
+}
+function sceneLayers(a){
+ const st=a.stage,items=a.items||[],title=a.title||'结构分层';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),h=34,y0=98;
+ for(let i=0;i<n;i++){
+  const on=st>=i,y=y0+i*(h+6),col=[C.green,C.blue,C.orange,C.purple][i];
+  out+=BX(60,y,480,h,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?col:C.line,8)+
+   BX(60,y,8,h,on?col:C.line,null,3)+
+   TX(82,y+h/2+4,items[i][0],12,on?col:C.muted)+
+   TX(210,y+h/2+4,items[i][1].length>30?items[i][1].slice(0,29)+'…':items[i][1],11,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,258,480,28,C.mint,C.green,7)+tc(300,277,a.sum||'由上到下逐层辨识各自职责与关系',11,C.green);
+ return out;
+}
+function sceneSource(a){
+ const st=a.stage,title=a.title||'史料 ↔ 推论';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(50,96,285,150,'#fffaf0',C.gold,9)+TX(64,120,'史料原文',12,C.orange);
+ const lines=a.quote||[];
+ for(let i=0;i<Math.min(4,lines.length);i++)out+=TX(64,146+i*24,lines[i].length>22?lines[i].slice(0,21)+'…':lines[i],10,C.ink);
+ if(st>=1)out+=BX(348,96,202,68,C.mint,C.green,9)+TX(360,118,'能推出',12,C.green)+
+   TX(360,140,(a.yes||'').length>17?(a.yes||'').slice(0,16)+'…':(a.yes||''),10,C.ink);
+ if(st>=2)out+=BX(348,178,202,68,'#fff0ce',C.orange,9)+TX(360,200,'不能推出',12,C.orange)+
+   TX(360,222,(a.no||'').length>17?(a.no||'').slice(0,16)+'…':(a.no||''),10,C.ink);
+ if(st>=3)out+=BX(50,258,500,28,'#fff',C.line,7)+tc(300,277,a.sum||'论从史出：区分材料直接证据与过度推论',11,C.green);
+ return out;
+}
+function sceneFlow(a){
+ const st=a.stage,items=a.items||[],title=a.title||'制度与流程';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),w=480/n;
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=60+i*w;
+  out+=BX(x,104,w-10,58,on?(i===st?'#fff0ce':C.mint):'#f8faf8',on?(i===st?C.orange:C.green):C.line,9)+
+   tc(x+(w-10)/2,128,items[i][0],12,on?C.ink:C.muted)+
+   tc(x+(w-10)/2,150,items[i][1],10,on?C.green:C.muted);
+  if(i<n-1)out+=ARROW(x+w-8,133,x+w+2,133,on?C.orange:C.line,2);
+ }
+ if(st>=1)out+=BX(60,186,480,76,'#fff',C.line,9)+TX(76,212,'当前要点：'+items[Math.min(st,n-1)][0],12,C.orange)+
+  TX(76,238,String(items[Math.min(st,n-1)][2]||'').length>36?String(items[Math.min(st,n-1)][2]||'').slice(0,35)+'…':String(items[Math.min(st,n-1)][2]||''),11,C.ink);
+ if(st>=3)out+=BX(60,268,480,22,C.mint,C.green,6)+tc(300,283,a.sum||'按顺序记忆各环节及其相互作用',10,C.green);
+ return out;
+}
+function sceneMatrix(a){
+ const st=a.stage,items=a.items||[],title=a.title||'核心要素';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=AT(300,172,44,a.center||'核心',C.green);
+ const pos=[[70,104],[350,104],[70,206],[350,206]];
+ for(let i=0;i<Math.min(4,items.length);i++){
+  const on=st>=i,x=pos[i][0],y=pos[i][1],col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=ARROW(x+100,y+28,300+(x<300?-44:44),172,on?col:C.line,2)+
+   BX(x,y,180,56,on?'#fff':'#f8faf8',on?col:C.line,8)+
+   TX(x+12,y+22,items[i][0],12,on?col:C.muted)+
+   TX(x+12,y+44,items[i][1].length>17?items[i][1].slice(0,16)+'…':items[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,272,480,20,C.mint,C.green,5)+tc(300,286,a.sum||'四个要素相互联系，不可孤立记忆',10,C.green);
+ return out;
+}
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'timeline': return frame(sceneTimeline(a),a.note);
+  case 'chain': return frame(sceneChain(a),a.note);
+  case 'compare': return frame(sceneCompare(a),a.note);
+  case 'map': return frame(sceneMap(a),a.note);
+  case 'layers': return frame(sceneLayers(a),a.note);
+  case 'source': return frame(sceneSource(a),a.note);
+  case 'flow': return frame(sceneFlow(a),a.note);
+  case 'matrix': return frame(sceneMatrix(a),a.note);
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步答案">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='zoom'){const z=p.root.classList.toggle('zoomed');b.textContent=z?'适应宽度':'放大看图';return}stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtype'+(q.subj?' subj':'')+'">'+esc(q.type)+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="score">'+q.score+'分</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='hist-2026-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>
