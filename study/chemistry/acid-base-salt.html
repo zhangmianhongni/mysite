@@ -38,6 +38,7 @@
 .net-svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
 .net-node{cursor:pointer}
 .net-node:hover circle{stroke-width:3}
+#netEdges path.hi{marker-end:url(#naGreen)}
 .opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 .opt{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px;font-size:14.5px;font-weight:600;color:var(--deep);text-align:left;display:flex;align-items:center;gap:9px;line-height:1.5}
 .opt:hover:not(:disabled){border-color:var(--green);background:var(--mint)}
@@ -105,23 +106,11 @@
   <section id="v-net" class="view" hidden>
     <div class="section-head"><div><span class="step">TRANSFORMATION</span><h2>酸碱盐转化网络</h2><p>点击节点高亮相关转化路径</p></div></div>
     <div class="card">
-      <svg class="net-svg" viewBox="0 0 680 300" role="img" aria-label="酸碱盐转化关系图">
-        <defs><marker id="na" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#cd6637"/></marker></defs>
-        <g stroke="#cd6637" stroke-width="1.6" fill="none" marker-end="url(#na)">
-          <path d="M120 90 L240 60"/><path d="M240 80 L120 120"/><path d="M330 90 L440 60"/><path d="M440 80 L330 120"/><path d="M120 200 L240 240"/><path d="M240 220 L120 230"/><path d="M330 220 L440 240"/><path d="M440 220 L330 240"/><path d="M280 150 L400 150"/><path d="M400 160 L280 170"/><path d="M100 150 L160 150"/><path d="M520 150 L580 150"/>
-        </g>
-        <g font-size="10" fill="#8a6b48">
-          <text x="160" y="65">+碱</text><text x="175" y="112">+酸</text><text x="370" y="65">+盐</text><text x="370" y="112">+酸</text>
-          <text x="160" y="250">+盐</text><text x="175" y="208">+酸</text><text x="370" y="250">+碱</text><text x="370" y="208">+盐</text>
-          <text x="325" y="142">中和</text><text x="325" y="180">盐+酸</text>
-        </g>
-        <g class="net-node" data-n="oxide" transform="translate(80,150)"><circle r="34" fill="#e4ecf6" stroke="#24486e" stroke-width="2"/><text text-anchor="middle" y="5" font-size="13" font-weight="700" fill="#24486e">氧化物</text></g>
-        <g class="net-node" data-n="acid" transform="translate(210,70)"><circle r="34" fill="#e3e7fb" stroke="#36438f" stroke-width="2"/><text text-anchor="middle" y="5" font-size="14" font-weight="700" fill="#36438f">酸</text></g>
-        <g class="net-node" data-n="base" transform="translate(210,230)"><circle r="34" fill="#e2f2ea" stroke="#1e6048" stroke-width="2"/><text text-anchor="middle" y="5" font-size="14" font-weight="700" fill="#1e6048">碱</text></g>
-        <g class="net-node" data-n="salt1" transform="translate(360,70)"><circle r="34" fill="#fff0d6" stroke="#8a5812" stroke-width="2"/><text text-anchor="middle" y="5" font-size="14" font-weight="700" fill="#8a5812">盐</text></g>
-        <g class="net-node" data-n="salt2" transform="translate(360,230)"><circle r="34" fill="#fff0d6" stroke="#8a5812" stroke-width="2"/><text text-anchor="middle" y="5" font-size="14" font-weight="700" fill="#8a5812">新盐</text></g>
-        <g class="net-node" data-n="metal" transform="translate(470,150)"><circle r="34" fill="#e9eef3" stroke="#3a5265" stroke-width="2"/><text text-anchor="middle" y="5" font-size="13" font-weight="700" fill="#3a5265">金属</text></g>
-        <g class="net-node" data-n="h2o" transform="translate(610,150)"><circle r="28" fill="#dff3e3" stroke="#1c6331" stroke-width="2"/><text text-anchor="middle" y="5" font-size="13" font-weight="700" fill="#1c6331">H₂O</text></g>
+      <svg class="net-svg" id="netSvg" viewBox="0 0 720 360" role="img" aria-label="酸碱盐转化关系图">
+        <defs><marker id="na" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#cd6637"/></marker><marker id="naGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#126a5c"/></marker></defs>
+        <g id="netEdges" stroke="#cd6637" stroke-width="1.6" fill="none" marker-end="url(#na)"></g>
+        <g id="netLabels" font-size="10.5" fill="#8a6b48"></g>
+        <g id="netNodes"></g>
       </svg>
       <div id="netMsg" class="explain" style="margin-top:10px">点击图中「酸、碱、盐、氧化物、金属」节点，查看代表反应与发生条件。</div>
     </div>
@@ -274,7 +263,77 @@
     metal:'金属 → 盐：① 金属 + 酸 → 盐 + H₂（H 前金属，K Ca Na 除外）；② 金属 + 盐 → 新金属 + 新盐（前金换后金，K Ca Na 除外）。例：Fe + CuSO₄ = FeSO₄ + Cu。',
     h2o:'水可由中和反应、金属氧化物与酸反应、非金属氧化物与碱反应生成；电解水 2H₂O 通电 2H₂↑ + O₂↑ 又生成单质。'
   };
-  document.querySelectorAll('.net-node').forEach(function(g){g.addEventListener('click',function(){$('#netMsg').innerHTML='<b>'+esc(g.querySelector('text').textContent)+'</b><br>'+NET[g.dataset.n];});});
+  var NN=[
+    {id:'oxide',x:88,y:180,r:36,label:'氧化物',fill:'#e4ecf6',stroke:'#24486e',fs:13},
+    {id:'acid',x:238,y:78,r:36,label:'酸',fill:'#e3e7fb',stroke:'#36438f',fs:14},
+    {id:'base',x:238,y:282,r:36,label:'碱',fill:'#e2f2ea',stroke:'#1e6048',fs:14},
+    {id:'h2o',x:358,y:180,r:30,label:'H₂O',fill:'#dff3e3',stroke:'#1c6331',fs:13},
+    {id:'salt1',x:505,y:78,r:36,label:'盐',fill:'#fff0d6',stroke:'#8a5812',fs:14},
+    {id:'salt2',x:505,y:282,r:36,label:'新盐',fill:'#fff0d6',stroke:'#8a5812',fs:14},
+    {id:'metal',x:652,y:180,r:36,label:'金属',fill:'#e9eef3',stroke:'#3a5265',fs:13}
+  ];
+  var NE=[
+    {a:'oxide',b:'acid',tag:'+水（非金属氧化物）'},
+    {a:'oxide',b:'base',tag:'+水（金属氧化物）'},
+    {a:'acid',b:'h2o',tag:'+碱 中和'},
+    {a:'base',b:'h2o',tag:'+酸 中和'},
+    {a:'acid',b:'salt1',tag:'+金属/氧化物/碱'},
+    {a:'base',b:'salt2',tag:'+酸/氧化物/盐'},
+    {a:'metal',b:'salt1',tag:'+酸'},
+    {a:'metal',b:'salt2',tag:'+盐'},
+    {a:'salt1',b:'salt2',tag:'+酸/碱/盐'}
+  ];
+  var NMap={};NN.forEach(function(n){NMap[n.id]=n;});
+  function circlePt(c,dx,dy,r){var L=Math.hypot(dx,dy);return [c.x+dx/L*r,c.y+dy/L*r];}
+  (function renderNet(){
+    var eg=$('#netEdges'),lg=$('#netLabels'),ng=$('#netNodes'),ns='http://www.w3.org/2000/svg';
+    NE.forEach(function(e){
+      var A=NMap[e.a],B=NMap[e.b],dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy);
+      var p1=circlePt(A,dx,dy,A.r+2),p2=circlePt(B,dx,dy,B.r+9);
+      var path=document.createElementNS(ns,'path');
+      path.setAttribute('d','M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' L'+p2[0].toFixed(1)+' '+p2[1].toFixed(1));
+      path.dataset.a=e.a;path.dataset.b=e.b;eg.appendChild(path);
+      var nx=-dy/L,ny=dx/L,off=(e.a==='salt1'&&e.b==='salt2')?16:14;
+      var tx=(p1[0]+p2[0])/2+nx*off,ty=(p1[1]+p2[1])/2+ny*off+3.5;
+      var t=document.createElementNS(ns,'text');
+      t.setAttribute('x',tx.toFixed(1));t.setAttribute('y',ty.toFixed(1));
+      t.setAttribute('text-anchor','middle');t.setAttribute('paint-order','stroke');
+      t.setAttribute('stroke','#fff');t.setAttribute('stroke-width','4');t.setAttribute('stroke-linejoin','round');
+      t.dataset.a=e.a;t.dataset.b=e.b;t.textContent=e.tag;lg.appendChild(t);
+    });
+    NN.forEach(function(n){
+      var g=document.createElementNS(ns,'g');
+      g.setAttribute('class','net-node');g.setAttribute('data-n',n.id);
+      g.setAttribute('transform','translate('+n.x+','+n.y+')');
+      var c=document.createElementNS(ns,'circle');
+      c.setAttribute('r',n.r);c.setAttribute('fill',n.fill);c.setAttribute('stroke',n.stroke);c.setAttribute('stroke-width','2');
+      var t=document.createElementNS(ns,'text');
+      t.setAttribute('text-anchor','middle');t.setAttribute('y','5');t.setAttribute('font-size',n.fs);t.setAttribute('font-weight','700');t.setAttribute('fill',n.stroke);
+      t.textContent=n.label;g.appendChild(c);g.appendChild(t);ng.appendChild(g);
+    });
+  })();
+  var curNet=null;
+  function selectNet(id){
+    curNet=(curNet===id)?null:id;
+    $('#netEdges').querySelectorAll('path').forEach(function(p){
+      var hit=!!(curNet&&(p.dataset.a===curNet||p.dataset.b===curNet));
+      p.style.opacity=curNet?(hit?'1':'.15'):'1';
+      p.style.stroke=hit?'#126a5c':'#cd6637';
+      p.style.strokeWidth=hit?'2.6':'1.6';
+      p.classList.toggle('hi',hit);
+    });
+    $('#netLabels').querySelectorAll('text').forEach(function(t){
+      var hit=!!(curNet&&(t.dataset.a===curNet||t.dataset.b===curNet));
+      t.style.opacity=curNet?(hit?'1':'.16'):'1';t.style.fontWeight=hit?'700':'400';
+    });
+    $('#netNodes').querySelectorAll('.net-node').forEach(function(g){
+      var near=!!(curNet&&(g.dataset.n===curNet||NE.some(function(e){return (e.a===curNet&&e.b===g.dataset.n)||(e.b===curNet&&e.a===g.dataset.n);})));
+      g.style.opacity=curNet?(near?'1':'.45'):'1';
+    });
+    if(curNet){$('#netMsg').innerHTML='<b>'+esc(NMap[curNet].label)+'</b><br>'+NET[curNet];}
+    else{$('#netMsg').textContent='点击图中「酸、碱、盐、氧化物、金属」节点，查看代表反应与发生条件。';}
+  }
+  $('#netNodes').addEventListener('click',function(e){var g=e.target.closest('.net-node');if(g)selectNet(g.dataset.n);});
 
   // 训练 8 题
   var Q=[

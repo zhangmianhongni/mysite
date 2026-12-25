@@ -28,10 +28,22 @@
 .word-chip i{font-style:normal;font-size:11px;color:var(--muted)}
 .word-def{margin-top:10px;padding:10px 13px;border-radius:9px;background:var(--mint);font-size:13px;color:var(--green)}
 .blank-line{font-size:16px;line-height:2.2;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.blank{display:inline-block;min-width:110px;border-bottom:2px solid var(--orange);text-align:center;color:var(--orange);font-weight:700;margin:0 4px}
-.ans-input{width:min(520px,100%);padding:11px 14px;border:2px solid var(--line);border-radius:10px;font-size:16px;text-align:center;outline:none;background:#fff}
-.ans-input:focus{border-color:var(--green)}
-@media(max-width:640px){.poem-line{grid-template-columns:1fr;gap:2px}.poem-list{grid-template-columns:1fr 1fr;max-height:300px}.poem-detail h2{font-size:20px}.blank-line{font-size:14px;padding:10px}}
+.blank{display:inline-block;min-width:78px;border-bottom:2px solid var(--orange);text-align:center;color:var(--orange);font-weight:700;margin:0 1px}
+.fb-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.fb-label{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:6px;background:rgba(255,255,255,.85);border:1px solid rgba(205,102,55,.3);color:var(--orange);margin-bottom:7px}
+.fb-ans{display:flex;flex-wrap:wrap;gap:3px 14px;color:var(--ink);font-size:15px;line-height:1.85}
+.fb-ans span{white-space:nowrap}
+.fb-ans b{color:var(--orange);font-size:13px;margin-right:2px}
+.fb.ok .fb-label{color:#145c34;border-color:rgba(20,92,52,.28)}
+.fb.ok .fb-ans b{color:#145c34}
+.ans-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:9px;margin-top:14px}
+.ans-box{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;transition:.16s}
+.ans-box:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(18,106,92,.09)}
+.ans-box .ans-idx{font-size:12px;color:var(--orange);font-weight:700;flex:none}
+.ans-box input{flex:1;min-width:0;border:0;outline:none;font-size:15px;background:transparent;text-align:center;padding:4px 0}
+.ans-box.good{border-color:#7cc79b;background:#eef8f1}.ans-box.good .ans-idx{color:#145c34}
+.ans-box.bad{border-color:#e2a07e;background:#fff4ed}
+@media(max-width:640px){.poem-line{grid-template-columns:1fr;gap:2px}.poem-list{grid-template-columns:1fr 1fr;max-height:300px}.poem-detail h2{font-size:20px}.blank-line{font-size:14px;padding:10px}.ans-slots{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px}.ans-box{padding:6px 8px}.ans-box input{font-size:14px}}
 </style>
 </head>
 <body data-page="poems">
@@ -88,7 +100,8 @@
         <div class="progress"><div id="qBar"></div></div>
         <div class="mini muted" id="qMeta"></div>
         <div class="blank-line" id="qPrompt" style="margin-top:10px"></div>
-        <div class="controls"><input class="ans-input" id="ansIn" autocomplete="off" spellcheck="false" placeholder="输入所缺诗句，多句用分号或逗号隔开"><button type="button" class="btn" id="checkBtn">检查</button></div>
+        <div class="ans-slots" id="ansSlots"></div>
+        <div class="controls"><button type="button" class="btn" id="checkBtn">检查</button></div>
         <div class="fb hidden" id="qFb"></div>
         <div class="controls"><button type="button" class="btn" id="nextBtn" disabled>下一首 →</button><button type="button" class="btn ghost" id="quitBtn">返回设置</button></div>
       </div>
@@ -166,19 +179,43 @@
   function pool(){var sem=$('bSem').value,sc=$('bScope').value;return scopeList(sc).filter(function(p){return sem==='all'||p.s===sem;});}
   function updInfo(){var n=pool().length;$('bInfo').textContent='范围内 '+n+' 首，将随机抽 '+Math.min(n,Math.max(1,+$('bNum').value||5))+' 首';}
   $('bSem').addEventListener('change',function(){wrongPool=null;updInfo();});$('bScope').addEventListener('change',function(){wrongPool=null;updInfo();});$('bNum').addEventListener('input',updInfo);
+  function splitClauses(s){
+    var out=[],re=/([，。；！？、]+)/g,last=0,m;
+    while((m=re.exec(s))!==null){
+      if(m.index>last){out.push({t:s.slice(last,m.index),p:m[1]});}
+      else if(out.length){out[out.length-1].p+=m[1];}
+      last=m.index+m[1].length;
+    }
+    if(last<s.length)out.push({t:s.slice(last),p:''});
+    return out.length?out:[{t:s,p:''}];
+  }
+  function buildPrompt(lines,hidden){
+    var slot=0,slots=[];
+    var prompt=lines.map(function(l,i){
+      if(hidden.indexOf(i)<0)return CH.esc(l);
+      return splitClauses(l).map(function(c){
+        slot++;slots.push(c.t+c.p);
+        return '<span class="blank">（'+slot+'）</span>'+CH.esc(c.p);
+      }).join('');
+    }).join(' ');
+    return {prompt:prompt,slots:slots};
+  }
   function makeQ(p,type){
-    var ans=[],prompt='',lines=p.ls.map(function(x){return x[0];});
+    var ans=[],prompt='',slots=[],lines=p.ls.map(function(x){return x[0];});
     if(type==='random4'){
       var start=Math.max(0,Math.floor(Math.random()*Math.max(1,lines.length-3)));
       var four=lines.slice(start,start+4);if(four.length<4)four=lines.slice(-4);
-      var hidden=[0,1,2,3].sort(function(){return Math.random()-.5;}).slice(0,2).sort(function(a,b){return a-b;});
+      var hn=Math.min(2,Math.max(1,four.length-1));
+      var hidden=[0,1,2,3].slice(0,four.length).sort(function(){return Math.random()-.5;}).slice(0,hn).sort(function(a,b){return a-b;});
       ans=hidden.map(function(i){return four[i];});
-      prompt=four.map(function(l,i){return hidden.indexOf(i)>=0?'<span class="blank">（'+(hidden.indexOf(i)+1)+'）</span>':CH.esc(l);}).join(' ');
+      var r=buildPrompt(four,hidden);prompt=r.prompt;slots=r.slots;
     }else{
       var i=Math.max(0,Math.floor(Math.random()*Math.max(1,lines.length-1)));
-      ans=[lines[i+1]];prompt=CH.esc(lines[i])+' <span class="blank">________</span>';
+      ans=[lines[i+1]];
+      var r=buildPrompt([lines[i+1]],[0]);
+      prompt=CH.esc(lines[i])+' '+r.prompt;slots=r.slots;
     }
-    return {p:p,ans:ans,prompt:prompt,key:p.t+'|'+p.s+'|'+type+'|'+ans.join('|')};
+    return {p:p,ans:ans,slots:slots,prompt:prompt,key:p.t+'|'+p.s+'|'+type+'|'+ans.join('|')};
   }
   function start(list){
     wrongPool=null;queue=list.map(function(p){return makeQ(p,$('bType').value);});if(!queue.length)return;
@@ -192,24 +229,43 @@
     $('qTitle').textContent='第 '+(idx+1)+' / '+queue.length+' 题 · '+it.p.t;
     $('qScore').textContent='正确 '+ok+' · 待改进 '+err;
     $('qBar').style.width=(idx/queue.length*100)+'%';
-    $('qMeta').textContent='出处：'+it.p.s+' · '+CH.esc(it.p.c)+' · 请补全空缺诗句';
+    $('qMeta').textContent='出处：'+it.p.s+' · '+CH.esc(it.p.c)+' · 请按（1）（2）… 逐空填写（标点已给出）';
     $('qPrompt').innerHTML=it.prompt;
-    $('ansIn').value='';$('ansIn').disabled=false;$('ansIn').focus();
+    $('ansSlots').innerHTML=it.slots.map(function(s,i){
+      return '<label class="ans-box"><span class="ans-idx">（'+(i+1)+'）</span><input type="text" data-i="'+i+'" autocomplete="off" spellcheck="false" placeholder="输入分句"></label>';
+    }).join('');
+    var ins=$('ansSlots').querySelectorAll('input');
+    if(ins[0])ins[0].focus();
     $('qFb').className='fb hidden';$('nextBtn').disabled=true;$('nextBtn').textContent=(idx+1>=queue.length)?'查看结果 →':'下一首 →';
   }
   function doCheck(){
     if(answered)return;answered=true;var it=queue[idx];
-    var got=norm($('ansIn').value),want=norm(it.ans.join(''));
+    var ins=Array.prototype.slice.call($('ansSlots').querySelectorAll('input'));
+    var got=norm(ins.map(function(x){return x.value;}).join('')),want=norm(it.ans.join(''));
     var right=got.length>0&&got===want;
     if(right)ok++;else{err++;wrongNow.push(it);CH.addWrong('poems',{key:it.key,t:it.p.t,s:it.p.s,ans:it.ans});}
-    $('ansIn').disabled=true;$('qScore').textContent='正确 '+ok+' · 待改进 '+err;
+    ins.forEach(function(inp,i){
+      inp.disabled=true;
+      var one=right||(norm((it.slots&&it.slots[i])||'').length>0&&norm(inp.value)===norm(it.slots[i]));
+      inp.closest('.ans-box').classList.add(one?'good':'bad');
+    });
+    $('qScore').textContent='正确 '+ok+' · 待改进 '+err;
     $('qFb').className='fb '+(right?'ok':'no');
-    $('qFb').innerHTML=(right?'<b>填写正确</b>':'<b>填写有误</b>')+' · 正确答案：'+CH.esc(it.ans.join('；'))+'<br><span class="muted">《'+CH.esc(it.p.t)+'》'+CH.esc(it.p.a)+' · '+CH.esc(it.p.s)+'</span>';
+    var ansList=(it.slots&&it.slots.length?it.slots:it.ans).map(function(s,i){return '<span><b>（'+(i+1)+'）</b>'+CH.esc(s)+'</span>';}).join('');
+    $('qFb').innerHTML='<div class="fb-head"><b>'+(right?'✓ 填写正确':'✗ 填写有误')+'</b></div>'+
+      '<div class="fb-label">正确答案（按空格顺序）</div><div class="fb-ans">'+ansList+'</div>'+
+      '<br><span class="muted">《'+CH.esc(it.p.t)+'》'+CH.esc(it.p.a)+' · '+CH.esc(it.p.s)+'</span>';
     $('nextBtn').disabled=false;try{$('qFb').scrollIntoView({block:'nearest'});}catch(e){}
     refreshWrong();
   }
   $('checkBtn').addEventListener('click',doCheck);
-  $('ansIn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();answered?next():doCheck();}});
+  $('ansSlots').addEventListener('keydown',function(e){
+    if(e.key!=='Enter')return;e.preventDefault();
+    if(answered){next();return;}
+    var ins=Array.prototype.slice.call($('ansSlots').querySelectorAll('input'));
+    var i=ins.indexOf(e.target);
+    if(i>=0&&i<ins.length-1)ins[i+1].focus();else doCheck();
+  });
   function next(){idx++;if(idx>=queue.length)finish();else renderQ();}
   function finish(){wrongPool=null;$('blankRun').classList.add('hidden');$('blankResult').classList.remove('hidden');
     $('resSummary').textContent='共 '+queue.length+' 首，正确 '+ok+' 首，待改进 '+err+' 首。';
