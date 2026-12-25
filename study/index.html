@@ -474,7 +474,12 @@ function readRoute(){
   if(rest.length===0)return {view:'semesters',invalid:false};
   const semester=catalog.semesters.find(item=>item.id===rest[0]);
   if(!semester)return {view:'home',invalid:true};
-  if(rest.length>2 || (rest[1]&&!subjectsFor(semester).includes(rest[1])))return {view:'subjects',semester,subject:null,invalid:true};
+  if(rest[1]&&!subjectsFor(semester).includes(rest[1]))return {view:'subjects',semester,subject:null,invalid:true};
+  if(rest.length===3){
+    const item=chapters(semester,rest[1]).find(entry=>entry.file===rest[2]);
+    return item?{view:'chapter',semester,subject:rest[1],item,invalid:false}:{view:'chapters',semester,subject:rest[1],invalid:true};
+  }
+  if(rest.length>3)return {view:'subjects',semester,subject:null,invalid:true};
   return {view:rest[1]?'chapters':'subjects',semester,subject:rest[1]||null,invalid:false};
 }
 function sectionHead(step,title,description,backHref,backText){
@@ -522,20 +527,25 @@ function subjectView(semester){
 }
 function chapterCard(semester,subject,item){
   const ready=Boolean(item.file);
-  const href=ready?' href="'+escapeHTML(route(SEM,semester.id,subject,item.file))+'"':'';
+  const href=ready?' href="'+escapeHTML(encodeURI(semester.id+'/'+subject+'/'+item.file))+'"':'';
   const tag=ready?'a':'article';
-  return '<'+tag+' class="card chapter-card '+(ready?'available':'planned')+'" data-chapter="'+item.number+'" data-title="'+escapeHTML((item.label||('第'+item.number+'章'))+' '+item.title)+'"'+href+'><div class="card-top"><span class="number">'+(item.label||('第 '+item.number+' 章'))+'</span><span class="badge '+(ready?'':'pending')+'">'+(ready?'已完成':'待制作')+'</span></div><h3>'+escapeHTML(item.title)+'</h3><div class="card-bottom"><span class="status '+(ready?'ready':'empty')+'">'+(ready?(subject==='英语'?'打开专题页面':'打开动画讲义'):'讲义制作后开放')+'</span>'+(ready?'<span class="arrow" aria-hidden="true">↗</span>':'')+'</div></'+tag+'>';
+  const openLabel=subject==='英语'?'打开专题页面':subject==='道德与法治'?'打开单元讲义':(subject==='历史'||subject==='化学')?'打开课内讲义':'打开动画讲义';
+  return '<'+tag+' class="card chapter-card '+(ready?'available':'planned')+'" data-chapter="'+item.number+'" data-title="'+escapeHTML((item.label||('第'+item.number+'章'))+' '+item.title)+'"'+href+'><div class="card-top"><span class="number">'+(item.label||('第 '+item.number+' 章'))+'</span><span class="badge '+(ready?'':'pending')+'">'+(ready?'已完成':'待制作')+'</span></div><h3>'+escapeHTML(item.title)+'</h3><div class="card-bottom"><span class="status '+(ready?'ready':'empty')+'">'+(ready?openLabel:'讲义制作后开放')+'</span>'+(ready?'<span class="arrow" aria-hidden="true">↗</span>':'')+'</div></'+tag+'>';
 }
 function chapterView(semester,subject){
-  const items=chapters(semester,subject),count=readyCount(items),complete=items.length>0&&count===items.length,unit=subject==='英语'?'项':subject==='化学'?'单元':subject==='历史'?'课':'章';
+  const items=chapters(semester,subject),count=readyCount(items),complete=items.length>0&&count===items.length,unit=subject==='英语'?'项':(subject==='化学'||subject==='道德与法治')?'单元':subject==='历史'?'课':'章';
   let html=sectionHead('04 / 选择章节',subject+' · '+semesterTitle(semester),count+' '+unit+'已完成'+(items.length-count?' · '+(items.length-count)+' '+unit+'待制作':''),route(SEM,semester.id),'返回科目');
   if(!items.length)return html+'<section class="empty-state" id="empty-state"><div class="empty-symbol" aria-hidden="true">◇</div><h3>尚未制作 / 后续补充</h3><p>本学期的'+escapeHTML(subject)+'讲义暂未制作，章节会在内容准备好后加入。</p><a class="button" href="'+route(SEM,semester.id)+'">返回科目，看看其他讲义</a></section>';
   if(complete)html+='<section class="completion-banner" aria-label="章节完成情况"><div><strong>本学科已列'+unit+'全部可用</strong><p>按顺序学习，或选择一个章节开始复习。</p></div><span class="completion-count">'+count+' / '+items.length+'</span></section>';
   html+='<div class="toolbar"><label class="search-label" for="chapter-search">查找本学科'+unit+'<input id="chapter-search" type="search" placeholder="输入章节名称或章号" autocomplete="off"></label><span class="result-count" id="result-count">共 '+items.length+' '+unit+'</span></div><div class="grid" id="chapter-grid">'+items.map(item=>chapterCard(semester,subject,item)).join('')+'<div class="no-results" id="no-results" hidden>没有找到匹配的'+unit+'。<br><button class="clear-search" id="clear-search" type="button">清空搜索</button></div></div>';
-  return html+'<p class="note">'+(complete?(subject==='英语'?'三个专题分别为单词表、单词背诵与动词时态，均离线可用，顶部可相互切换。':subject==='化学'?'各单元按新版人教版课题编排，含 8 个知识模块、20 道分层例题与 28 个分步演示。':subject==='历史'?'按统编人教版（2024）逐课同步，含 3 则史料、8 个知识模块、20 道混合分层题与顶层全局历史库联动；主观题上方引导、下方 4 步答案。':'各章均含讲解动画、速记卡和20道分层例题。'):'已完成章节可直接打开；待制作章节将在讲义完成后开放。')+'</p>';
+  return html+'<p class="note">'+(complete?(subject==='英语'?'三个专题分别为单词表、单词背诵与动词时态，均离线可用，顶部可相互切换。':subject==='化学'?'各单元按新版人教版课题编排，含 8 个知识模块、20 道分层例题与 28 个分步演示。':subject==='历史'?'按统编人教版（2024）逐课同步，含 3 则史料、8 个知识模块、20 道混合分层题与顶层全局历史库联动；主观题上方引导、下方 4 步答案。':subject==='道德与法治'?'按统编人教版（2024 修订版）六册 24 单元组织，含静态知识导图、必背观点、材料批注示范、易混辨析与 12 题分层训练；主观题按采分维度自检，不设唯一答案。也可到「按专题学习 → 初中道德与法治专题」集中使用模板库与观点库。':'各章均含讲解动画、速记卡和20道分层例题。'):'已完成章节可直接打开；待制作章节将在讲义完成后开放。')+'</p>';
 }
 function render(focusHeading){
   const current=readRoute(),view=current.view,semester=current.semester,subject=current.subject;
+  if(view==='chapter'&&!current.invalid){
+    location.replace(encodeURI(current.semester.id+'/'+current.subject+'/'+current.item.file));
+    return;
+  }
   if(current.invalid){
     let fallback=route();
     if(view==='topics')fallback=route(TOP);
