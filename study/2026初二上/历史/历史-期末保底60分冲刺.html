@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>八上历史 · 期末保底 60 分冲刺</title>
+<style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--line:rgba(23,45,56,.12);--shadow:0 12px 32px #203e3009}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);background-image:radial-gradient(900px 500px at 8% -8%,rgba(18,106,92,.10),transparent 60%),radial-gradient(760px 460px at 94% 4%,rgba(205,102,55,.08),transparent 60%),linear-gradient(rgba(18,106,92,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(18,106,92,.025) 1px,transparent 1px);background-size:auto,auto,36px 36px,36px 36px}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}
+.wrap{max-width:1024px;width:calc(100% - 56px);margin:0 auto}
+.topbar{position:sticky;top:12px;z-index:60;max-width:1024px;width:calc(100% - 56px);margin:14px auto 0;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 8px 30px rgba(15,23,42,.07);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.topbar .brand{font-weight:700;color:var(--green);margin-right:auto;display:flex;align-items:center;gap:8px;font-size:13px}
+.topbar .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.topbar a{font-size:12.5px;padding:4px 9px;border-radius:999px;white-space:nowrap;color:var(--muted)}
+.topbar a:hover,.topbar a.here{background:var(--mint);color:var(--green);font-weight:700;text-decoration:none}
+.hero{padding:34px 0 16px}.eyebrow{font-size:11px;letter-spacing:2.5px;color:var(--green);font-weight:700}
+.hero h1{font-size:clamp(25px,4vw,38px);line-height:1.3;margin:10px 0 8px}
+.hero h1 small{display:block;font-size:13px;letter-spacing:1px;color:var(--muted);font-weight:400;margin-bottom:6px}
+.hero .lead{color:var(--muted);margin:0;max-width:800px;font-size:14px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badges span{font-size:12px;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid var(--line);color:var(--muted)}
+.hidden{display:none!important}.muted{color:var(--muted)}.mini{font-size:12px}
+.card{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:13px}
+.section-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:24px 0 11px}
+.section-head h2{font-size:19px;margin:0}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--muted);padding:5px 12px;border-radius:999px;font-size:12.5px}
+.pill:hover,.pill.on{border-color:var(--green);color:var(--green);background:var(--mint);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 15px;border-radius:10px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:13px;font-weight:600}
+.btn:hover{background:#0d554a;color:#fff;text-decoration:none}.btn.ghost{background:#fff;color:var(--green)}.btn.ghost:hover{background:var(--mint)}
+.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.note{padding:11px 15px;border-left:3px solid #a1c1ae;background:#eaf0e7;color:#5f7568;font-size:13px;border-radius:0 10px 10px 0;margin-top:12px}
+.must{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;background:#fdf0e7;color:#a34b1c;font-weight:700}
+.list-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.list-row:last-child{border-bottom:0}
+.list-row .ch{flex:none;font-size:11.5px;font-weight:700;color:var(--green);background:var(--mint);border:1px solid #c9dfd0;padding:2px 9px;border-radius:6px;min-width:124px;text-align:center}
+.list-row .body{flex:1}.list-row .body b{display:block;margin-bottom:3px}
+.formula-list{display:flex;flex-direction:column;gap:8px}
+.formula{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:11px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);font-size:15.5px;line-height:1.9;margin-bottom:8px}
+.formula .fch{flex:none;font-size:12px;font-weight:700;color:var(--green);background:var(--mint);border:1px solid #c9dfd0;padding:2px 9px;border-radius:6px;min-width:104px;text-align:center;margin-top:3px}
+.formula .ft{flex:1}.formula b{color:var(--deep)}
+.q-card{border:1px solid var(--line);border-radius:11px;background:#fff;padding:13px 15px;margin-bottom:10px}
+.q-card .qt{font-size:14px;font-weight:700;line-height:1.8;margin:5px 0 9px}
+.q-card .tag{font-size:11px;padding:1px 8px;border-radius:6px;background:var(--mint);color:var(--green);font-weight:700}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font-size:13.5px;line-height:1.7;cursor:pointer;display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}
+.opt:hover{border-color:var(--green)}.opt.ok{border-color:#7cc79b;background:#eef8f1}.opt.bad{border-color:#e2a07e;background:#fff4ed}
+.opt .letter{width:22px;height:22px;border-radius:50%;background:#eef3ed;color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none}
+.ans-input{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;outline:none;font-size:14px;background:#fff}
+.ans-input:focus{border-color:var(--green)}
+.explain{padding:9px 12px;border-radius:8px;background:#f7f9f6;border-left:3px solid var(--green);font-size:13px;margin-top:8px;line-height:1.8}
+.chk{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;padding:5px 0;cursor:pointer}.chk input{margin-top:5px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+th,td{padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7}
+th{background:rgba(18,106,92,.05);color:var(--green);font-weight:700;white-space:nowrap}
+footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,255,.6)}
+.footer-inner{max-width:1024px;width:calc(100% - 56px);margin:0 auto;padding:17px 0;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff}.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:640px){.wrap,.topbar,.footer-inner{width:calc(100% - 28px)}.topbar{border-radius:14px;gap:5px;padding:8px 10px}.topbar .brand{width:100%;margin-right:0}.topbar a{font-size:12px;padding:3px 8px}.hero{padding:22px 0 10px}.card{padding:14px}.list-row{flex-direction:column;gap:5px}.list-row .ch{min-width:0}.formula{flex-direction:column;gap:4px;font-size:14.5px;padding:10px 12px}.formula .fch{min-width:0}.q-card{padding:11px 12px}.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+</head>
+<body data-page="history-sprint-8a">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>八上期末保底冲刺</span>
+  <a href="../../index.html">← 栏目导览</a>
+  <a href="../../index.html#/semesters/2026初二上/%E5%8E%86%E5%8F%B2">本学期历史目录</a>
+  <a href="../../../history/modern-china.html">全局近代史库</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">GRADE 8 · HISTORY SPRINT</div>
+    <h1><small>2026 初二上 · 统编人教版（2024 修订版）· 中国近代史 22 课</small>八上历史 · 期末保底 60 分冲刺</h1>
+    <p class="lead">历史提分靠「时间—事件—条约—意义」四件事背准。按 4 大板块列必拿分清单，24 道基础史实训练，26 条必背史实一行一个，主观题按「观点—史实—论证—结论」作答。</p>
+    <div class="badges"><span>4 大板块必拿分</span><span>24 道基础史实题</span><span>26 条必背史实</span><span>主观题模板</span><span>离线可用</span></div>
+  </header>
+
+  <div class="note"><b>怎么用：</b>先按时间轴背「26 条必背史实」，再做 24 题；选择题重点辨析「开始 / 大大加深 / 完全陷入」程度词与条约条款，主观题务必分点、史论结合。</div>
+
+  <div class="section-head"><h2>一、按板块必拿分清单</h2><p>覆盖第 1—22 课主干，点课名回原讲义看 112 步动画与分层题</p></div>
+  <div class="card" id="mustList"></div>
+
+  <div class="section-head"><h2>二、基础保底训练（24 题）</h2><p>按板块筛选，选择即判、填空核对，逐题给解析与错因标签</p></div>
+  <div class="pill-row" id="chTabs"></div>
+  <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><button type="button" class="btn ghost" id="resetBtn">清空作答重做</button><span class="mini muted" id="qScore"></span></div>
+  <div id="qArea" style="margin-top:12px"></div>
+
+  <div class="section-head"><h2>三、必背史实速查<span class="must">必须背★</span></h2><p>一行一个时间 / 条约 / 事件 / 意义，按时间顺序排列</p></div>
+  <div class="formula-list" id="factList"></div>
+
+  <div class="section-head"><h2>四、主观题答题模板</h2><p>沿用历史课「引导与答案分离」规格，开放题不设唯一答案</p></div>
+  <div class="formula-list">
+    <div class="formula"><span class="fch">通用四步</span><span class="ft"><b>审设问 → 读材料/定范围 → 分点列采分点 → 规范自检</b>：审时间、主体、角度与分值，标注「据材料 / 据所学」，分点序号化。</span></div>
+    <div class="formula"><span class="fch">论述小论文</span><span class="ft"><b>观点—史实（≥2）—论证—结论</b>：观点明确，至少用两个准确史实支撑，史论结合、表述成文，不空喊口号。</span></div>
+    <div class="formula"><span class="fch">程度词</span><span class="ft"><b>半殖民地半封建化三步</b>：《南京条约》「开始沦为」→《马关条约》「大大加深」→《辛丑条约》「完全陷入」，程度词不能混。</span></div>
+  </div>
+
+  <div class="section-head"><h2>五、错因自查与考场检查单</h2><p>勾选记录，浏览器本地保存</p></div>
+  <div class="card"><div id="checkList"></div></div>
+
+  <div class="section-head"><h2>六、4 天冲刺安排</h2><p>每天 40—50 分钟，背时间轴 + 做基础题 + 订正</p></div>
+  <div class="card table-wrap"><table><thead><tr><th style="width:80px">天数</th><th>任务（基础优先）</th><th style="width:180px">达标标准</th></tr></thead><tbody>
+    <tr><td>第 1 天</td><td>板块一 + 板块二（第1—7课）：背条约与程度词，做前 10 题</td><td>三个条约内容与影响不混，程度词准确</td></tr>
+    <tr><td>第 2 天</td><td>板块三（第8—15课）：背同盟会、辛亥、五四、建党、长征，做第 11—18 题</td><td>标志性事件与年份对应准确</td></tr>
+    <tr><td>第 3 天</td><td>板块四（第16—22课）：背抗战与解放战争线索，做第 19—24 题并重做错题</td><td>九一八/七七/抗战胜利意义不混</td></tr>
+    <tr><td>第 4 天</td><td>限时 25 分钟做本页 24 题 + 逐条过 26 条必背史实与检查单</td><td>基础题正确率 ≥ 85%，再进考场</td></tr>
+  </tbody></table></div>
+</main>
+<footer><div class="footer-inner"><span>2026初二上 · 历史期末保底 60 分冲刺 · 统编人教版（2024 修订版）</span><span><a href="../../index.html#/semesters/2026初二上/%E5%8E%86%E5%8F%B2">← 返回本学期历史目录</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},save:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+var MUST=[
+ {g:'板块一·侵华与抗争',lessons:'第1—3课',file:'历史-第1课-鸦片战争.html',pts:['虎门销烟（1839.6 林则徐）与鸦片战争爆发（1840.6）','《南京条约》四项内容与「开始沦为」「中国近代史开端」','第二次鸦片战争、圆明园被焚与太平天国运动']},
+ {g:'板块二·近代化探索',lessons:'第4—7课',file:'历史-第5课-甲午中日战争与列强瓜分中国狂潮.html',pts:['洋务运动「自强」「求富」及失败原因','《马关条约》内容与「大大加深」；允许设厂体现资本输出','戊戌变法、义和团运动与《辛丑条约》「完全陷入」']},
+ {g:'板块三·辛亥革命与新民主主义革命',lessons:'第8—15课',file:'历史-第12课-中国共产党诞生.html',pts:['同盟会与三民主义；武昌起义与辛亥革命历史意义','五四运动（新民主主义革命开端）与中国共产党诞生','南昌起义、井冈山根据地、遵义会议（生死攸关转折点）']},
+ {g:'板块四·抗战与解放战争',lessons:'第16—22课',file:'历史-第19课-抗日战争的胜利.html',pts:['九一八事变（抗战起点）、西安事变（统一战线初步形成）、七七事变（全民族抗战开始）','正面战场与敌后战场代表战役；抗战胜利意义','全面内战爆发、三大战役与渡江战役解放南京']}
+];
+var FACTS=[
+ ['1839.6','林则徐虎门销烟：中国人民禁烟斗争的伟大胜利，显示中华民族反抗外来侵略的坚强意志。'],
+ ['1840.6','英国封锁珠江口，鸦片战争爆发；1842 年《南京条约》签订。'],
+ ['1842','《南京条约》：割香港岛、赔 2100 万银元、开放广厦福宁上五口、协定关税；中国开始沦为半殖民地半封建社会，是中国近代史的开端。'],
+ ['1851','金田起义，太平天国运动爆发；1864 年天京陷落，运动失败。'],
+ ['1860','第二次鸦片战争期间英法联军火烧圆明园；沙俄割占中国北方大片领土。'],
+ ['1894','甲午中日战争爆发；黄海海战邓世昌壮烈殉国。'],
+ ['1895','《马关条约》：割辽东半岛、台湾全岛及所有附属各岛屿、澎湖列岛给日本，赔 2 亿两白银，开放沙市、重庆、苏州、杭州，允许日本在通商口岸开设工厂；大大加深了半殖民地化程度。'],
+ ['1898','戊戌变法（百日维新）：康有为、梁启超等推动，在思想文化方面产生广泛而持久的影响。'],
+ ['1901','《辛丑条约》：赔 4.5 亿两白银，清政府保证严禁人民参加反帝活动；中国完全陷入半殖民地半封建社会的深渊。'],
+ ['1905','中国同盟会在日本东京成立，孙中山为总理；三民主义（民族、民权、民生）成为辛亥革命指导思想。'],
+ ['1911.10.10','武昌起义，辛亥革命爆发。'],
+ ['1912.1.1','中华民国成立，孙中山就任临时大总统；同年颁布《中华民国临时约法》。'],
+ ['1912','辛亥革命推翻清王朝反动统治，宣告中国两千多年君主专制制度终结，开创完全意义上的近代民族民主革命。'],
+ ['1915','新文化运动开始，高举民主与科学旗帜。'],
+ ['1919.5.4','五四运动爆发（巴黎和会外交失败为导火线），是中国旧民主主义革命走向新民主主义革命的转折点。'],
+ ['1921.7','中国共产党第一次全国代表大会召开，中国共产党诞生；中国革命的面貌从此焕然一新。'],
+ ['1924','国民党一大召开，国共第一次合作正式形成；1926 年开始北伐战争。'],
+ ['1927.8.1','南昌起义，打响武装反抗国民党反动派的第一枪；同年建立第一个农村革命根据地——井冈山革命根据地。'],
+ ['1934—1936','红军长征；1935 年 1 月遵义会议是党的历史上一个生死攸关的转折点。'],
+ ['1931.9.18','九一八事变：中国人民抗日战争的起点，揭开世界反法西斯战争的序幕。'],
+ ['1936.12.12','西安事变和平解决：十年内战基本结束，抗日民族统一战线初步形成。'],
+ ['1937.7.7','七七事变（卢沟桥事变）：全民族抗战开始；同年 9 月第二次国共合作正式形成。'],
+ ['1937.12','南京大屠杀：日军屠杀中国居民和放下武器的士兵达 30 万人以上。'],
+ ['1938—1940','台儿庄战役（李宗仁）是抗战以来中国正面战场取得的最大一场胜仗；百团大战（彭德怀）有力打击了日军侵略气焰。'],
+ ['1945','8 月 15 日日本宣布无条件投降，9 月 2 日正式签署投降书；台湾回到祖国怀抱。抗日战争是近代以来中国人民反抗外敌入侵第一次取得完全胜利的民族解放斗争。'],
+ ['1946—1949','1946 年 6 月全面内战爆发；辽沈、淮海、平津三大战役；1949 年 4 月渡江战役解放南京，宣告国民党反动统治覆灭。']
+];
+var QS=[
+ {g:1,type:'选',tag:'第1课·爆发标志',q:'鸦片战争爆发的标志是（　）',o:['1839 年虎门销烟','1840 年 6 月英国封锁珠江口','1842 年《南京条约》签订','1841 年英军强占香港岛'],a:1,sol:'1840 年 6 月英军封锁珠江口，鸦片战争爆发；虎门销烟是直接原因（导火线）。',err:'程度：导火线当爆发标志'},
+ {g:1,type:'选',tag:'第1课·条约内容',q:'《南京条约》规定割让给英国的是（　）',o:['香港','香港岛','九龙司地方一区','澳门'],a:1,sol:'条约原文为「割香港岛给英国」；九龙司地方一区是 1860 年《北京条约》割让。',err:'史实：香港岛与香港范围混淆'},
+ {g:1,type:'填',tag:'第1课·历史地位',q:'______ 是中国近代史的开端。',a:'鸦片战争',sol:'鸦片战争后中国开始沦为半殖民地半封建社会，成为中国近代史的开端。',err:'概念：近代史开端记错'},
+ {g:1,type:'选',tag:'第3课·太平天国',q:'太平天国运动爆发的地点是（　）',o:['广西金田','湖南长沙','江苏南京','广东虎门'],a:0,sol:'1851 年洪秀全在广西桂平金田村发动起义，建号太平天国。',err:'史实：起义地点记错'},
+ {g:2,type:'选',tag:'第2课·第二次鸦片战争',q:'第二次鸦片战争期间，被英法联军焚毁的皇家园林是（　）',o:['颐和园','圆明园','避暑山庄','故宫'],a:1,sol:'1860 年英法联军攻入北京，劫掠并焚毁圆明园。',err:'史实：圆明园与颐和园混淆'},
+ {g:2,type:'填',tag:'第5课·战争年份',q:'甲午中日战争爆发于 ______ 年。',a:'1894',sol:'1894 年（农历甲午年）日本发动侵华战争，1895 年签订《马关条约》。',err:'时间：甲午年与条约年份混淆'},
+ {g:2,type:'选',tag:'第5课·条款辨析',q:'《马关条约》中最能体现列强资本输出要求的条款是（　）',o:['割辽东半岛等给日本','赔款 2 亿两白银','开放沙市、重庆、苏州、杭州','允许日本在通商口岸开设工厂'],a:3,sol:'允许开设工厂标志列强侵华由商品输出为主转向资本输出为主。',err:'程度：条款与侵华阶段特征对应错'},
+ {g:2,type:'选',tag:'第6课·戊戌变法',q:'下列与戊戌变法相关的人物组合是（　）',o:['林则徐、魏源','康有为、梁启超','孙中山、黄兴','陈独秀、李大钊'],a:1,sol:'康有为、梁启超、谭嗣同等推动戊戌变法（百日维新）。',err:'人物：与对应历史事件错位'},
+ {g:2,type:'填',tag:'第7课·条约影响',q:'《辛丑条约》使中国完全陷入 ______ 的深渊。',a:'半殖民地半封建社会',sol:'1901 年《辛丑条约》签订，清政府沦为列强统治中国的工具，中国完全陷入半殖民地半封建社会的深渊。',err:'程度：「开始/大大加深/完全陷入」混用'},
+ {g:3,type:'选',tag:'第8课·同盟会',q:'中国同盟会成立的地点是（　）',o:['上海','北京','日本东京','广州'],a:2,sol:'1905 年孙中山在日本东京成立中国同盟会，是第一个全国规模的、统一的资产阶级革命政党。',err:'史实：成立地点记错'},
+ {g:3,type:'选',tag:'第8课·指导思想',q:'辛亥革命的指导思想是（　）',o:['自强、求富','三民主义','民主与科学','师夷长技以制夷'],a:1,sol:'三民主义（民族、民权、民生）是孙中山领导资产阶级革命的指导思想。',err:'概念：各运动口号混淆'},
+ {g:3,type:'填',tag:'第9课·民国成立',q:'中华民国成立于 ______ 年。',a:'1912',sol:'1912 年 1 月 1 日中华民国成立，孙中山就任临时大总统。',err:'时间：1911 武昌起义与 1912 民国成立混淆'},
+ {g:3,type:'选',tag:'第11课·五四运动',q:'五四运动爆发的导火线是（　）',o:['巴黎和会上中国外交失败','辛亥革命的胜利','新文化运动兴起','中国共产党的成立'],a:0,sol:'1919 年巴黎和会决定将德国在山东的特权转交给日本，引发五四运动。',err:'因果：导火线与其他事件混淆'},
+ {g:3,type:'填',tag:'第12课·建党',q:'中国共产党诞生于 ______ 年。',a:'1921',sol:'1921 年 7 月中共一大召开，中国共产党诞生，中国革命面貌焕然一新。',err:'时间：1921 建党与 1919 五四混淆'},
+ {g:3,type:'选',tag:'第14课·南昌起义',q:'打响武装反抗国民党反动派第一枪的是（　）',o:['秋收起义','南昌起义','广州起义','井冈山会师'],a:1,sol:'1927 年 8 月 1 日南昌起义，打响武装反抗国民党反动派第一枪。',err:'史实：三大起义地位记混'},
+ {g:3,type:'填',tag:'第14课·根据地',q:'第一个农村革命根据地是 ______ 革命根据地。',a:'井冈山',sol:'1927 年 10 月毛泽东创建井冈山革命根据地，开辟农村包围城市的道路。',err:'史实：第一个根据地记错'},
+ {g:3,type:'选',tag:'第15课·遵义会议',q:'党的历史上一个生死攸关的转折点是（　）',o:['中共一大','八七会议','遵义会议','中共七大'],a:2,sol:'1935 年 1 月遵义会议开始确立以毛泽东为主要代表的马克思主义正确路线的领导地位，是生死攸关的转折点。',err:'概念：会议历史地位混淆'},
+ {g:4,type:'填',tag:'第16课·抗战起点',q:'______ 是中国人民抗日战争的起点。',a:'九一八事变',sol:'1931 年 9 月 18 日九一八事变，是中国人民抗日战争的起点，揭开世界反法西斯战争序幕。',err:'程度：九一八（起点）与七七（全民族抗战开始）混用'},
+ {g:4,type:'选',tag:'第16课·西安事变',q:'西安事变和平解决的历史意义是（　）',o:['全民族抗战开始','抗日民族统一战线初步形成','抗日战争取得胜利','国共第一次合作形成'],a:1,sol:'1936 年西安事变和平解决，十年内战基本结束，抗日民族统一战线初步形成。',err:'程度：初步形成与正式建立混用'},
+ {g:4,type:'填',tag:'第17课·全民族抗战',q:'______ 标志着全民族抗战的开始。',a:'七七事变',sol:'1937 年 7 月 7 日卢沟桥事变（七七事变）标志着全民族抗战的开始。',err:'程度：与九一八事变意义混用'},
+ {g:4,type:'选',tag:'第18课·正面战场',q:'抗战以来中国正面战场取得的最大一场胜仗是（　）',o:['平型关大捷','台儿庄战役','百团大战','武汉会战'],a:1,sol:'1938 年李宗仁指挥台儿庄战役，是抗战以来中国正面战场取得的最大一场胜仗。',err:'战场：正面战场与敌后战场战役混用'},
+ {g:4,type:'填',tag:'第19课·胜利年份',q:'抗日战争胜利是在 ______ 年。',a:'1945',sol:'1945 年 8 月 15 日日本宣布无条件投降，9 月 2 日正式签署投降书。',err:'时间：与解放战争年份混淆'},
+ {g:4,type:'选',tag:'第20课·内战爆发',q:'全面内战爆发的标志是（　）',o:['重庆谈判','国民党军队进攻中原解放区','三大战役开始','渡江战役'],a:1,sol:'1946 年 6 月，国民党军队大举进攻中原解放区，全面内战爆发。',err:'标志：谈判、进攻与战役区分不清'},
+ {g:4,type:'填',tag:'第21课·南京解放',q:'1949 年 4 月 ______ 解放南京，宣告国民党反动统治覆灭。',a:'渡江战役',sol:'1949 年 4 月人民解放军发起渡江战役，解放南京，宣告国民党反动统治覆灭。',err:'战役：三大战役与渡江战役混淆'}
+];
+(function(){
+  var $=function(id){return document.getElementById(id);},esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
+  var norm=function(s){return String(s||'').replace(/[\s，。！？；：、,.!?;:"'‘’“”（）()《》]/g,'');};
+  $('mustList').innerHTML=MUST.map(function(m){return '<div class="list-row"><span class="ch">'+esc(m.g)+'</span><div class="body"><b>'+esc(m.lessons)+' · <a href="'+encodeURIComponent(m.file)+'">打开代表课讲义 →</a></b><ul style="margin:0;padding-left:18px">'+m.pts.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul></div></div>';}).join('');
+  $('factList').innerHTML=FACTS.map(function(f){return '<div class="formula"><span class="fch">'+esc(f[0])+'</span><span class="ft">'+esc(f[1])+'</span></div>';}).join('');
+  var ans=POL.read('history_sprint_8a_ans',{}),onlyWrong=false,cur='all';
+  $('chTabs').innerHTML=['全部'].concat([1,2,3,4].map(function(g){return g;})).map(function(g){return '<button type="button" class="pill'+(cur===g?' on':'')+'" data-g="'+g+'">'+(g==='all'?'全部 24 题':'板块 '+g)+'</button>';}).join('');
+  function render(){
+    var list=QS.map(function(q,i){return {q:q,i:i};}).filter(function(x){
+      if(cur!=='all'&&x.q.g!==+cur)return false;
+      if(onlyWrong&&!(ans[x.i]&&!ans[x.i].ok))return false;
+      return true;
+    });
+    $('qArea').innerHTML=list.length?list.map(function(x){
+      var q=x.q,i=x.i,a=ans[i],done=!!a;
+      var h='<div class="q-card"><span class="tag">'+esc(q.tag)+'</span><div class="qt">'+(i+1)+'. '+esc(q.q)+'</div>';
+      if(q.type==='选'){
+        h+=q.o.map(function(o,j){var c=done?(j===q.a?'ok':(j===a.got?'bad':'')):'';
+          return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></div>';}).join('');
+      }else{
+        h+='<input class="ans-input" data-i="'+i+'" placeholder="输入答案后点核对"'+(done?' disabled':'')+' value="'+(done?esc(a.got):'')+'">'+
+          '<div class="controls"><button type="button" class="btn" data-check="'+i+'"'+(done?' disabled':'')+'>核对答案</button><button type="button" class="btn ghost" data-show="'+i+'">'+(a&&a.show?'收起解析':'直接看解析')+'</button></div>';
+      }
+      if(done||(a&&a.show))h+='<div class="explain"><b>'+(done?(a.ok?'✓ 正确':'✗ 答错'):'标准答案')+'</b> · 答案：'+esc(q.a)+'<br>'+esc(q.sol)+'<br><span class="muted">错因提醒：'+esc(q.err)+'</span></div>';
+      return h+'</div>';
+    }).join(''):'<div class="note">当前筛选下没有题目。</div>';
+    var n=Object.keys(ans).length,ok=Object.values(ans).filter(function(x){return x.ok;}).length;
+    $('qScore').textContent='已作答 '+n+' / '+QS.length+' · 正确 '+ok+' · 正确率 '+(n?Math.round(ok/n*100):0)+'%';
+  }
+  $('chTabs').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;cur=b.getAttribute('data-g');
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});render();});
+  $('wrongOnly').onclick=function(){onlyWrong=!onlyWrong;this.classList.toggle('on',onlyWrong);render();};
+  $('resetBtn').onclick=function(){if(!confirm('清空作答记录并重做？'))return;ans={};POL.save('history_sprint_8a_ans',ans);render();};
+  $('qArea').addEventListener('click',function(e){
+    var o=e.target.closest('[data-o]');
+    if(o){var i=+o.getAttribute('data-i');if(ans[i]!==undefined)return;ans[i]={got:+o.getAttribute('data-o')};ans[i].ok=ans[i].got===QS[i].a;POL.save('history_sprint_8a_ans',ans);render();return;}
+    var c=e.target.closest('[data-check]');
+    if(c){var k=+c.getAttribute('data-check'),inp=document.querySelector('.ans-input[data-i="'+k+'"]'),v=inp?inp.value.trim():'';
+      ans[k]={got:v,ok:v.length>0&&norm(v)===norm(QS[k].a)};POL.save('history_sprint_8a_ans',ans);render();return;}
+    var s=e.target.closest('[data-show]');
+    if(s){var t=+s.getAttribute('data-show');ans[t]=ans[t]||{got:'',ok:false};ans[t].show=!ans[t].show;POL.save('history_sprint_8a_ans',ans);render();}
+  });
+  var checks=['时间轴：事件与年份对应正确，不把导火线当爆发标志','程度词：「开始沦为 / 大大加深 / 完全陷入」不混用','条约内容：割地、赔款、通商、设厂逐项核对，香港岛≠香港','人物与事件对应准确（林则徐、邓世昌、康梁、孙中山、李宗仁、彭德怀）','正面战场与敌后战场代表战役不混','主观题分点序号化、史论结合，至少两个准确史实','不写「完全殖民地」等错误表述，不把近代史开端写错'];
+  var saved=POL.read('history_sprint_8a_checks',[]);
+  $('checkList').innerHTML=checks.map(function(t,i){return '<label class="chk"><input type="checkbox" data-c="'+i+'"'+(saved.indexOf(i)>=0?' checked':'')+'> '+t+'</label>';}).join('');
+  $('checkList').addEventListener('change',function(e){var i=+e.target.getAttribute('data-c');if(e.target.checked&&saved.indexOf(i)<0)saved.push(i);if(!e.target.checked)saved=saved.filter(function(x){return x!==i;});POL.save('history_sprint_8a_checks',saved);});
+  render();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){var y=window.scrollY||document.documentElement.scrollTop||0;b.classList.toggle('wb-show',y>320);ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;window.requestAnimationFrame(sync);}},{passive:true});
+  b.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});
+  sync();
+})();
+</script>
+</body>
+</html>

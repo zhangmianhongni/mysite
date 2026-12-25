@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>八上英语 · 期末保底 60 分冲刺</title>
+<style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--line:rgba(23,45,56,.12);--shadow:0 12px 32px #203e3009}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);background-image:radial-gradient(900px 500px at 8% -8%,rgba(18,106,92,.10),transparent 60%),radial-gradient(760px 460px at 94% 4%,rgba(205,102,55,.08),transparent 60%),linear-gradient(rgba(18,106,92,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(18,106,92,.025) 1px,transparent 1px);background-size:auto,auto,36px 36px,36px 36px}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}
+.wrap{max-width:1024px;width:calc(100% - 56px);margin:0 auto}
+.topbar{position:sticky;top:12px;z-index:60;max-width:1024px;width:calc(100% - 56px);margin:14px auto 0;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 8px 30px rgba(15,23,42,.07);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.topbar .brand{font-weight:700;color:var(--green);margin-right:auto;display:flex;align-items:center;gap:8px;font-size:13px}
+.topbar .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.topbar a{font-size:12.5px;padding:4px 9px;border-radius:999px;white-space:nowrap;color:var(--muted)}
+.topbar a:hover,.topbar a.here{background:var(--mint);color:var(--green);font-weight:700;text-decoration:none}
+.hero{padding:34px 0 16px}.eyebrow{font-size:11px;letter-spacing:2.5px;color:var(--green);font-weight:700}
+.hero h1{font-size:clamp(25px,4vw,38px);line-height:1.3;margin:10px 0 8px}
+.hero h1 small{display:block;font-size:13px;letter-spacing:1px;color:var(--muted);font-weight:400;margin-bottom:6px}
+.hero .lead{color:var(--muted);margin:0;max-width:800px;font-size:14px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badges span{font-size:12px;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid var(--line);color:var(--muted)}
+.hidden{display:none!important}.muted{color:var(--muted)}.mini{font-size:12px}
+.card{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:13px}
+.section-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:24px 0 11px}
+.section-head h2{font-size:19px;margin:0}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.pill{border:1px solid var(--line);background:#fff;color:var(--muted);padding:5px 12px;border-radius:999px;font-size:12.5px}
+.pill:hover,.pill.on{border-color:var(--green);color:var(--green);background:var(--mint);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 15px;border-radius:10px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:13px;font-weight:600}
+.btn:hover{background:#0d554a;color:#fff;text-decoration:none}.btn.ghost{background:#fff;color:var(--green)}.btn.ghost:hover{background:var(--mint)}
+.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.note{padding:11px 15px;border-left:3px solid #a1c1ae;background:#eaf0e7;color:#5f7568;font-size:13px;border-radius:0 10px 10px 0;margin-top:12px}
+.must{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;background:#fdf0e7;color:#a34b1c;font-weight:700}
+.list-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.list-row:last-child{border-bottom:0}
+.list-row .ch{flex:none;font-size:11.5px;font-weight:700;color:var(--green);background:var(--mint);border:1px solid #c9dfd0;padding:2px 9px;border-radius:6px;min-width:118px;text-align:center}
+.list-row .body{flex:1}.list-row .body b{display:block;margin-bottom:3px}
+.formula-list{display:flex;flex-direction:column;gap:8px}
+.formula{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:11px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);font-size:15.5px;line-height:1.9;margin-bottom:8px}
+.formula .fch{flex:none;font-size:12px;font-weight:700;color:var(--green);background:var(--mint);border:1px solid #c9dfd0;padding:2px 9px;border-radius:6px;min-width:104px;text-align:center;margin-top:3px}
+.formula .ft{flex:1}.formula b{color:var(--deep)}
+.q-card{border:1px solid var(--line);border-radius:11px;background:#fff;padding:13px 15px;margin-bottom:10px}
+.q-card .qt{font-size:14px;font-weight:700;line-height:1.8;margin:5px 0 9px}
+.q-card .tag{font-size:11px;padding:1px 8px;border-radius:6px;background:var(--mint);color:var(--green);font-weight:700}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font-size:13.5px;line-height:1.7;cursor:pointer;display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}
+.opt:hover{border-color:var(--green)}.opt.ok{border-color:#7cc79b;background:#eef8f1}.opt.bad{border-color:#e2a07e;background:#fff4ed}
+.opt .letter{width:22px;height:22px;border-radius:50%;background:#eef3ed;color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none}
+.explain{padding:9px 12px;border-radius:8px;background:#f7f9f6;border-left:3px solid var(--green);font-size:13px;margin-top:8px;line-height:1.8}
+.chk{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;padding:5px 0;cursor:pointer}.chk input{margin-top:5px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+th,td{padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7}
+th{background:rgba(18,106,92,.05);color:var(--green);font-weight:700;white-space:nowrap}
+footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,255,.6)}
+.footer-inner{max-width:1024px;width:calc(100% - 56px);margin:0 auto;padding:17px 0;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff}.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:640px){.wrap,.topbar,.footer-inner{width:calc(100% - 28px)}.topbar{border-radius:14px;gap:5px;padding:8px 10px}.topbar .brand{width:100%;margin-right:0}.topbar a{font-size:12px;padding:3px 8px}.hero{padding:22px 0 10px}.card{padding:14px}.list-row{flex-direction:column;gap:5px}.list-row .ch{min-width:0}.formula{flex-direction:column;gap:4px;font-size:14.5px;padding:10px 12px}.formula .fch{min-width:0}.q-card{padding:11px 12px}.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+</head>
+<body data-page="english-sprint-8a">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>八上期末保底冲刺</span>
+  <a href="../../index.html">← 栏目导览</a>
+  <a href="../../index.html#/semesters/2026初二上/%E8%8B%B1%E8%AF%AD">本学期英语目录</a>
+  <a href="英语-单词表.html">单词表</a>
+  <a href="英语-单词背诵.html">单词背诵</a>
+  <a href="英语-动词时态.html">动词时态</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">GRADE 8 · ENGLISH SPRINT</div>
+    <h1><small>2026 初二上 · 沪教牛津版 · Unit 1—8</small>八上英语 · 期末保底 60 分冲刺</h1>
+    <p class="lead">英语短期提分先抓「课本词汇 + 固定搭配 + 基本时态」，阅读按题定位原文，写作套三段式。按 8 个单元列必拿分清单，24 道基础保底训练全部取自本册真实词表与短语表。</p>
+    <div class="badges"><span>8 单元必拿分清单</span><span>24 道基础题</span><span>16 条规则速查</span><span>写作模板</span><span>离线可用</span></div>
+  </header>
+
+  <div class="note"><b>怎么用：</b>先用「单词背诵」过 8 个单元核心词与 65 条短语，再做本页 24 题；阅读题先看题干再回原文定位，书面表达务必分段、字迹清楚、避免空句。</div>
+
+  <div class="section-head"><h2>一、按单元必拿分清单</h2><p>Unit 1—8 · 点链接回本册单词表与动词时态页</p></div>
+  <div class="card" id="mustList"></div>
+
+  <div class="section-head"><h2>二、基础保底训练（24 题）</h2><p>12 道核心词汇 + 8 道固定短语 + 4 道语法基础，选择即判给解析</p></div>
+  <div class="pill-row" id="chTabs"></div>
+  <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><button type="button" class="btn ghost" id="resetBtn">清空作答重做</button><span class="mini muted" id="qScore"></span></div>
+  <div id="qArea" style="margin-top:12px"></div>
+
+  <div class="section-head"><h2>三、规则与答题模板速查<span class="must">必须背★</span></h2><p>一行一个，考前逐条过一遍</p></div>
+  <div class="formula-list">
+    <div class="formula"><span class="fch">冠词</span><span class="ft"><b>a / an 看发音</b>：元音音素前用 an（an intelligent boy），辅音音素前用 a；特指或第二次提到用 the。</span></div>
+    <div class="formula"><span class="fch">名词</span><span class="ft"><b>可数名词复数</b>：一般加 -s（dinosaurs）；以 s/x/ch/sh 结尾加 -es；辅音+y 变 y 为 i 加 -es。</span></div>
+    <div class="formula"><span class="fch">名词</span><span class="ft"><b>不可数名词</b>：不加 a/an、不加 -s，量化用 some / much / a piece of / a bottle of 等。</span></div>
+    <div class="formula"><span class="fch">词性</span><span class="ft"><b>词性转换</b>：talented(adj.) → talent(n.)；intelligent(adj.) → intelligence(n.)；形容词修饰名词，副词修饰动词。</span></div>
+    <div class="formula"><span class="fch">比较级</span><span class="ft"><b>比较级与最高级</b>：两者比较用 -er / more，三者及以上用 -est / most，最高级前通常加 the。</span></div>
+    <div class="formula"><span class="fch">时态</span><span class="ft"><b>一般现在时</b>：am/is/are 或动词原形（三单加 -s）；常与 often、usually、every day 连用。</span></div>
+    <div class="formula"><span class="fch">时态</span><span class="ft"><b>一般过去时</b>：动词过去式 + 过去时间状语（yesterday、last week、in 2024）。</span></div>
+    <div class="formula"><span class="fch">时态</span><span class="ft"><b>一般将来时</b>：will + 动词原形 或 be going to + 动词原形；常与 tomorrow、next week 连用。</span></div>
+    <div class="formula"><span class="fch">时态</span><span class="ft"><b>现在进行时</b>：am/is/are + doing；Look!、Listen!、At the moment 是标志词。</span></div>
+    <div class="formula"><span class="fch">时态</span><span class="ft"><b>现在完成时</b>：have/has + 过去分词；常与 already、yet、just、ever、never、for、since 连用。</span></div>
+    <div class="formula"><span class="fch">搭配</span><span class="ft"><b>动词短语</b>：die out（灭绝）、connect to（连接）、care for（照顾）、grow up（长大）、make jokes about（开……的玩笑）。</span></div>
+    <div class="formula"><span class="fch">阅读</span><span class="ft"><b>阅读三步</b>：先看题干圈关键词 → 回原文定位同义句 → 选项与原文逐词核对，不凭印象选。</span></div>
+    <div class="formula"><span class="fch">完形</span><span class="ft"><b>完形填空</b>：先通读首末句把握大意，再看上下文搭配、时态与逻辑词（but、so、because）。</span></div>
+    <div class="formula"><span class="fch">写作</span><span class="ft"><b>三段式结构</b>：开头点明主题 → 中间 2—3 个要点各 1—2 句（用 First / Besides / Finally 连接）→ 结尾回扣感受或观点。</span></div>
+    <div class="formula"><span class="fch">写作</span><span class="ft"><b>保底句法</b>：每句先保证「主语 + 谓语」完整，时态全篇一致，避免连续短句或中文直译；不会写的词换成已掌握的简单词。</span></div>
+    <div class="formula"><span class="fch">检查</span><span class="ft"><b>交卷前四查</b>：三单 -s、过去式、名词复数、大小写与标点；作文至少留 3 分钟检查。</span></div>
+  </div>
+
+  <div class="section-head"><h2>四、考场检查单</h2><p>勾选记录，浏览器本地保存</p></div>
+  <div class="card"><div id="checkList"></div></div>
+
+  <div class="section-head"><h2>五、4 天冲刺安排</h2><p>每天 40—50 分钟，词汇 + 短语 + 基础题</p></div>
+  <div class="card table-wrap"><table><thead><tr><th style="width:80px">天数</th><th>任务（基础优先）</th><th style="width:180px">达标标准</th></tr></thead><tbody>
+    <tr><td>第 1 天</td><td>Unit 1—2：背核心词与短语，做前 4 题词汇 + 2 题短语，回单词表核对词形</td><td>两单元词汇与短语能中英互认</td></tr>
+    <tr><td>第 2 天</td><td>Unit 3—5：背核心词与短语，做中间 6 题词汇 + 3 题短语，过一遍时态规则</td><td>三单、复数与时态标志词不混</td></tr>
+    <tr><td>第 3 天</td><td>Unit 6—8 + 4 道语法题 + 剩余短语；重做前两天错题，套一次写作三段式</td><td>错题同类不再错，作文有完整三段</td></tr>
+    <tr><td>第 4 天</td><td>限时 20 分钟做本页 24 题 + 逐条过规则速查与检查单</td><td>基础题正确率 ≥ 85%，再进考场</td></tr>
+  </tbody></table></div>
+</main>
+<footer><div class="footer-inner"><span>2026初二上 · 英语期末保底 60 分冲刺 · 沪教牛津版</span><span><a href="../../index.html#/semesters/2026初二上/%E8%8B%B1%E8%AF%AD">← 返回本学期英语目录</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},save:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+var QS=[{"u":1,"tag":"U1 词汇","q":"单词 dinosaur（n.）的中文意思是（　）","o":["恐龙","网络","交通工具；车辆","轮；车轮"],"a":0,"e":"dinosaur = 恐龙"},{"u":1,"tag":"U1 词汇","q":"单词 intelligent（adj.）的中文意思是（　）","o":["（人或事物）涌流；流动","有才智的；聪明的","安排；组织","预言；预测"],"a":1,"e":"intelligent = 有才智的；聪明的"},{"u":2,"tag":"U2 词汇","q":"单词 flight（n.）的中文意思是（　）","o":["影响","（尤指乘飞机的）航程","加热；变热","回复；答复"],"a":1,"e":"flight = （尤指乘飞机的）航程"},{"u":2,"tag":"U2 词汇","q":"单词 schedule（n.）的中文意思是（　）","o":["内容","时代；纪元","日程安排","系统"],"a":2,"e":"schedule = 日程安排"},{"u":3,"tag":"U3 词汇","q":"单词 network（n.）的中文意思是（　）","o":["对付；应付","网络","技巧；技艺","治疗；疗法"],"a":1,"e":"network = 网络"},{"u":3,"tag":"U3 词汇","q":"单词 flood（n.）的中文意思是（　）","o":["在（或去）任何地方","洪水；水灾","（书面或口头的）信息","胜利；成功"],"a":1,"e":"flood = 洪水；水灾"},{"u":4,"tag":"U4 词汇","q":"单词 balloon（n.）的中文意思是（　）","o":["气球","主要的；重要的","假装；佯装","旅行；旅游"],"a":0,"e":"balloon = 气球"},{"u":4,"tag":"U4 词汇","q":"单词 wheel（n.）的中文意思是（　）","o":["把……固定；把……附（在……上）","蜜月","笔记；记录","轮；车轮"],"a":3,"e":"wheel = 轮；车轮"},{"u":5,"tag":"U5 词汇","q":"单词 exchange（n.）的中文意思是（　）","o":["交流","把……安置在（或建造于）","往往会；常常就","（飞行器的）翅膀；机翼"],"a":0,"e":"exchange = 交流"},{"u":5,"tag":"U5 词汇","q":"单词 nervous（adj.）的中文意思是（　）","o":["化学性质；化学","交流","焦虑的；担忧的","达到目的；成功"],"a":2,"e":"nervous = 焦虑的；担忧的"},{"u":6,"tag":"U6 词汇","q":"单词 author（n.）的中文意思是（　）","o":["袭击；攻击","作者；作家","外国的","垃圾"],"a":1,"e":"author = 作者；作家"},{"u":6,"tag":"U6 词汇","q":"单词 remains（n.）的中文意思是（　）","o":["接受","恐龙","维持；保持","遗迹；遗址"],"a":3,"e":"remains = 遗迹；遗址"},{"u":1,"tag":"U1 短语","q":"短语 die out 的中文意思是（　）","o":["与……属于同一种类","连接","灭绝","价格标签"],"a":2,"e":"die out = 灭绝"},{"u":2,"tag":"U2 短语","q":"短语 flight schedule 的中文意思是（　）","o":["与……相似","航班时刻表","上升","以……为例"],"a":1,"e":"flight schedule = 航班时刻表"},{"u":3,"tag":"U3 短语","q":"短语 connect to 的中文意思是（　）","o":["连接","航班时刻表","亲自；亲身","代替；作为……的替换"],"a":0,"e":"connect to = 连接"},{"u":4,"tag":"U4 短语","q":"短语 steam locomotive 的中文意思是（　）","o":["载人航天器","移动支付","蒸汽机车","毫不犹豫"],"a":2,"e":"steam locomotive = 蒸汽机车"},{"u":5,"tag":"U5 短语","q":"短语 Beijing opera 的中文意思是（　）","o":["京剧","社交媒体","发生；进行","写下；记下"],"a":0,"e":"Beijing opera = 京剧"},{"u":6,"tag":"U6 短语","q":"短语 make jokes about 的中文意思是（　）","o":["给……带来重大变化","国际贸易","开……的玩笑","蒸汽机车"],"a":2,"e":"make jokes about = 开……的玩笑"},{"u":7,"tag":"U7 短语","q":"短语 flash card 的中文意思是（　）","o":["几个；若干","识字卡片","垃圾箱","毫无疑问"],"a":1,"e":"flash card = 识字卡片"},{"u":8,"tag":"U8 短语","q":"短语 grow up 的中文意思是（　）","o":["长大；成熟","大量","公众；大众","堵车；交通阻塞"],"a":0,"e":"grow up = 长大；成熟"},{"u":0,"tag":"语法·冠词","q":"选择正确冠词：He is ______ intelligent boy.（　）","o":["a","an","the","不填"],"a":1,"e":"intelligent 以元音音素 /ɪ/ 开头，用 an；泛指「一个有才智的男孩」。"},{"u":0,"tag":"语法·名词复数","q":"dinosaur 的复数形式是（　）","o":["dinosaur","dinosaurs","dinosauries","dinosaurss"],"a":1,"e":"一般可数名词直接加 -s：dinosaurs。"},{"u":0,"tag":"语法·词性转换","q":"talented（adj. 有才能的）对应的名词是（　）","o":["talent","talently","talentedness","talentship"],"a":0,"e":"talented 的名词形式是 talent（天赋、才能）。"},{"u":0,"tag":"语法·时态","q":"Look! The students ______ in the library.（　）","o":["read","reads","are reading","will read"],"a":2,"e":"Look! 提示动作正在发生，用现在进行时 be + doing：are reading。"}];
+(function(){
+  var $=function(id){return document.getElementById(id);},esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
+  var UNITS={1:'Look it up!',2:'Amazing numbers',3:'Our digital lives',4:'Inventions',5:'Going on an exchange trip',6:'Wisdom counts',7:'The secret of memory',8:'Pets and us'};
+  var MUST=[['dinosaur / intelligent / talented','die out / a type of / be similar to'],['flight / schedule / everywhere','flight schedule / price tag'],['network / flood / multimedia','connect to / bring big changes to'],['balloon / wheel / central','steam locomotive / crewed spacecraft'],['exchange / nervous / grateful','Beijing opera / host family'],['author / remains / locate','make jokes about'],['regularly / repeat / note','flash card / make a point of doing'],['attack / faithful / hold','grow up / care for']];
+  $('mustList').innerHTML=MUST.map(function(x,i){return '<div class="list-row"><span class="ch">Unit '+(i+1)+'</span><div class="body"><b>'+esc(UNITS[i+1])+' · <a href="英语-单词表.html">查单词表 →</a> · <a href="英语-单词背诵.html">去背诵 →</a></b>核心词：'+esc(x[0])+'<br>必背短语：'+esc(x[1])+'</div></div>';}).join('');
+  var ans=POL.read('english_sprint_8a_ans',{}),onlyWrong=false,cur='all';
+  var tabs=['全部'].concat(Object.keys(UNITS));
+  $('chTabs').innerHTML=tabs.map(function(t){return '<button type="button" class="pill'+(cur===t?' on':'')+'" data-c="'+t+'">'+(t==='all'?'全部 24 题':'Unit '+t)+'</button>';}).join('');
+  function render(){
+    var list=QS.map(function(q,i){return {q:q,i:i};}).filter(function(x){
+      if(cur!=='all'&&x.q.u!==+cur)return false;
+      if(onlyWrong&&!(ans[x.i]&&!ans[x.i].ok))return false;
+      return true;
+    });
+    $('qArea').innerHTML=list.length?list.map(function(x){
+      var q=x.q,i=x.i,a=ans[i],done=!!a;
+      return '<div class="q-card"><span class="tag">'+esc(q.tag)+'</span><div class="qt">'+(i+1)+'. '+esc(q.q)+'</div>'+
+        q.o.map(function(o,j){var c=done?(j===q.a?'ok':(j===a.got?'bad':'')):'';
+          return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></div>';}).join('')+
+        (done?'<div class="explain"><b>'+(a.ok?'✓ 正确':'✗ 答错')+'</b> · '+esc(q.e)+'</div>':'')+'</div>';
+    }).join(''):'<div class="note">当前筛选下没有题目。</div>';
+    var n=Object.keys(ans).length,ok=Object.values(ans).filter(function(x){return x.ok;}).length;
+    $('qScore').textContent='已作答 '+n+' / '+QS.length+' · 正确 '+ok+' · 正确率 '+(n?Math.round(ok/n*100):0)+'%';
+  }
+  $('chTabs').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;cur=b.getAttribute('data-c');
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});render();});
+  $('wrongOnly').onclick=function(){onlyWrong=!onlyWrong;this.classList.toggle('on',onlyWrong);render();};
+  $('resetBtn').onclick=function(){if(!confirm('清空作答记录并重做？'))return;ans={};POL.save('english_sprint_8a_ans',ans);render();};
+  $('qArea').addEventListener('click',function(e){var o=e.target.closest('[data-o]');if(!o)return;var i=+o.getAttribute('data-i');if(ans[i]!==undefined)return;
+    ans[i]={got:+o.getAttribute('data-o')};ans[i].ok=ans[i].got===QS[i].a;POL.save('english_sprint_8a_ans',ans);render();});
+  var checks=['三单动词加 -s、可数名词复数 -s 已检查','冠词 a / an 看发音不是看字母','时态与标志词一致（Look! 用进行时）','固定搭配按课本原短语，不自行造词','阅读先题后文、回原文定位再选','作文分三段、要点齐全、时态统一','书写大小写与标点规范，不留空题'];
+  var saved=POL.read('english_sprint_8a_checks',[]);
+  $('checkList').innerHTML=checks.map(function(t,i){return '<label class="chk"><input type="checkbox" data-c="'+i+'"'+(saved.indexOf(i)>=0?' checked':'')+'> '+t+'</label>';}).join('');
+  $('checkList').addEventListener('change',function(e){var i=+e.target.getAttribute('data-c');if(e.target.checked&&saved.indexOf(i)<0)saved.push(i);if(!e.target.checked)saved=saved.filter(function(x){return x!==i;});POL.save('english_sprint_8a_checks',saved);});
+  render();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){var y=window.scrollY||document.documentElement.scrollTop||0;b.classList.toggle('wb-show',y>320);ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;window.requestAnimationFrame(sync);}},{passive:true});
+  b.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});
+  sync();
+})();
+</script>
+</body>
+</html>
