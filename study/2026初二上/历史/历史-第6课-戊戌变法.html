@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第6课 戊戌变法 · 动画讲义</title><style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--paper:#fff;--line:#dce4df;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--gold:#fff0ce;--red:#bf4c46;--shadow:0 12px 32px #203e3010}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}a{color:var(--green)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 13px}button:hover{background:var(--mint)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd9a38;outline-offset:3px}.wrap{max-width:1180px;margin:auto;padding:0 28px}.collection-return{display:flex;gap:18px;flex-wrap:wrap;padding:10px max(18px,calc((100% - 1124px)/2));background:var(--mint);border-bottom:1px solid #cbded3;font-size:14px}.collection-return a{text-decoration:none}header{background:var(--deep);color:#fff;overflow:hidden}.hero{padding:42px 0 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#a8d6bf}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.2;margin:15px 0}.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:#bbd8ca;margin-bottom:10px;font-weight:400}.hero p{max-width:760px;color:#c9ded4}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badges span{font-size:13px;padding:4px 11px;border:1px solid #ffffff2c;border-radius:22px;color:#d5e9df}.chapter-nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.chapter-nav a{color:#d5e9df;text-decoration:none;border:1px solid #ffffff2c;border-radius:7px;padding:5px 10px;font-size:12px}.chapter-nav a[aria-current]{background:#ffffff22;color:white}.nav{position:sticky;top:0;z-index:10;background:#fffffff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav .wrap{display:flex;gap:3px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:5px 9px}.intro{margin:28px 0;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);display:flex;gap:20px;justify-content:space-between}.intro p{margin:5px 0 0;color:var(--muted)}.route{color:var(--green);white-space:nowrap}.section-head{display:flex;align-items:end;gap:14px;margin:34px 0 17px;border-bottom:1px solid var(--line);padding-bottom:11px}.section-head .no{font-size:12px;color:var(--orange);letter-spacing:2px}.section-head h2{margin:0;font-size:28px}.section-head p{margin:0;color:var(--muted)}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}.lesson-top{display:flex;gap:10px;align-items:center}.pill{background:var(--mint);color:var(--green);padding:3px 9px;border-radius:20px;font-size:13px}.lesson h3{margin:0;font-size:21px}.core{margin:8px 0;color:var(--green);font-weight:600}.lesson-grid,.solution-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.stage{border:1px solid var(--line);border-radius:11px;background:#fbfcf9;padding:10px}.visual{background:#f3f8f4;border-radius:8px;min-height:248px}.visual svg{display:block;width:100%;height:248px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.count{margin-left:auto;color:var(--muted);font-size:13px}.caption{min-height:58px;padding:8px 3px;color:var(--muted);font-size:14px}.diagram-note{font-size:12px;color:var(--muted);margin-top:4px}.memory{background:var(--gold);border:1px solid #efd7a5;border-radius:10px;padding:14px;margin-bottom:12px}.memory .tag{color:#9b5d13;font-weight:700}.memory p{margin:7px 0}.pitfall{background:#fff2ef;border-left:4px solid var(--red);padding:12px 14px;border-radius:7px;color:#6f3b37}.cheats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cheat{background:var(--gold);border:1px solid #efd7a5;border-radius:11px;padding:13px}.cheat b{color:#9b5d13}.cheat p{margin:6px 0 0;font-size:14px}.exercise-head{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}.progress{height:7px;background:#e7ece8;border-radius:9px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .25s}.progress-text{font-size:13px;color:var(--muted);margin-top:5px}.exercise{background:#fff;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden}.exercise summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:13px 15px}.exercise summary::-webkit-details-marker{display:none}.qno{color:var(--orange);font-weight:700}.qtitle{font-weight:600;flex:1}.qsec{color:var(--muted);font-size:13px}.difficulty{color:#c67a20;white-space:nowrap}.chevron{font-size:24px;transition:transform .2s}.exercise[open] .chevron{transform:rotate(90deg)}.qbody{border-top:1px solid var(--line);padding:16px}.question{margin-top:0;font-weight:600}.steps{border:1px solid var(--line);border-radius:9px;overflow:hidden}.step{padding:10px 12px;border-bottom:1px solid var(--line);color:#a3aaa6}.step:last-child{border-bottom:0}.step.revealed{color:var(--ink);background:#fbfdfb}.step.current{box-shadow:inset 4px 0 var(--orange);background:var(--mint)}.step-label{font-weight:700;display:block;color:var(--green)}.step-content{display:block;font-size:14px}.done-row{display:block;margin-top:12px;color:var(--green);font-size:14px}.done-row input{accent-color:var(--green)}.hint,.empty{color:var(--muted)}footer{background:var(--deep);color:#d5e9df;margin-top:50px;padding:26px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px}.chapter-footer-links{display:flex;gap:16px;flex-wrap:wrap}.chapter-footer-links a{color:#d5e9df}@media(max-width:800px){.lesson-grid,.solution-grid{grid-template-columns:1fr}.cheats{grid-template-columns:1fr 1fr}.intro{display:block}.route{margin-top:10px}.footer-inner{display:block}.chapter-footer-links{margin-top:12px}}@media(max-width:520px){.wrap{padding:0 16px}.hero{padding:30px 0}.hero h1{font-size:35px}.cheats{grid-template-columns:1fr}.qsec{display:none}.exercise summary{gap:7px}.visual svg{height:220px}}
+
+/* Mathematics state players: no decorative timelines or autonomous CSS motion. */
+.visual{min-height:170px;padding:12px;background:#f3f8f4;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.ready{padding:24px 12px;min-height:170px}.ready p{overflow-wrap:anywhere}.equations{display:grid;gap:9px;padding:8px 0}.eq{display:flex;align-items:flex-start;gap:10px;padding:12px;border-left:3px solid #b7cbbd;background:#fff;color:#4e665c;font-size:17px;overflow-wrap:anywhere;min-width:0}.eq span:last-child{min-width:0}.eq-index{font:12px/24px sans-serif;color:#687b71;flex:0 0 20px}.current-eq{border-color:#cd6637;background:#fff0ce;color:#183e34;font-weight:600}.point-key{font-size:12px;color:#526a60;padding:3px 8px;overflow-wrap:anywhere}.caption{overflow-wrap:anywhere;min-height:70px}.controls{display:flex;flex-wrap:wrap;gap:7px}.lesson-grid>*{min-width:0}.exercise .stage{max-width:900px;margin:0 auto}.exercise[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}@media(max-width:600px){.wrap{padding-left:14px;padding-right:14px}.eq{font-size:15px;padding:9px;gap:5px}.visual{padding:5px}.controls button{font-size:13px;padding:7px 9px}.qbody{padding:12px}.visual svg{height:auto}.lesson-grid{display:block}.memory{margin-top:15px}}
+
+.wrap.hero{padding-left:28px;padding-right:28px}
+@media(max-width:640px){
+  .wrap,.wrap.hero{padding-left:20px;padding-right:20px}
+  .collection-return{padding:10px 20px;gap:12px}
+  .hero{padding:30px 0 26px}
+  .eyebrow{letter-spacing:2px}
+  .hero h1 small{font-size:14px;letter-spacing:2px}
+  .hero h1{font-size:36px}
+  .section-head{flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:28px 0 14px}
+  .section-head h2{font-size:24px;line-height:1.35}
+  .section-head p{width:100%;font-size:13px}
+  .intro{padding:15px 16px;gap:10px}
+  .intro .route{white-space:normal}
+  .lesson-top{flex-wrap:wrap}
+  .filters{gap:6px}
+  .card,.lesson,.exercise{border-radius:12px}
+  .visual{overflow-x:auto}
+  .visual svg{min-width:460px}
+}
+@media(max-width:420px){
+  .wrap,.wrap.hero{padding-left:16px;padding-right:16px}
+  .collection-return{padding:10px 16px}
+  .hero h1{font-size:32px}
+  .section-head h2{font-size:22px}
+}
+
+.chapter-nav span{color:#8aa79a;border:1px solid #ffffff1c;border-radius:7px;padding:5px 10px;font-size:12px;opacity:.55}
+.source-card{background:#fffaf0;border:1px solid #efd7a5;border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;margin:14px 0;color:#5b432a}
+.source-card b{display:block;color:var(--orange);font-size:13px;margin-bottom:6px}
+.source-card p{margin:0;font-size:14px;line-height:1.8}
+.hist-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.hist-link{display:block;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none;transition:.2s}
+.hist-link:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+.hist-link b{display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.hist-link span{font-size:12px;color:var(--muted)}
+.qtype{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--mint);color:var(--green);margin-right:6px;font-weight:600}
+.qtype.subj{background:#fff0ce;color:#a15a1c}
+.score{font-size:11px;color:var(--muted);margin-left:6px}
+.zoom-btn{display:none}
+@media(max-width:640px){
+  .source-card{padding:12px}
+  .hist-links{grid-template-columns:1fr}
+  .visual{overflow:visible}
+  .visual svg{min-width:0!important;width:100%!important;height:auto!important}
+  .zoom-btn{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--green)}
+  .zoomed .visual{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .zoomed .visual svg{min-width:460px!important;width:460px!important}
+}
+</style></head><body id="top">
+<nav class="collection-return" aria-label="讲义总目录"><a href="../../index.html">← 栏目导览</a><a href="../../index.html#/2026初二上/历史">返回2026初二上 · 历史课程</a><a href="../../../history/index.html">全局历史库</a></nav>
+<header><div class="wrap hero">
+<div class="eyebrow">HISTORY LAB / 动画讲义 6</div>
+<h1><small>统编人教版（2024）· 八年级上册 · 第二单元 早期现代化的初步探索和民族危机加剧 · 第6课</small>戊戌变法</h1>
+<p>从公车上书到百日维新与戊戌政变，看资产阶级维新派如何以制度改良救亡，并理解思想启蒙的意义与改良道路的局限。</p>
+<div class="badges"><span>8 个知识模块</span><span>20 道混合分层题</span><span>28 个分步演示</span><span>8 个全局库入口</span></div>
+<div class="chapter-nav" aria-label="本册课程切换（仅试点课可打开）"><span title="待制作">第1课 鸦片战争</span><span title="待制作">第2课 第二次鸦片战争</span><span title="待制作">第3课 太平天国运动</span><span title="待制作">第4课 洋务运动和边疆危机</span><span title="待制作">第5课 甲午中日战争与列强瓜分中国狂潮</span><a href="历史-第6课-戊戌变法.html" aria-current="page">第6课 戊戌变法</a><span title="待制作">第7课 义和团运动和八国联军侵华</span><span title="待制作">第8课 中国同盟会</span><span title="待制作">第9课 辛亥革命</span><span title="待制作">第10课 帝制复辟与军阀割据</span><span title="待制作">第11课 五四运动</span><span title="待制作">第12课 中国共产党诞生</span><span title="待制作">第13课 国共合作与北伐战争</span><span title="待制作">第14课 毛泽东开辟井冈山道路</span><span title="待制作">第15课 中国工农红军长征与遵义会议</span><span title="待制作">第16课 从九一八事变到西安事变</span><span title="待制作">第17课 七七事变与全民族抗战</span><span title="待制作">第18课 全民族抗战中的正面战场和敌后战场</span><span title="待制作">第19课 抗日战争的胜利</span><span title="待制作">第20课 国民党挑起内战</span><span title="待制作">第21课 人民解放战争的胜利</span><span title="待制作">第22课 活动课 探寻红色文化的历史基因</span></div>
+</div></header>
+<nav class="nav" aria-label="本课导航"><div class="wrap"><a href="#lessons">讲解区</a><a href="#recite">速记卡</a><a href="#examples">20 道分层例题</a><a href="#global">全局历史库</a></div></nav>
+<main class="wrap">
+<div class="intro"><div><strong>第二单元 早期现代化的初步探索和民族危机加剧 · 第6课</strong><p>先定时空，再看因果与史料，最后用采分点规范作答；地图与形势图均为历史结构示意，非现代行政区划或国界。</p></div><div class="route">① 定时空 → ② 读史料 → ③ 分层练 → ④ 全局查</div></div>
+<div class="source-card"><b>史料一 · 公车上书</b><p>1895年《马关条约》签订消息传到北京，康有为、梁启超联合在京会试举人1300余人上书光绪帝，提出「拒和、迁都、变法」，史称公车上书。<br><small>设问提示：公车上书为何被视为维新变法运动的序幕？</small></p></div>
+<div class="source-card"><b>史料二 · 《定国是诏》</b><p>1898年6月11日光绪帝颁布《定国是诏》：「数年以来，中外臣工讲求时务，多主变法自强……」宣布变法，至9月21日政变，历时103天。<br><small>设问提示：光绪帝为何在1898年急于推行变法？</small></p></div>
+<div class="source-card"><b>史料三 · 谭嗣同绝命语</b><p>「各国变法，无不从流血而成，今中国未闻有因变法而流血者，此国之所以不昌也。有之，请自嗣同始。」<br><small>设问提示：谭嗣同的选择反映了维新派怎样的精神与处境？</small></p></div>
+<section id="lessons"><div class="section-head"><span class="no">01</span><h2>把这一课看明白</h2><p>每段演示可播放、暂停、重置</p></div>
+<label style="display:block;color:var(--muted);font-size:13px;margin-bottom:12px">自动播放节奏 <select id="speed"><option value="4000">每步4秒</option><option value="6000">每步6秒·慢读</option><option value="2500">每步2.5秒·复习</option></select></label>
+<div id="lesson-list"></div></section>
+<section id="recite"><div class="section-head"><span class="no">02</span><h2>一分钟·复述这一课</h2><p>必须背★ · 先说时间与主体，再说因果与影响</p></div><div class="cheats"><div class="cheat"><b>必须背★ / 兴起背景</b><p>甲午战败、《马关条约》刺激，列强瓜分狂潮使民族危机空前；民族资本主义初步发展，资产阶级维新派登上政治舞台，要求变法图强、实行君主立宪。</p></div>
+<div class="cheat"><b>必须背★ / 宣传组织</b><p>1895年公车上书揭开序幕；康有为、梁启超办《时务报》、严复办《国闻报》并译《天演论》（「物竞天择，适者生存」），成立强学会等，推动维新思想传播。</p></div>
+<div class="cheat"><b>必须背★ / 百日维新</b><p>1898年6月11日光绪帝颁《定国是诏》开始变法，历时103天：政治裁撤冗官、允许官民上书言事；经济鼓励私人办工矿企业、发展农工商业、改革财政；文化废八股改试策论、办京师大学堂、译西书；军事裁减绿营、训练新军。</p></div>
+<div class="cheat"><b>必须背★ / 戊戌政变</b><p>变法触动以慈禧太后为首的顽固派利益；9月21日慈禧发动政变，囚禁光绪帝于瀛台，搜捕维新人士，谭嗣同、杨锐、刘光第、林旭、杨深秀、康广仁「戊戌六君子」遇害，变法除京师大学堂外尽废。</p></div>
+<div class="cheat"><b>必须背★ / 康梁与严复</b><p>康有为著《新学伪经考》《孔子改制考》借孔子名义论证变法；梁启超任《时务报》主笔、撰《变法通议》主张「变者天下之公理」；严复译《天演论》以进化论唤醒国人。</p></div>
+<div class="cheat"><b>必须背★ / 性质与意义</b><p>戊戌变法是自上而下的资产阶级改良运动，也是一次爱国救亡与思想解放运动：传播资产阶级新思想、兴办新式教育（京师大学堂）、激发民众救亡意识。</p></div>
+<div class="cheat"><b>必须背★ / 失败原因</b><p>客观：顽固派势力强大、光绪帝无实权、列强不愿中国真正富强；主观：资产阶级维新派软弱妥协、脱离广大群众、寄望于没有实权的皇帝与个别军阀。</p></div>
+<div class="cheat"><b>必须背★ / 历史启示</b><p>在半殖民地半封建的中国，改良道路行不通；维新派的思想启蒙为后来辛亥革命与新文化运动作了铺垫，说明制度变革须有广泛社会基础与坚强领导力量。</p></div></div></section>
+<section id="examples"><div class="section-head"><span class="no">03</span><h2>20道混合分层题·一步一步推</h2><p>基础8（选择6+简答2）/ 中档8（材料4+简答4）/ 综合4（探究·论述）</p></div>
+<div class="exercise-head"><div class="filters" id="filters"><button class="active" data-filter="0">全部20</button><button data-filter="1">★ 基础8</button><button data-filter="2">★★ 中档8</button><button data-filter="3">★★★ 综合4</button><label><input type="checkbox" id="only-undone"> 只看未掌握</label><button id="expand-all">全部展开</button><button id="collapse-all">全部收起</button></div>
+<div class="progress"><div id="progress-fill" style="width:0%"></div></div><div class="progress-text" id="progress-text"></div></div>
+<div id="questions"></div><p class="hint">选择题按「审设问→提信息→辨干扰→定结论」推进；主观题按「审设问→读材料/定范围→分点列采分点→规范自检」推进，开放题不设唯一答案。</p></section>
+<section id="global"><div class="section-head"><span class="no">04</span><h2>联动顶层全局历史库</h2><p>从这一课直达通史年表、条约速查、人物档案与易错辨析</p></div>
+<div class="hist-links"><a class="hist-link" href="../../../history/modern-china.html#wuxu"><b>戊戌变法</b><span>1898 年百日维新与思想启蒙</span></a>
+<a class="hist-link" href="../../../history/modern-china.html#kangyouwei"><b>康有为 · 人物档案</b><span>公车上书与维新主张</span></a>
+<a class="hist-link" href="../../../history/modern-china.html#liangqichao"><b>梁启超 · 人物档案</b><span>《变法通议》与新民说</span></a>
+<a class="hist-link" href="../../../history/modern-china.html#tancitong"><b>谭嗣同 · 人物档案</b><span>戊戌六君子与牺牲精神</span></a>
+<a class="hist-link" href="../../../history/modern-china.html#treatyTable"><b>近代条约速查</b><span>不平等条约的签订国、年份、内容与危害对照</span></a>
+<a class="hist-link" href="../../../history/modern-china.html#semiTable"><b>半殖民地化进程表</b><span>从鸦片战争到八国联军侵华的递进脉络</span></a>
+<a class="hist-link" href="../../../history/modern-china.html#warTable"><b>近代战争速查</b><span>历次侵华战争的原因、经过与影响</span></a>
+<a class="hist-link" href="../../../history/modern-china.html#pitfallCards"><b>近代史易错辨析</b><span>高频程度词、条约与人物混淆点集中核对</span></a></div>
+<p class="note">顶层 <a href="../../../history/index.html">history/ 全局历史栏目</a> 是跨年级通史资料库；本讲义为教材同步课内训练，二者口径一致、互为补充。</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div>八年级上册 · 第二单元 早期现代化的初步探索和民族危机加剧 · 第6课《戊戌变法》<br>统编人教版（2024）· 2026初二上</div><div class="chapter-footer-links"><a href="#top">返回顶部↑</a><a href="../../index.html#/2026初二上/历史">返回本学期历史课程</a><a href="../../../history/index.html">全局历史库</a></div></div>
+<!-- back-to-top (non-invasive) -->
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s;padding:0}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff;border-color:#0891b2}
+.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    b.classList.toggle('wb-show', y>320);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(sync); } },{passive:true});
+  b.addEventListener('click',function(){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
+  sync();
+})();
+</script>
+<script>"use strict";
+const chapterNo=6;
+const lessons=[{"id": "6·时空-timeline-17", "sec": "6·时空", "title": "时间轴：从公车上书到政变", "core": "把1895—1898年的关键节点排清。", "memory": "1895年公车上书（序幕）→办报译书、强学会（思想准备）→1898年6月11日《定国是诏》（开始）→103天推行新政→9月21日戊戌政变（失败），仅京师大学堂保留。", "note": "「1895序幕、1898百日、103天、六君子」四个数字必须准确。", "pitfall": "把公车上书当成变法正式开始，或把百日维新说成「百日战争」。", "steps": [{"title": "1895", "eq": "公车上书", "text": "变法运动拉开序幕。", "scene": {"title": "维新变法时间轴", "evs": [["1895", "公车上书"], ["1895—98", "思想宣传"], ["1898.6", "定国是诏"], ["1898.9", "戊戌政变"]], "sum": "序幕在1895，正式变法在1898，历时103天", "k": "timeline", "note": "「1895序幕、1898百日、103天、六君子」四个数字必须准确。", "stage": 0}}, {"title": "1895—98", "eq": "办报译书·强学会", "text": "维新思想传播。", "scene": {"title": "维新变法时间轴", "evs": [["1895", "公车上书"], ["1895—98", "思想宣传"], ["1898.6", "定国是诏"], ["1898.9", "戊戌政变"]], "sum": "序幕在1895，正式变法在1898，历时103天", "k": "timeline", "note": "「1895序幕、1898百日、103天、六君子」四个数字必须准确。", "stage": 1}}, {"title": "1898.6.11", "eq": "颁《定国是诏》", "text": "百日维新开始。", "scene": {"title": "维新变法时间轴", "evs": [["1895", "公车上书"], ["1895—98", "思想宣传"], ["1898.6", "定国是诏"], ["1898.9", "戊戌政变"]], "sum": "序幕在1895，正式变法在1898，历时103天", "k": "timeline", "note": "「1895序幕、1898百日、103天、六君子」四个数字必须准确。", "stage": 2}}, {"title": "1898.9.21", "eq": "戊戌政变", "text": "103天后失败。", "scene": {"title": "维新变法时间轴", "evs": [["1895", "公车上书"], ["1895—98", "思想宣传"], ["1898.6", "定国是诏"], ["1898.9", "戊戌政变"]], "sum": "序幕在1895，正式变法在1898，历时103天", "k": "timeline", "note": "「1895序幕、1898百日、103天、六君子」四个数字必须准确。", "stage": 3}}]}, {"id": "6·因果-chain-18", "sec": "6·因果", "title": "民族危机与变法兴起", "core": "从甲午战败推出维新诉求。", "memory": "《马关条约》与瓜分狂潮使亡国危机迫在眉睫；民族资本主义初步发展使资产阶级有能力提出政治诉求；康梁等认为「变者天下之公理」，主张效法日本明治维新，实行君主立宪以救亡图存。", "note": "「民族危机（外因）＋资本主义发展（内因）＋维新派推动（主观）」三层。", "pitfall": "把变法目的说成「推翻清朝」，维新派主张君主立宪而非共和革命。", "steps": [{"title": "危机", "eq": "马关条约|瓜分狂潮", "text": "民族危机空前。", "scene": {"title": "变法兴起因果链", "items": [["外因", "马关条约|瓜分狂潮"], ["内因", "民族资本主义初步发展"], ["思想", "康梁严复|君主立宪"], ["实践", "1898年|百日维新"]], "sum": "维新派要改良清廷而非推翻清廷，与革命派有别", "k": "chain", "note": "「民族危机（外因）＋资本主义发展（内因）＋维新派推动（主观）」三层。", "stage": 0}}, {"title": "基础", "eq": "民族资本主义初步发展", "text": "资产阶级登上舞台。", "scene": {"title": "变法兴起因果链", "items": [["外因", "马关条约|瓜分狂潮"], ["内因", "民族资本主义初步发展"], ["思想", "康梁严复|君主立宪"], ["实践", "1898年|百日维新"]], "sum": "维新派要改良清廷而非推翻清廷，与革命派有别", "k": "chain", "note": "「民族危机（外因）＋资本主义发展（内因）＋维新派推动（主观）」三层。", "stage": 1}}, {"title": "主张", "eq": "康梁严复|君主立宪", "text": "办报译书、公车上书。", "scene": {"title": "变法兴起因果链", "items": [["外因", "马关条约|瓜分狂潮"], ["内因", "民族资本主义初步发展"], ["思想", "康梁严复|君主立宪"], ["实践", "1898年|百日维新"]], "sum": "维新派要改良清廷而非推翻清廷，与革命派有别", "k": "chain", "note": "「民族危机（外因）＋资本主义发展（内因）＋维新派推动（主观）」三层。", "stage": 2}}, {"title": "实践", "eq": "1898年定国是诏", "text": "自上而下改良。", "scene": {"title": "变法兴起因果链", "items": [["外因", "马关条约|瓜分狂潮"], ["内因", "民族资本主义初步发展"], ["思想", "康梁严复|君主立宪"], ["实践", "1898年|百日维新"]], "sum": "维新派要改良清廷而非推翻清廷，与革命派有别", "k": "chain", "note": "「民族危机（外因）＋资本主义发展（内因）＋维新派推动（主观）」三层。", "stage": 3}}]}, {"id": "6·宣传-flow-19", "sec": "6·宣传", "title": "公车上书与维新舆论", "core": "从一次上书到报刊学会的思想动员。", "memory": "1895年康有为、梁启超联合1300余名举人公车上书，提出拒和、迁都、变法，拉开序幕；随后办《时务报》《国闻报》、译《天演论》、组织强学会，使维新思想由士人圈层走向社会。", "note": "序幕是公车上书，正式变法是1898年《定国是诏》，两段不可混。", "pitfall": "把公车上书误认为「已经变法」，或把强学会当成清政府官方机构。", "steps": [{"title": "公车上书", "eq": "1895年·1300余举人", "text": "拒和、迁都、变法，拉开序幕。", "scene": {"title": "维新宣传四步", "items": [["公车上书", "1895年·拒和迁都变法"], ["创办报刊", "《时务报》《国闻报》"], ["翻译西书", "严复《天演论》"], ["组织学会", "强学会·凝聚维新力量"]], "sum": "先舆论后政治，1895年序幕到1898年新政", "k": "flow", "note": "序幕是公车上书，正式变法是1898年《定国是诏》，两段不可混。", "stage": 0}}, {"title": "办报", "eq": "《时务报》《国闻报》", "text": "梁启超、严复主笔宣传。", "scene": {"title": "维新宣传四步", "items": [["公车上书", "1895年·拒和迁都变法"], ["创办报刊", "《时务报》《国闻报》"], ["翻译西书", "严复《天演论》"], ["组织学会", "强学会·凝聚维新力量"]], "sum": "先舆论后政治，1895年序幕到1898年新政", "k": "flow", "note": "序幕是公车上书，正式变法是1898年《定国是诏》，两段不可混。", "stage": 1}}, {"title": "译书", "eq": "严复译《天演论》", "text": "物竞天择警醒救亡。", "scene": {"title": "维新宣传四步", "items": [["公车上书", "1895年·拒和迁都变法"], ["创办报刊", "《时务报》《国闻报》"], ["翻译西书", "严复《天演论》"], ["组织学会", "强学会·凝聚维新力量"]], "sum": "先舆论后政治，1895年序幕到1898年新政", "k": "flow", "note": "序幕是公车上书，正式变法是1898年《定国是诏》，两段不可混。", "stage": 2}}, {"title": "学会", "eq": "强学会等成立", "text": "形成维新舆论与组织网络。", "scene": {"title": "维新宣传四步", "items": [["公车上书", "1895年·拒和迁都变法"], ["创办报刊", "《时务报》《国闻报》"], ["翻译西书", "严复《天演论》"], ["组织学会", "强学会·凝聚维新力量"]], "sum": "先舆论后政治，1895年序幕到1898年新政", "k": "flow", "note": "序幕是公车上书，正式变法是1898年《定国是诏》，两段不可混。", "stage": 3}}]}, {"id": "6·人物-matrix-20", "sec": "6·人物", "title": "康有为、梁启超与严复", "core": "把主张、著作与译述一一对应。", "memory": "康有为撰《新学伪经考》《孔子改制考》，借经学论证变法，领导公车上书；梁启超主笔《时务报》、著《变法通议》，主张「变者天下之公理」；严复译《天演论》，以「物竞天择、适者生存」警醒国人。", "note": "「康有为托古改制、梁启超笔锋救国、严复进化论启蒙」各有侧重。", "pitfall": "把《天演论》误作康有为所著，或把《变法通议》归给严复。", "steps": [{"title": "康有为", "eq": "公车上书·《孔子改制考》", "text": "托古改制论证变法。", "scene": {"title": "维新思想家对照", "center": "维新派", "items": [["康有为", "公车上书·孔子改制考"], ["梁启超", "时务报·变法通议"], ["严复", "译《天演论》·进化论"], ["共同", "救亡图存·君主立宪"]], "sum": "著作与人物一一对应，共同指向制度改良", "k": "matrix", "note": "「康有为托古改制、梁启超笔锋救国、严复进化论启蒙」各有侧重。", "stage": 0}}, {"title": "梁启超", "eq": "《时务报》·《变法通议》", "text": "宣扬变者天下之公理。", "scene": {"title": "维新思想家对照", "center": "维新派", "items": [["康有为", "公车上书·孔子改制考"], ["梁启超", "时务报·变法通议"], ["严复", "译《天演论》·进化论"], ["共同", "救亡图存·君主立宪"]], "sum": "著作与人物一一对应，共同指向制度改良", "k": "matrix", "note": "「康有为托古改制、梁启超笔锋救国、严复进化论启蒙」各有侧重。", "stage": 1}}, {"title": "严复", "eq": "译《天演论》", "text": "物竞天择、适者生存。", "scene": {"title": "维新思想家对照", "center": "维新派", "items": [["康有为", "公车上书·孔子改制考"], ["梁启超", "时务报·变法通议"], ["严复", "译《天演论》·进化论"], ["共同", "救亡图存·君主立宪"]], "sum": "著作与人物一一对应，共同指向制度改良", "k": "matrix", "note": "「康有为托古改制、梁启超笔锋救国、严复进化论启蒙」各有侧重。", "stage": 2}}, {"title": "共同", "eq": "救亡图存·君主立宪", "text": "思想启蒙与制度改良。", "scene": {"title": "维新思想家对照", "center": "维新派", "items": [["康有为", "公车上书·孔子改制考"], ["梁启超", "时务报·变法通议"], ["严复", "译《天演论》·进化论"], ["共同", "救亡图存·君主立宪"]], "sum": "著作与人物一一对应，共同指向制度改良", "k": "matrix", "note": "「康有为托古改制、梁启超笔锋救国、严复进化论启蒙」各有侧重。", "stage": 3}}]}, {"id": "6·新政-layers-21", "sec": "6·新政", "title": "百日维新四项措施分类", "core": "按政治、经济、文教、军事四栏记忆。", "memory": "政治：裁撤冗官冗员、允许官民上书言事；经济：鼓励私人兴办工矿企业、发展农工商业、改革财政；文教：废八股改试策论、开办京师大学堂、翻译西书；军事：裁减绿营、训练新式军队。", "note": "「废八股与办京师大学堂」是文教最深远影响，京师大学堂即北京大学前身。", "pitfall": "把「废八股」说成「废除科举制」（科举废于1905年），或把京师大学堂误归洋务派。", "steps": [{"title": "政治", "eq": "裁撤冗官·允许官民上书", "text": "触及官僚体制。", "scene": {"title": "百日维新措施四层", "items": [["政治", "裁撤冗官·官民上书言事"], ["经济", "鼓励私人办工矿·发展农工商"], ["文教", "废八股·京师大学堂·译西书"], ["军事", "裁减绿营·训练新式军队"]], "sum": "废八股非废科举；京师大学堂是唯一保留成果", "k": "layers", "note": "「废八股与办京师大学堂」是文教最深远影响，京师大学堂即北京大学前身。", "stage": 0}}, {"title": "经济", "eq": "鼓励私人办工矿·发展农工商", "text": "利于民族资本主义。", "scene": {"title": "百日维新措施四层", "items": [["政治", "裁撤冗官·官民上书言事"], ["经济", "鼓励私人办工矿·发展农工商"], ["文教", "废八股·京师大学堂·译西书"], ["军事", "裁减绿营·训练新式军队"]], "sum": "废八股非废科举；京师大学堂是唯一保留成果", "k": "layers", "note": "「废八股与办京师大学堂」是文教最深远影响，京师大学堂即北京大学前身。", "stage": 1}}, {"title": "文教", "eq": "废八股·办京师大学堂·译西书", "text": "思想与教育近代化。", "scene": {"title": "百日维新措施四层", "items": [["政治", "裁撤冗官·官民上书言事"], ["经济", "鼓励私人办工矿·发展农工商"], ["文教", "废八股·京师大学堂·译西书"], ["军事", "裁减绿营·训练新式军队"]], "sum": "废八股非废科举；京师大学堂是唯一保留成果", "k": "layers", "note": "「废八股与办京师大学堂」是文教最深远影响，京师大学堂即北京大学前身。", "stage": 2}}, {"title": "军事", "eq": "裁减绿营·训练新军", "text": "国防近代化尝试。", "scene": {"title": "百日维新措施四层", "items": [["政治", "裁撤冗官·官民上书言事"], ["经济", "鼓励私人办工矿·发展农工商"], ["文教", "废八股·京师大学堂·译西书"], ["军事", "裁减绿营·训练新式军队"]], "sum": "废八股非废科举；京师大学堂是唯一保留成果", "k": "layers", "note": "「废八股与办京师大学堂」是文教最深远影响，京师大学堂即北京大学前身。", "stage": 3}}]}, {"id": "6·转折-flow-22", "sec": "6·转折", "title": "戊戌政变与六君子", "core": "看清权力冲突与变法结局。", "memory": "新政触及顽固派与满洲贵族利益，慈禧太后于1898年9月21日发动政变，囚禁光绪帝，捕杀谭嗣同等戊戌六君子，康有为梁启超流亡海外，除京师大学堂外各项新政被废止。", "note": "变法失败的直接原因是顽固派反扑，根本在于维新派力量弱小、无实权与脱离群众。", "pitfall": "把「戊戌六君子」中混入康有为、梁启超（二人流亡，未被杀）。", "steps": [{"title": "冲突", "eq": "新政触犯顽固派利益", "text": "慈禧与光绪矛盾激化。", "scene": {"title": "戊戌政变链条", "items": [["矛盾", "新政触犯顽固派利益"], ["政变", "1898.9.21囚禁光绪帝"], ["镇压", "谭嗣同等六君子就义"], ["结局", "除京师大学堂外尽废"]], "sum": "康梁流亡未遇害，六君子不含二人", "k": "flow", "note": "变法失败的直接原因是顽固派反扑，根本在于维新派力量弱小、无实权与脱离群众。", "stage": 0}}, {"title": "政变", "eq": "1898.9.21囚禁光绪", "text": "慈禧重新训政。", "scene": {"title": "戊戌政变链条", "items": [["矛盾", "新政触犯顽固派利益"], ["政变", "1898.9.21囚禁光绪帝"], ["镇压", "谭嗣同等六君子就义"], ["结局", "除京师大学堂外尽废"]], "sum": "康梁流亡未遇害，六君子不含二人", "k": "flow", "note": "变法失败的直接原因是顽固派反扑，根本在于维新派力量弱小、无实权与脱离群众。", "stage": 1}}, {"title": "镇压", "eq": "戊戌六君子遇害", "text": "谭嗣同等慷慨就义。", "scene": {"title": "戊戌政变链条", "items": [["矛盾", "新政触犯顽固派利益"], ["政变", "1898.9.21囚禁光绪帝"], ["镇压", "谭嗣同等六君子就义"], ["结局", "除京师大学堂外尽废"]], "sum": "康梁流亡未遇害，六君子不含二人", "k": "flow", "note": "变法失败的直接原因是顽固派反扑，根本在于维新派力量弱小、无实权与脱离群众。", "stage": 2}}, {"title": "结局", "eq": "仅京师大学堂留存", "text": "103天变法失败。", "scene": {"title": "戊戌政变链条", "items": [["矛盾", "新政触犯顽固派利益"], ["政变", "1898.9.21囚禁光绪帝"], ["镇压", "谭嗣同等六君子就义"], ["结局", "除京师大学堂外尽废"]], "sum": "康梁流亡未遇害，六君子不含二人", "k": "flow", "note": "变法失败的直接原因是顽固派反扑，根本在于维新派力量弱小、无实权与脱离群众。", "stage": 3}}]}, {"id": "6·史料-source-23", "sec": "6·史料", "title": "史料 ↔ 推论：谭嗣同绝命语", "core": "区分精神价值与道路局限。", "memory": "「各国变法，无不从流血而成……请自嗣同始」体现维新派为救国献身的气节与以流血唤醒国人的自觉；但它也反衬改良派脱离群众、寄望少数精英与无实权皇帝的软弱，无法依靠自上而下诏书战胜顽固派。", "note": "评价人物须「肯定爱国精神」与「分析阶级局限」并陈。", "pitfall": "把谭嗣同的牺牲说成「变法成功」，或据此否定改良派全部历史作用。", "steps": [{"title": "读绝命语", "eq": "定位谭嗣同就义前的表态", "text": "以流血唤醒国人。", "scene": {"title": "史料 ↔ 推论", "quote": ["各国变法，无不从流血而成", "今中国未闻有因变法而流血者", "此国之所以不昌也；有之，请自嗣同始"], "yes": "以牺牲唤醒国人的爱国气节与献身精神", "no": "不能推出变法已获成功或群众已广泛动员", "sum": "论从史出：精神可敬，道路局限亦须客观指出", "k": "source", "note": "评价人物须「肯定爱国精神」与「分析阶级局限」并陈。", "stage": 0}}, {"title": "析精神", "eq": "不畏牺牲、以变法救国", "text": "爱国气节与担当。", "scene": {"title": "史料 ↔ 推论", "quote": ["各国变法，无不从流血而成", "今中国未闻有因变法而流血者", "此国之所以不昌也；有之，请自嗣同始"], "yes": "以牺牲唤醒国人的爱国气节与献身精神", "no": "不能推出变法已获成功或群众已广泛动员", "sum": "论从史出：精神可敬，道路局限亦须客观指出", "k": "source", "note": "评价人物须「肯定爱国精神」与「分析阶级局限」并陈。", "stage": 1}}, {"title": "辨局限", "eq": "依赖少数精英与无实权皇帝", "text": "脱离广大群众。", "scene": {"title": "史料 ↔ 推论", "quote": ["各国变法，无不从流血而成", "今中国未闻有因变法而流血者", "此国之所以不昌也；有之，请自嗣同始"], "yes": "以牺牲唤醒国人的爱国气节与献身精神", "no": "不能推出变法已获成功或群众已广泛动员", "sum": "论从史出：精神可敬，道路局限亦须客观指出", "k": "source", "note": "评价人物须「肯定爱国精神」与「分析阶级局限」并陈。", "stage": 2}}, {"title": "明结论", "eq": "精神可敬、道路行不通", "text": "改良须有社会基础。", "scene": {"title": "史料 ↔ 推论", "quote": ["各国变法，无不从流血而成", "今中国未闻有因变法而流血者", "此国之所以不昌也；有之，请自嗣同始"], "yes": "以牺牲唤醒国人的爱国气节与献身精神", "no": "不能推出变法已获成功或群众已广泛动员", "sum": "论从史出：精神可敬，道路局限亦须客观指出", "k": "source", "note": "评价人物须「肯定爱国精神」与「分析阶级局限」并陈。", "stage": 3}}]}, {"id": "6·评价-matrix-24", "sec": "6·评价", "title": "性质、意义与失败启示", "core": "给戊戌变法一个准确的历史定位。", "memory": "性质：自上而下的资产阶级改良运动、爱国救亡运动与思想启蒙运动；意义：传播新思想、推动教育与报刊发展、激发民族觉醒；启示：在半殖民地半封建中国，改良道路行不通，须依靠广泛民众与先进力量进行根本变革。", "note": "「思想启蒙」是最持久的贡献，「改良行不通」是核心结论。", "pitfall": "把戊戌变法说成「推翻了封建制度」或「建立了君主立宪」。", "steps": [{"title": "性质", "eq": "自上而下的资产阶级改良", "text": "非革命、未改国体。", "scene": {"title": "戊戌变法评价四要素", "center": "思想启蒙", "items": [["性质", "资产阶级自上而下改良"], ["意义", "爱国救亡与思想启蒙"], ["失败", "顽固派强·维新派弱"], ["启示", "改良行不通，须根本变革"]], "sum": "政治改革失败而思想启蒙深远，开启后续制度探索", "k": "matrix", "note": "「思想启蒙」是最持久的贡献，「改良行不通」是核心结论。", "stage": 0}}, {"title": "意义", "eq": "爱国救亡＋思想启蒙", "text": "京师大学堂、报刊与新学。", "scene": {"title": "戊戌变法评价四要素", "center": "思想启蒙", "items": [["性质", "资产阶级自上而下改良"], ["意义", "爱国救亡与思想启蒙"], ["失败", "顽固派强·维新派弱"], ["启示", "改良行不通，须根本变革"]], "sum": "政治改革失败而思想启蒙深远，开启后续制度探索", "k": "matrix", "note": "「思想启蒙」是最持久的贡献，「改良行不通」是核心结论。", "stage": 1}}, {"title": "原因", "eq": "顽固派强大·维新派软弱", "text": "无实权、脱离群众。", "scene": {"title": "戊戌变法评价四要素", "center": "思想启蒙", "items": [["性质", "资产阶级自上而下改良"], ["意义", "爱国救亡与思想启蒙"], ["失败", "顽固派强·维新派弱"], ["启示", "改良行不通，须根本变革"]], "sum": "政治改革失败而思想启蒙深远，开启后续制度探索", "k": "matrix", "note": "「思想启蒙」是最持久的贡献，「改良行不通」是核心结论。", "stage": 2}}, {"title": "启示", "eq": "改良道路行不通", "text": "转向民主革命与思想革命。", "scene": {"title": "戊戌变法评价四要素", "center": "思想启蒙", "items": [["性质", "资产阶级自上而下改良"], ["意义", "爱国救亡与思想启蒙"], ["失败", "顽固派强·维新派弱"], ["启示", "改良行不通，须根本变革"]], "sum": "政治改革失败而思想启蒙深远，开启后续制度探索", "k": "matrix", "note": "「思想启蒙」是最持久的贡献，「改良行不通」是核心结论。", "stage": 3}}]}];
+const qs=[{"n": 1, "s": "1·基础", "title": "序幕", "q": "揭开维新变法运动序幕的事件是", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「序幕」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：序幕"}, {"title": "提信息", "eq": "康有为梁启超联合举人上书提出拒和、迁都、变法。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：康有为梁启超联合举人"}, {"title": "辨干扰", "eq": "《定国是诏》是变法正式开始，戊戌政变是失败标志。", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：《定国是诏》是变法正"}, {"title": "定结论", "eq": "选 A（1895年公车上书）。康有为梁启超联合举人上书提出拒和、迁都、变法。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 A"}], "type": "选择题", "score": 2, "subj": false}, {"n": 2, "s": "1·基础", "title": "变法天数", "q": "百日维新从颁诏到政变历时约", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「103」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：103"}, {"title": "提信息", "eq": "1898年6月11日至9月21日，共103天。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：1898年6月11日"}, {"title": "辨干扰", "eq": "不是100天整，也不是一年。", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：不是100天整，也不"}, {"title": "定结论", "eq": "选 B（103天）。1898年6月11日至9月21日，共103天。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 3, "s": "1·基础", "title": "文教措施", "q": "百日维新在文化教育方面的重要举措是", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「文教」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：文教"}, {"title": "提信息", "eq": "改试策论、设京师大学堂，是唯一保留的成果。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：改试策论、设京师大学"}, {"title": "辨干扰", "eq": "废除科举是1905年；京师同文馆属洋务运动。", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：废除科举是1905年"}, {"title": "定结论", "eq": "选 C（废八股、开办京师大学堂）。改试策论、设京师大学堂，是唯一保留的成果。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 C"}], "type": "选择题", "score": 2, "subj": false}, {"n": 4, "s": "1·基础", "title": "译著", "q": "译《天演论》、以「物竞天择」唤醒国人的是", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「天演论」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：天演论"}, {"title": "提信息", "eq": "严复译述赫胥黎《天演论》，宣传进化论。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：严复译述赫胥黎《天演"}, {"title": "辨干扰", "eq": "康有为著《孔子改制考》，梁启超著《变法通议》。", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：康有为著《孔子改制考"}, {"title": "定结论", "eq": "选 D（严复）。严复译述赫胥黎《天演论》，宣传进化论。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 D"}], "type": "选择题", "score": 2, "subj": false}, {"n": 5, "s": "1·基础", "title": "政变", "q": "发动戊戌政变、囚禁光绪帝的是", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「政变」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：政变"}, {"title": "提信息", "eq": "1898年9月21日慈禧发动政变，变法失败。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：1898年9月21日"}, {"title": "辨干扰", "eq": "光绪帝是变法支持者而非发动政变者，袁世凯告密只是诱因之一。", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：光绪帝是变法支持者而"}, {"title": "定结论", "eq": "选 A（慈禧太后）。1898年9月21日慈禧发动政变，变法失败。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 A"}], "type": "选择题", "score": 2, "subj": false}, {"n": 6, "s": "1·基础", "title": "性质", "q": "戊戌变法的性质是", "d": 1, "steps": [{"title": "审设问", "eq": "抓住「改良」，明确题目考查的具体史实或概念。", "text": "先读清设问限定。", "scene": {"k": "explain"}, "hint": "审设问：改良"}, {"title": "提信息", "eq": "维新派依靠光绪帝颁诏推行改良，主张君主立宪。", "text": "回忆教材对应表述。", "scene": {"k": "explain"}, "hint": "提信息：维新派依靠光绪帝颁诏"}, {"title": "辨干扰", "eq": "它不是推翻清廷的资产阶级革命，也不是农民运动。", "text": "逐项核对时间、主体、程度词。", "scene": {"k": "explain"}, "hint": "辨干扰：它不是推翻清廷的资产"}, {"title": "定结论", "eq": "选 B（自上而下的资产阶级改良运动）。维新派依靠光绪帝颁诏推行改良，主张君主立宪。", "text": "把结论回填题干检验。", "scene": {"k": "explain"}, "hint": "定结论：选 B"}], "type": "选择题", "score": 2, "subj": false}, {"n": 7, "s": "1·基础", "title": "变法背景", "q": "维新变法运动为什么在1895年后迅速兴起？", "d": 1, "steps": [{"title": "审设问", "eq": "从民族危机、经济基础与思想推动三层。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "危机", "eq": "《马关条约》与瓜分狂潮使民族危机空前，救亡迫在眉睫。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "危机"}, {"title": "基础", "eq": "民族资本主义初步发展，资产阶级维新派登上政治舞台。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "基础"}, {"title": "推动", "eq": "公车上书、办报译书与强学会形成舆论和组织准备。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "推动"}], "type": "简答题", "score": 4, "subj": true}, {"n": 8, "s": "1·基础", "title": "失败原因", "q": "戊戌变法失败的原因有哪些？给我们什么启示？", "d": 1, "steps": [{"title": "审设问", "eq": "分客观、主观与启示作答。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "客观", "eq": "以慈禧为首的顽固派势力强大，光绪帝无实权，列强不愿中国富强。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "客观"}, {"title": "主观", "eq": "维新派软弱妥协、脱离群众，寄望于皇帝和少数军阀。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "主观"}, {"title": "启示", "eq": "半殖民地半封建中国改良道路行不通，须依靠广泛民众与先进领导。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "启示"}], "type": "简答题", "score": 4, "subj": true}, {"n": 9, "s": "2·材料", "title": "《定国是诏》研读", "q": "材料：「中外臣工讲求时务，多主变法自强……」据此指出变法的目的与推行方式。", "d": 2, "steps": [{"title": "审设问", "eq": "据材料定目的，结合所学定方式。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "目的", "eq": "变法自强、救亡图存，维护并振作清王朝。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "目的"}, {"title": "方式", "eq": "由光绪帝颁布诏令自上而下推行，属改良而非革命。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "方式"}, {"title": "结果", "eq": "因顽固派反扑仅存103天，证明无实权的自上而下改革难成。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结果"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 10, "s": "2·材料", "title": "《变法通议》研读", "q": "材料：「变者，天下之公理也……变亦变，不变亦变。」据此概括梁启超的思想主张。", "d": 2, "steps": [{"title": "审设问", "eq": "据材料提炼核心论点并联系时代。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "主张", "eq": "变革是历史必然，主动变法方能自强，否则将被时代淘汰。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "主张"}, {"title": "目标", "eq": "效法明治维新，兴民权、设议院、实行君主立宪。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "目标"}, {"title": "作用", "eq": "与《时务报》相配合，推动维新思想广泛传播。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "作用"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 11, "s": "2·材料", "title": "新政清单研读", "q": "材料：裁撤冗官、鼓励私人兴办工矿企业、废八股改试策论、训练新军。据此分类并分析触动了谁的利益。", "d": 2, "steps": [{"title": "审设问", "eq": "先分类，再分析利益冲突。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "分类", "eq": "依次为政治、经济、文教、军事四类措施。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "分类"}, {"title": "冲突", "eq": "裁冗官与允许上书触动官僚特权，废八股触动守旧士人，经济措施利于新兴资产阶级。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "冲突"}, {"title": "结论", "eq": "改革越触及权力与既得利益，反扑越激烈，故须有坚实政治力量支撑。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 12, "s": "2·材料", "title": "六君子材料", "q": "材料：1898年9月，谭嗣同等六人在北京菜市口遇害，康有为、梁启超流亡海外。据此认识改良派的处境。", "d": 2, "steps": [{"title": "审设问", "eq": "据材料区分遇害与流亡人物，再析处境。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "审设问"}, {"title": "史实", "eq": "谭嗣同等六君子就义，康梁流亡，光绪被囚，变法尽废。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实"}, {"title": "处境", "eq": "维新派缺乏军政实权与群众基础，无力抵抗顽固派反扑。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "处境"}, {"title": "认识", "eq": "志士牺牲彰显爱国精神，也暴露软弱性与时代局限。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "认识"}], "type": "材料解析", "score": 6, "subj": true}, {"n": 13, "s": "2·比较", "title": "措施分类", "q": "归纳百日维新在政治、经济、文化教育、军事四方面的措施及作用。", "d": 2, "steps": [{"title": "政治", "eq": "裁撤冗官冗员、允许官民上书言事，冲击封建官僚体制。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "政治"}, {"title": "经济", "eq": "鼓励私人办工矿、发展农工商业、改革财政，利于民族资本。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "经济"}, {"title": "文教", "eq": "废八股改策论、办京师大学堂、译西书，推动思想与教育近代化。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "文教"}, {"title": "军事", "eq": "裁减绿营、训练新军，推动国防近代化。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "军事"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 14, "s": "2·比较", "title": "康梁严复比较", "q": "比较康有为、梁启超、严复在维新宣传中的不同贡献。", "d": 2, "steps": [{"title": "康有为", "eq": "公车上书与《新学伪经考》《孔子改制考》，托古改制、组织发动。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "康有为"}, {"title": "梁启超", "eq": "《时务报》《变法通议》，以犀利政论宣传变法与民权。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "梁启超"}, {"title": "严复", "eq": "译《天演论》，以进化论提供救亡的哲学与科学依据。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "严复"}, {"title": "共同", "eq": "思想启蒙、救亡图存、推动君主立宪主张传播。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "共同"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 15, "s": "2·比较", "title": "成败评价", "q": "为什么说戊戌变法「政治失败而思想成功」？", "d": 2, "steps": [{"title": "观点", "eq": "103天新政被废，但思想启蒙与教育成果影响深远。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "观点"}, {"title": "政治", "eq": "顽固派反扑、维新派无实权且脱离群众，改良方案未能落地。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "政治"}, {"title": "思想", "eq": "报刊、学会、译书与新学广泛传播，京师大学堂保留，唤醒一代国人。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "思想"}, {"title": "结论", "eq": "它证明改良道路行不通，同时为后续革命与思想变革铺路。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 16, "s": "2·比较", "title": "论述小论文", "q": "围绕「从洋务到维新：近代探索为何由器物转向制度」撰写短文，至少两则史实。", "d": 2, "steps": [{"title": "观点", "eq": "甲午战败暴露器物自救的局限，民族危机推动探索进入制度层面。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "观点"}, {"title": "史实一", "eq": "洋务运动办军工民企、建北洋舰队，1895年威海卫覆没宣告破产。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实一"}, {"title": "史实二", "eq": "1895公车上书、1898百日维新，主张设议院、君主立宪与废八股。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实二"}, {"title": "结论", "eq": "探索层层深入，但改良失败又提示制度变革须有更广泛的社会力量。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "比较简答", "score": 6, "subj": true}, {"n": 17, "s": "3·综合", "title": "全局梳理", "q": "戊戌变法知识框架与中考考法", "d": 3, "steps": [{"title": "线索", "eq": "1895公车上书→办报译书→1898.6.11定国是诏→103天→9.21政变。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "线索"}, {"title": "人物", "eq": "康有为、梁启超、严复；光绪帝支持，慈禧发动政变，六君子殉难。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "人物"}, {"title": "措施", "eq": "政治、经济、文教、军事四栏；京师大学堂唯一保留。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "措施"}, {"title": "定位", "eq": "自上而下资产阶级改良；爱国救亡与思想启蒙；改良道路行不通。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "定位"}], "type": "综合梳理", "score": 8, "subj": true}, {"n": 18, "s": "3·综合", "title": "程度词链", "q": "近代化探索的层级递进", "d": 3, "steps": [{"title": "器物", "eq": "洋务运动·自强求富·1895破产。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "器物"}, {"title": "制度—改良", "eq": "戊戌变法·君主立宪·1898失败。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "制度—改良"}, {"title": "制度—革命", "eq": "辛亥革命·民主共和·1912建民国。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "制度—革命"}, {"title": "思想", "eq": "新文化运动·民主与科学。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "思想"}], "type": "因果梳理", "score": 8, "subj": true}, {"n": 19, "s": "3·综合", "title": "史料实证", "q": "用《时务报》《天演论》与《定国是诏》看维新启蒙", "d": 3, "steps": [{"title": "舆论", "eq": "《时务报》《国闻报》与强学会传播维新主张。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "舆论"}, {"title": "思想", "eq": "《天演论》以「物竞天择」强化救亡紧迫感。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "思想"}, {"title": "政策", "eq": "《定国是诏》把舆论转为自上而下的新政。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "政策"}, {"title": "结论", "eq": "思想动员与政治实践结合，但力量对比悬殊终致失败。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "材料探究", "score": 8, "subj": true}, {"n": 20, "s": "3·综合", "title": "开放论述", "q": "「戊戌变法如果成功，中国就能避免半殖民地化吗？」请结合史实论述。", "d": 3, "steps": [{"title": "观点", "eq": "即便变法短期成功，也难以单靠改良彻底扭转半殖民地化。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "观点"}, {"title": "史实", "eq": "列强已通过一系列不平等条约控制关税、内河、租借地与势力范围。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "史实"}, {"title": "论证", "eq": "维新派依赖无实权皇帝、脱离群众，且列强不愿中国真正独立富强。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "论证"}, {"title": "结论", "eq": "民族独立与国家富强须以反帝反封建的根本变革为前提。", "text": "按设问与分值分点作答。", "scene": {"k": "explain"}, "hint": "结论"}], "type": "论述小论文", "score": 10, "subj": true}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(2)).toString():String(n);
+const mix=(a,b,t)=>a+(b-a)*t;
+const players=new Map();let active=null;
+function playerHTML(){return '<div class="stage"><div class="visual"></div><div class="controls"><button class="primary" data-act="play">播放</button><button data-act="prev">← 上一步</button><button data-act="next">下一步 →</button><button data-act="reset">重置</button><button class="zoom-btn" data-act="zoom">放大看图</button><span class="count"></span></div><div class="caption" aria-live="polite"></div></div>'}
+const TXT=(x,y,v,opt)=>'<text x="'+x+'" y="'+y+'"'+(opt||'')+'>'+esc(v)+'</text>';
+const tc=(x,y,v,size,fill)=>TXT(x,y,v,' text-anchor="middle" font-size="'+(size||14)+'" fill="'+(fill||'#172d38')+'" font-weight="600"');
+const tl=(x,y,v,size,fill)=>TXT(x,y,v,' font-size="'+(size||13)+'" fill="'+(fill||'#60717a')+'"');
+const ARROW=(x1,y1,x2,y2,color,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'#cd6637')+'" stroke-width="'+(w||3)+'" marker-end="url(#ar)"/>';
+const SC='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#cd6637"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#126a5c"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3577ad"/></marker></defs>';
+function frame(inner,note){return '<svg viewBox="0 0 600 340" role="img" aria-label="历史知识动画">'+SC+inner+(note?'<rect x="60" y="300" width="480" height="26" rx="6" fill="#fff0ce"/>'+tc(300,318,note,12,'#cd6637'):'')+'</svg>'}
+function pseed(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+const C={ink:'#172d38',muted:'#60717a',green:'#126a5c',orange:'#cd6637',blue:'#3577ad',red:'#bf4c46',gold:'#d99b2b',purple:'#7c4d9c',line:'#dce4df',mint:'#e6f3eb',paper:'#fff'};
+const BX=(x,y,w,h,fill,stroke,rx)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?8:rx)+'" fill="'+(fill||'#fff')+'"'+(stroke?' stroke="'+stroke+'" stroke-width="2"':'')+'/>';
+const TX=(x,y,v,size,col,anchor)=>'<text x="'+x+'" y="'+y+'"'+(anchor?' text-anchor="'+anchor+'"':'')+' font-size="'+(size||13)+'" fill="'+(col||C.ink)+'" font-weight="600">'+esc(v)+'</text>';
+const AT=(cx,cy,r,label,col)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(col||C.blue)+'" stroke="#fff" stroke-width="1.5"/>'+(label?tc(cx,cy+4,label,Math.min(14,r*1.1),'#fff'):'');
+const BOND=(x1,y1,x2,y2,col,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(col||C.muted)+'" stroke-width="'+(w||4)+'" stroke-linecap="round"/>';
+function MOL(cx,cy,atoms,bonds,scale){
+ const s=scale||1,pts=atoms.map(a=>[cx+a.x*s,cy+a.y*s]);
+ let out=bonds.map(b=>BOND(pts[b[0]][0],pts[b[0]][1],pts[b[1]][0],pts[b[1]][1])).join('');
+ out+=atoms.map((a,i)=>AT(pts[i][0],pts[i][1],(a.r||16)*s,a.label,a.col)).join('');
+ return out;
+}
+function BEAKER(x,y,w,h,lv,col,label){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out=BX(x,y,w,h,'#fff',C.muted,4);
+ if(lv>0)out+='<rect x="'+(x+2)+'" y="'+top.toFixed(1)+'" width="'+(w-4)+'" height="'+(y+h-top-2).toFixed(1)+'" rx="2" fill="'+(col||'#9fd3ea')+'" opacity=".75"/>';
+ for(let i=1;i<=4;i++){const gy=y+h*i/5;out+='<line x1="'+(x+4)+'" y1="'+gy+'" x2="'+(x+16)+'" y2="'+gy+'" stroke="'+C.muted+'" stroke-width="1.2" opacity=".7"/>'}
+ out+='<path d="M'+x+' '+y+' h'+w+'" stroke="'+C.muted+'" stroke-width="2.5"/>';
+ return out+(label?tc(x+w/2,y-10,label,12,C.ink):'');
+}
+function TUBE(x,y,w,h,lv,col,label,heat){
+ const top=y+h-h*Math.max(0,Math.min(1,lv));
+ let out='<path d="M'+x+' '+y+' V'+(y+h-w/2)+' A'+(w/2)+' '+(w/2)+' 0 0 0 '+(x+w)+' '+(y+h-w/2)+' V'+y+'" fill="#fff" stroke="'+C.muted+'" stroke-width="2"/>';
+ if(lv>0)out+='<path d="M'+(x+2)+' '+top.toFixed(1)+' V'+(y+h-w/2)+' A'+(w/2-2)+' '+(w/2-2)+' 0 0 0 '+(x+w-2)+' '+(y+h-w/2)+' V'+top.toFixed(1)+' Z" fill="'+(col||'#9fd3ea')+'" opacity=".8"/>';
+ out+='<line x1="'+(x-4)+'" y1="'+y+'" x2="'+(x+w+4)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(heat)out+=FLAME(x+w/2,y+h+16,true);
+ return out+(label?tc(x+w/2,y-12,label,12,C.ink):'');
+}
+function FLAME(x,y,on,col){
+ if(!on)return BX(x-22,y+14,44,12,'#60717a',null,3)+TX(x,y+23,'未加热',10,'#fff','middle');
+ return '<path d="M'+(x-14)+' '+(y+14)+' Q'+(x-16)+' '+(y-2)+' '+x+' '+(y-22)+' Q'+(x+16)+' '+(y-2)+' '+(x+14)+' '+(y+14)+' Z" fill="'+(col||C.orange)+'" opacity=".9"/>'+
+ '<path d="M'+(x-7)+' '+(y+14)+' Q'+(x-7)+' '+(y+3)+' '+x+' '+(y-9)+' Q'+(x+7)+' '+(y+3)+' '+(x+7)+' '+(y+14)+' Z" fill="#ffe08a"/>'+BX(x-22,y+14,44,12,'#60717a',null,3);
+}
+function GASJAR(x,y,w,h,col,label){
+ let out=BX(x,y,w,h,'#fff',C.muted,4)+'<line x1="'+(x-6)+'" y1="'+y+'" x2="'+(x+w+6)+'" y2="'+y+'" stroke="'+C.muted+'" stroke-width="3"/>';
+ if(col)out+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="2" fill="'+col+'" opacity=".32"/>';
+ return out+(label?tc(x+w/2,y+h+20,label,12,C.ink):'');
+}
+function SHELL(cx,cy,shells,Z,sym){
+ const n=shells.length,rmax=24+n*22;
+ let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+rmax+'" fill="#f8fbf9" stroke="none"/>';
+ for(let i=1;i<=n;i++)out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(24+i*22)+'" fill="none" stroke="'+C.line+'" stroke-width="1.6"/>';
+ out+=AT(cx,cy,22,'+'+Z,C.green);
+ for(let i=0;i<n;i++){const r=24+(i+1)*22,k=shells[i];for(let j=0;j<k;j++){const ang=-Math.PI/2+j*2*Math.PI/k;out+='<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="3.6" fill="'+C.orange+'"/>';}}
+ return out+(sym?TX(cx,cy-rmax-10,sym+'（Z='+Z+'）',13,C.green,'middle'):'');
+}
+function BAL(ml,mr,tilt){
+ const y=190+tilt*14;
+ let out='<line x1="300" y1="120" x2="300" y2="245" stroke="'+C.muted+'" stroke-width="5"/>'+
+ '<path d="M240 245 L360 245 L340 262 L260 262 Z" fill="'+C.muted+'"/>'+
+ '<line x1="'+(150-tilt*70)+'" y1="'+y+'" x2="'+(450+tilt*70)+'" y2="'+y+'" stroke="'+C.green+'" stroke-width="5" stroke-linecap="round"/>';
+ const lx=150-tilt*70,rx=450+tilt*70;
+ out+='<line x1="'+(lx-45)+'" y1="'+y+'" x2="'+(lx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(lx+45)+'" y1="'+y+'" x2="'+(lx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx-45)+'" y1="'+y+'" x2="'+(rx-45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<line x1="'+(rx+45)+'" y1="'+y+'" x2="'+(rx+45)+'" y2="'+(y-32)+'" stroke="'+C.muted+'" stroke-width="1.5"/>'+
+ '<path d="M'+(lx-50)+' '+y+' L'+(lx-45)+' '+(y-32)+' L'+(lx+45)+' '+(y-32)+' L'+(lx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>'+
+ '<path d="M'+(rx-50)+' '+y+' L'+(rx-45)+' '+(y-32)+' L'+(rx+45)+' '+(y-32)+' L'+(rx+50)+' '+y+' Z" fill="'+C.mint+'" stroke="'+C.green+'" stroke-width="1.5"/>';
+ if(ml!==null)out+=tc(lx,y-44,ml,14,C.ink);
+ if(mr!==null)out+=tc(rx,y-44,mr,14,C.ink);
+ return out+tc(300,100,'托盘天平（密闭体系看总质量）',14,C.green);
+}
+function CARD(x,y,w,h,title,lines,col){
+ let out=BX(x,y,w,h,'#fff',col||C.line,10)+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="10" fill="'+(col||C.green)+'" opacity=".12"/>'+TX(x+12,y+21,title,13,col||C.green);
+ for(let i=0;i<lines.length;i++)out+=TX(x+12,y+52+i*22,lines[i],12,C.ink);
+ return out;
+}
+function CHIPS(x,y,items,col,dy){
+ return items.map((s,i)=>BX(x+i*(dy||108),y,100,30,'#fff',col||C.green,15)+tc(x+i*(dy||108)+50,y+20,s,12,col||C.green)).join('');
+}
+function STEP_BAR(x,y,items,active,col){
+ const w=480/items.length;
+ return items.map((s,i)=>BX(x+i*w,y,w-6,32,i<=active?(col||C.green):'#f4f5ef',i<=active?(col||C.green):C.line,8)+
+   tc(x+i*w+(w-6)/2,y+21,s,12,i<=active?'#fff':C.muted)).join('');
+}
+function BUBBLES(x,y,w,h,n,t){
+ let out='';
+ for(let i=0;i<n;i++){const bx=x+18+pseed(i*7+1)*(w-36),by=y+h-((pseed(i*7+2)+t*0.6)%1)*(h-14);out+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(3+pseed(i*7+3)*3).toFixed(1)+'" fill="none" stroke="'+C.blue+'" stroke-width="1.5" opacity=".8"/>'}
+ return out;
+}
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'分步推理 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st;
+  out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+   '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+
+   tc(70,y+23,String(i+1),11,'#fff')+
+   TX(90,y+24,p.steps[i].eq.length>40?p.steps[i].eq.slice(0,39)+'…':p.steps[i].eq,12,C.ink);
+ }
+ return frame(out,a.note||'先看依据，再逐步推理，最后检验结论');
+}
+
+function sceneExplain(p,a,t){
+ const st=p.pos,n=p.steps.length;
+ let out=BX(40,38,520,40,C.mint,C.green,10)+tc(300,64,'历史题引导 · 第 '+(st+1)+' / '+n+' 步',14,C.green);
+ for(let i=0;i<n;i++){
+  const y=94+i*46,cur=i===st,unlocked=i<=st;
+  if(unlocked){
+   out+=BX(50,y,500,38,cur?'#fff0ce':'#fff',cur?C.orange:C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="'+(cur?C.orange:C.green)+'"/>'+tc(70,y+23,String(i+1),11,'#fff')+
+    TX(90,y+24,p.steps[i].hint||p.steps[i].eq,12,C.ink);
+  }else{
+   out+=BX(50,y,500,38,'#f8faf8',C.line,8)+
+    '<circle cx="70" cy="'+(y+19)+'" r="11" fill="#dce4df"/>'+tc(70,y+23,String(i+1),11,C.muted)+
+    TX(90,y+24,'点击「下一步」获取第 '+(i+1)+' 步引导',11,C.muted);
+  }
+ }
+ return frame(out,a.note||'先审设问，再据材料与所学分点作答');
+}
+function sceneTimeline(a){
+ const st=a.stage,evs=a.evs||[],title=a.title||'时间轴定位';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=evs.length,step=Math.min(110,480/Math.max(1,n-1));
+ const x0=300-(n-1)*step/2;
+ out+='<line x1="'+(x0-24)+'" y1="158" x2="'+(x0+(n-1)*step+24)+'" y2="158" stroke="'+C.line+'" stroke-width="4"/>';
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=x0+i*step,up=i%2===0;
+  out+='<circle cx="'+x+'" cy="158" r="'+(on?8:5)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(x,up?128:196,evs[i][0],11,on?C.orange:C.muted)+
+   tc(x,up?108:216,evs[i][1].length>11?evs[i][1].slice(0,10)+'…':evs[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,244,480,32,C.mint,C.green,7)+tc(300,265,a.sum||'按时间先后定位，约数与确切年份要区分',11,C.green);
+ return out;
+}
+function sceneChain(a){
+ const st=a.stage,items=a.items||[],title=a.title||'因果链推演';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length);
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=50+i*128,col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=BX(x,110,116,120,on?'#fff':'#f6f8f5',on?col:C.line,9)+
+   BX(x,110,116,28,on?col:'#e5ebe6',null,9)+tc(x+58,130,items[i][0],12,on?'#fff':C.muted);
+  const lines=String(items[i][1]).split('|');
+  for(let j=0;j<Math.min(3,lines.length);j++)out+=tc(x+58,158+j*22,lines[j].length>9?lines[j].slice(0,8)+'…':lines[j],10,on?C.ink:C.muted);
+  if(i<n-1)out+=ARROW(x+118,170,x+126,170,on?C.orange:C.line,2);
+ }
+ if(st>=3)out+=BX(60,244,480,32,'#fff0ce',C.orange,7)+tc(300,265,a.sum||'因果有序：背景→原因→经过→结果→影响',11,C.orange);
+ return out;
+}
+function sceneCompare(a){
+ const st=a.stage,rows=a.rows||[],cols=a.cols||['比较项','甲','乙'],title=a.title||'多维对照';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const cw=480/cols.length,y0=98,rh=Math.min(42,168/Math.max(1,rows.length));
+ for(let j=0;j<cols.length;j++)out+=BX(60+j*cw,y0,cw-4,30,C.green,null,6)+tc(60+j*cw+(cw-4)/2,y0+20,cols[j],11,'#fff');
+ for(let i=0;i<rows.length;i++){
+  const on=st>=i,y=y0+38+i*rh;
+  for(let j=0;j<cols.length;j++){
+   const v=String(rows[i][j]||'');
+   out+=BX(60+j*cw,y,cw-4,rh-4,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?C.line:null,5)+
+    tc(60+j*cw+(cw-4)/2,y+(rh-4)/2+4,v.length>Math.floor(cw/11)?v.slice(0,Math.floor(cw/11)-1)+'…':v,10,on?C.ink:C.muted);
+  }
+ }
+ if(st>=3)out+=BX(60,252,480,28,'#fff0ce',C.orange,7)+tc(300,271,a.sum||'横看异同，纵看变化，术语对应准确',11,C.orange);
+ return out;
+}
+function sceneMap(a){
+ const st=a.stage,pts=a.pts||[],routes=a.routes||[],title=a.title||'历史形势示意';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(55,90,490,166,'#fbfaf4',C.line,10);
+ for(const p of pts){
+  const on=st>=Math.min(2,p[2]||0);
+  out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?6:4)+'" fill="'+(on?C.orange:C.muted)+'"/>'+
+   tc(p[0],p[1]-11,p[3]||'',10,on?C.ink:C.muted);
+ }
+ for(let i=0;i<Math.min(st,routes.length);i++){
+  const r=routes[i];
+  out+=ARROW(r[0],r[1],r[2],r[3],[C.blue,C.orange,C.purple][i%3],3)+
+   tc((r[0]+r[2])/2,(r[1]+r[3])/2-10,r[4]||'',10,[C.blue,C.orange,C.purple][i%3]);
+ }
+ if(st>=3)out+=BX(60,262,480,26,'#fff0ce',C.orange,6)+tc(300,280,a.sum||'历史结构示意：地点仅示相对位置，非现代行政区划或国界',10,C.orange);
+ return out;
+}
+function sceneLayers(a){
+ const st=a.stage,items=a.items||[],title=a.title||'结构分层';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),h=34,y0=98;
+ for(let i=0;i<n;i++){
+  const on=st>=i,y=y0+i*(h+6),col=[C.green,C.blue,C.orange,C.purple][i];
+  out+=BX(60,y,480,h,on?(i%2?'#fff':'#f3f8f4'):'#f8faf8',on?col:C.line,8)+
+   BX(60,y,8,h,on?col:C.line,null,3)+
+   TX(82,y+h/2+4,items[i][0],12,on?col:C.muted)+
+   TX(210,y+h/2+4,items[i][1].length>30?items[i][1].slice(0,29)+'…':items[i][1],11,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,258,480,28,C.mint,C.green,7)+tc(300,277,a.sum||'由上到下逐层辨识各自职责与关系',11,C.green);
+ return out;
+}
+function sceneSource(a){
+ const st=a.stage,title=a.title||'史料 ↔ 推论';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=BX(50,96,285,150,'#fffaf0',C.gold,9)+TX(64,120,'史料原文',12,C.orange);
+ const lines=a.quote||[];
+ for(let i=0;i<Math.min(4,lines.length);i++)out+=TX(64,146+i*24,lines[i].length>22?lines[i].slice(0,21)+'…':lines[i],10,C.ink);
+ if(st>=1)out+=BX(348,96,202,68,C.mint,C.green,9)+TX(360,118,'能推出',12,C.green)+
+   TX(360,140,(a.yes||'').length>17?(a.yes||'').slice(0,16)+'…':(a.yes||''),10,C.ink);
+ if(st>=2)out+=BX(348,178,202,68,'#fff0ce',C.orange,9)+TX(360,200,'不能推出',12,C.orange)+
+   TX(360,222,(a.no||'').length>17?(a.no||'').slice(0,16)+'…':(a.no||''),10,C.ink);
+ if(st>=3)out+=BX(50,258,500,28,'#fff',C.line,7)+tc(300,277,a.sum||'论从史出：区分材料直接证据与过度推论',11,C.green);
+ return out;
+}
+function sceneFlow(a){
+ const st=a.stage,items=a.items||[],title=a.title||'制度与流程';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ const n=Math.min(4,items.length),w=480/n;
+ for(let i=0;i<n;i++){
+  const on=st>=i,x=60+i*w;
+  out+=BX(x,104,w-10,58,on?(i===st?'#fff0ce':C.mint):'#f8faf8',on?(i===st?C.orange:C.green):C.line,9)+
+   tc(x+(w-10)/2,128,items[i][0],12,on?C.ink:C.muted)+
+   tc(x+(w-10)/2,150,items[i][1],10,on?C.green:C.muted);
+  if(i<n-1)out+=ARROW(x+w-8,133,x+w+2,133,on?C.orange:C.line,2);
+ }
+ if(st>=1)out+=BX(60,186,480,76,'#fff',C.line,9)+TX(76,212,'当前要点：'+items[Math.min(st,n-1)][0],12,C.orange)+
+  TX(76,238,String(items[Math.min(st,n-1)][2]||'').length>36?String(items[Math.min(st,n-1)][2]||'').slice(0,35)+'…':String(items[Math.min(st,n-1)][2]||''),11,C.ink);
+ if(st>=3)out+=BX(60,268,480,22,C.mint,C.green,6)+tc(300,283,a.sum||'按顺序记忆各环节及其相互作用',10,C.green);
+ return out;
+}
+function sceneMatrix(a){
+ const st=a.stage,items=a.items||[],title=a.title||'核心要素';
+ let out=BX(40,40,520,40,C.mint,C.green,10)+tc(300,66,title,14,C.green);
+ out+=AT(300,172,44,a.center||'核心',C.green);
+ const pos=[[70,104],[350,104],[70,206],[350,206]];
+ for(let i=0;i<Math.min(4,items.length);i++){
+  const on=st>=i,x=pos[i][0],y=pos[i][1],col=[C.blue,C.orange,C.purple,C.green][i];
+  out+=ARROW(x+100,y+28,300+(x<300?-44:44),172,on?col:C.line,2)+
+   BX(x,y,180,56,on?'#fff':'#f8faf8',on?col:C.line,8)+
+   TX(x+12,y+22,items[i][0],12,on?col:C.muted)+
+   TX(x+12,y+44,items[i][1].length>17?items[i][1].slice(0,16)+'…':items[i][1],10,on?C.ink:C.muted);
+ }
+ if(st>=3)out+=BX(60,272,480,20,C.mint,C.green,5)+tc(300,286,a.sum||'四个要素相互联系，不可孤立记忆',10,C.green);
+ return out;
+}
+function sceneSVG(p,s,t){
+ const a=s.scene;
+ switch(a.k){
+  case 'timeline': return frame(sceneTimeline(a),a.note);
+  case 'chain': return frame(sceneChain(a),a.note);
+  case 'compare': return frame(sceneCompare(a),a.note);
+  case 'map': return frame(sceneMap(a),a.note);
+  case 'layers': return frame(sceneLayers(a),a.note);
+  case 'source': return frame(sceneSource(a),a.note);
+  case 'flow': return frame(sceneFlow(a),a.note);
+  case 'matrix': return frame(sceneMatrix(a),a.note);
+  case 'explain': return sceneExplain(p,a,t);
+ }
+ return frame(TX(300,170,'示意画面',16,C.muted,'middle'),a.note||'');
+}
+
+function render(p,t=1){
+ const v=p.root.querySelector('.visual'),s=p.steps[p.pos];
+ if(p.pos<0)p.pos=0;
+ v.innerHTML=sceneSVG(p,s,t)+'<div class="equations" aria-label="逐步答案">'+p.steps.slice(0,p.pos+1).map((r,j)=>'<div class="eq '+(j===p.pos?'current-eq':'')+'"><span class="eq-index">'+(j+1)+'</span><span>'+esc(r.eq)+'</span></div>').join('')+'</div>';
+ p.root.querySelector('.caption').innerHTML='<strong>'+esc(s.title)+'</strong>　'+esc(s.text);
+ p.root.querySelector('.count').textContent=(p.pos+1)+' / '+p.steps.length;
+ p.root.querySelector('[data-act="prev"]').disabled=p.pos<=0;
+ p.root.querySelector('[data-act="next"]').disabled=p.pos>=p.steps.length-1;
+ p.root.querySelector('[data-act="play"]').textContent=p.running?'暂停':p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放';
+}
+function stop(p){p.running=false;if(p.raf)cancelAnimationFrame(p.raf);p.raf=0;if(active===p)active=null;p.root.querySelector('[data-act="play"]').textContent=p.elapsed>0&&p.elapsed<p.duration?'继续播放':'播放'}
+function stopAll(except){players.forEach(p=>{if(p!==except)stop(p)})}
+function tick(p,now){if(!p.running)return;const dt=p.last?Math.min(now-p.last,100):0;p.last=now;p.elapsed+=dt;render(p,Math.min(1,p.elapsed/1200));if(p.elapsed>=p.duration){if(p.pos===p.steps.length-1){stop(p);return}p.pos++;p.elapsed=0;p.last=now}p.raf=requestAnimationFrame(n=>tick(p,n))}
+function init(id,c){const p={...c,id,root:document.getElementById(id),pos:0,running:false,raf:0,elapsed:0,duration:4000,last:0};players.set(id,p);render(p);p.root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='zoom'){const z=p.root.classList.toggle('zoomed');b.textContent=z?'适应宽度':'放大看图';return}stopAll(p);if(a==='play'){if(p.running){stop(p);return}if(p.pos===p.steps.length-1&&p.elapsed>=p.duration){p.pos=0;p.elapsed=0}p.duration=+$('#speed').value;p.running=true;active=p;p.last=0;p.raf=requestAnimationFrame(n=>tick(p,n));render(p,Math.min(1,p.elapsed/1200));return}stop(p);if(a==='reset'){p.pos=0;p.elapsed=0}else{p.pos=Math.max(0,Math.min(p.steps.length-1,p.pos+(a==='next'?1:-1)));p.elapsed=p.duration}render(p)});}
+$('#lesson-list').innerHTML=lessons.map(l=>'<article class="lesson" id="'+l.id+'"><div class="lesson-top"><span class="pill">'+l.sec+'</span><h3>'+esc(l.title)+'</h3></div><p class="core">'+esc(l.core)+'</p><div class="lesson-grid"><div id="l-'+l.id+'">'+playerHTML()+'</div><div><div class="memory"><span class="tag">必须背★</span><p>'+esc(l.memory)+'</p><small>'+esc(l.note)+'</small></div><div class="pitfall"><strong>易错提醒</strong><br>'+esc(l.pitfall)+'</div></div></div></article>').join('');lessons.forEach(l=>init('l-'+l.id,l));
+$('#questions').innerHTML=qs.map(q=>'<details class="exercise" id="question-'+q.n+'" data-d="'+q.d+'"><summary><span class="qno">'+String(q.n).padStart(2,'0')+'</span><span class="qtype'+(q.subj?' subj':'')+'">'+esc(q.type)+'</span><span class="qtitle">'+esc(q.title)+'</span><span class="score">'+q.score+'分</span><span class="qsec">'+q.s+'</span><span class="difficulty">'+'★'.repeat(q.d)+'</span></summary><div class="qbody"><p class="question">'+esc(q.q)+'</p><div id="q'+q.n+'">'+playerHTML()+'</div><label class="done-row"><input type="checkbox" data-mastered="'+q.n+'">我能独立复述本题思路</label></div></details>').join('');qs.forEach(q=>{init('q'+q.n,{...q,prompt:q.q});$('#question-'+q.n).addEventListener('toggle',()=>{if(!$('#question-'+q.n).open)stop(players.get('q'+q.n))})});
+let filter=0,mastered=new Set();const key='hist-2026-'+chapterNo;try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))mastered=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=20))}catch{}
+function progress(){$('#progress-fill').style.width=mastered.size*5+'%';$('#progress-text').textContent='已掌握 '+mastered.size+' / 20'}
+function apply(){qs.forEach(q=>{const el=$('#question-'+q.n);el.hidden=!!((filter&&q.d!==filter)||($('#only-undone').checked&&mastered.has(q.n)));if(el.hidden)stop(players.get('q'+q.n))})}
+document.querySelectorAll('[data-mastered]').forEach(x=>x.checked=mastered.has(+x.dataset.mastered));
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=+b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));apply()});$('#only-undone').addEventListener('change',apply);
+$('#questions').addEventListener('change',e=>{if(!e.target.matches('[data-mastered]'))return;const n=+e.target.dataset.mastered;e.target.checked?mastered.add(n):mastered.delete(n);try{localStorage.setItem(key,JSON.stringify([...mastered]))}catch{}progress();apply()});
+$('#expand-all').onclick=()=>document.querySelectorAll('.exercise:not([hidden])').forEach(x=>x.open=true);$('#collapse-all').onclick=()=>{stopAll();document.querySelectorAll('.exercise').forEach(x=>x.open=false)};$('#speed').onchange=()=>stopAll();document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});window.addEventListener('pagehide',()=>stopAll());window.addEventListener('blur',()=>stopAll());progress();apply();
+</script></body></html>
