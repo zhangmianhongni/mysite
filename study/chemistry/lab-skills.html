@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>实验基本操作 · 初中化学专题</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.tabs2{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tabs2 button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 16px;border-radius:9px;font-size:14px;font-weight:600}
+.tabs2 button.active{background:var(--green);border-color:var(--green);color:#fff}
+.inst-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.inst-card{border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:10px;cursor:pointer;text-align:center}
+.inst-card.on{border-color:var(--green);box-shadow:0 0 0 3px #126a5c1f}
+.inst-card svg{width:100%;height:70px;display:block}
+.inst-card b{display:block;font-size:13px;margin-top:4px;color:var(--deep)}
+.stage{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.stage-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.visual{background:#f8faf6;border:1px solid var(--line);border-radius:10px;padding:10px;overflow:hidden}
+.visual svg{display:block;width:100%;height:auto;min-width:0;max-height:260px}
+.visual.zoomed svg{min-width:600px;width:600px!important}
+.zoom-btn{display:none}
+.svg-step{display:none}.svg-step.on{display:block}
+.stage-caption{font-size:13.5px;background:#f4f8f3;border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:9px 13px;margin-top:10px}
+.pick{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.pick button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink)}
+.pick button.on{background:var(--green);border-color:var(--green);color:#fff}
+.verdict{border-radius:10px;padding:12px 15px;font-size:14px;margin-top:10px;line-height:1.75}
+.verdict.ok{background:#eaf7f0;border-left:4px solid #4ba57a;color:#166b44}
+.verdict.bad{background:#fff0ec;border-left:4px solid #d9846c;color:#9b4427}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px;font-size:14px;font-weight:600;color:var(--deep);text-align:left;display:flex;align-items:center;gap:9px;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--green);background:var(--mint)}
+.opt .letter{width:25px;height:25px;border-radius:50%;background:#eef3ed;color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.opt.ok{border-color:#4ba57a;background:#eaf7f0}.opt.ok .letter{background:#4ba57a;color:#fff}
+.opt.bad{border-color:#d9846c;background:#fff1ed}.opt.bad .letter{background:#d9846c;color:#fff}
+.opt:disabled{cursor:default}
+.explain{background:#f7f9f5;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:9px;padding:11px 14px;font-size:13.5px;margin-top:10px;line-height:1.7}
+.explain.bad{border-left-color:var(--orange);background:#fffaf2}
+.score-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--mint);border:1px solid #c9dfd0;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:14px}
+.score-bar strong{font-size:22px;color:var(--green)}
+@media(max-width:800px){.tabs2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tabs2 button{padding:7px 4px;font-size:12px;line-height:1.3}.inst-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.inst-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.opt-grid{grid-template-columns:1fr;gap:7px}.opt{font-size:13.5px}.zoom-btn{display:inline-block}}
+</style>
+</head>
+<body data-page="lab-skills">
+<a class="skip" href="#main">跳到内容</a>
+<div class="topbar"><div class="wrap">
+  <span class="brand"><span class="dot"></span>初中化学专题 · 跨学期</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="lab-skills.html" class="active">实验基本操作</a>
+</div></div>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">CHEMISTRY · LAB SKILLS</div>
+  <h1>实验基本操作</h1>
+  <p>认仪器、看规范、找错误：过滤「一贴二低三靠」与浓硫酸稀释分步动画，配合高频错误操作辨析与实验安全处理。</p>
+  <div class="badges"><span>12 种仪器图鉴</span><span>过滤分步动画</span><span>稀释规范对比</span><span>错误操作找茬</span><span>8 题训练</span></div>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="tabs2" role="tablist"><button type="button" data-v="inst" class="active">① 仪器图鉴</button><button type="button" data-v="op">② 规范动画与找茬</button><button type="button" data-v="quiz">③ 训练</button></div>
+
+  <section id="v-inst" class="view">
+    <div class="section-head"><div><span class="step">INSTRUMENTS</span><h2>常见仪器与用途</h2><p>点仪器看用途、使用规范与常见错误</p></div></div>
+    <div class="toolbar"><span class="label">分类</span><div class="pick" id="catPick" style="margin:0"></div></div>
+    <div class="inst-grid" id="instGrid"></div>
+    <div id="instDetail" class="verdict ok">点击上方任意仪器查看详情。</div>
+  </section>
+
+  <section id="v-op" class="view" hidden>
+    <div class="section-head"><div><span class="step">STANDARD OPERATION</span><h2>过滤「一贴二低三靠」分步动画</h2><p>播放或步进，逐步看清组装与操作要点</p></div></div>
+    <div class="stage">
+      <div class="stage-bar"><button type="button" class="tool-btn primary" id="fPlay">▶ 播放</button><button type="button" class="tool-btn" id="fPrev">← 上一步</button><button type="button" class="tool-btn" id="fNext">下一步 →</button><button type="button" class="tool-btn" id="fReset">重置</button><button type="button" class="tool-btn zoom-btn" id="fZoom">放大看图</button><span id="fStepNow" style="margin-left:auto;font-size:12.5px;color:var(--green);font-weight:700">第 1 / 4 步</span></div>
+      <div class="visual" id="fVisual"><svg viewBox="0 0 680 230" role="img" aria-label="过滤操作分步示意">
+        <g class="svg-step on" data-step="0"><text x="20" y="24" font-size="13" fill="#126a5c" font-weight="700">第 1 步 · 一贴：滤纸紧贴漏斗内壁，中间不留气泡</text><rect x="20" y="40" width="640" height="175" rx="10" fill="#fff" stroke="#dce4df"/><path d="M250 55 L380 55 L320 160 Z" fill="#eef4ee" stroke="#24486e" stroke-width="2"/><path d="M262 58 L368 58 L320 148 Z" fill="#fff" stroke="#cd6637" stroke-width="2" stroke-dasharray="5 3"/><text x="420" y="95" font-size="13" fill="#8a5812">滤纸与漏斗之间用水润湿，赶走气泡</text><text x="420" y="120" font-size="12" fill="#60717a">气泡会减慢过滤速度</text></g>
+        <g class="svg-step" data-step="1"><text x="20" y="24" font-size="13" fill="#126a5c" font-weight="700">第 2 步 · 二低：滤纸边缘低于漏斗边缘，液面低于滤纸边缘</text><rect x="20" y="40" width="640" height="175" rx="10" fill="#fff" stroke="#dce4df"/><path d="M250 55 L380 55 L320 160 Z" fill="#eef4ee" stroke="#24486e" stroke-width="2"/><path d="M262 58 L368 58 L320 148 Z" fill="#fff" stroke="#cd6637" stroke-width="1.6"/><path d="M276 92 L354 92 L320 148 Z" fill="#dff3e3" opacity=".7"/><text x="410" y="78" font-size="12" fill="#24486e">← 漏斗边缘</text><text x="410" y="102" font-size="12" fill="#cd6637">← 滤纸边缘（低于漏斗口）</text><text x="410" y="126" font-size="12" fill="#1c6331">← 液面（低于滤纸边缘）</text></g>
+        <g class="svg-step" data-step="2"><text x="20" y="24" font-size="13" fill="#126a5c" font-weight="700">第 3 步 · 三靠（上）：烧杯口靠玻璃棒，玻璃棒下端靠三层滤纸处</text><rect x="20" y="40" width="640" height="175" rx="10" fill="#fff" stroke="#dce4df"/><path d="M250 55 L380 55 L320 160 Z" fill="#eef4ee" stroke="#24486e" stroke-width="2"/><path d="M262 58 L368 58 L320 148 Z" fill="#fff" stroke="#cd6637" stroke-width="1.6"/><rect x="120" y="62" width="66" height="42" rx="5" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/><line x1="180" y1="80" x2="320" y2="128" stroke="#60717a" stroke-width="3"/><circle cx="318" cy="127" r="5" fill="#cd6637"/><text x="410" y="88" font-size="12.5" fill="#8a5812">烧杯嘴紧贴玻璃棒引流</text><text x="410" y="114" font-size="12.5" fill="#8a5812">玻璃棒下端轻靠三层滤纸一侧</text></g>
+        <g class="svg-step" data-step="3"><text x="20" y="24" font-size="13" fill="#126a5c" font-weight="700">第 4 步 · 三靠（下）：漏斗下端管口紧靠烧杯内壁，滤液沿壁流下</text><rect x="20" y="40" width="640" height="175" rx="10" fill="#fff" stroke="#dce4df"/><path d="M250 55 L380 55 L320 160 Z" fill="#eef4ee" stroke="#24486e" stroke-width="2"/><path d="M262 58 L368 58 L320 148 Z" fill="#fff" stroke="#cd6637" stroke-width="1.6"/><path d="M300 160 L300 195" stroke="#24486e" stroke-width="2"/><rect x="258" y="176" width="84" height="34" rx="5" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/><path d="M300 195 L336 195" stroke="#1e88e5" stroke-width="2"/><text x="390" y="100" font-size="12.5" fill="#8a5812">漏斗下端管口紧靠接收烧杯内壁</text><text x="390" y="126" font-size="12" fill="#60717a">防止滤液飞溅；若滤液浑浊需重新过滤</text></g>
+      </svg></div>
+      <div class="stage-caption" id="fCaption"></div>
+    </div>
+
+    <div class="section-head" style="margin-top:26px"><div><span class="step">DILUTION</span><h2>浓硫酸稀释：酸入水</h2><p>点击对比正确与错误操作</p></div></div>
+    <div class="card"><div class="toolbar"><button type="button" class="tool-btn primary" id="dilRight">✓ 正确：浓硫酸沿器壁入水</button><button type="button" class="tool-btn" id="dilWrong">✗ 错误：水倒入浓硫酸</button></div><div id="dilVerdict" class="verdict ok"></div></div>
+
+    <div class="section-head" style="margin-top:26px"><div><span class="step">SPOT THE ERROR</span><h2>错误操作找茬</h2><p>先自己说出错在哪里，再点开看后果与改正</p></div></div>
+    <div id="errList"></div>
+  </section>
+
+  <section id="v-quiz" class="view" hidden>
+    <div class="section-head"><div><span class="step">PRACTICE</span><h2>8 题巩固训练</h2><p>四选一，答后即给错因辨析</p></div></div>
+    <div id="quizArea"></div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><span>初中化学专题 · 广州 2025—2027 人教版 · 实验基本操作</span><span><a href="calculation.html">← 化学计算专项</a> · <a href="index.html">专题导览 →</a> · <a href="../index.html#/topics">专题列表</a> · <a href="../总体制作要求.md">总体制作要求 ↗</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s);},esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
+  document.querySelectorAll('.tabs2 button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs2 button').forEach(function(x){x.classList.toggle('active',x===b);});
+    document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-'+b.dataset.v;});
+  });});
+  var bt=$('#wbBackTop');window.addEventListener('scroll',function(){bt.classList.toggle('wb-show',(window.scrollY||document.documentElement.scrollTop||0)>320);},{passive:true});bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  // 仪器图鉴
+  var INS=[
+    ['试管','加热','可直接加热；液体不超过容积 1/3，加热时管口不朝向人；先预热再集中加热。','常见错误：试管外壁有水直接加热、管底接触灯芯、给固体加热时管口未略向下倾斜。','<svg viewBox="0 0 120 70"><path d="M45 10 L45 52 Q45 64 57 64 Q69 64 69 52 L69 10 Z" fill="#eef4ee" stroke="#24486e" stroke-width="2"/><line x1="42" y1="10" x2="72" y2="10" stroke="#24486e" stroke-width="2"/></svg>'],
+    ['烧杯','加热','用于配制溶液和较大量试剂反应；加热时必须垫石棉网（使受热均匀），不能直接加热。','常见错误：不垫石棉网直接加热导致炸裂。','<svg viewBox="0 0 120 70"><path d="M36 16 L36 58 L84 58 L84 16" fill="#eef4ee" stroke="#24486e" stroke-width="2"/><path d="M84 24 Q98 24 98 36 Q98 48 84 48" fill="none" stroke="#24486e" stroke-width="2"/></svg>'],
+    ['量筒','计量','量取一定体积液体；放平稳，视线与凹液面最低处保持水平；不能加热、不能配制溶液。','仰视读数偏小（实际偏大）；俯视读数偏大（实际偏小）。','<svg viewBox="0 0 120 70"><path d="M50 8 L50 58 L70 58 L70 8" fill="#eef4ee" stroke="#24486e" stroke-width="2"/><g stroke="#60717a" stroke-width="1"><line x1="50" y1="20" x2="60" y2="20"/><line x1="50" y1="30" x2="58" y2="30"/><line x1="50" y1="40" x2="60" y2="40"/></g></svg>'],
+    ['酒精灯','加热','用火柴点燃，禁止对点；用灯帽盖灭（盖两次），禁止嘴吹；酒精量 1/4～2/3。','失火用湿抹布盖灭，不可用水浇。','<svg viewBox="0 0 120 70"><path d="M42 34 Q42 58 60 58 Q78 58 78 34 Z" fill="#fff0d6" stroke="#8a5812" stroke-width="2"/><path d="M54 34 L54 24 L66 24 L66 34" fill="#fff" stroke="#24486e" stroke-width="2"/><path d="M60 22 Q54 14 60 8 Q66 14 60 22Z" fill="#ff9800"/></svg>'],
+    ['胶头滴管','夹持','垂直悬空于容器口上方滴加；不得伸入或接触内壁；吸液后不得平放或倒置。','防止沾污试剂或腐蚀胶帽；专用滴管不得混用。','<svg viewBox="0 0 120 70"><rect x="52" y="8" width="16" height="18" rx="6" fill="#fde8df" stroke="#8a3d1e" stroke-width="2"/><path d="M56 26 L56 54 L64 54 L64 26" fill="#fff" stroke="#24486e" stroke-width="2"/><path d="M58 54 L58 64 L62 64 L62 54" fill="#fff" stroke="#24486e" stroke-width="2"/></svg>'],
+    ['漏斗','分离','用于过滤或向小口容器转移液体；过滤时配合滤纸与玻璃棒。','过滤须满足一贴二低三靠。','<svg viewBox="0 0 120 70"><path d="M30 14 L90 14 L60 48 Z" fill="#eef4ee" stroke="#24486e" stroke-width="2"/><line x1="60" y1="48" x2="60" y2="64" stroke="#24486e" stroke-width="2"/></svg>'],
+    ['玻璃棒','夹持','用于搅拌（加速溶解）、引流（过滤/转移）、蘸取少量液体测 pH、转移固体。','搅拌时不要碰到容器壁与底，防止打破仪器。','<svg viewBox="0 0 120 70"><line x1="22" y1="58" x2="98" y2="12" stroke="#60717a" stroke-width="4" stroke-linecap="round"/></svg>'],
+    ['托盘天平','计量','称量固体质量，精确到 0.1 g；左物右码，用镊子夹砝码，先大后小；称量物不直接放托盘（两边放等质量纸）。','左码右物且用游码时：实际质量 = 砝码质量 − 游码示数。','<svg viewBox="0 0 120 70"><line x1="60" y1="14" x2="60" y2="56" stroke="#24486e" stroke-width="2"/><line x1="22" y1="26" x2="98" y2="26" stroke="#24486e" stroke-width="2"/><path d="M28 26 L28 38 L52 38 L52 26" fill="#eef4ee" stroke="#24486e"/><path d="M68 26 L68 38 L92 38 L92 26" fill="#eef4ee" stroke="#24486e"/><line x1="42" y1="56" x2="78" y2="56" stroke="#24486e" stroke-width="3"/></svg>'],
+    ['蒸发皿','加热','可直接加热，用于蒸发溶剂得到晶体；加热时用玻璃棒不断搅拌，出现较多固体时停止加热。','不搅拌会因局部过热造成液滴飞溅；不能骤冷。','<svg viewBox="0 0 120 70"><path d="M28 26 Q28 56 60 56 Q92 56 92 26 Z" fill="#fff0d6" stroke="#8a5812" stroke-width="2"/><line x1="24" y1="26" x2="96" y2="26" stroke="#8a5812" stroke-width="2"/></svg>'],
+    ['集气瓶','夹持','收集或贮存少量气体；瓶口磨砂，与玻璃片配合；进行燃烧实验时瓶底常放少量水或细沙防炸裂。','铁丝在 O₂ 中燃烧瓶底须放水或细沙；硫燃烧放水吸收 SO₂。','<svg viewBox="0 0 120 70"><rect x="42" y="12" width="36" height="50" rx="3" fill="#eef4ee" stroke="#24486e" stroke-width="2"/><line x1="38" y1="12" x2="82" y2="12" stroke="#24486e" stroke-width="3"/></svg>'],
+    ['铁架台','夹持','固定和支持各种仪器（试管、烧杯、漏斗等）；铁夹夹在试管中上部或距管口约 1/3 处。','夹持试管应由试管底部往上套，夹在中部以上。','<svg viewBox="0 0 120 70"><line x1="40" y1="10" x2="40" y2="62" stroke="#24486e" stroke-width="3"/><line x1="22" y1="62" x2="78" y2="62" stroke="#24486e" stroke-width="3"/><line x1="40" y1="28" x2="84" y2="28" stroke="#24486e" stroke-width="2"/></svg>'],
+    ['药匙 / 镊子','夹持','药匙取粉末状固体（「一斜二送三直立」），镊子取块状固体或砝码（「一横二放三慢竖」）。','直接竖直投入块状固体会砸破试管底。','<svg viewBox="0 0 120 70"><path d="M26 22 Q58 44 82 46 Q96 47 94 54 Q92 60 78 56 Q52 50 26 28 Z" fill="#eef4ee" stroke="#24486e" stroke-width="2"/></svg>']
+  ];
+  var insCat='全部';
+  function renderIns(){
+    var cats=['全部','加热','计量','夹持','分离'];
+    $('#catPick').innerHTML=cats.map(function(c){return '<button type="button" data-c="'+c+'" class="'+(c===insCat?'on':'')+'">'+c+'</button>';}).join('');
+    var list=INS.filter(function(x){return insCat==='全部'||x[1]===insCat;});
+    $('#instGrid').innerHTML=list.map(function(x,i){return '<div class="inst-card" data-i="'+INS.indexOf(x)+'">'+x[4]+'<b>'+x[0]+'</b></div>';}).join('');
+    document.querySelectorAll('#catPick [data-c]').forEach(function(b){b.addEventListener('click',function(){insCat=b.dataset.c;renderIns();});});
+    document.querySelectorAll('#instGrid [data-i]').forEach(function(b){b.addEventListener('click',function(){var x=INS[+b.dataset.i];$('#instDetail').innerHTML='<b>'+x[0]+'（'+x[1]+'）</b><br>用途与规范：'+x[2]+'<br>'+x[3];});});
+  }
+  renderIns();
+
+  // 过滤动画
+  var FCAP=['一贴：滤纸用水润湿后紧贴漏斗内壁，不留气泡，否则过滤速度变慢。',
+            '二低：滤纸边缘低于漏斗边缘；倾倒的液面低于滤纸边缘，防止液体从滤纸与漏斗缝隙流下导致滤液浑浊。',
+            '三靠（上）：盛待过滤液的烧杯口紧靠玻璃棒引流，玻璃棒下端轻靠三层滤纸一侧（避免戳破单层滤纸）。',
+            '三靠（下）：漏斗下端管口紧靠接收烧杯内壁，使滤液沿壁流下不飞溅；若滤液仍浑浊，应查明原因后重新过滤。'];
+  var fStep=0,fTimer=null;
+  function fRender(){
+    $('#fVisual').querySelectorAll('.svg-step').forEach(function(g){g.classList.toggle('on',+g.dataset.step===fStep);});
+    $('#fStepNow').textContent='第 '+(fStep+1)+' / 4 步';$('#fCaption').textContent=FCAP[fStep];
+  }
+  function fStop(){if(fTimer){clearInterval(fTimer);fTimer=null;$('#fPlay').textContent='▶ 播放';}}
+  $('#fPlay').addEventListener('click',function(){if(fTimer){fStop();return;}$('#fPlay').textContent='⏸ 暂停';fTimer=setInterval(function(){fStep=(fStep+1)%4;fRender();if(fStep===3)fStop();},1800);});
+  $('#fNext').addEventListener('click',function(){fStop();fStep=(fStep+1)%4;fRender();});
+  $('#fPrev').addEventListener('click',function(){fStop();fStep=(fStep+3)%4;fRender();});
+  $('#fReset').addEventListener('click',function(){fStop();fStep=0;fRender();});
+  $('#fZoom').addEventListener('click',function(){var on=$('#fVisual').classList.toggle('zoomed');this.textContent=on?'适应屏幕':'放大看图';});
+  fRender();
+
+  // 浓硫酸稀释对比
+  function dil(ok){
+    var v=$('#dilVerdict');v.className='verdict '+(ok?'ok':'bad');
+    v.innerHTML=ok?'<b>✓ 酸入水</b>：把浓硫酸沿烧杯内壁<b>缓慢注入水</b>中，同时用玻璃棒<b>不断搅拌</b>，使产生的热量迅速扩散。<br>口诀：酸入水，沿器壁，慢慢倒，不断搅。'
+      :'<b>✗ 水入酸（危险！）</b>：浓硫酸密度比水大，水浮在浓硫酸上面，溶解时放出的大量热使水立刻沸腾，造成<b>酸液飞溅</b>，可能灼伤皮肤和眼睛。';
+  }
+  $('#dilRight').addEventListener('click',function(){dil(true);});
+  $('#dilWrong').addEventListener('click',function(){dil(false);});
+  dil(true);
+
+  // 错误操作找茬
+  var ERRS=[
+    ['用量筒量取液体时仰视读数','读数偏小、实际量取体积偏大（俯视则相反：读数偏大、实际偏小）。正确：视线与凹液面最低处保持水平。'],
+    ['托盘天平称量时把砝码放左盘、物体放右盘','若使用了游码，物体实际质量 = 砝码质量 − 游码示数，导致称量偏小；正确「左物右码」。'],
+    ['胶头滴管伸入试管内滴加液体','会沾污滴管或碰壁破损；正确：垂直悬空于试管口正上方滴加。'],
+    ['用燃着的酒精灯去点燃另一盏酒精灯','易使酒精洒出引起火灾；正确：用火柴点燃，禁止对点。'],
+    ['过滤时液面高于滤纸边缘','液体会从滤纸与漏斗之间的缝隙直接流下，滤液浑浊；应重新过滤。'],
+    ['蒸发结晶时用玻璃棒不搅拌','局部温度过高造成液滴飞溅；应不断搅拌，出现较多固体时停止加热用余热蒸干。'],
+    ['给试管里的液体加热，试管口朝着自己或同学','液体沸腾喷出伤人；正确：管口不对人，与桌面约 45°，液体不超过 1/3。'],
+    ['闻气体气味时把鼻子直接凑到瓶口','可能吸入有毒/刺激性气体中毒；正确「扇闻法」：用手在瓶口轻轻扇动，仅使少量气体飘进鼻孔。'],
+    ['实验后把剩余药品放回原瓶','会污染原试剂；应放入指定容器（特殊说明除外）。']
+  ];
+  $('#errList').innerHTML=ERRS.map(function(e,i){
+    return '<div class="qa-item"><div class="q-head" style="padding:11px 14px;cursor:pointer;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:9px;margin-bottom:7px"><span style="font-size:11px;color:var(--orange);background:#fff4e0;border-radius:5px;padding:2px 7px;margin-right:8px">找茬 '+(i+1)+'</span>'+esc(e[0])+'<span style="margin-left:auto;color:var(--green);font-size:12px">点开解析 ▾</span></div><div class="q-ans" style="display:none;padding:10px 14px;font-size:13.5px;background:#f7f9f5;border:1px solid var(--line);border-top:0;border-radius:0 0 9px 9px;margin-top:-7px;margin-bottom:7px">'+e[1]+'</div></div>';
+  }).join('');
+  document.querySelectorAll('#errList .q-head').forEach(function(h){h.addEventListener('click',function(){var a=h.nextElementSibling;a.style.display=a.style.display==='none'?'block':'none';});});
+
+  var Q=[
+    {q:'量筒量取液体时，正确读数方法是',o:['视线与凹液面最高处水平','视线与凹液面最低处水平','仰视读数','俯视读数'],a:1,e:'量筒读数视线应与凹液面最低处保持水平；仰视读数偏小、俯视读数偏大。'},
+    {q:'稀释浓硫酸的正确操作是',o:['把水慢慢倒入浓硫酸中','把浓硫酸沿器壁慢慢注入水中并不断搅拌','两者同时快速倒入烧杯','把浓硫酸倒入量筒中再加水'],a:1,e:'必须「酸入水、沿器壁、慢慢倒、不断搅」；水入酸会因剧烈放热沸腾飞溅；量筒不能用作稀释容器。'},
+    {q:'过滤操作中「三靠」不包括',o:['烧杯口靠玻璃棒','玻璃棒下端靠三层滤纸处','漏斗下端管口靠烧杯内壁','玻璃棒上端靠在漏斗边缘'],a:3,e:'三靠是：烧杯口靠玻璃棒、玻璃棒下端靠三层滤纸处、漏斗下端管口靠接收烧杯内壁。'},
+    {q:'给试管中的液体加热，液体体积一般不超过试管容积的',o:['1/2','1/3','2/3','满管'],a:1,e:'液体不超过 1/3，先预热再集中加热，试管与桌面约 45°，管口不对自己或他人。'},
+    {q:'熄灭酒精灯的正确方法是',o:['用嘴吹灭','用湿抹布盖灭','用灯帽盖灭（盖两次）','用水浇灭'],a:2,e:'用灯帽盖灭并盖两次（防止灯帽内酒精蒸气冷凝后难以打开），禁止嘴吹以免火焰进入灯内引燃酒精蒸气。'},
+    {q:'用托盘天平称量 5.2 g 食盐（1 g 以下用游码），若砝码与药品位置放反，实际称得食盐质量为',o:['5.2 g','5.0 g','4.8 g','5.4 g'],a:2,e:'左码右物时：实际质量 = 砝码 − 游码 = 5.0 − 0.2 = 4.8 g（正常左物右码为 5.0+0.2=5.2 g）。'},
+    {q:'检查装置气密性的正确操作是',o:['直接用手捂住集气瓶','把导管一端浸入水中，双手紧握试管外壁，看导管口是否有气泡','先装药品再检查','把导管插入水中后加热药品'],a:1,e:'先连接装置，将导管一端浸水，双手紧握试管使气体受热膨胀，若导管口有气泡、松手后形成水柱，则气密性良好；必须在装药品前检查。'},
+    {q:'下列实验安全处理错误的是',o:['酒精灯失火用湿抹布盖灭','浓硫酸溅到皮肤上先用大量水冲洗，再涂 3%～5% 碳酸氢钠溶液','氢氧化钠沾到皮肤上先用水冲洗再涂硼酸溶液','闻气体时把鼻子直接凑到瓶口深吸'],a:3,e:'闻气体必须用「扇闻法」，不能直接凑近深吸；前三项均为规范的安全处理措施。'}
+  ];
+  var ans={};
+  function renderQ(){
+    var h='';
+    Q.forEach(function(q,i){var a=ans[i],done=a!==undefined;
+      h+='<div class="card" style="margin-bottom:11px"><div style="font-weight:700;font-size:14.5px;margin-bottom:7px"><span style="color:var(--green)">'+(i+1)+'.</span> '+esc(q.q)+'</div><div class="opt-grid">';
+      q.o.forEach(function(o,j){var c=done?(j===q.a?'ok':(j===a?'bad':'')):'';
+        h+='<button type="button" class="opt '+c+'" data-q="'+i+'" data-o="'+j+'"'+(done?' disabled':'')+'><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></button>';});
+      h+='</div>';
+      if(done)h+='<div class="explain '+(a===q.a?'':'bad')+'"><b>'+(a===q.a?'✓ 正确':'✗ 答错了')+'</b> · '+q.e+'</div>';
+      h+='</div>';
+    });
+    var n=Object.keys(ans).length,r=Object.keys(ans).filter(function(k){return ans[k]===Q[k].a;}).length;
+    h+='<div class="score-bar"><span>已答 '+n+' / '+Q.length+'</span><strong>'+r+' 题正确</strong><button type="button" class="tool-btn primary" id="qReset" style="margin-left:auto">重新训练</button></div>';
+    $('#quizArea').innerHTML=h;
+    $('#quizArea').querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.q;if(ans[i]!==undefined)return;ans[i]=+b.dataset.o;renderQ();});});
+    $('#qReset').addEventListener('click',function(){ans={};renderQ();});
+  }
+  renderQ();
+})();
+</script>
+</body>
+</html>

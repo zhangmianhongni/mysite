@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>金属与金属材料 · 初中化学专题</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.tabs2{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tabs2 button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 16px;border-radius:9px;font-size:14px;font-weight:600}
+.tabs2 button.active{background:var(--green);border-color:var(--green);color:#fff}
+.seq-sort{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.metal-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-weight:700;color:var(--deep);cursor:grab;user-select:none}
+.metal-chip.drag{opacity:.4}.metal-chip.over{border-color:var(--green);box-shadow:0 0 0 3px #126a5c22}
+.metal-chip .mv{display:flex;flex-direction:column;line-height:1.1}
+.metal-chip .mv button{border:0;background:transparent;color:var(--green);font-size:10px;padding:0 2px;cursor:pointer}
+.metal-chip.pos-ok{border-color:#79c19b;background:#eef9f2}
+.metal-chip.pos-bad{border-color:#e2b39f;background:#fff4ef}
+.pick{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0}
+.pick button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.pick button.on{background:var(--green);border-color:var(--green);color:#fff}
+.verdict{border-radius:10px;padding:12px 15px;font-size:14px;margin-top:10px;line-height:1.75}
+.verdict.ok{background:#eaf7f0;border-left:4px solid #4ba57a;color:#166b44}
+.verdict.bad{background:#fff0ec;border-left:4px solid #d9846c;color:#9b4427}
+.rust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rust-card{border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:12px;text-align:center;cursor:pointer}
+.rust-card.on{border-color:var(--green);box-shadow:0 0 0 3px #126a5c1f}
+.rust-card svg{width:100%;height:auto;max-height:120px;display:block}
+.rust-card b{display:block;font-size:13px;margin-top:6px;color:var(--deep)}
+.kv-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.kv-table th,.kv-table td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.kv-table th{background:#eef4ee;color:var(--green)}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px;font-size:14px;font-weight:600;color:var(--deep);text-align:left;display:flex;align-items:center;gap:9px;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--green);background:var(--mint)}
+.opt .letter{width:25px;height:25px;border-radius:50%;background:#eef3ed;color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.opt.ok{border-color:#4ba57a;background:#eaf7f0}.opt.ok .letter{background:#4ba57a;color:#fff}
+.opt.bad{border-color:#d9846c;background:#fff1ed}.opt.bad .letter{background:#d9846c;color:#fff}
+.opt:disabled{cursor:default}
+.explain{background:#f7f9f5;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:9px;padding:11px 14px;font-size:13.5px;margin-top:10px;line-height:1.7}
+.explain.bad{border-left-color:var(--orange);background:#fffaf2}
+.score-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--mint);border:1px solid #c9dfd0;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:14px}
+.score-bar strong{font-size:22px;color:var(--green)}
+@media(max-width:800px){.tabs2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tabs2 button{padding:7px 4px;font-size:12px;line-height:1.3}.rust-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.opt-grid{grid-template-columns:1fr;gap:7px}.opt{font-size:13.5px}.metal-chip{padding:6px 8px;font-size:13px}}
+</style>
+</head>
+<body data-page="metals">
+<a class="skip" href="#main">跳到内容</a>
+<div class="topbar"><div class="wrap">
+  <span class="brand"><span class="dot"></span>初中化学专题 · 跨学期</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="metals.html" class="active">金属与金属材料</a>
+</div></div>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">CHEMISTRY · METALS</div>
+  <h1>金属与金属材料</h1>
+  <p>拖动排一遍金属活动性顺序，用置换判定器检验反应能否发生，再通过控制变量实验弄清铁生锈条件与防锈原理。</p>
+  <div class="badges"><span>活动性排序拖动</span><span>置换判定器</span><span>验证实验设计</span><span>生锈条件交互</span><span>8 题训练</span></div>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="tabs2" role="tablist"><button type="button" data-v="act" class="active">① 活动性与置换</button><button type="button" data-v="rust">② 验证实验与防锈</button><button type="button" data-v="quiz">③ 训练</button></div>
+
+  <section id="v-act" class="view">
+    <div class="section-head"><div><span class="step">ACTIVITY SERIES</span><h2>排一排金属活动性顺序</h2><p>拖动金属卡片（或用卡片上的 ↑ ↓）按「强 → 弱」排列，再点检查</p></div></div>
+    <div class="card">
+      <div class="toolbar"><button type="button" class="tool-btn primary" id="sortCheck">检查顺序</button><button type="button" class="tool-btn" id="sortReset">打乱重排</button><button type="button" class="tool-btn" id="sortShow">显示正确顺序</button><span class="label" id="sortMsg" style="margin-left:auto"></span></div>
+      <div class="seq-sort" id="sortArea"></div>
+      <div class="wrong-note">口诀：<b>钾钙钠镁铝，锌铁锡铅（氢），铜汞银铂金</b>。氢前的金属（K、Ca、Na 除外）能与稀盐酸、稀硫酸反应放出 H₂；前面的金属能把后面的金属从其<b>可溶性盐溶液</b>中置换出来（K、Ca、Na 除外）。</div>
+    </div>
+
+    <div class="section-head" style="margin-top:26px"><div><span class="step">REPLACEMENT</span><h2>置换反应判定器</h2><p>选金属和溶液，自动判断能否反应并写出现象与方程式</p></div></div>
+    <div class="card">
+      <div class="toolbar"><span class="label">金属</span><div class="pick" id="mPick" style="margin:0"></div></div>
+      <div class="toolbar"><span class="label">溶液</span><div class="pick" id="sPick" style="margin:0"></div></div>
+      <div id="rxVerdict" class="verdict ok"></div>
+    </div>
+  </section>
+
+  <section id="v-rust" class="view" hidden>
+    <div class="section-head"><div><span class="step">EXPERIMENT DESIGN</span><h2>验证两种金属的活动性</h2><p>选一对金属，查看「两金夹一盐 / 两盐夹一金」的设计思路</p></div></div>
+    <div class="card"><div class="pick" id="pairPick"></div><div id="pairVerdict" class="verdict ok"></div></div>
+
+    <div class="section-head" style="margin-top:26px"><div><span class="step">RUST CONDITIONS</span><h2>铁生锈条件 · 控制变量</h2><p>点选三组实验，判断哪支试管中的铁钉会生锈，并说出控制的变量</p></div></div>
+    <div class="card">
+      <div class="rust-grid" id="rustGrid"></div>
+      <div id="rustVerdict" class="verdict ok">点击任一组，查看条件分析与结论。</div>
+      <div class="wrong-note">铁生锈是铁与<b>氧气和水同时接触</b>的结果；铁锈（主要成分 Fe₂O₃·xH₂O）疏松多孔，不能保护内层铁，需及时除锈防锈。防锈思路：隔绝 O₂/H₂O（涂油、刷漆、电镀、保持干燥）或改变金属内部结构（制成不锈钢等合金）。铝抗腐蚀好是因为表面生成<b>致密的 Al₂O₃ 薄膜</b>阻止进一步氧化。</div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:16px">合金与纯金属对照</h3>
+      <table class="kv-table"><thead><tr><th>比较项</th><th>纯金属</th><th>合金（如不锈钢、黄铜、青铜）</th></tr></thead><tbody>
+        <tr><td>硬度</td><td>较软</td><td>一般<b>更大</b>（不同原子半径打乱规整排列）</td></tr>
+        <tr><td>熔点</td><td>较高</td><td>一般<b>低于</b>各组分金属</td></tr>
+        <tr><td>抗腐蚀性</td><td>因金属而异</td><td>通常更强（不锈钢含 Cr、Ni）</td></tr>
+        <tr><td>铁碳合金</td><td>纯铁很软</td><td>生铁含碳 2%–4.3%（硬而脆）；钢含碳 0.03%–2%（韧性好）</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <section id="v-quiz" class="view" hidden>
+    <div class="section-head"><div><span class="step">PRACTICE</span><h2>8 题巩固训练</h2><p>四选一，答后即给错因辨析</p></div></div>
+    <div id="quizArea"></div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><span>初中化学专题 · 广州 2025—2027 人教版 · 金属与金属材料</span><span><a href="inference.html">← 物质推断与框图</a> · <a href="solution.html">溶液与溶解度 →</a> · <a href="../index.html#/topics">专题列表</a> · <a href="../总体制作要求.md">总体制作要求 ↗</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s);},esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
+  document.querySelectorAll('.tabs2 button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs2 button').forEach(function(x){x.classList.toggle('active',x===b);});
+    document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-'+b.dataset.v;});
+  });});
+  var bt=$('#wbBackTop');window.addEventListener('scroll',function(){bt.classList.toggle('wb-show',(window.scrollY||document.documentElement.scrollTop||0)>320);},{passive:true});bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  // 活动性排序
+  var ORDER=['K','Ca','Na','Mg','Al','Zn','Fe','Sn','Pb','(H)','Cu','Hg','Ag','Pt','Au'];
+  var NAMES={K:'钾',Ca:'钙',Na:'钠',Mg:'镁',Al:'铝',Zn:'锌',Fe:'铁',Sn:'锡',Pb:'铅','(H)':'氢',Cu:'铜',Hg:'汞',Ag:'银',Pt:'铂',Au:'金'};
+  var SORT=['Mg','Zn','Cu','Ag','Al','Fe','Na','K','Ca'];
+  var dragIdx=null,checked=false;
+  function renderSort(){
+    $('#sortArea').innerHTML=SORT.map(function(m,i){
+      var cls=checked?(ORDER.indexOf(m)===i?'pos-ok':'pos-bad'):'';
+      return '<div class="metal-chip '+cls+'" draggable="true" data-idx="'+i+'"><span class="mv"><button type="button" data-mv="-1" aria-label="前移">▲</button><button type="button" data-mv="1" aria-label="后移">▼</button></span><span>'+m+' '+NAMES[m]+'</span></div>';
+    }).join('');
+    document.querySelectorAll('#sortArea .metal-chip').forEach(function(el){
+      el.addEventListener('dragstart',function(){dragIdx=+el.dataset.idx;el.classList.add('drag');});
+      el.addEventListener('dragend',function(){el.classList.remove('drag');document.querySelectorAll('.metal-chip').forEach(function(x){x.classList.remove('over');});});
+      el.addEventListener('dragover',function(ev){ev.preventDefault();el.classList.add('over');});
+      el.addEventListener('dragleave',function(){el.classList.remove('over');});
+      el.addEventListener('drop',function(ev){ev.preventDefault();var to=+el.dataset.idx;if(dragIdx!==null&&dragIdx!==to){var x=SORT.splice(dragIdx,1)[0];SORT.splice(to,0,x);checked=false;renderSort();}dragIdx=null;});
+    });
+    document.querySelectorAll('#sortArea [data-mv]').forEach(function(b){b.addEventListener('click',function(){
+      var i=+b.closest('.metal-chip').dataset.idx,j=i+ +b.dataset.mv;
+      if(j>=0&&j<SORT.length){var t=SORT[i];SORT[i]=SORT[j];SORT[j]=t;checked=false;renderSort();}
+    });});
+  }
+  $('#sortCheck').addEventListener('click',function(){checked=true;renderSort();var right=SORT.filter(function(m,i){return ORDER.indexOf(m)===i;}).length;$('#sortMsg').textContent='位置正确 '+right+' / '+SORT.length+' 个（绿色为正确位置）';});
+  $('#sortReset').addEventListener('click',function(){SORT=['Mg','Zn','Cu','Ag','Al','Fe','Na','K','Ca'].sort(function(){return Math.random()-.5;});checked=false;$('#sortMsg').textContent='';renderSort();});
+  $('#sortShow').addEventListener('click',function(){SORT=ORDER.slice();checked=true;renderSort();$('#sortMsg').textContent='已按正确顺序排列：钾钙钠镁铝，锌铁锡铅（氢），铜汞银铂金';});
+  renderSort();
+
+  // 置换判定
+  var METALS=['K','Ca','Na','Mg','Al','Zn','Fe','Cu','Ag'];
+  var SOLUTIONS=['稀盐酸','稀硫酸','CuSO₄ 溶液','AgNO₃ 溶液','FeSO₄ 溶液','ZnSO₄ 溶液','NaCl 溶液'];
+  var rank=function(m){return ORDER.indexOf(m);};
+  var sM='Fe',sS='CuSO₄ 溶液';
+  function renderRx(){
+    $('#mPick').innerHTML=METALS.map(function(m){return '<button type="button" data-m="'+m+'" class="'+(sM===m?'on':'')+'">'+m+' '+NAMES[m]+'</button>';}).join('');
+    $('#sPick').innerHTML=SOLUTIONS.map(function(x){return '<button type="button" data-s="'+x+'" class="'+(sS===x?'on':'')+'">'+x+'</button>';}).join('');
+    var v=$('#rxVerdict'),r=rank(sM);
+    if(['K','Ca','Na'].indexOf(sM)>=0){
+      v.className='verdict bad';v.innerHTML='<b>✗ 不按金属置换规律写方程式</b>：'+NAMES[sM]+' 太活泼，投入水溶液中先与水剧烈反应生成碱和 H₂，不能置换出盐中的金属。';
+    }else if(sS==='稀盐酸'||sS==='稀硫酸'){
+      if(r<rank('(H)')){
+        var salt=sM==='Al'?(sS==='稀盐酸'?'AlCl₃':'Al₂(SO₄)₃'):(sM==='Fe'?(sS==='稀盐酸'?'FeCl₂':'FeSO₄'):(sS==='稀盐酸'?sM+'Cl₂':sM+'SO₄'));
+        var eq=sM==='Al'?(sS==='稀盐酸'?'2Al + 6HCl = 2AlCl₃ + 3H₂↑':'2Al + 3H₂SO₄ = Al₂(SO₄)₃ + 3H₂↑'):(sM+' + '+(sS==='稀盐酸'?'2HCl':'H₂SO₄')+' = '+salt+' + H₂↑');
+        v.className='verdict ok';v.innerHTML='<b>✓ 能反应，放出 H₂</b><br>'+eq+'<br>现象：固体逐渐溶解，有气泡产生，'+(sM==='Fe'?'溶液由无色变浅绿色（生成 Fe²⁺，不是 Fe³⁺）':'溶液保持无色')+'。';
+      }else{v.className='verdict bad';v.innerHTML='<b>✗ 不反应</b>：'+NAMES[sM]+' 排在氢后，不能置换出酸中的氢。';}
+    }else if(sS==='NaCl 溶液'){
+      v.className='verdict bad';v.innerHTML='<b>✗ 不反应</b>：Na 的活动性极强，在水溶液中不能被其他金属置换出来；K、Ca、Na 投入该溶液也是先与水反应。';
+    }else{
+      var target=sS.split(' ')[0].replace('SO₄','').replace('NO₃','');
+      var tRank=rank(target);
+      if(r<tRank){
+        var prod=sM==='Fe'?(sS.indexOf('CuSO₄')>=0?'FeSO₄':'Fe(NO₃)₂'):(sM==='Al'?(sS.indexOf('CuSO₄')>=0?'Al₂(SO₄)₃':'Al(NO₃)₃'):(sS.indexOf('CuSO₄')>=0?sM+'SO₄':sM+'(NO₃)₂'));
+        var eq2=sM==='Al'?(sS.indexOf('CuSO₄')>=0?'2Al + 3CuSO₄ = Al₂(SO₄)₃ + 3Cu':'Al + 3AgNO₃ = Al(NO₃)₃ + 3Ag'):(sM+' + '+(sS.indexOf('CuSO₄')>=0?'CuSO₄':'2AgNO₃')+' = '+prod+' + '+(sS.indexOf('CuSO₄')>=0?'Cu':'2Ag'));
+        v.className='verdict ok';v.innerHTML='<b>✓ 能发生置换</b>：'+NAMES[sM]+' 排在 '+NAMES[target]+' 前面，且盐可溶。<br>'+eq2+'<br>'+(sM==='Fe'?'注意：铁参加置换生成<b>亚铁盐（+2 价）</b>，溶液变浅绿色。':'');
+      }else{v.className='verdict bad';v.innerHTML='<b>✗ 不反应</b>：'+NAMES[sM]+' 的活动性不比 '+NAMES[target]+' 强，不能将其从盐溶液中置换出来。';}
+    }
+    document.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){sM=b.dataset.m;renderRx();});});
+    document.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('click',function(){sS=b.dataset.s;renderRx();});});
+  }
+  renderRx();
+
+  // 验证活动性实验设计
+  var PAIRS=[
+    {t:'Fe 与 Cu',mid:'CuSO₄ 溶液',plan:'两金夹一盐：把铁钉插入 CuSO₄ 溶液，铁表面出现红色铜，溶液由蓝变浅绿 → Fe > Cu。',alt:'也可用「两盐夹一金」：把铜片分别插入 FeSO₄ 溶液（不反应）验证。'},
+    {t:'Zn 与 Fe',mid:'FeSO₄ 溶液',plan:'两金夹一盐：锌片插入浅绿色 FeSO₄ 溶液，锌表面析出黑色铁粉，溶液褪色 → Zn > Fe。',alt:'或把铁片插入 ZnSO₄ 溶液，无现象 → Fe < Zn。'},
+    {t:'Cu 与 Ag',mid:'AgNO₃ 溶液',plan:'两金夹一盐：铜丝插入 AgNO₃ 溶液，表面析出银白色固体，溶液由无色变蓝 → Cu > Ag。',alt:'方程式：Cu + 2AgNO₃ = Cu(NO₃)₂ + 2Ag。'}
+  ];
+  function renderPair(){
+    $('#pairPick').innerHTML=PAIRS.map(function(p,i){return '<button type="button" data-p="'+i+'" class="'+(i===0?'on':'')+'">比较 '+p.t+'</button>';}).join('');
+    document.querySelectorAll('#pairPick [data-p]').forEach(function(b){b.addEventListener('click',function(){
+      document.querySelectorAll('#pairPick button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+      var p=PAIRS[+b.dataset.p];$('#pairVerdict').innerHTML='<b>推荐方案（'+p.mid+'）</b><br>'+p.plan+'<br>'+p.alt;
+    });});
+    $('#pairVerdict').innerHTML='<b>推荐方案（'+PAIRS[0].mid+'）</b><br>'+PAIRS[0].plan+'<br>'+PAIRS[0].alt;
+  }
+  renderPair();
+
+  // 铁生锈控制变量
+  var RUST=[
+    {t:'① 铁钉 + 水 + 空气',rust:true,why:'同时接触氧气和水，几天后水面附近锈蚀最明显。控制变量：其他两组分别只缺氧气或只缺水。',svg:'<svg viewBox="0 0 200 120"><path d="M70 20 L70 100 L130 100 L130 20" fill="none" stroke="#24486e" stroke-width="2"/><path d="M72 58 L128 58 L128 98 L72 98 Z" fill="#dff3e3" opacity=".8"/><line x1="100" y1="30" x2="100" y2="92" stroke="#60717a" stroke-width="4"/><circle cx="100" cy="60" r="8" fill="#b8422e" opacity=".75"/></svg>'},
+    {t:'② 铁钉 + 煮沸水 + 油层',rust:false,why:'煮沸赶走溶解氧，植物油隔绝空气 → 只有水、没有氧气，铁钉不生锈。',svg:'<svg viewBox="0 0 200 120"><path d="M70 20 L70 100 L130 100 L130 20" fill="none" stroke="#24486e" stroke-width="2"/><path d="M72 45 L128 45 L128 98 L72 98 Z" fill="#dff3e3" opacity=".8"/><path d="M72 45 L128 45 L128 53 L72 53 Z" fill="#fff0d6"/><line x1="100" y1="30" x2="100" y2="92" stroke="#60717a" stroke-width="4"/></svg>'},
+    {t:'③ 铁钉 + 干燥空气 + 干燥剂',rust:false,why:'干燥剂吸收水蒸气 → 只有氧气、没有水，铁钉不生锈。',svg:'<svg viewBox="0 0 200 120"><path d="M70 20 L70 100 L130 100 L130 20" fill="none" stroke="#24486e" stroke-width="2"/><rect x="78" y="84" width="44" height="12" rx="3" fill="#fff0d6" stroke="#a15a1c"/><line x1="100" y1="28" x2="100" y2="82" stroke="#60717a" stroke-width="4"/></svg>'}
+  ];
+  $('#rustGrid').innerHTML=RUST.map(function(r,i){return '<div class="rust-card '+(i===0?'on':'')+'" data-rust="'+i+'">'+r.svg+'<b>'+r.t+'</b></div>';}).join('');
+  document.querySelectorAll('#rustGrid [data-rust]').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.rust-card').forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+    var r=RUST[+b.dataset.rust],v=$('#rustVerdict');
+    v.className='verdict '+(r.rust?'ok':'bad');
+    v.innerHTML='<b>'+(r.rust?'✓ 会生锈':'✗ 不生锈')+'</b>　'+r.why;
+  });});
+  $('#rustVerdict').className='verdict ok';
+  $('#rustVerdict').innerHTML='<b>✓ ① 会生锈</b>　'+RUST[0].why;
+
+  var Q=[
+    {q:'下列金属中，活动性最强的是',o:['Fe','Al','Mg','Zn'],a:2,e:'顺序为 Mg > Al > Zn > Fe，故镁最活泼。口诀：钾钙钠镁铝，锌铁锡铅（氢），铜汞银铂金。'},
+    {q:'把铁钉放入硫酸铜溶液中，充分反应后溶液颜色变化与生成物正确的是',o:['变黄，生成 Fe₂(SO₄)₃','变浅绿，生成 FeSO₄ 和 Cu','不变色，不反应','变蓝，生成 CuSO₄'],a:1,e:'Fe + CuSO₄ = FeSO₄ + Cu，铁置换出红色铜，溶液由蓝色（Cu²⁺）变为浅绿色（Fe²⁺）。铁参加置换一律生成亚铁盐。'},
+    {q:'下列反应不能发生的是',o:['Zn + H₂SO₄ = ZnSO₄ + H₂↑','Cu + 2AgNO₃ = Cu(NO₃)₂ + 2Ag','Fe + ZnSO₄ = FeSO₄ + Zn','Mg + 2HCl = MgCl₂ + H₂↑'],a:2,e:'铁排在锌后，不能把锌从其盐溶液中置换出来；其余均符合「前金换后金」或「H 前金属置换酸中氢」。'},
+    {q:'将钠投入硫酸铜溶液中，观察到的主要现象是',o:['析出红色铜','无明显现象','钠浮游熔响，并生成蓝色沉淀','溶液立即变浅绿色'],a:2,e:'钠极活泼，先与水反应：2Na+2H₂O=2NaOH+H₂↑；生成的 NaOH 再与 CuSO₄ 反应：2NaOH+CuSO₄=Cu(OH)₂↓+Na₂SO₄，得到蓝色沉淀，不会直接置换出铜。'},
+    {q:'铁生锈的条件是',o:['只需氧气','只需水','同时接触氧气和水','只需高温'],a:2,e:'对比实验：只有水（煮沸水加油层）或只有氧气（干燥空气）都不生锈，同时有 O₂ 和 H₂O 才生锈；酸、盐溶液会加速锈蚀。'},
+    {q:'下列防锈措施中，原理与其他三项不同的是',o:['自行车链条涂油','铁门刷漆','铁钉镀锌','把铁制成不锈钢'],a:3,e:'前三项都是在铁表面覆盖保护层隔绝 O₂ 和 H₂O；制成不锈钢是改变金属内部结构，从根本上提高抗腐蚀能力。'},
+    {q:'铝制品比铁制品更耐腐蚀，原因是',o:['铝不如铁活泼','铝表面易生成致密的氧化铝薄膜，阻止进一步氧化','铝不与氧气反应','铝的熔点高'],a:1,e:'铝比铁活泼，但常温下与氧气反应生成致密的 Al₂O₃ 保护膜；铁锈 Fe₂O₃·xH₂O 疏松多孔，不能保护内层铁。'},
+    {q:'关于合金的说法正确的是',o:['合金一定是多种金属熔合而成','合金的硬度一般小于组分金属','合金的熔点一般高于组分金属','钢是含碳量比生铁低的铁合金'],a:3,e:'合金可由金属与非金属熔合（如钢含碳）；一般硬度更大、熔点更低；生铁含碳 2%–4.3%，钢含碳 0.03%–2%，故钢含碳量更低。'}
+  ];
+  var ans={};
+  function renderQ(){
+    var h='';
+    Q.forEach(function(q,i){var a=ans[i],done=a!==undefined;
+      h+='<div class="card" style="margin-bottom:11px"><div style="font-weight:700;font-size:14.5px;margin-bottom:7px"><span style="color:var(--green)">'+(i+1)+'.</span> '+esc(q.q)+'</div><div class="opt-grid">';
+      q.o.forEach(function(o,j){var c=done?(j===q.a?'ok':(j===a?'bad':'')):'';
+        h+='<button type="button" class="opt '+c+'" data-q="'+i+'" data-o="'+j+'"'+(done?' disabled':'')+'><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></button>';});
+      h+='</div>';
+      if(done)h+='<div class="explain '+(a===q.a?'':'bad')+'"><b>'+(a===q.a?'✓ 正确':'✗ 答错了')+'</b> · '+q.e+'</div>';
+      h+='</div>';
+    });
+    var n=Object.keys(ans).length,r=Object.keys(ans).filter(function(k){return ans[k]===Q[k].a;}).length;
+    h+='<div class="score-bar"><span>已答 '+n+' / '+Q.length+'</span><strong>'+r+' 题正确</strong><button type="button" class="tool-btn primary" id="qReset" style="margin-left:auto">重新训练</button></div>';
+    $('#quizArea').innerHTML=h;
+    $('#quizArea').querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.q;if(ans[i]!==undefined)return;ans[i]=+b.dataset.o;renderQ();});});
+    $('#qReset').addEventListener('click',function(){ans={};renderQ();});
+  }
+  renderQ();
+})();
+</script>
+</body>
+</html>

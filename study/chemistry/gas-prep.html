@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>常见气体制取与检验 · 初中化学专题</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.tabs2{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tabs2 button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 16px;border-radius:9px;font-size:14px;font-weight:600}
+.tabs2 button.active{background:var(--green);border-color:var(--green);color:#fff}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.pick button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 13px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.pick button.on{background:var(--green);border-color:var(--green);color:#fff}
+.apparatus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.app-card{border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:8px;text-align:center;cursor:pointer}
+.app-card.on{border-color:var(--green);box-shadow:0 0 0 3px #126a5c1f}
+.app-card svg{width:100%;height:auto;max-height:140px;display:block}
+.app-card b{display:block;font-size:12.5px;color:var(--deep);margin-top:4px}
+.verdict{border-radius:10px;padding:12px 15px;font-size:14px;margin-top:12px;line-height:1.75}
+.verdict.ok{background:#eaf7f0;border-left:4px solid #4ba57a;color:#166b44}
+.verdict.bad{background:#fff0ec;border-left:4px solid #d9846c;color:#9b4427}
+.kv-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.kv-table th,.kv-table td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+.kv-table th{background:#eef4ee;color:var(--green)}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px;font-size:14px;font-weight:600;color:var(--deep);text-align:left;display:flex;align-items:center;gap:9px;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--green);background:var(--mint)}
+.opt .letter{width:25px;height:25px;border-radius:50%;background:#eef3ed;color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.opt.ok{border-color:#4ba57a;background:#eaf7f0}.opt.ok .letter{background:#4ba57a;color:#fff}
+.opt.bad{border-color:#d9846c;background:#fff1ed}.opt.bad .letter{background:#d9846c;color:#fff}
+.opt:disabled{cursor:default}
+.explain{background:#f7f9f5;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:9px;padding:11px 14px;font-size:13.5px;margin-top:10px;line-height:1.7}
+.explain.bad{border-left-color:var(--orange);background:#fffaf2}
+.score-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--mint);border:1px solid #c9dfd0;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:14px}
+.score-bar strong{font-size:22px;color:var(--green)}
+@media(max-width:640px){.tabs2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tabs2 button{padding:7px 4px;font-size:12px;line-height:1.3}}
+@media(max-width:640px){.apparatus{grid-template-columns:1fr}.opt-grid{grid-template-columns:1fr;gap:7px}.opt{font-size:13.5px}.kv-table{font-size:12px}.kv-table th,.kv-table td{padding:6px}}
+</style>
+</head>
+<body data-page="gas-prep">
+<a class="skip" href="#main">跳到内容</a>
+<div class="topbar"><div class="wrap">
+  <span class="brand"><span class="dot"></span>初中化学专题 · 跨学期</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="gas-prep.html" class="active">常见气体制取与检验</a>
+</div></div>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">CHEMISTRY · GAS PREPARATION</div>
+  <h1>常见气体制取与检验</h1>
+  <p>围绕 O₂、CO₂、H₂ 三大气体：按「反应物状态 + 条件」选发生装置，按「密度 + 溶解性」选收集装置，再核对检验、验满、除杂与干燥。</p>
+  <div class="badges"><span>装置拼装器</span><span>三气全对照</span><span>除杂干燥判定</span><span>误差辨析</span><span>8 题训练</span></div>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="tabs2" role="tablist"><button type="button" data-v="build" class="active">① 装置拼装器</button><button type="button" data-v="ref">② 三气对照与除杂</button><button type="button" data-v="err">③ 误差辨析与训练</button></div>
+
+  <section id="v-build" class="view">
+    <div class="section-head"><div><span class="step">APPARATUS BUILDER</span><h2>选气体、配装置</h2><p>依次选择气体、发生装置、收集装置与验满/检验方式，即时判定组合是否合理</p></div></div>
+    <div class="card">
+      <div class="toolbar" style="margin-bottom:6px"><span class="label">目标气体</span><div class="pick" id="gasPick" style="margin:0"></div><span class="label" id="gasEq" style="margin-left:auto"></span></div>
+      <div class="toolbar"><span class="label">发生装置</span><div class="pick" id="genPick" style="margin:0"></div></div>
+      <div class="apparatus" id="genShow"></div>
+      <div class="toolbar" style="margin-top:14px"><span class="label">收集装置</span><div class="pick" id="colPick" style="margin:0"></div></div>
+      <div class="apparatus" id="colShow"></div>
+      <div class="toolbar" style="margin-top:14px"><span class="label">检验 / 验满</span><div class="pick" id="chkPick" style="margin:0"></div></div>
+      <div id="buildVerdict" class="verdict ok"></div>
+    </div>
+  </section>
+
+  <section id="v-ref" class="view" hidden>
+    <div class="section-head"><div><span class="step">REFERENCE</span><h2>O₂ / CO₂ / H₂ 全对照</h2><p>药品、方程式、装置、检验与关键禁忌一表看全</p></div></div>
+    <div class="table-scroll"><table class="kv-table" style="min-width:640px"><thead><tr><th>气体</th><th>药品与方程式</th><th>发生装置</th><th>收集</th><th>检验 / 验满</th><th>关键注意</th></tr></thead><tbody>
+      <tr><td><b>O₂</b></td><td>① 2KMnO₄ —△→ K₂MnO₄+MnO₂+O₂↑<br>② 2KClO₃ —MnO₂/△→ 2KCl+3O₂↑<br>③ 2H₂O₂ —MnO₂→ 2H₂O+O₂↑</td><td>①② 固固加热型 A<br>③ 固液不加热型 B/C</td><td>排水法 D（较纯）或向上排空气法 E（密度略大）</td><td>检验：带火星木条<b>伸入瓶内</b>复燃；验满：木条放<b>瓶口</b>复燃</td><td>① 试管口塞棉花防 KMnO₄ 粉末入管；② 先移导管后熄灯防倒吸；③ 试管口略向下倾斜</td></tr>
+      <tr><td><b>CO₂</b></td><td>CaCO₃+2HCl = CaCl₂+H₂O+CO₂↑</td><td>固液不加热型 B/C</td><td>向上排空气法 E（能溶于水且与水反应，不用排水法）</td><td>检验：通澄清石灰水变浑浊；验满：燃着木条放<b>瓶口</b>熄灭</td><td>不用稀硫酸（CaSO₄ 微溶覆盖大理石）；不用浓盐酸（HCl 挥发致不纯）</td></tr>
+      <tr><td><b>H₂</b></td><td>Zn+H₂SO₄ = ZnSO₄+H₂↑<br>（或 Zn+2HCl = ZnCl₂+H₂↑）</td><td>固液不加热型 B/C</td><td>排水法 D 或向下排空气法 F（密度最小）</td><td>验纯：收集一试管点燃，尖锐爆鸣声为不纯，轻微「噗」声为纯</td><td>不用 Mg（太快）、Fe（太慢）、K/Ca/Na（危险）；点燃前<b>必须验纯</b></td></tr>
+    </tbody></table></div>
+
+    <div class="section-head" style="margin-top:26px"><div><span class="step">PURIFICATION</span><h2>除杂与干燥判定</h2><p>选混合气体与所用试剂，检查是否「除得掉、不反应、不引新杂」</p></div></div>
+    <div class="card">
+      <div class="toolbar"><span class="label">混合气体</span><div class="pick" id="mixPick" style="margin:0"></div></div>
+      <div class="toolbar"><span class="label">所选试剂</span><div class="pick" id="reagentPick" style="margin:0"></div></div>
+      <div id="purVerdict" class="verdict ok">请选择一组混合气体与试剂。</div>
+      <div class="wrong-note">原则：① 不与被提纯气体反应；② 能除去杂质且<b>不引入新杂质</b>；③ 除杂在前、干燥在后（气体通过溶液会带出水蒸气）。常见干燥剂：浓硫酸（不能干燥 NH₃）、碱石灰（不能干燥 CO₂、HCl、SO₂）、无水 CuSO₄（检验水，不作大量干燥）。</div>
+    </div>
+  </section>
+
+  <section id="v-err" class="view" hidden>
+    <div class="section-head"><div><span class="step">ERROR ANALYSIS</span><h2>实验误差辨析</h2><p>点开每条错误操作，看后果与改正方法</p></div></div>
+    <div id="errList"></div>
+    <div class="section-head" style="margin-top:26px"><div><span class="step">PRACTICE</span><h2>8 题巩固训练</h2><p>四选一，答后即给错因辨析</p></div></div>
+    <div id="quizArea"></div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><span>初中化学专题 · 广州 2025—2027 人教版 · 常见气体制取与检验</span><span><a href="acid-base-salt.html">← 酸碱盐与复分解</a> · <a href="inference.html">物质推断与框图 →</a> · <a href="../index.html#/topics">专题列表</a> · <a href="../总体制作要求.md">总体制作要求 ↗</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s);},esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
+  document.querySelectorAll('.tabs2 button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs2 button').forEach(function(x){x.classList.toggle('active',x===b);});
+    document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-'+b.dataset.v;});
+  });});
+  var bt=$('#wbBackTop');window.addEventListener('scroll',function(){bt.classList.toggle('wb-show',(window.scrollY||document.documentElement.scrollTop||0)>320);},{passive:true});bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  var GASES={
+    O2:{name:'O₂ 氧气',eq:'2H₂O₂ —MnO₂→ 2H₂O + O₂↑（也可加热 KMnO₄ / KClO₃）',gen:'B',col:['D','E'],chk:'带火星木条伸入瓶内复燃；验满放瓶口复燃'},
+    CO2:{name:'CO₂ 二氧化碳',eq:'CaCO₃ + 2HCl = CaCl₂ + H₂O + CO₂↑',gen:'B',col:['E'],chk:'通澄清石灰水变浑浊；验满燃着木条放瓶口熄灭'},
+    H2:{name:'H₂ 氢气',eq:'Zn + H₂SO₄ = ZnSO₄ + H₂↑',gen:'B',col:['D','F'],chk:'验纯后点燃，淡蓝色火焰，产物为水'}
+  };
+  var GEN={
+    A:{t:'A · 固固加热型',why:'反应物均为固体且需加热（如 KMnO₄、KClO₃ 制 O₂）',svg:'<svg viewBox="0 0 220 130"><rect x="52" y="30" width="88" height="18" rx="3" fill="#e4ecf6" stroke="#24486e" stroke-width="2"/><path d="M140 34 L175 34 L175 105" fill="none" stroke="#24486e" stroke-width="2"/><rect x="60" y="46" width="72" height="40" rx="8" fill="#fff" stroke="#24486e" stroke-width="2"/><path d="M62 88 L20 110" stroke="#24486e" stroke-width="2"/><path d="M90 100 Q100 82 110 100 Q100 114 90 100Z" fill="#ff9800"/><text x="96" y="124" font-size="10" fill="#60717a">试管口略向下倾斜</text></svg>'},
+    B:{t:'B · 固液不加热型（长颈漏斗）',why:'固体 + 液体、常温反应；长颈漏斗下端须伸入液面以下形成液封',svg:'<svg viewBox="0 0 220 130"><path d="M75 28 L75 60" stroke="#24486e" stroke-width="2"/><path d="M68 28 L82 28" stroke="#24486e" stroke-width="3"/><path d="M50 60 L120 60 L112 112 L58 112 Z" fill="#eaf7f0" stroke="#1e6048" stroke-width="2"/><path d="M75 60 L75 88" stroke="#24486e" stroke-width="2"/><path d="M120 68 L172 68 L172 108" fill="none" stroke="#1e6048" stroke-width="2"/><text x="55" y="124" font-size="10" fill="#60717a">长颈漏斗下端液封</text></svg>'},
+    C:{t:'C · 固液不加热型（简易试管）',why:'药品量较少、常温反应；导管稍露出橡皮塞即可',svg:'<svg viewBox="0 0 220 130"><rect x="70" y="30" width="46" height="14" rx="3" fill="#e4ecf6" stroke="#24486e" stroke-width="2"/><path d="M116 34 L170 34 L170 105" fill="none" stroke="#24486e" stroke-width="2"/><rect x="76" y="44" width="34" height="70" rx="10" fill="#fff" stroke="#24486e" stroke-width="2"/><circle cx="93" cy="92" r="5" fill="#60717a"/><text x="52" y="124" font-size="10" fill="#60717a">适合少量制取</text></svg>'}
+  };
+  var COL={
+    D:{t:'D · 排水法',why:'气体难溶或不易溶于水且不与水反应（O₂、H₂）；所得气体较纯',svg:'<svg viewBox="0 0 220 130"><rect x="35" y="58" width="150" height="58" rx="5" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/><rect x="96" y="48" width="34" height="58" rx="4" fill="#fff" stroke="#24486e" stroke-width="2"/><path d="M25 48 L96 48" stroke="#24486e" stroke-width="2"/><text x="60" y="124" font-size="10" fill="#60717a">不易溶于水 → 较纯</text></svg>'},
+    E:{t:'E · 向上排空气法',why:'气体密度比空气大且不与空气反应（CO₂、O₂）；导管伸至瓶底',svg:'<svg viewBox="0 0 220 130"><rect x="90" y="26" width="44" height="90" rx="4" fill="#fff" stroke="#24486e" stroke-width="2"/><path d="M40 26 L112 26 L112 104" fill="none" stroke="#24486e" stroke-width="2"/><text x="145" y="65" font-size="11" fill="#166b44">密度&gt;空气</text><text x="60" y="124" font-size="10" fill="#60717a">导管伸到集气瓶底</text></svg>'},
+    F:{t:'F · 向下排空气法',why:'气体密度比空气小且不与空气反应（H₂）；导管伸至瓶底',svg:'<svg viewBox="0 0 220 130"><rect x="90" y="26" width="44" height="90" rx="4" fill="#fff" stroke="#24486e" stroke-width="2"/><path d="M40 104 L112 104 L112 38" fill="none" stroke="#24486e" stroke-width="2"/><text x="145" y="65" font-size="11" fill="#166b44">密度&lt;空气</text><text x="60" y="124" font-size="10" fill="#60717a">瓶口向下</text></svg>'}
+  };
+  var CHKS={
+    o2in:'带火星木条伸入瓶内（检验）',o2out:'带火星木条放瓶口（验满）',
+    co2lime:'通入澄清石灰水（检验）',co2out:'燃着木条放瓶口（验满）',h2pure:'收集一试管点燃验纯'
+  };
+  var s={gas:'O2',gen:'A',col:'D',chk:'o2in'};
+  function renderBuild(){
+    $('#gasPick').innerHTML=Object.keys(GASES).map(function(k){return '<button type="button" data-g="'+k+'" class="'+(s.gas===k?'on':'')+'">'+GASES[k].name+'</button>';}).join('');
+    $('#gasEq').textContent=GASES[s.gas].eq;
+    $('#genPick').innerHTML=Object.keys(GEN).map(function(k){return '<button type="button" data-gen="'+k+'" class="'+(s.gen===k?'on':'')+'">'+GEN[k].t+'</button>';}).join('');
+    $('#genShow').innerHTML=Object.keys(GEN).map(function(k){return '<div class="app-card '+(s.gen===k?'on':'')+'" data-gencard="'+k+'">'+GEN[k].svg+'<b>'+GEN[k].t+'</b></div>';}).join('');
+    $('#colPick').innerHTML=Object.keys(COL).map(function(k){return '<button type="button" data-col="'+k+'" class="'+(s.col===k?'on':'')+'">'+COL[k].t+'</button>';}).join('');
+    $('#colShow').innerHTML=Object.keys(COL).map(function(k){return '<div class="app-card '+(s.col===k?'on':'')+'" data-colcard="'+k+'">'+COL[k].svg+'<b>'+COL[k].t+'</b></div>';}).join('');
+    var ckMap={O2:['o2in','o2out'],CO2:['co2lime','co2out'],H2:['h2pure']};
+    $('#chkPick').innerHTML=ckMap[s.gas].map(function(k){return '<button type="button" data-chk="'+k+'" class="'+(s.chk===k?'on':'')+'">'+CHKS[k]+'</button>';}).join('');
+    var g=GASES[s.gas],genOK=(s.gas==='O2'&&s.gen==='A')||(s.gas!=='O2'&&(s.gen==='B'||s.gen==='C'));
+    var colOK=g.col.indexOf(s.col)>=0,chkOK=ckMap[s.gas].indexOf(s.chk)>=0;
+    var v=$('#buildVerdict');
+    if(genOK&&colOK&&chkOK){
+      v.className='verdict ok';
+      v.innerHTML='<b>✓ 组合完全正确！</b><br>发生：'+GEN[s.gen].why+'<br>收集：'+COL[s.col].why+'<br>检验/验满：'+g.chk;
+    }else{
+      v.className='verdict bad';var why=[];
+      if(!genOK)why.push('发生装置不对：'+g.name+' 应选 '+(s.gas==='O2'?'固固加热型 A（若用 KMnO₄/KClO₃）或固液不加热型 B/C（若用 H₂O₂）':'固液不加热型 B 或 C'));
+      if(!colOK)why.push('收集装置不对：'+g.name+' 应选 '+g.col.map(function(k){return COL[k].t;}).join(' 或 ')+'（'+COL[s.col].why+' 不适用）');
+      if(!chkOK)why.push('检验/验满方式不对：'+g.chk);
+      v.innerHTML='<b>✗ 组合需要调整</b><br>'+why.join('<br>');
+    }
+    document.querySelectorAll('[data-g],[data-gen],[data-gencard],[data-col],[data-colcard],[data-chk]').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(b.dataset.g){s.gas=b.dataset.g;s.gen=b.dataset.g==='O2'?'A':'B';s.col=b.dataset.g==='CO2'?'E':'D';s.chk=b.dataset.g==='O2'?'o2in':b.dataset.g==='CO2'?'co2lime':'h2pure';}
+        else if(b.dataset.gen||b.dataset.gencard)s.gen=b.dataset.gen||b.dataset.gencard;
+        else if(b.dataset.col||b.dataset.colcard)s.col=b.dataset.col||b.dataset.colcard;
+        else if(b.dataset.chk)s.chk=b.dataset.chk;
+        renderBuild();
+      });
+    });
+  }
+  renderBuild();
+
+  // 除杂干燥
+  var MIX={
+    co2_hcl:{t:'CO₂ 中混有 HCl 气体',good:'饱和 NaHCO₃ 溶液',why:'HCl + NaHCO₃ = NaCl + H₂O + CO₂↑，既除掉 HCl 又补充 CO₂；不能用 NaOH 或 Na₂CO₃ 溶液（都会吸收 CO₂）。'},
+    co2_h2o:{t:'CO₂ 中混有水蒸气',good:'浓硫酸',why:'浓硫酸吸水且不与 CO₂ 反应；不能用碱石灰或 NaOH（会吸收 CO₂）。'},
+    h2_hcl:{t:'H₂ 中混有 HCl 气体',good:'NaOH 溶液',why:'HCl + NaOH = NaCl + H₂O，H₂ 不反应；也可用水吸收 HCl，但吸收后需再干燥。'},
+    o2_h2o:{t:'O₂ 中混有水蒸气',good:'浓硫酸',why:'浓硫酸可干燥中性/酸性气体 O₂；碱石灰也可，但常用的洗气瓶干燥剂是浓硫酸。'},
+    nh3_h2o:{t:'NH₃ 中混有水蒸气',good:'碱石灰',why:'NH₃ 是碱性气体，会被浓硫酸吸收生成硫酸铵，只能用碱石灰等碱性干燥剂。'}
+  };
+  var REAGENTS=['浓硫酸','饱和 NaHCO₃ 溶液','NaOH 溶液','碱石灰','无水 CuSO₄'];
+  var sMix='co2_hcl',sRea='';
+  function renderPur(){
+    $('#mixPick').innerHTML=Object.keys(MIX).map(function(k){return '<button type="button" data-m="'+k+'" class="'+(sMix===k?'on':'')+'">'+MIX[k].t+'</button>';}).join('');
+    $('#reagentPick').innerHTML=REAGENTS.map(function(r){return '<button type="button" data-r="'+r+'" class="'+(sRea===r?'on':'')+'">'+r+'</button>';}).join('');
+    var v=$('#purVerdict');
+    if(!sRea){v.className='verdict ok';v.textContent='请选择一种试剂进行判定。';}
+    else if(sRea===MIX[sMix].good){v.className='verdict ok';v.innerHTML='<b>✓ 选择正确：'+sRea+'</b><br>'+MIX[sMix].why;}
+    else{v.className='verdict bad';v.innerHTML='<b>✗ 不合适：'+esc(sRea)+'</b><br>本组应选 <b>'+MIX[sMix].good+'</b>。'+MIX[sMix].why;}
+    document.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){sMix=b.dataset.m;sRea='';renderPur();});});
+    document.querySelectorAll('[data-r]').forEach(function(b){b.addEventListener('click',function(){sRea=b.dataset.r;renderPur();});});
+  }
+  renderPur();
+
+  // 误差辨析
+  var ERRS=[
+    ['加热 KMnO₄ 制 O₂，试管口没有放一团棉花','高锰酸钾粉末随气流进入导管，可能堵塞导管或使水槽变红；应在试管口塞一小团棉花。'],
+    ['实验结束时先熄灭酒精灯，再把导管移出水面','试管冷却使内部气压减小，水槽中的水倒吸入热试管导致炸裂；应<b>先把导管移出水面，再熄灭酒精灯</b>。'],
+    ['用大理石与稀硫酸反应制 CO₂','生成的 CaSO₄ 微溶，覆盖在大理石表面阻止反应继续，气泡很快停止；应改用稀盐酸。'],
+    ['用向上排空气法收集 CO₂ 时导管只伸到瓶口','CO₂ 不能把瓶底空气充分排出，收集的气体不纯；导管应伸到集气瓶底部。'],
+    ['把带火星的木条伸入集气瓶内检验 O₂ 是否集满','伸入瓶内是「检验」氧气，不是「验满」；验满必须把带火星木条放在<b>集气瓶口</b>，复燃才说明已满。'],
+    ['点燃 H₂ 前未验纯','若 H₂ 中混有空气达到爆炸极限，点燃会爆炸；必须先收集一试管验纯，听到轻微「噗」声才可点燃。']
+  ];
+  $('#errList').innerHTML=ERRS.map(function(e,i){
+    return '<div class="qa-item" data-qa="'+i+'"><div class="q-head" style="padding:11px 14px;cursor:pointer;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:9px;margin-bottom:7px"><span class="tag" style="font-size:11px;color:var(--orange);background:#fff4e0;border-radius:5px;padding:2px 7px;margin-right:8px">找错 '+(i+1)+'</span>'+esc(e[0])+'<span style="margin-left:auto;color:var(--green);font-size:12px">点开解析 ▾</span></div><div class="q-ans" style="display:none;padding:10px 14px;font-size:13.5px;background:#f7f9f5;border:1px solid var(--line);border-top:0;border-radius:0 0 9px 9px;margin-top:-7px;margin-bottom:7px">'+e[1]+'</div></div>';
+  }).join('');
+  document.querySelectorAll('#errList .q-head').forEach(function(h){h.addEventListener('click',function(){var a=h.nextElementSibling;a.style.display=a.style.display==='none'?'block':'none';});});
+
+  // 训练 8 题
+  var Q=[
+    {q:'实验室用过氧化氢溶液制取氧气，应选用的发生与收集装置组合是',o:['A + F','B + D（或 E）','A + D','B + F'],a:1,e:'H₂O₂ 为液体、MnO₂ 为固体、常温反应 → 固液不加热型 B/C；O₂ 不易溶于水且密度略大于空气 → 排水法 D 或向上排空气法 E。'},
+    {q:'检验集气瓶中是否是 CO₂，正确方法是',o:['将燃着木条伸入瓶内','将燃着木条放在瓶口','通入澄清石灰水，观察是否变浑浊','倒入紫色石蕊试液'],a:2,e:'CO₂ 的特征检验是使澄清石灰水变浑浊。燃着木条熄灭不能唯一证明 CO₂（N₂ 等也能熄灭）；石蕊变红只能说明气体水溶液显酸性（HCl、SO₂ 也可）。'},
+    {q:'要得到较纯净的 O₂，最好采用的收集方法是',o:['向上排空气法','向下排空气法','排水法','排饱和食盐水法'],a:2,e:'O₂ 不易溶于水且不与水反应，排水法收集的气体不含空气，较纯净；排空气法会混有少量空气。'},
+    {q:'实验室制取 CO₂ 时，不能用稀硫酸代替稀盐酸的原因是',o:['稀硫酸会与 CO₂ 反应','生成微溶 CaSO₄ 覆盖大理石表面，反应很快停止','稀硫酸太贵','生成的气体有刺激性气味'],a:1,e:'CaCO₃ + H₂SO₄ = CaSO₄（微溶）+ H₂O + CO₂↑，CaSO₄ 覆盖在固体表面隔绝酸液，反应难以持续。'},
+    {q:'除去 CO₂ 中混有的少量 HCl 气体，应通过',o:['NaOH 溶液','浓硫酸','饱和 NaHCO₃ 溶液','澄清石灰水'],a:2,e:'饱和 NaHCO₃ 溶液吸收 HCl 并生成 CO₂，不消耗 CO₂；NaOH、石灰水都会吸收 CO₂；浓硫酸只干燥不除 HCl。'},
+    {q:'用高锰酸钾制氧气时，试管口略向下倾斜的目的是',o:['便于氧气逸出','防止冷凝水回流使试管炸裂','增大受热面积','防止高锰酸钾粉末进入导管'],a:1,e:'药品中的水分受热变成水蒸气，在管口冷凝；管口略向下倾斜可防止冷凝水倒流到受热的试管底部引起炸裂。防粉末进入导管靠的是试管口塞棉花。'},
+    {q:'点燃氢气前必须验纯，若听到的声音是______，说明氢气已纯净',o:['尖锐爆鸣声','轻微「噗」声','无任何声音','连续噼啪声'],a:1,e:'尖锐爆鸣声说明混有较多空气，可能爆炸；声音很轻（「噗」）说明纯度较高，可以点燃。'},
+    {q:'用排水法收集 O₂ 实验完毕后，正确操作顺序是',o:['先熄灭酒精灯，再移出导管','先移出导管，再熄灭酒精灯','同时进行','先取出集气瓶，再熄灭酒精灯'],a:1,e:'先移导管可防止熄灯后试管内气压降低、水倒吸入热试管引起炸裂，简记「先离水，后熄灯」。'}
+  ];
+  var ans={};
+  function renderQ(){
+    var h='';
+    Q.forEach(function(q,i){var a=ans[i],done=a!==undefined;
+      h+='<div class="card" style="margin-bottom:11px"><div style="font-weight:700;font-size:14.5px;margin-bottom:7px"><span style="color:var(--green)">'+(i+1)+'.</span> '+esc(q.q)+'</div><div class="opt-grid">';
+      q.o.forEach(function(o,j){var c=done?(j===q.a?'ok':(j===a?'bad':'')):'';
+        h+='<button type="button" class="opt '+c+'" data-q="'+i+'" data-o="'+j+'"'+(done?' disabled':'')+'><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></button>';});
+      h+='</div>';
+      if(done)h+='<div class="explain '+(a===q.a?'':'bad')+'"><b>'+(a===q.a?'✓ 正确':'✗ 答错了')+'</b> · '+q.e+'</div>';
+      h+='</div>';
+    });
+    var n=Object.keys(ans).length,r=Object.keys(ans).filter(function(k){return ans[k]===Q[k].a;}).length;
+    h+='<div class="score-bar"><span>已答 '+n+' / '+Q.length+'</span><strong>'+r+' 题正确</strong><button type="button" class="tool-btn primary" id="qReset" style="margin-left:auto">重新训练</button></div>';
+    $('#quizArea').innerHTML=h;
+    $('#quizArea').querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.q;if(ans[i]!==undefined)return;ans[i]=+b.dataset.o;renderQ();});});
+    $('#qReset').addEventListener('click',function(){ans={};renderQ();});
+  }
+  renderQ();
+})();
+</script>
+</body>
+</html>

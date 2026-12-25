@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>化学计算专项 · 初中化学专题</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.tabs2{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tabs2 button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 16px;border-radius:9px;font-size:14px;font-weight:600}
+.tabs2 button.active{background:var(--green);border-color:var(--green);color:#fff}
+.case-list{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.case-list button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 13px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.case-list button.active{background:var(--green);border-color:var(--green);color:#fff}
+.step-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.step-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.step-item{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fafbf8}
+.step-item .sh{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;color:var(--deep)}
+.step-item .sh i{width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-style:normal;flex:none}
+.step-item .sb{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.8}
+.step-item.revealed .sb{display:block}
+.step-item .eq{display:block;background:#fff;border:1px solid var(--line);border-radius:7px;padding:6px 10px;margin-top:5px;font-family:"Cambria Math","Times New Roman",serif;font-size:14px}
+.answer-in{border:2px solid #c9dfd0;border-radius:9px;padding:8px 12px;font-size:17px;width:180px;max-width:100%;color:var(--ink)}
+.verdict{border-radius:10px;padding:11px 14px;font-size:14px;margin-top:10px;line-height:1.7}
+.verdict.ok{background:#eaf7f0;border-left:4px solid #4ba57a;color:#166b44}
+.verdict.bad{background:#fff0ec;border-left:4px solid #d9846c;color:#9b4427}
+.calc-in{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.calc-in input{border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:150px;font-size:14px}
+.ar-table{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.ar-table span{font-size:11.5px;background:#f7f9f5;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--muted)}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px;font-size:14px;font-weight:600;color:var(--deep);text-align:left;display:flex;align-items:center;gap:9px;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--green);background:var(--mint)}
+.opt .letter{width:25px;height:25px;border-radius:50%;background:#eef3ed;color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.opt.ok{border-color:#4ba57a;background:#eaf7f0}.opt.ok .letter{background:#4ba57a;color:#fff}
+.opt.bad{border-color:#d9846c;background:#fff1ed}.opt.bad .letter{background:#d9846c;color:#fff}
+.opt:disabled{cursor:default}
+.explain{background:#f7f9f5;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:9px;padding:11px 14px;font-size:13.5px;margin-top:10px;line-height:1.7}
+.explain.bad{border-left-color:var(--orange);background:#fffaf2}
+.score-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--mint);border:1px solid #c9dfd0;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:14px}
+.score-bar strong{font-size:22px;color:var(--green)}
+@media(max-width:800px){.tabs2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tabs2 button{padding:7px 4px;font-size:12px;line-height:1.3}}
+@media(max-width:640px){.opt-grid{grid-template-columns:1fr;gap:7px}.opt{font-size:13.5px}.case-list button{flex:1;font-size:12.5px}.answer-in{width:100%}}
+</style>
+</head>
+<body data-page="calculation">
+<a class="skip" href="#main">跳到内容</a>
+<div class="topbar"><div class="wrap">
+  <span class="brand"><span class="dot"></span>初中化学专题 · 跨学期</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="calculation.html" class="active">化学计算专项</a>
+</div></div>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">CHEMISTRY · CALCULATION</div>
+  <h1>化学计算专项</h1>
+  <p>五类中考计算逐题拆解：化学式计算、方程式计算、含杂质、差量法与反应后溶液质量；先自己填答案，再按「设—写—找—列—解—答」分步核对。</p>
+  <div class="badges"><span>5 类典型题分步演算</span><span>相对分子质量速算器</span><span>8 题训练</span><span>离线可用</span></div>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="tabs2" role="tablist"><button type="button" data-v="steps" class="active">① 五类分步演算</button><button type="button" data-v="mr">② 相对分子质量速算</button><button type="button" data-v="quiz">③ 训练</button></div>
+
+  <section id="v-steps" class="view">
+    <div class="section-head"><div><span class="step">STEP-BY-STEP</span><h2>先作答，再逐步核对</h2><p>选题型 → 输入答案 → 点「核对答案」或「下一步」逐步展开完整步骤</p></div></div>
+    <div class="case-list" id="caseList"></div>
+    <div class="stage" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)">
+      <div id="casePrompt" style="font-weight:700;font-size:15px;margin-bottom:10px"></div>
+      <div class="step-bar">
+        <input class="answer-in" id="answerIn" type="text" placeholder="填入数值（不带单位）" aria-label="填入答案数值">
+        <span class="label" id="answerUnit"></span>
+        <button type="button" class="tool-btn primary" id="checkAns">核对答案</button>
+        <button type="button" class="tool-btn" id="stepNext">下一步 →</button>
+        <button type="button" class="tool-btn" id="stepReset">重置</button>
+        <span id="stepCount" style="margin-left:auto;font-size:12.5px;color:var(--green);font-weight:700"></span>
+      </div>
+      <div id="ansVerdict" class="verdict ok" style="display:none"></div>
+      <div class="step-list" id="stepList"></div>
+    </div>
+  </section>
+
+  <section id="v-mr" class="view" hidden>
+    <div class="section-head"><div><span class="step">FORMULA CALCULATOR</span><h2>相对分子质量与元素质量分数</h2><p>输入化学式（支持括号），自动计算相对分子质量、各元素质量比与质量分数</p></div></div>
+    <div class="card">
+      <div class="calc-in"><label>化学式 <input id="formulaIn" type="text" value="Fe2O3" placeholder="如 Ca(OH)2、H2SO4"></label><button type="button" class="tool-btn primary" id="calcMr">计算</button><button type="button" class="tool-btn" id="mrDemo">示例：Ca(OH)₂</button></div>
+      <div id="mrOut" class="verdict ok"></div>
+      <div class="ar-table" id="arTable"></div>
+    </div>
+  </section>
+
+  <section id="v-quiz" class="view" hidden>
+    <div class="section-head"><div><span class="step">PRACTICE</span><h2>8 题巩固训练</h2><p>四选一，答后即给错因辨析</p></div></div>
+    <div id="quizArea"></div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><span>初中化学专题 · 广州 2025—2027 人教版 · 化学计算专项</span><span><a href="solution.html">← 溶液与溶解度</a> · <a href="lab-skills.html">实验基本操作 →</a> · <a href="../index.html#/topics">专题列表</a> · <a href="../总体制作要求.md">总体制作要求 ↗</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s);},esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
+  document.querySelectorAll('.tabs2 button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs2 button').forEach(function(x){x.classList.toggle('active',x===b);});
+    document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-'+b.dataset.v;});
+  });});
+  var bt=$('#wbBackTop');window.addEventListener('scroll',function(){bt.classList.toggle('wb-show',(window.scrollY||document.documentElement.scrollTop||0)>320);},{passive:true});bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  var CASES=[
+    {tag:'① 化学式计算',prompt:'求 Fe₂O₃（氧化铁）中铁元素的质量分数。（Fe-56，O-16）',unit:'%（填数字，如 70）',ans:70,tol:0.2,
+     steps:[['求相对分子质量','Mr(Fe₂O₃) = 56×2 + 16×3 = 112 + 48 = 160。'],
+            ['求铁元素质量','Fe₂O₃ 中铁元素质量 = 56×2 = 112。'],
+            ['求质量分数','w(Fe) = 112 ÷ 160 × 100% = <b>70%</b>。'],
+            ['检验与易错','氧元素质量分数为 30%，两者之和为 100%。常见错误：把 56÷160=35% 当成铁的质量分数（漏乘下标 2）。']]},
+    {tag:'② 方程式计算',prompt:'加热完全分解 31.6 g 高锰酸钾（KMnO₄，Mr=158），可制得氧气多少克？',unit:'g',ans:3.2,tol:0.05,
+     steps:[['设','设生成 O₂ 的质量为 x。'],
+            ['写','2KMnO₄ —△→ K₂MnO₄ + MnO₂ + O₂↑（必须配平，条件 △ 与 ↑ 齐全）。'],
+            ['找','相对质量：2×158 = 316 → 32；实际质量：31.6 g → x。'],
+            ['列、解、答','316 / 32 = 31.6 g / x，解得 <b>x = 3.2 g</b>。答：可制得氧气 3.2 g。漏乘系数 2 会误算成 6.4 g。']]},
+    {tag:'③ 含杂质计算',prompt:'125 g 含 CaCO₃ 80% 的石灰石与足量稀盐酸反应，可生成 CO₂ 多少克？（CaCO₃ : CO₂ = 100 : 44）',unit:'g',ans:44,tol:0.1,
+     steps:[['求纯净物质量','纯 CaCO₃ 质量 = 125 g × 80% = <b>100 g</b>。'],
+            ['写方程式','CaCO₃ + 2HCl = CaCl₂ + H₂O + CO₂↑；相对质量 100 → 44。'],
+            ['列比例','100 / 44 = 100 g / x。'],
+            ['解、答与易错','解得 <b>x = 44 g</b>。代入方程式的必须是纯物质质量，不能直接用含杂质的 125 g。']]},
+    {tag:'④ 差量法',prompt:'将 5.6 g 铁粉投入足量 CuSO₄ 溶液中，充分反应后过滤，所得固体质量比原铁粉增加多少克？（Fe-56，Cu-64）',unit:'g',ans:0.8,tol:0.05,
+     steps:[['写方程式','Fe + CuSO₄ = FeSO₄ + Cu。'],
+            ['找差量','每 56 g Fe 溶解，析出 64 g Cu，固体质量增加 64 − 56 = <b>8 g</b>。'],
+            ['列比例','56 / 8 = 5.6 g / Δm。'],
+            ['解、答','解得 <b>Δm = 0.8 g</b>（反应后固体 Cu 质量为 6.4 g，比 5.6 g 增重 0.8 g）。']]},
+    {tag:'⑤ 反应后溶液质量',prompt:'向 100 g 稀盐酸中加入 10 g CaCO₃，恰好完全反应，生成 CO₂ 4.4 g，无固体剩余。所得溶液质量为多少克？',unit:'g',ans:105.6,tol:0.05,
+     steps:[['理清守恒','反应后溶液质量 = 反应前所有加入物质总质量 − 逸出气体质量 − 生成沉淀质量 − 未溶固体质量。'],
+            ['代入数据','总质量 = 100 g + 10 g = 110 g；逸出 CO₂ = 4.4 g；无沉淀、无剩余固体。'],
+            ['计算','m(溶液) = 110 − 4.4 = <b>105.6 g</b>。'],
+            ['易错提醒','不要把「恰好完全反应」误解为溶液质量不变；气体逸出必须扣除。若生成沉淀（如 CaCO₃↓）也要扣除。']]}
+  ];
+  var cIdx=0,cStep=0,cChecked=false;
+  function renderCase(){
+    var c=CASES[cIdx];
+    $('#caseList').innerHTML=CASES.map(function(x,i){return '<button type="button" data-ci="'+i+'" class="'+(i===cIdx?'active':'')+'">'+x.tag+'</button>';}).join('');
+    $('#casePrompt').textContent=c.tag+'：'+c.prompt;
+    $('#answerUnit').textContent='单位：'+c.unit;
+    $('#stepCount').textContent='已展开 '+cStep+' / '+c.steps.length+' 步';
+    $('#stepNext').textContent=cStep>=c.steps.length?'已全部展开':'下一步 · 第 '+(cStep+1)+' 步 →';
+    $('#stepList').innerHTML=c.steps.map(function(s,i){
+      var open=i<cStep;
+      return '<div class="step-item '+(open?'revealed':'')+'"><div class="sh"><i>'+(i+1)+'</i><span>'+s[0]+'</span>'+(open?'':'　<small style="color:var(--muted);font-weight:400">点「下一步」展开</small>')+'</div><div class="sb">'+s[1]+'</div></div>';
+    }).join('');
+    document.querySelectorAll('#caseList [data-ci]').forEach(function(b){b.addEventListener('click',function(){cIdx=+b.dataset.ci;cStep=0;cChecked=false;$('#answerIn').value='';$('#ansVerdict').style.display='none';renderCase();});});
+  }
+  $('#stepNext').addEventListener('click',function(){if(cStep<CASES[cIdx].steps.length){cStep++;renderCase();}});
+  $('#stepReset').addEventListener('click',function(){cStep=0;cChecked=false;$('#answerIn').value='';$('#ansVerdict').style.display='none';renderCase();});
+  $('#checkAns').addEventListener('click',function(){
+    var c=CASES[cIdx],v=parseFloat($('#answerIn').value.replace(/[^\d.\-]/g,''));
+    var box=$('#ansVerdict');box.style.display='block';
+    if(isNaN(v)){box.className='verdict bad';box.innerHTML='<b>请先填入数值</b>（不带单位）。';return;}
+    var ok=Math.abs(v-c.ans)<=c.tol;
+    box.className='verdict '+(ok?'ok':'bad');
+    box.innerHTML=ok?'<b>✓ 正确！答案为 '+c.ans+' '+c.unit.replace(/^%.*$/,'%')+'</b>　可继续点「下一步」核对完整解题过程。':'<b>✗ 还不对</b>　再检查是否代入纯净物质量、是否漏乘系数或忘记扣除气体；点「下一步」逐步查看。';
+  });
+  renderCase();
+
+  // 相对分子质量速算器
+  var AR={H:1,C:12,N:14,O:16,Na:23,Mg:24,Al:27,Si:28,P:31,S:32,Cl:35.5,K:39,Ca:40,Mn:55,Fe:56,Cu:64,Zn:65,Ag:108,Ba:137};
+  $('#arTable').innerHTML=Object.keys(AR).map(function(k){return '<span>'+k+' '+AR[k]+'</span>';}).join('');
+  function parseFormula(f){
+    var stack=[{}];
+    function add(o,k,n){o[k]=(o[k]||0)+n;}
+    var re=/([A-Z][a-z]?)(\d*)|(\()|(\))(\d*)/g,m;
+    while((m=re.exec(f))!==null){
+      if(m[3])stack.push({});
+      else if(m[4]){var g=stack.pop(),k=+(m[5]||1);Object.keys(g).forEach(function(el){add(stack[stack.length-1],el,g[el]*k);});}
+      else add(stack[stack.length-1],m[1],+(m[2]||1));
+    }
+    return stack[0];
+  }
+  function calcMr(){
+    var f=$('#formulaIn').value.trim(),box=$('#mrOut');
+    if(!f){box.className='verdict bad';box.textContent='请输入化学式。';return;}
+    var o=parseFormula(f),keys=Object.keys(o),unknown=keys.filter(function(k){return AR[k]===undefined;});
+    if(unknown.length){box.className='verdict bad';box.innerHTML='不认识元素 <b>'+unknown.join('、')+'</b>，或化学式格式有误。支持如 Ca(OH)2、Fe2O3、H2SO4（不含结晶水「·」）。';return;}
+    var mr=0,parts=keys.map(function(k){var m=AR[k]*o[k];mr+=m;return k+'：'+AR[k]+'×'+o[k]+'='+m;});
+    var h='<b>'+esc(f)+' 的相对分子质量 = '+mr+'</b><br>'+parts.join('　+　')+' = '+mr+'<br><b>各元素质量比</b>：'+keys.map(function(k){return k+' '+(AR[k]*o[k]);}).join(' : ');
+    h+='<br><b>各元素质量分数</b>：'+keys.map(function(k){return k+' '+(AR[k]*o[k]/mr*100).toFixed(2)+'%';}).join('　');
+    box.className='verdict ok';box.innerHTML=h;
+  }
+  $('#calcMr').addEventListener('click',calcMr);
+  $('#formulaIn').addEventListener('keydown',function(e){if(e.key==='Enter')calcMr();});
+  $('#mrDemo').addEventListener('click',function(){$('#formulaIn').value='Ca(OH)2';calcMr();});
+  calcMr();
+
+  var Q=[
+    {q:'H₂SO₄ 中氢、硫、氧三种元素的质量比为（H-1 S-32 O-16）',o:['2:32:64','1:16:32','2:1:4','1:32:64'],a:0,e:'H₂SO₄ 中 H:2×1=2，S:32，O:4×16=64，质量比 2:32:64=1:16:32。注意题目问的是质量比而非原子个数比 2:1:4。'},
+    {q:'Fe₂O₃ 中铁元素的质量分数为（Fe-56 O-16）',o:['35%','56%','70%','80%'],a:2,e:'Mr=56×2+16×3=160，铁的质量=112，w=112/160×100%=70%。漏乘下标 2 会误算成 35%。'},
+    {q:'根据化学方程式计算时，代入方程式的质量必须是',o:['混合物的总质量','纯净物的质量','溶液的质量','气体的体积'],a:1,e:'方程式反映的是纯净物之间的质量比，含杂质的样品须先换算成纯物质质量（纯量 = 总量 × 纯度），且单位统一为质量。'},
+    {q:'加热 100 g CaCO₃ 使其完全分解（CaCO₃ → CaO + CO₂↑），剩余固体质量为',o:['56 g','44 g','100 g','78 g'],a:0,e:'100 g CaCO₃ 生成 56 g CaO 和 44 g CO₂，固体减少 44 g（即差量法）：剩余 56 g。'},
+    {q:'把 5.6 g 铁粉放入足量 CuSO₄ 溶液，充分反应后固体质量为（Fe-56 Cu-64）',o:['5.6 g','6.4 g','8.0 g','0.8 g'],a:1,e:'Fe + CuSO₄ = FeSO₄ + Cu，56 g Fe 置换出 64 g Cu，5.6 g Fe → 6.4 g Cu（增重 0.8 g，0.8 g 是差量不是固体质量）。'},
+    {q:'100 g 稀盐酸与 10 g CaCO₃ 恰好完全反应，放出 4.4 g CO₂，所得溶液质量为',o:['110 g','105.6 g','100 g','95.6 g'],a:1,e:'m(溶液)=100+10−4.4=105.6 g，逸出气体必须扣除；本题无沉淀也无剩余固体。'},
+    {q:'某石灰石样品含 CaCO₃ 80%，取 50 g 该样品与足量盐酸反应（CaCO₃ : CO₂ = 100 : 44），生成 CO₂ 质量为',o:['22 g','17.6 g','44 g','40 g'],a:1,e:'纯 CaCO₃ = 50×80% = 40 g；100:44 = 40:x → x=17.6 g。直接用 50 g 会误算成 22 g。'},
+    {q:'配制 100 g 溶质质量分数为 16% 的 NaCl 溶液，需 NaCl 和水的质量分别为',o:['16 g、84 g','16 g、100 g','84 g、16 g','10 g、90 g'],a:0,e:'m(NaCl)=100×16%=16 g，m(水)=100−16=84 g。溶液总质量是 100 g 而不是水 100 g。'}
+  ];
+  var ans={};
+  function renderQ(){
+    var h='';
+    Q.forEach(function(q,i){var a=ans[i],done=a!==undefined;
+      h+='<div class="card" style="margin-bottom:11px"><div style="font-weight:700;font-size:14.5px;margin-bottom:7px"><span style="color:var(--green)">'+(i+1)+'.</span> '+esc(q.q)+'</div><div class="opt-grid">';
+      q.o.forEach(function(o,j){var c=done?(j===q.a?'ok':(j===a?'bad':'')):'';
+        h+='<button type="button" class="opt '+c+'" data-q="'+i+'" data-o="'+j+'"'+(done?' disabled':'')+'><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></button>';});
+      h+='</div>';
+      if(done)h+='<div class="explain '+(a===q.a?'':'bad')+'"><b>'+(a===q.a?'✓ 正确':'✗ 答错了')+'</b> · '+q.e+'</div>';
+      h+='</div>';
+    });
+    var n=Object.keys(ans).length,r=Object.keys(ans).filter(function(k){return ans[k]===Q[k].a;}).length;
+    h+='<div class="score-bar"><span>已答 '+n+' / '+Q.length+'</span><strong>'+r+' 题正确</strong><button type="button" class="tool-btn primary" id="qReset" style="margin-left:auto">重新训练</button></div>';
+    $('#quizArea').innerHTML=h;
+    $('#quizArea').querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.q;if(ans[i]!==undefined)return;ans[i]=+b.dataset.o;renderQ();});});
+    $('#qReset').addEventListener('click',function(){ans={};renderQ();});
+  }
+  renderQ();
+})();
+</script>
+</body>
+</html>

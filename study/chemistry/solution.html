@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>溶液与溶解度 · 初中化学专题</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.tabs2{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tabs2 button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 16px;border-radius:9px;font-size:14px;font-weight:600}
+.tabs2 button.active{background:var(--green);border-color:var(--green);color:#fff}
+.curve-wrap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;overflow:hidden}
+.curve-wrap svg{display:block;width:100%;height:auto;min-width:0}
+.curve-wrap.zoomed svg{min-width:620px;width:620px!important}
+.zoom-btn{display:none}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}
+.readout div{background:#f7f9f5;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:13px}
+.readout b{display:block;font-size:17px;color:var(--deep)}
+.pick{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0}
+.pick button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.pick button.on{background:var(--green);border-color:var(--green);color:#fff}
+.verdict{border-radius:10px;padding:12px 15px;font-size:14px;margin-top:10px;line-height:1.75}
+.verdict.ok{background:#eaf7f0;border-left:4px solid #4ba57a;color:#166b44}
+.verdict.bad{background:#fff0ec;border-left:4px solid #d9846c;color:#9b4427}
+.calc-in{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.calc-in label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.calc-in input{border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:110px;font-size:14px;color:var(--ink)}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px;font-size:14px;font-weight:600;color:var(--deep);text-align:left;display:flex;align-items:center;gap:9px;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--green);background:var(--mint)}
+.opt .letter{width:25px;height:25px;border-radius:50%;background:#eef3ed;color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.opt.ok{border-color:#4ba57a;background:#eaf7f0}.opt.ok .letter{background:#4ba57a;color:#fff}
+.opt.bad{border-color:#d9846c;background:#fff1ed}.opt.bad .letter{background:#d9846c;color:#fff}
+.opt:disabled{cursor:default}
+.explain{background:#f7f9f5;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:9px;padding:11px 14px;font-size:13.5px;margin-top:10px;line-height:1.7}
+.explain.bad{border-left-color:var(--orange);background:#fffaf2}
+.score-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--mint);border:1px solid #c9dfd0;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:14px}
+.score-bar strong{font-size:22px;color:var(--green)}
+@media(max-width:800px){.tabs2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tabs2 button{padding:7px 4px;font-size:12px;line-height:1.3}}
+@media(max-width:640px){.readout{grid-template-columns:1fr;gap:6px}.opt-grid{grid-template-columns:1fr;gap:7px}.opt{font-size:13.5px}.zoom-btn{display:inline-block}.calc-in input{width:90px}}
+</style>
+</head>
+<body data-page="solution">
+<a class="skip" href="#main">跳到内容</a>
+<div class="topbar"><div class="wrap">
+  <span class="brand"><span class="dot"></span>初中化学专题 · 跨学期</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="solution.html" class="active">溶液与溶解度</a>
+</div></div>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">CHEMISTRY · SOLUTION</div>
+  <h1>溶液与溶解度</h1>
+  <p>拖动温度读取 KNO₃、NaCl、Ca(OH)₂ 的溶解度曲线，判断饱和与结晶，并用质量分数计算器核对溶液中溶质与水的定量关系。</p>
+  <div class="badges"><span>动态溶解度曲线</span><span>饱和转化判定</span><span>结晶方法选择</span><span>质量分数计算器</span><span>8 题训练</span></div>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="tabs2" role="tablist"><button type="button" data-v="curve" class="active">① 溶解度曲线</button><button type="button" data-v="calc">② 饱和、结晶与计算</button><button type="button" data-v="quiz">③ 训练</button></div>
+
+  <section id="v-curve" class="view">
+    <div class="section-head"><div><span class="step">SOLUBILITY CURVE</span><h2>动态溶解度曲线</h2><p>拖动温度滑块，读取三种典型物质在 100 g 水中的最大溶解量（g）</p></div></div>
+    <div class="card">
+      <div class="toolbar"><span class="label">温度</span><input type="range" id="tempRange" min="0" max="100" step="5" value="20" style="flex:1;min-width:160px" aria-label="调节温度"><strong id="tempVal" style="color:var(--green);min-width:56px">20 ℃</strong><button type="button" class="tool-btn zoom-btn" id="curveZoom">放大看图</button></div>
+      <div class="curve-wrap" id="curveWrap"><svg id="curveSvg" viewBox="0 0 680 320" role="img" aria-label="硝酸钾、氯化钠、氢氧化钙溶解度曲线"></svg></div>
+      <div class="readout" id="curveReadout"></div>
+      <div class="wrong-note">溶解度四要素：<b>一定温度、100 g 溶剂（水）、达到饱和、单位 g</b>。交点表示该温度下两物质溶解度相等（KNO₃ 与 NaCl 约在 24 ℃ 相交）；曲线越陡，溶解度受温度影响越大，越适合用<b>降温结晶</b>提纯。</div>
+    </div>
+  </section>
+
+  <section id="v-calc" class="view" hidden>
+    <div class="section-head"><div><span class="step">SATURATION</span><h2>饱和与不饱和的转化</h2><p>先选定温度与物质，再选操作，判断是否仍饱和及有无晶体析出</p></div></div>
+    <div class="card">
+      <div class="toolbar"><span class="label">物质 / 温度</span><div class="pick" id="subPick" style="margin:0"></div><input type="number" id="satTemp" min="0" max="100" value="20" style="width:74px;border:1px solid var(--line);border-radius:8px;padding:5px 8px" aria-label="温度"> <span class="label">℃</span><span class="label" id="satS" style="margin-left:auto"></span></div>
+      <div class="toolbar"><span class="label">操作</span><div class="pick" id="opPick" style="margin:0"></div></div>
+      <div id="satVerdict" class="verdict ok"></div>
+    </div>
+
+    <div class="section-head" style="margin-top:26px"><div><span class="step">CRYSTALLIZATION</span><h2>结晶方法怎么选？</h2><p>依据溶解度受温度影响的程度选择</p></div></div>
+    <div class="card"><div class="pick" id="crysPick"></div><div id="crysVerdict" class="verdict ok"></div></div>
+
+    <div class="section-head" style="margin-top:26px"><div><span class="step">MASS FRACTION</span><h2>溶质质量分数计算器</h2><p>输入溶质与水的质量，自动判断是否超过溶解度并给出实际浓度</p></div></div>
+    <div class="card">
+      <div class="toolbar"><span class="label">物质与温度</span><div class="pick" id="calcSub" style="margin:0"></div><input type="number" id="calcTemp" min="0" max="100" value="20" style="width:74px;border:1px solid var(--line);border-radius:8px;padding:5px 8px" aria-label="温度"> <span class="label">℃</span></div>
+      <div class="calc-in"><label>加入溶质 <input type="number" id="mSolute" value="40" min="0" step="0.1"> g</label><label>水 <input type="number" id="mWater" value="100" min="1" step="0.1"> g</label></div>
+      <div id="fracVerdict" class="verdict ok"></div>
+      <div class="wrong-note">公式：<b>溶质质量分数 = 溶质质量 ÷ 溶液质量 × 100%</b>；溶液质量 = 溶质 + 溶剂（<b>未溶解的固体不算溶液质量</b>）。某温度下饱和溶液的质量分数 = S ÷ (100 + S) × 100%，一定小于 S%。</div>
+    </div>
+  </section>
+
+  <section id="v-quiz" class="view" hidden>
+    <div class="section-head"><div><span class="step">PRACTICE</span><h2>8 题巩固训练</h2><p>四选一，答后即给错因辨析</p></div></div>
+    <div id="quizArea"></div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><span>初中化学专题 · 广州 2025—2027 人教版 · 溶液与溶解度</span><span><a href="metals.html">← 金属与金属材料</a> · <a href="calculation.html">化学计算专项 →</a> · <a href="../index.html#/topics">专题列表</a> · <a href="../总体制作要求.md">总体制作要求 ↗</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s);},esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
+  document.querySelectorAll('.tabs2 button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs2 button').forEach(function(x){x.classList.toggle('active',x===b);});
+    document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-'+b.dataset.v;});
+  });});
+  var bt=$('#wbBackTop');window.addEventListener('scroll',function(){bt.classList.toggle('wb-show',(window.scrollY||document.documentElement.scrollTop||0)>320);},{passive:true});bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  var TS=[0,10,20,30,40,50,60,70,80,90,100];
+  var DATA={
+    KNO3:{name:'KNO₃ 硝酸钾',color:'#cd6637',vals:[13.3,20.9,31.6,45.8,63.9,85.5,110,138,169,202,246],kind:'陡升型'},
+    NaCl:{name:'NaCl 氯化钠',color:'#126a5c',vals:[35.7,35.8,36.0,36.3,36.6,37.0,37.3,37.8,38.4,39.0,39.8],kind:'平缓型'},
+    CaOH2:{name:'Ca(OH)₂ 氢氧化钙',color:'#36438f',vals:[0.173,0.170,0.165,0.160,0.151,0.138,0.116,0.094,0.074,0.052,0.029],kind:'下降型'}
+  };
+  function sol(key,t){
+    var v=DATA[key].vals,i=0;
+    while(i<TS.length-2&&TS[i+1]<t)i++;
+    var f=(t-TS[i])/(TS[i+1]-TS[i]);
+    return v[i]+(v[i+1]-v[i])*f;
+  }
+  var X0=54,X1=650,Y0=280,Y1=20,MAX=250;
+  function px(t){return X0+(t/100)*(X1-X0);}
+  function py(s){return Y0-(Math.min(s,MAX)/MAX)*(Y0-Y1);}
+  function renderCurve(){
+    var t=+$('#tempRange').value;
+    $('#tempVal').textContent=t+' ℃';
+    var h='<rect x="0" y="0" width="680" height="320" fill="#fff"/>';
+    for(var s=0;s<=250;s+=50){var y=py(s);h+='<line x1="'+X0+'" y1="'+y+'" x2="'+X1+'" y2="'+y+'" stroke="#e7ece6"/><text x="'+(X0-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#8a9b91">'+s+'</text>';}
+    for(var tt=0;tt<=100;tt+=20){var x=px(tt);h+='<line x1="'+x+'" y1="'+Y1+'" x2="'+x+'" y2="'+Y0+'" stroke="#eef2ed"/><text x="'+x+'" y="'+(Y0+16)+'" text-anchor="middle" font-size="10" fill="#8a9b91">'+tt+'</text>';}
+    h+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+X1+'" y2="'+Y0+'" stroke="#60717a" stroke-width="1.5"/><line x1="'+X0+'" y1="'+Y1+'" x2="'+X0+'" y2="'+Y0+'" stroke="#60717a" stroke-width="1.5"/>';
+    h+='<text x="'+(X0-36)+'" y="14" font-size="10" fill="#60717a">溶解度/g</text><text x="'+(X1+6)+'" y="'+(Y0+16)+'" font-size="10" fill="#60717a">温度/℃</text>';
+    Object.keys(DATA).forEach(function(k){
+      var d=DATA[k],pts=TS.map(function(x){return px(x)+','+py(sol(k,x));}).join(' ');
+      h+='<polyline points="'+pts+'" fill="none" stroke="'+d.color+'" stroke-width="'+(k==='CaOH2'?2.5:2.8)+'"'+(k==='CaOH2'?' stroke-dasharray="6 3"':'')+'/>';
+      var y=py(sol(k,t));h+='<circle cx="'+px(t)+'" cy="'+y+'" r="5" fill="'+d.color+'" stroke="#fff" stroke-width="2"/>';
+      var labY=Math.max(Y1+12,Math.min(Y0-8,y-10));
+      h+='<text x="'+(px(t)+8)+'" y="'+labY+'" font-size="11" font-weight="700" fill="'+d.color+'">'+d.name.split(' ')[0]+' '+sol(k,t).toFixed(k==='CaOH2'?3:1)+'</text>';
+    });
+    h+='<line x1="'+px(t)+'" y1="'+Y1+'" x2="'+px(t)+'" y2="'+Y0+'" stroke="#cd6637" stroke-width="1" stroke-dasharray="4 3"/><text x="'+(px(t)+4)+'" y="'+(Y0-4)+'" font-size="10" font-weight="700" fill="#cd6637">'+t+'℃</text>';
+    h+='<text x="'+(X0+8)+'" y="36" font-size="10" fill="#8a6b48">说明：Ca(OH)₂ 溶解度很小，虚线示意其随温度升高反而减小</text>';
+    $('#curveSvg').innerHTML=h;
+    $('#curveReadout').innerHTML=Object.keys(DATA).map(function(k){var v=sol(k,t);
+      return '<div><span style="color:'+DATA[k].color+';font-weight:700">'+DATA[k].name+'</span><b>'+v.toFixed(k==='CaOH2'?3:1)+' g</b><span style="font-size:11.5px;color:var(--muted)">'+DATA[k].kind+' · 每 100 g 水</span></div>';
+    }).join('');
+  }
+  $('#tempRange').addEventListener('input',renderCurve);renderCurve();
+  $('#curveZoom').addEventListener('click',function(){var on=$('#curveWrap').classList.toggle('zoomed');this.textContent=on?'适应屏幕':'放大看图';});
+
+  // 饱和转化
+  var subKeys=['KNO3','NaCl','CaOH2'],opKeys=['加少量该溶质','加水','升高温度','降低温度','恒温蒸发少量水'];
+  var sSub='KNO3',sOp='升高温度';
+  function renderSat(){
+    $('#subPick').innerHTML=subKeys.map(function(k){return '<button type="button" data-sub="'+k+'" class="'+(sSub===k?'on':'')+'">'+DATA[k].name.split(' ')[0]+'</button>';}).join('');
+    $('#opPick').innerHTML=opKeys.map(function(o){return '<button type="button" data-op="'+o+'" class="'+(sOp===o?'on':'')+'">'+o+'</button>';}).join('');
+    var t=+$('#satTemp').value||0,S=sol(sSub,t),inc=DATA[sSub].vals[10]>DATA[sSub].vals[0];
+    $('#satS').textContent=t+'℃ 时溶解度 '+S.toFixed(sSub==='CaOH2'?3:1)+' g / 100 g 水';
+    var out='',ok=true;
+    if(sOp==='加少量该溶质')out='若原溶液已饱和，再加溶质<b>不溶解</b>，溶液仍饱和；若原不饱和，则继续溶解直至饱和。';
+    else if(sOp==='加水'){ok=true;out='加水后溶剂增多，饱和溶液变为<b>不饱和</b>溶液，溶质质量分数减小（溶质质量不变）。';}
+    else if(sOp==='升高温度'){
+      if(inc){ok=true;out=DATA[sSub].name.split(' ')[0]+' 溶解度随温度升高而增大，原饱和溶液变为<b>不饱和</b>，无晶体析出（溶质、溶剂质量均不变）。';}
+      else{ok=false;out=DATA[sSub].name.split(' ')[0]+' 溶解度随温度升高反而<b>减小</b>，饱和溶液会<b>析出晶体</b>，剩余溶液仍饱和。';}
+    }else if(sOp==='降低温度'){
+      if(inc){ok=false;out=DATA[sSub].name.split(' ')[0]+' 溶解度随温度降低明显减小，饱和溶液<b>析出晶体</b>，剩余溶液仍饱和（适合降温结晶）。';}
+      else{ok=true;out=DATA[sSub].name.split(' ')[0]+' 溶解度随温度降低反而增大，饱和溶液变为<b>不饱和</b>，无晶体析出。';}
+    }else{ok=false;out='恒温蒸发水，溶剂减少，会有晶体析出，剩余溶液<b>仍为该温度下的饱和溶液</b>，溶质质量分数不变（仍为 S/(100+S)）。';}
+    var v=$('#satVerdict');v.className='verdict '+(ok?'ok':'bad');v.innerHTML='<b>'+(ok?'✓ 变为不饱和 / 无晶体':'✗ 有晶体析出 / 仍饱和')+'</b><br>'+out;
+    document.querySelectorAll('#subPick [data-sub]').forEach(function(b){b.addEventListener('click',function(){sSub=b.dataset.sub;renderSat();});});
+    document.querySelectorAll('#opPick [data-op]').forEach(function(b){b.addEventListener('click',function(){sOp=b.dataset.op;renderSat();});});
+  }
+  $('#satTemp').addEventListener('input',renderSat);renderSat();
+
+  // 结晶方法
+  var CRYS=[
+    ['KNO₃ 硝酸钾','降温结晶（冷却热饱和溶液）','溶解度随温度升高显著增大（陡升型），高温饱和液降温后大量析晶；先蒸发浓缩至有晶膜，再降温结晶，最后过滤。'],
+    ['NaCl 氯化钠','蒸发结晶','溶解度受温度影响很小（平缓型），降温几乎不析晶，须蒸发溶剂使晶体析出（如海水晒盐）。'],
+    ['Ca(OH)₂ 氢氧化钙','升温结晶（特殊）','溶解度随温度升高反而减小，升高温度可使其饱和液析出固体；初中常考「升温变浑浊」。'],
+    ['KNO₃ 中混少量 NaCl 提纯 KNO₃','降温结晶（重结晶）','高温配成饱和溶液后降温：KNO₃ 溶解度骤降大量析出，NaCl 溶解度变化小仍留在母液中，过滤即得较纯 KNO₃。']
+  ];
+  $('#crysPick').innerHTML=CRYS.map(function(c,i){return '<button type="button" data-cr="'+i+'">'+c[0]+'</button>';}).join('');
+  function crysShow(i){var c=CRYS[i];$('#crysVerdict').innerHTML='<b>'+c[1]+'</b><br>'+c[2];}
+  document.querySelectorAll('#crysPick [data-cr]').forEach(function(b){b.addEventListener('click',function(){crysShow(+b.dataset.cr);});});crysShow(0);
+
+  // 质量分数计算
+  function renderFrac(){
+    var k=sSub,t=+$('#calcTemp').value||0,S=sol(k,t),mS=+$('#mSolute').value||0,mW=+$('#mWater').value||0;
+    var max=mW*S/100,dissolved=Math.min(mS,max),solid=mS-dissolved,w=dissolved/(dissolved+mW)*100;
+    var v=$('#fracVerdict'),full=solid>0.0001;
+    v.className='verdict '+(full?'bad':'ok');
+    v.innerHTML='<b>'+t+'℃ 时 '+DATA[k].name+' 的溶解度为 '+S.toFixed(k==='CaOH2'?3:1)+' g / 100 g 水</b><br>'+
+      '100 g 水最多溶解 '+max.toFixed(k==='CaOH2'?3:1)+' g；实际溶解 <b>'+dissolved.toFixed(k==='CaOH2'?3:1)+' g</b>'+
+      (full?'，另有 <b>'+solid.toFixed(k==='CaOH2'?3:1)+' g 未溶解</b>（为饱和溶液，未溶固体不计入溶液质量）':'（全部溶解，为不饱和溶液）')+
+      '<br>溶液质量 = '+(dissolved+mW).toFixed(2)+' g，<b>溶质质量分数 = '+w.toFixed(2)+'%</b>'+
+      (full?'（也等于 S/(100+S)×100% = '+(S/(100+S)*100).toFixed(2)+'%）':'');
+  }
+  function renderCalcSub(){
+    $('#calcSub').innerHTML=subKeys.map(function(k){return '<button type="button" data-cs="'+k+'" class="'+(sSub===k?'on':'')+'">'+DATA[k].name.split(' ')[0]+'</button>';}).join('');
+  }
+  $('#calcSub').addEventListener('click',function(ev){var b=ev.target.closest('[data-cs]');if(!b)return;sSub=b.dataset.cs;renderSat();renderCalcSub();renderFrac();});
+  renderCalcSub();
+  ['#calcTemp','#mSolute','#mWater'].forEach(function(id){$(id).addEventListener('input',renderFrac);});
+  renderFrac();
+
+  var Q=[
+    {q:'20℃ 时 KNO₃ 的溶解度约为 31.6 g，含义是',o:['20℃ 时 100 g 溶液中含 KNO₃ 31.6 g','20℃ 时 100 g 水中最多溶解 KNO₃ 31.6 g','20℃ 时 31.6 g KNO₃ 与水反应','任意温度下 100 g 水最多溶 31.6 g'],a:1,e:'溶解度四要素：一定温度、100 g 溶剂（水）、饱和、单位 g。是 100 g <b>水</b>而非 100 g 溶液。'},
+    {q:'要把接近饱和的 KNO₃ 溶液变成饱和溶液，下列方法一定可行的是',o:['升高温度','加水','加入 KNO₃ 固体直至不再溶解','倒出一半溶液'],a:2,e:'加溶质至不再溶解一定可达饱和；KNO₃ 溶解度随温度升高而增大，升温更不饱和；加水稀释更不饱和；倒出一半溶液浓度不变。'},
+    {q:'t℃ 时某物质的溶解度为 S g，则该温度下其饱和溶液的溶质质量分数为',o:['S%','S/(100+S)×100%','S/100×100%','100/(100+S)×100%'],a:1,e:'饱和溶液中溶质 S g、水 100 g、溶液 (100+S) g，故质量分数 = S/(100+S)×100%，一定小于 S%。'},
+    {q:'从含少量 NaCl 的 KNO₃ 溶液中提纯 KNO₃，应采用',o:['蒸发结晶','降温结晶','升高温度','加 NaCl 固体'],a:1,e:'KNO₃ 溶解度受温度影响大（陡升），降温时大量析出；NaCl 变化小留在母液中，故用降温结晶（冷却热饱和溶液）。'},
+    {q:'将 20℃ 的饱和石灰水升高到 60℃（Ca(OH)₂ 溶解度随温度升高而减小），会观察到',o:['变澄清','出现浑浊（有固体析出）','无明显变化','产生气泡'],a:1,e:'Ca(OH)₂ 是少数溶解度随温度升高而减小的物质，升温后原溶解的部分 Ca(OH)₂ 析出，溶液变浑浊，剩余溶液仍饱和。'},
+    {q:'20℃ 时向 100 g 水中加入 50 g NaCl（溶解度约 36 g），所得溶液的质量为',o:['150 g','136 g','50 g','100 g'],a:1,e:'最多溶解约 36 g NaCl，剩余约 14 g 未溶；溶液质量 = 100 + 36 = 136 g（未溶固体不计入溶液质量）。'},
+    {q:'关于溶液的说法正确的是',o:['溶液一定是无色透明的','溶液中只能有一种溶质','溶液是均一、稳定的混合物','浊液静置后不会分层'],a:2,e:'CuSO₄ 溶液呈蓝色；溶液可含多种溶质（如生理盐水含 NaCl 和水，糖水可混合）；溶液均一稳定，浊液静置会分层。'},
+    {q:'配制 50 g 溶质质量分数为 10% 的 NaCl 溶液，需 NaCl 与水分别为',o:['5 g 和 45 g','10 g 和 40 g','5 g 和 50 g','50 g 和 5 g'],a:0,e:'m(NaCl)=50×10%=5 g，m(水)=50−5=45 g。注意溶液质量 50 g 不是水的质量。'}
+  ];
+  var ans={};
+  function renderQ(){
+    var h='';
+    Q.forEach(function(q,i){var a=ans[i],done=a!==undefined;
+      h+='<div class="card" style="margin-bottom:11px"><div style="font-weight:700;font-size:14.5px;margin-bottom:7px"><span style="color:var(--green)">'+(i+1)+'.</span> '+esc(q.q)+'</div><div class="opt-grid">';
+      q.o.forEach(function(o,j){var c=done?(j===q.a?'ok':(j===a?'bad':'')):'';
+        h+='<button type="button" class="opt '+c+'" data-q="'+i+'" data-o="'+j+'"'+(done?' disabled':'')+'><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></button>';});
+      h+='</div>';
+      if(done)h+='<div class="explain '+(a===q.a?'':'bad')+'"><b>'+(a===q.a?'✓ 正确':'✗ 答错了')+'</b> · '+q.e+'</div>';
+      h+='</div>';
+    });
+    var n=Object.keys(ans).length,r=Object.keys(ans).filter(function(k){return ans[k]===Q[k].a;}).length;
+    h+='<div class="score-bar"><span>已答 '+n+' / '+Q.length+'</span><strong>'+r+' 题正确</strong><button type="button" class="tool-btn primary" id="qReset" style="margin-left:auto">重新训练</button></div>';
+    $('#quizArea').innerHTML=h;
+    $('#quizArea').querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.q;if(ans[i]!==undefined)return;ans[i]=+b.dataset.o;renderQ();});});
+    $('#qReset').addEventListener('click',function(){ans={};renderQ();});
+  }
+  renderQ();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>酸碱盐与复分解 · 初中化学专题</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.tabs2{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tabs2 button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 16px;border-radius:9px;font-size:14px;font-weight:600}
+.tabs2 button.active{background:var(--green);border-color:var(--green);color:#fff}
+.sol-table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}
+.sol-table th,.sol-table td{border:1px solid var(--line);padding:6px 4px;text-align:center;white-space:nowrap}
+.sol-table th{background:#eef4ee;color:var(--green);font-weight:700}
+.sol-table td:first-child{background:#f7f9f5;font-weight:700;color:var(--deep)}
+.sol-table button{border:0;background:transparent;width:100%;padding:3px;border-radius:5px;font-size:12px;cursor:pointer}
+.sol-table button:hover{outline:2px solid var(--green)}
+.sol-table .s{background:#eaf7f0;color:#166b44}
+.sol-table .m{background:#fff4e0;color:#9a5b12}
+.sol-table .n{background:#fff0ec;color:#a4422b;font-weight:700}
+.sol-table .d{background:#f2f4f2;color:#9aa7a0}
+.ion-pool{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.ion-pool button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 11px;font-size:14px;font-weight:700;color:var(--deep)}
+.ion-pool button.on{background:var(--green);border-color:var(--green);color:#fff}
+.ion-pool button.cat-c{color:#a4422b;border-color:#e8bfb2}
+.ion-pool button.cat-a{color:#166b44;border-color:#a8d6bd}
+.ion-pool button.on.cat-c,.ion-pool button.on.cat-a{color:#fff}
+.verdict{border-radius:10px;padding:12px 15px;font-size:14px;margin-top:10px}
+.verdict.ok{background:#eaf7f0;border-left:4px solid #4ba57a;color:#166b44}
+.verdict.bad{background:#fff0ec;border-left:4px solid #d9846c;color:#9b4427}
+.ph-visual{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.ph-bar{width:100%;height:26px;border-radius:8px;background:linear-gradient(90deg,#e53935,#ff9800,#fdd835,#8bc34a,#43a047,#1e88e5,#5e35b1);position:relative;margin:12px 0 6px}
+.ph-mark{position:absolute;top:-8px;width:4px;height:42px;background:#172d38;border:2px solid #fff;border-radius:3px;box-shadow:0 1px 4px #0004}
+.ph-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.ind{display:inline-flex;gap:8px;align-items:center;background:#f7f9f5;border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:13px}
+.ind i{width:16px;height:16px;border-radius:50%;border:1px solid #0002;display:inline-block}
+.net-svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
+.net-node{cursor:pointer}
+.net-node:hover circle{stroke-width:3}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px;font-size:14.5px;font-weight:600;color:var(--deep);text-align:left;display:flex;align-items:center;gap:9px;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--green);background:var(--mint)}
+.opt .letter{width:25px;height:25px;border-radius:50%;background:#eef3ed;color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.opt.ok{border-color:#4ba57a;background:#eaf7f0}.opt.ok .letter{background:#4ba57a;color:#fff}
+.opt.bad{border-color:#d9846c;background:#fff1ed}.opt.bad .letter{background:#d9846c;color:#fff}
+.opt:disabled{cursor:default}
+.explain{background:#f7f9f5;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:9px;padding:11px 14px;font-size:13.5px;margin-top:10px;line-height:1.7}
+.explain.bad{border-left-color:var(--orange);background:#fffaf2}
+.score-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--mint);border:1px solid #c9dfd0;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:14px}
+.score-bar strong{font-size:22px;color:var(--green)}
+@media(max-width:640px){.tabs2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tabs2 button{padding:7px 4px;font-size:12px;line-height:1.3}}
+@media(max-width:640px){.opt-grid{grid-template-columns:1fr;gap:7px}.opt{font-size:13.5px}.table-scroll{padding:6px}.sol-table{font-size:11px}.sol-table th,.sol-table td{padding:4px 2px}.sol-table button{font-size:11px}}
+</style>
+</head>
+<body data-page="acid-base-salt">
+<a class="skip" href="#main">跳到内容</a>
+<div class="topbar"><div class="wrap">
+  <span class="brand"><span class="dot"></span>初中化学专题 · 跨学期</span>
+  <a href="../index.html#/topics">← 专题列表</a>
+  <a href="index.html">专题导览</a>
+  <a href="acid-base-salt.html" class="active">酸碱盐与复分解</a>
+</div></div>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">CHEMISTRY · ACID BASE SALT</div>
+  <h1>酸碱盐与复分解</h1>
+  <p>中考推断与实验题的核心工具：用溶解性表快速判断沉淀，实时检验离子能否共存，理解 pH 与中和，串起酸碱盐转化网络。</p>
+  <div class="badges"><span>溶解性速查</span><span>离子共存判定器</span><span>pH 与指示剂</span><span>转化网络图</span><span>8 题训练</span></div>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="tabs2" role="tablist"><button type="button" data-v="sol" class="active">① 溶解性与离子共存</button><button type="button" data-v="ph">② 复分解与 pH</button><button type="button" data-v="net">③ 转化网络与训练</button></div>
+
+  <section id="v-sol" class="view">
+    <div class="section-head"><div><span class="step">SOLUBILITY</span><h2>酸碱盐溶解性表</h2><p>点任意交叉格看物质、溶解性与沉淀特征；口诀：钾钠铵盐硝酸盐全溶，盐酸盐不溶银，硫酸盐不溶钡，碳酸盐只溶钾钠铵</p></div></div>
+    <div class="table-scroll" id="solWrap"><div id="solTable"></div></div>
+    <div id="solMsg" class="explain" style="margin-top:10px">点击表格中的格子，查看对应物质的溶解性与初中常考特征。</div>
+
+    <div class="section-head" style="margin-top:26px"><div><span class="step">ION COEXISTENCE</span><h2>离子共存判定器</h2><p>点选 2–3 个离子，自动判断是否能在同一溶液中大量共存</p></div></div>
+    <div class="card">
+      <div class="toolbar"><span class="label">阳离子</span><div class="ion-pool" id="catPool" style="margin:0"></div></div>
+      <div class="toolbar"><span class="label">阴离子</span><div class="ion-pool" id="aniPool" style="margin:0"></div></div>
+      <div class="toolbar"><button type="button" class="tool-btn" id="ionClear">清空已选</button><span class="label" id="ionSelected" style="margin-left:auto"></span></div>
+      <div id="ionVerdict" class="verdict ok">请选择至少 2 个离子（建议先选 1 个阳离子 + 1 个阴离子）。</div>
+      <div class="wrong-note">审题三看：① <b>无色</b>溶液排除 Cu²⁺（蓝）、Fe²⁺（浅绿）、Fe³⁺（黄）、MnO₄⁻（紫红）；② <b>酸性</b>（pH&lt;7）隐含 H⁺，<b>碱性</b>（pH&gt;7）隐含 OH⁻；③ 与题给离子生成沉淀、气体或水的离子不能大量共存。</div>
+    </div>
+  </section>
+
+  <section id="v-ph" class="view" hidden>
+    <div class="section-head"><div><span class="step">DOUBLE DISPLACEMENT</span><h2>复分解反应能否发生？</h2><p>点击反应组合，按「反应物条件 + 生成物条件」两步判断</p></div></div>
+    <div class="card"><div class="ion-pool" id="rxPool"></div><div id="rxVerdict" class="verdict ok">选择一组反应物，查看能否发生复分解及原因。</div>
+      <div class="wrong-note">复分解条件：<b>反应物</b>须都可溶（有酸参加时，酸可溶不溶碳酸盐/金属氧化物）；<b>生成物</b>至少有一个沉淀 ↓、气体 ↑ 或水。酸碱中和一定发生（生成水）。</div>
+    </div>
+
+    <div class="section-head" style="margin-top:26px"><div><span class="step">PH &amp; NEUTRALIZATION</span><h2>pH、指示剂与中和</h2><p>拖动 pH 滑块看指示剂颜色；观察稀释时 pH 如何趋近 7</p></div></div>
+    <div class="card">
+      <div class="ph-visual"><div style="flex:1;min-width:240px"><span class="label">当前 pH</span> <strong id="phVal" style="font-size:26px;color:var(--green)">7</strong><div class="ph-bar" id="phBar"><span class="ph-mark" id="phMark" style="left:50%"></span></div><div class="ph-scale"><span>0 强酸</span><span>7 中性</span><span>14 强碱</span></div></div>
+        <input type="range" id="phRange" min="0" max="14" step="1" value="7" style="width:100%;max-width:260px" aria-label="调节pH">
+      </div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px"><span class="ind">紫色石蕊 <i id="litmus"></i><b id="litmusTxt"></b></span><span class="ind">无色酚酞 <i id="phenol"></i><b id="phenolTxt"></b></span><span class="ind" id="phNature"></span></div>
+      <div class="toolbar" style="margin-top:14px"><button type="button" class="tool-btn primary" id="diluteAcid">稀释酸（pH=2 → 加水）</button><button type="button" class="tool-btn primary" id="diluteBase">稀释碱（pH=12 → 加水）</button><span class="label" id="diluteMsg" style="margin-left:auto"></span></div>
+      <div class="wrong-note">中和反应实质 <b>H⁺ + OH⁻ = H₂O</b>，放热；酸加水稀释 pH 增大但<b>只能无限接近 7，不会大于 7</b>；碱加水稀释 pH 减小但不会小于 7。测 pH 不能先把 pH 试纸润湿（会稀释导致误差）。</div>
+    </div>
+  </section>
+
+  <section id="v-net" class="view" hidden>
+    <div class="section-head"><div><span class="step">TRANSFORMATION</span><h2>酸碱盐转化网络</h2><p>点击节点高亮相关转化路径</p></div></div>
+    <div class="card">
+      <svg class="net-svg" viewBox="0 0 680 300" role="img" aria-label="酸碱盐转化关系图">
+        <defs><marker id="na" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#cd6637"/></marker></defs>
+        <g stroke="#cd6637" stroke-width="1.6" fill="none" marker-end="url(#na)">
+          <path d="M120 90 L240 60"/><path d="M240 80 L120 120"/><path d="M330 90 L440 60"/><path d="M440 80 L330 120"/><path d="M120 200 L240 240"/><path d="M240 220 L120 230"/><path d="M330 220 L440 240"/><path d="M440 220 L330 240"/><path d="M280 150 L400 150"/><path d="M400 160 L280 170"/><path d="M100 150 L160 150"/><path d="M520 150 L580 150"/>
+        </g>
+        <g font-size="10" fill="#8a6b48">
+          <text x="160" y="65">+碱</text><text x="175" y="112">+酸</text><text x="370" y="65">+盐</text><text x="370" y="112">+酸</text>
+          <text x="160" y="250">+盐</text><text x="175" y="208">+酸</text><text x="370" y="250">+碱</text><text x="370" y="208">+盐</text>
+          <text x="325" y="142">中和</text><text x="325" y="180">盐+酸</text>
+        </g>
+        <g class="net-node" data-n="oxide" transform="translate(80,150)"><circle r="34" fill="#e4ecf6" stroke="#24486e" stroke-width="2"/><text text-anchor="middle" y="5" font-size="13" font-weight="700" fill="#24486e">氧化物</text></g>
+        <g class="net-node" data-n="acid" transform="translate(210,70)"><circle r="34" fill="#e3e7fb" stroke="#36438f" stroke-width="2"/><text text-anchor="middle" y="5" font-size="14" font-weight="700" fill="#36438f">酸</text></g>
+        <g class="net-node" data-n="base" transform="translate(210,230)"><circle r="34" fill="#e2f2ea" stroke="#1e6048" stroke-width="2"/><text text-anchor="middle" y="5" font-size="14" font-weight="700" fill="#1e6048">碱</text></g>
+        <g class="net-node" data-n="salt1" transform="translate(360,70)"><circle r="34" fill="#fff0d6" stroke="#8a5812" stroke-width="2"/><text text-anchor="middle" y="5" font-size="14" font-weight="700" fill="#8a5812">盐</text></g>
+        <g class="net-node" data-n="salt2" transform="translate(360,230)"><circle r="34" fill="#fff0d6" stroke="#8a5812" stroke-width="2"/><text text-anchor="middle" y="5" font-size="14" font-weight="700" fill="#8a5812">新盐</text></g>
+        <g class="net-node" data-n="metal" transform="translate(470,150)"><circle r="34" fill="#e9eef3" stroke="#3a5265" stroke-width="2"/><text text-anchor="middle" y="5" font-size="13" font-weight="700" fill="#3a5265">金属</text></g>
+        <g class="net-node" data-n="h2o" transform="translate(610,150)"><circle r="28" fill="#dff3e3" stroke="#1c6331" stroke-width="2"/><text text-anchor="middle" y="5" font-size="13" font-weight="700" fill="#1c6331">H₂O</text></g>
+      </svg>
+      <div id="netMsg" class="explain" style="margin-top:10px">点击图中「酸、碱、盐、氧化物、金属」节点，查看代表反应与发生条件。</div>
+    </div>
+
+    <div class="section-head" style="margin-top:26px"><div><span class="step">PRACTICE</span><h2>8 题巩固训练</h2><p>四选一，答后即给错因辨析与解题线索</p></div></div>
+    <div id="quizArea"></div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><span>初中化学专题 · 广州 2025—2027 人教版 · 酸碱盐与复分解</span><span><a href="equations.html">← 化学方程式与配平</a> · <a href="gas-prep.html">常见气体制取与检验 →</a> · <a href="../index.html#/topics">专题列表</a> · <a href="../总体制作要求.md">总体制作要求 ↗</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s);},esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
+  document.querySelectorAll('.tabs2 button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs2 button').forEach(function(x){x.classList.toggle('active',x===b);});
+    document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='v-'+b.dataset.v;});
+  });});
+  var bt=$('#wbBackTop');window.addEventListener('scroll',function(){bt.classList.toggle('wb-show',(window.scrollY||document.documentElement.scrollTop||0)>320);},{passive:true});bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  // 溶解性表
+  var CATS=['H⁺','NH₄⁺','K⁺','Na⁺','Ba²⁺','Ca²⁺','Mg²⁺','Al³⁺','Fe³⁺','Cu²⁺','Ag⁺'];
+  var ANIS=['OH⁻','NO₃⁻','Cl⁻','SO₄²⁻','CO₃²⁻'];
+  var SOL={
+    'H⁺':['水','酸','酸','酸','酸','酸'],
+    'NH₄⁺':['溶·氨水','溶','溶','溶','溶','溶'],
+    'K⁺':['溶','溶','溶','溶','溶','溶'],
+    'Na⁺':['溶','溶','溶','溶','溶','溶'],
+    'Ba²⁺':['溶','溶','溶','不溶↓','不溶↓','—'],
+    'Ca²⁺':['微溶','溶','溶','微溶','不溶↓','—'],
+    'Mg²⁺':['不溶↓','溶','溶','溶','微溶/不溶↓','—'],
+    'Al³⁺':['不溶↓','溶','溶','溶','—','—'],
+    'Fe³⁺':['不溶↓','溶','溶','溶','—','—'],
+    'Cu²⁺':['不溶↓','溶','溶','溶','不溶↓','—'],
+    'Ag⁺':['不溶↓','溶','不溶↓','微溶','不溶↓','—']
+  };
+  var NOTE={
+    'Ag⁺|Cl⁻':'AgCl 白色沉淀，不溶于稀硝酸——检验 Cl⁻ 或 Ag⁺ 的特征反应。',
+    'Ba²⁺|SO₄²⁻':'BaSO₄ 白色沉淀，不溶于稀硝酸——检验 SO₄²⁻ 的特征反应（先加稀盐酸排除 CO₃²⁻、Ag⁺ 干扰）。',
+    'Ba²⁺|CO₃²⁻':'BaCO₃ 白色沉淀，可溶于稀盐酸并放出 CO₂（与 BaSO₄ 的区分点）。',
+    'Ca²⁺|CO₃²⁻':'CaCO₃ 白色沉淀，大理石/石灰石主要成分，溶于盐酸放 CO₂。',
+    'Cu²⁺|OH⁻':'Cu(OH)₂ 蓝色沉淀——Cu²⁺ 的特征检验，加热分解为黑色 CuO。',
+    'Fe³⁺|OH⁻':'Fe(OH)₃ 红褐色沉淀——Fe³⁺ 的特征检验。',
+    'Mg²⁺|OH⁻':'Mg(OH)₂ 白色沉淀。',
+    'Ca²⁺|OH⁻':'Ca(OH)₂ 微溶，澄清石灰水即其饱和溶液，用于检验 CO₂。',
+    'Ag⁺|OH⁻':'AgOH 极不稳定，立即分解为棕黑色 Ag₂O 沉淀。',
+    'H⁺|OH⁻':'H⁺ + OH⁻ = H₂O，中和反应的实质，放出热量。',
+    'H⁺|CO₃²⁻':'2H⁺ + CO₃²⁻ = H₂O + CO₂↑，碳酸盐遇酸放气。',
+    'NH₄⁺|OH⁻':'NH₄⁺ + OH⁻ 加热 = NH₃↑ + H₂O，氨气使湿润红色石蕊试纸变蓝。'
+  };
+  var th='<tr><th>阳离子 \\ 阴离子</th>'+ANIS.map(function(a){return '<th>'+a+'</th>';}).join('')+'</tr>';
+  var tb=CATS.map(function(c){return '<tr><td>'+c+'</td>'+ANIS.map(function(a,i){
+    var v=SOL[c][i],cls=v.indexOf('不溶')>=0?'n':v.indexOf('微')>=0?'m':v==='—'?'d':'s';
+    return '<td><button type="button" data-c="'+c+'" data-a="'+a+'" class="'+cls+'">'+v+'</button></td>';
+  }).join('')+'</tr>';}).join('');
+  $('#solTable').innerHTML='<table class="sol-table"><thead>'+th+'</thead><tbody>'+tb+'</tbody></table>';
+  $('#solTable').querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var c=b.dataset.c,a=b.dataset.a,key=c+'|'+a,name=c.replace('⁺','').replace('²','').replace('³','')+a.replace('⁻','').replace('²','');
+      $('#solMsg').innerHTML='<b>'+esc(c)+' 与 '+esc(a)+'</b> → '+esc(b.innerText)+'<br>'+esc(NOTE[key]||('记忆口诀：钾钠铵盐硝酸盐全溶；盐酸盐不溶银；硫酸盐不溶钡；碳酸盐只溶钾钠铵；碱溶钾钠钡，钙微溶。'));
+    });
+  });
+
+  // 离子共存判定器
+  var CATION=['H⁺','NH₄⁺','K⁺','Na⁺','Ba²⁺','Ca²⁺','Mg²⁺','Al³⁺','Fe³⁺','Cu²⁺','Ag⁺'];
+  var ANION=['OH⁻','NO₃⁻','Cl⁻','SO₄²⁻','CO₃²⁻'];
+  var RULES=[
+    {a:'H⁺',b:'OH⁻',eq:'H⁺ + OH⁻ = H₂O',ph:'生成水，不能大量共存'},
+    {a:'H⁺',b:'CO₃²⁻',eq:'2H⁺ + CO₃²⁻ = H₂O + CO₂↑',ph:'生成气体和水，不能大量共存'},
+    {a:'NH₄⁺',b:'OH⁻',eq:'NH₄⁺ + OH⁻ —△→ NH₃↑ + H₂O',ph:'加热放出氨气，不能大量共存'},
+    {a:'Ba²⁺',b:'SO₄²⁻',eq:'Ba²⁺ + SO₄²⁻ = BaSO₄↓',ph:'白色沉淀（不溶于稀硝酸）'},
+    {a:'Ba²⁺',b:'CO₃²⁻',eq:'Ba²⁺ + CO₃²⁻ = BaCO₃↓',ph:'白色沉淀（溶于酸放气）'},
+    {a:'Ca²⁺',b:'CO₃²⁻',eq:'Ca²⁺ + CO₃²⁻ = CaCO₃↓',ph:'白色沉淀'},
+    {a:'Mg²⁺',b:'OH⁻',eq:'Mg²⁺ + 2OH⁻ = Mg(OH)₂↓',ph:'白色沉淀'},
+    {a:'Al³⁺',b:'OH⁻',eq:'Al³⁺ + 3OH⁻ = Al(OH)₃↓',ph:'白色胶状沉淀（过量强碱可溶）'},
+    {a:'Cu²⁺',b:'OH⁻',eq:'Cu²⁺ + 2OH⁻ = Cu(OH)₂↓',ph:'蓝色沉淀'},
+    {a:'Fe³⁺',b:'OH⁻',eq:'Fe³⁺ + 3OH⁻ = Fe(OH)₃↓',ph:'红褐色沉淀'},
+    {a:'Ag⁺',b:'Cl⁻',eq:'Ag⁺ + Cl⁻ = AgCl↓',ph:'白色沉淀（不溶于稀硝酸）'},
+    {a:'Ag⁺',b:'CO₃²⁻',eq:'2Ag⁺ + CO₃²⁻ = Ag₂CO₃↓',ph:'浅黄色沉淀'},
+    {a:'Ag⁺',b:'SO₄²⁻',eq:'2Ag⁺ + SO₄²⁻ = Ag₂SO₄↓',ph:'微溶，浓度较大时析出沉淀'},
+    {a:'Ca²⁺',b:'SO₄²⁻',eq:'Ca²⁺ + SO₄²⁻ = CaSO₄↓',ph:'微溶，浓度较大时析出沉淀'}
+  ];
+  var selIon=[];
+  function renderIons(){
+    $('#catPool').innerHTML=CATION.map(function(x){return '<button type="button" data-ion="'+x+'" class="'+(selIon.indexOf(x)>=0?'on ':'')+'cat-c">'+x+'</button>';}).join('');
+    $('#aniPool').innerHTML=ANION.map(function(x){return '<button type="button" data-ion="'+x+'" class="'+(selIon.indexOf(x)>=0?'on ':'')+'cat-a">'+x+'</button>';}).join('');
+    $('#ionSelected').textContent='已选：'+(selIon.join('、')||'无');
+    document.querySelectorAll('.ion-pool button').forEach(function(b){b.addEventListener('click',function(){
+      var x=b.dataset.ion;
+      var idx=selIon.indexOf(x);if(idx>=0)selIon.splice(idx,1);else selIon.push(x);renderIons();
+    });});
+    judgeIons();
+  }
+  function judgeIons(){
+    var box=$('#ionVerdict');
+    if(selIon.length<2){box.className='verdict ok';box.textContent='请选择至少 2 个离子（建议先选 1 个阳离子 + 1 个阴离子）。';return;}
+    var hits=[];
+    RULES.forEach(function(r){if(selIon.indexOf(r.a)>=0&&selIon.indexOf(r.b)>=0)hits.push(r);});
+    if(hits.length){
+      box.className='verdict bad';
+      box.innerHTML='<b>✗ 不能大量共存</b><br>'+hits.map(function(h){return '· '+h.eq+'（'+h.ph+'）';}).join('<br>');
+    }else{
+      box.className='verdict ok';
+      box.innerHTML='<b>✓ 可以大量共存</b>：所选离子两两之间不生成沉淀、气体或水。<br><span style="font-size:12.5px">提醒：若题干还有「无色 / 酸性 / 碱性」限制，仍需排除有色离子或隐含 H⁺、OH⁻ 的冲突。</span>';
+    }
+  }
+  $('#ionClear').addEventListener('click',function(){selIon=[];renderIons();});
+  renderIons();
+
+  // 复分解判定
+  var RX=[
+    {t:'HCl + NaOH',ok:true,eq:'HCl + NaOH = NaCl + H₂O',why:'酸碱中和，生成水，反应一定发生。'},
+    {t:'NaCl + KNO₃',ok:false,eq:'不反应',why:'交换成分得 NaNO₃ 与 KCl，均可溶，既无沉淀也无气体或水，不满足复分解条件。'},
+    {t:'AgNO₃ + NaCl',ok:true,eq:'AgNO₃ + NaCl = AgCl↓ + NaNO₃',why:'两种反应物均可溶，生成 AgCl 白色沉淀。'},
+    {t:'BaCl₂ + Na₂SO₄',ok:true,eq:'BaCl₂ + Na₂SO₄ = BaSO₄↓ + 2NaCl',why:'生成不溶于稀硝酸的 BaSO₄ 白色沉淀。'},
+    {t:'Na₂CO₃ + HCl',ok:true,eq:'Na₂CO₃ + 2HCl = 2NaCl + H₂O + CO₂↑',why:'生成 CO₂ 气体与水。'},
+    {t:'CaCO₃ + HCl',ok:true,eq:'CaCO₃ + 2HCl = CaCl₂ + H₂O + CO₂↑',why:'虽有难溶的 CaCO₃，但有酸参加且生成气体与水，反应可以发生（实验室制 CO₂）。'},
+    {t:'CuSO₄ + NaOH',ok:true,eq:'CuSO₄ + 2NaOH = Cu(OH)₂↓ + Na₂SO₄',why:'生成 Cu(OH)₂ 蓝色沉淀。'},
+    {t:'Cu + AgNO₃',ok:false,eq:'不属于复分解',why:'这是置换反应（金属 + 盐），不是复分解；复分解是化合物之间互相交换成分。'},
+    {t:'BaSO₄ + HCl',ok:false,eq:'不反应',why:'BaSO₄ 既不溶于水也不溶于酸，无法提供自由移动的离子，反应不能发生。'}
+  ];
+  $('#rxPool').innerHTML=RX.map(function(r,i){return '<button type="button" data-rx="'+i+'">'+r.t+'</button>';}).join('');
+  $('#rxPool').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+    var r=RX[+b.dataset.rx],v=$('#rxVerdict');
+    v.className='verdict '+(r.ok?'ok':'bad');
+    v.innerHTML='<b>'+(r.ok?'✓ 能发生':'✗ 不能发生 / 不属于复分解')+'</b>　'+r.eq+'<br>'+r.why;
+  });});
+
+  // pH
+  function phRender(){
+    var p=+$('#phRange').value;
+    $('#phVal').textContent=p;
+    $('#phMark').style.left=(p/14*100)+'%';
+    var lit=p<7?'红':p===7?'紫':'蓝',litC=p<7?'#e53935':p===7?'#8e24aa':'#1e88e5';
+    var phe=p>7?'红':(p===7||p<7)?'无色':'无色',pheC=p>7?'#e53935':'#ffffff';
+    $('#litmus').style.background=litC;$('#litmusTxt').textContent=lit;
+    $('#phenol').style.background=pheC;$('#phenolTxt').textContent=phe;
+    $('#phNature').innerHTML='<b>'+(p<7?'酸性（pH&lt;7）':p===7?'中性（pH=7）':'碱性（pH&gt;7）')+'</b>';
+  }
+  $('#phRange').addEventListener('input',phRender);phRender();
+  $('#diluteAcid').addEventListener('click',function(){$('#phRange').value=4;phRender();$('#diluteMsg').textContent='pH 从 2 升到 4，继续加水只会无限接近 7，永远小于 7。';});
+  $('#diluteBase').addEventListener('click',function(){$('#phRange').value=10;phRender();$('#diluteMsg').textContent='pH 从 12 降到 10，继续加水只会无限接近 7，永远大于 7。';});
+
+  // 转化网络
+  var NET={
+    acid:'酸的通性：① 与指示剂（石蕊变红）；② 与活泼金属（H 前）生成 H₂；③ 与金属氧化物生成盐和水；④ 与碱中和生成盐和水；⑤ 与盐反应生成新酸新盐（须有沉淀/气体/水）。例：2HCl + CaCO₃ = CaCl₂ + H₂O + CO₂↑。',
+    base:'碱的通性：① 石蕊变蓝、酚酞变红；② 与非金属氧化物（如 CO₂）生成盐和水；③ 与酸中和；④ 与某些盐生成新碱新盐（反应物均可溶，生成沉淀）。例：Ca(OH)₂ + CO₂ = CaCO₃↓ + H₂O。',
+    salt1:'盐的反应：① 与金属置换（前金换后金，盐可溶）；② 与酸、碱、盐发生复分解（满足沉淀/气体/水）。例：Na₂CO₃ + Ca(OH)₂ = CaCO₃↓ + 2NaOH。',
+    salt2:'盐与盐反应要求<b>两种反应物都可溶</b>，且生成物中有沉淀。例：BaCl₂ + Na₂SO₄ = BaSO₄↓ + 2NaCl。',
+    oxide:'氧化物转化：金属氧化物 + 酸 → 盐 + 水（如 CuO + 2HCl = CuCl₂ + H₂O）；非金属氧化物 + 碱 → 盐 + 水（如 CO₂ + 2NaOH = Na₂CO₃ + H₂O）。',
+    metal:'金属 → 盐：① 金属 + 酸 → 盐 + H₂（H 前金属，K Ca Na 除外）；② 金属 + 盐 → 新金属 + 新盐（前金换后金，K Ca Na 除外）。例：Fe + CuSO₄ = FeSO₄ + Cu。',
+    h2o:'水可由中和反应、金属氧化物与酸反应、非金属氧化物与碱反应生成；电解水 2H₂O 通电 2H₂↑ + O₂↑ 又生成单质。'
+  };
+  document.querySelectorAll('.net-node').forEach(function(g){g.addEventListener('click',function(){$('#netMsg').innerHTML='<b>'+esc(g.querySelector('text').textContent)+'</b><br>'+NET[g.dataset.n];});});
+
+  // 训练 8 题
+  var Q=[
+    {q:'下列各组离子在无色溶液中能大量共存的是',o:['Na⁺、Cu²⁺、Cl⁻','H⁺、Na⁺、CO₃²⁻','K⁺、Ba²⁺、NO₃⁻','Ag⁺、Na⁺、Cl⁻'],a:2,e:'A 中 Cu²⁺ 呈蓝色且不符合无色；B 中 2H⁺+CO₃²⁻=H₂O+CO₂↑；D 中 Ag⁺+Cl⁻=AgCl↓；C 三种离子间不生成沉淀、气体、水，且均无色。'},
+    {q:'下列反应不能发生的是',o:['BaCl₂ + Na₂SO₄','Na₂CO₃ + 稀 HCl','NaCl + KNO₃','Fe + CuSO₄'],a:2,e:'NaCl 与 KNO₃ 交换成分得 NaNO₃、KCl，均可溶，无沉淀/气体/水，不能发生复分解；其余分别生成 BaSO₄↓、CO₂↑、Cu 置换。'},
+    {q:'检验某无色溶液是否含 SO₄²⁻，正确操作是',o:['直接滴加 BaCl₂ 溶液','先加稀盐酸无现象，再加 BaCl₂ 溶液','滴加 AgNO₃ 溶液','先加稀硝酸再加 NaCl 溶液'],a:1,e:'先加稀盐酸可排除 CO₃²⁻（会产生气泡）与 Ag⁺（生成 AgCl 沉淀）干扰，再加 BaCl₂ 出现不溶于酸的白色沉淀 BaSO₄，才能确认 SO₄²⁻。注意不能用稀硝酸酸化（会把 SO₃²⁻ 氧化成 SO₄²⁻ 造成假阳性）。'},
+    {q:'向紫色石蕊试液中通入过量 CO₂，溶液最终呈',o:['紫色','红色','蓝色','无色'],a:1,e:'CO₂ + H₂O = H₂CO₃，碳酸显酸性，使紫色石蕊变红；碳酸易分解但过量 CO₂ 持续存在，溶液呈酸性。注意 CO₂ 不能使干燥石蕊变色。'},
+    {q:'中和反应的实质是',o:['酸与碱生成盐和水','H⁺ 与 OH⁻ 结合生成 H₂O','生成沉淀','放出气体'],a:1,e:'A 是宏观定义，微观实质是 H⁺ + OH⁻ = H₂O；中和一定放热，但不一定有沉淀或气体。'},
+    {q:'pH=2 的盐酸加水稀释 100 倍后，pH 约为',o:['0','2','4','9'],a:2,e:'酸性溶液稀释时 c(H⁺) 减小、pH 增大；稀释 100 倍 pH 约增大 2 个单位至 4，但无论怎么稀释都只能趋近 7，不会等于或大于 7。'},
+    {q:'下列试剂中，不能用于鉴别稀盐酸与氢氧化钠溶液的是',o:['紫色石蕊试液','无色酚酞试液','pH 试纸','NaCl 溶液'],a:3,e:'NaCl 与盐酸、NaOH 均不反应，都无明显现象，无法鉴别；石蕊（红/蓝）、酚酞（无色/红）、pH 试纸（<7/>7）均可区分。'},
+    {q:'用下列物质除去 NaCl 溶液中的 Na₂CO₃，不引入新杂质的是',o:['稀硫酸','稀盐酸','Ca(NO₃)₂ 溶液','Ba(OH)₂ 溶液'],a:1,e:'Na₂CO₃ + 2HCl = 2NaCl + H₂O + CO₂↑，过量盐酸可蒸发除去，不引入新杂质；其余分别引入 SO₄²⁻、NO₃⁻、Ba²⁺/OH⁻ 等新杂质。'}
+  ];
+  var ans={};
+  function renderQ(){
+    var h='';
+    Q.forEach(function(q,i){
+      var a=ans[i],done=a!==undefined;
+      h+='<div class="card" style="margin-bottom:11px"><div style="font-weight:700;font-size:14.5px;margin-bottom:7px"><span style="color:var(--green)">'+(i+1)+'.</span> '+esc(q.q)+'</div><div class="opt-grid">';
+      q.o.forEach(function(o,j){var c=done?(j===q.a?'ok':(j===a?'bad':'')):'';
+        h+='<button type="button" class="opt '+c+'" data-q="'+i+'" data-o="'+j+'"'+(done?' disabled':'')+'><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></button>';});
+      h+='</div>';
+      if(done)h+='<div class="explain '+(a===q.a?'':'bad')+'"><b>'+(a===q.a?'✓ 正确':'✗ 答错了')+'</b> · '+q.e+'</div>';
+      h+='</div>';
+    });
+    var n=Object.keys(ans).length,r=Object.keys(ans).filter(function(k){return ans[k]===Q[k].a;}).length;
+    h+='<div class="score-bar"><span>已答 '+n+' / '+Q.length+'</span><strong>'+r+' 题正确</strong><button type="button" class="tool-btn primary" id="qReset" style="margin-left:auto">重新训练</button></div>';
+    $('#quizArea').innerHTML=h;
+    $('#quizArea').querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.q;if(ans[i]!==undefined)return;ans[i]=+b.dataset.o;renderQ();});});
+    $('#qReset').addEventListener('click',function(){ans={};renderQ();});
+  }
+  renderQ();
+})();
+</script>
+</body>
+</html>
