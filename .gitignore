@@ -1,0 +1,3 @@
+*.baiduyun.*
+.workbuddy/
+.playwright-cli/
