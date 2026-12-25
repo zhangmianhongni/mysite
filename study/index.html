@@ -32,29 +32,34 @@
 .ch-card p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6}
 @media(max-width:960px){.ch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ch-grid{grid-template-columns:1fr}.ch-head h2{font-size:21px}.ch-enter{width:100%;text-align:center}}
+.path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.path-card{display:flex;flex-direction:column;min-height:230px;padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);color:var(--ink);position:relative;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.path-card:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-70px;top:-70px;background:radial-gradient(circle,#126a5c14,transparent 70%);pointer-events:none}
+.path-card[href]:hover{transform:translateY(-4px);border-color:#98b8a6;box-shadow:0 16px 34px #203e3014}
+.path-card .path-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.path-card .path-step{font-size:12px;letter-spacing:2px;color:var(--green);font-weight:700}
+.path-card .path-tag{font-size:11px;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--green);border:1px solid #c9dfd0;font-weight:600}
+.path-card h3{font-size:24px;line-height:1.4;margin:18px 0 8px;font-weight:600}
+.path-card p{font-size:14px;color:var(--muted);margin:0;line-height:1.8;max-width:440px}
+.path-card .path-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.path-card .path-bottom{margin-top:auto;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--green);font-weight:600}
+.path-card .arrow{font-size:20px;line-height:1}
+.topic-card.is-planned{opacity:.68;cursor:default}
+.topic-card.is-planned:hover{transform:none;border-color:var(--line)}
+.topic-card .topic-status{align-self:flex-start;font-size:11px;padding:2px 9px;border-radius:999px;background:#fff0ce;border-color:#efd9a8;color:#a15a1c;font-weight:600}
+.topic-card .topic-status.open{background:var(--mint);color:var(--green);border-color:#c9dfd0}
+.topic-card .topic-modules{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.topic-card .topic-modules i{font-style:normal;font-size:11.5px;color:var(--muted);background:#f4f7f3;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+@media(max-width:800px){.path-grid{grid-template-columns:1fr;gap:14px}.path-card{min-height:auto;padding:22px}.path-card h3{font-size:21px;margin-top:14px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">跳到内容</a>
-<header><div class="wrap hero"><a class="site-back" href="../">← 返回总导航</a><div class="eyebrow">BINGO AI · LEARNING LIBRARY</div><h1>把知识看明白</h1><p>广州 · 人教版动画讲义与沪教牛津英语，从一个学期、一门学科开始。</p><div class="hero-meta"><span><strong id="ready-total">217</strong>项已完成</span><span><strong>6</strong>个学期</span><span><strong>7</strong>类科目 · 按年级显示</span><span class="offline">离线可用 · 自主学习</span></div></div></header>
+<header><div class="wrap hero"><a class="site-back" href="../">← 返回总导航</a><div class="eyebrow">BINGO AI · LEARNING LIBRARY</div><h1>把知识看明白</h1><p>广州 · 人教版动画讲义与沪教牛津英语，从一个学期、一门学科开始。</p><div class="hero-meta"><span><strong id="ready-total">217</strong>项已完成</span><span><strong>6</strong>个学期</span><span><strong id="topic-total">1</strong>个专题</span><span><strong>7</strong>类科目 · 按年级显示</span><span class="offline">离线可用 · 自主学习</span></div></div></header>
 <div class="trail-bar"><div class="wrap"><nav id="breadcrumbs" class="trail" aria-label="当前位置"></nav></div></div>
-<noscript><div class="wrap"><p>请启用 JavaScript 以使用学期与科目导航。本入口所有数据均已内嵌，无需联网。可从文件夹中直接打开已有章节。</p></div></noscript>
+<noscript><div class="wrap"><p>请启用 JavaScript 以使用学期与专题导航。本入口所有数据均已内嵌，无需联网。可从文件夹中直接打开已有章节。</p></div></noscript>
 <main id="main" class="wrap" tabindex="-1"></main>
 <p id="route-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
-<section id="chinese-hub" class="chinese-hub" aria-label="初中语文专题">
- <div class="wrap">
-  <div class="ch-head">
-   <div><span class="ch-eyebrow">CROSS-SEMESTER · 2024 修订版</span><h2>初中语文专题（跨学期）</h2><p>按知识点横贯六册，不按学期切割；依据广州 2026 统编人教版（2024 修订版）教材，课内与课外可过滤。</p></div>
-   <a class="ch-enter" href="chinese/index.html">进入专题导览 →</a>
-  </div>
-  <div class="ch-grid">
-   <a class="ch-card" href="chinese/classical.html"><span>01 · 已开放</span><h3>文言一字多义</h3><p>义项编号表 + 教材出处原句匹配，支持列表查阅与默写练习。</p></a>
-   <a class="ch-card" href="chinese/poems.html"><span>02 · 已开放</span><h3>全诗歌背诵</h3><p>背诵讲解与填空默写，按学期/全初中随机抽篇，课内课外可过滤。</p></a>
-   <a class="ch-card" href="chinese/words.html"><span>03 · 已开放</span><h3>易错字 · 易错词</h3><p>列表查义项出处与形近字，默写支持考字与考拼音，全带声调。</p></a>
-   <a class="ch-card" href="chinese/idioms.html"><span>04 · 已开放</span><h3>常考四字词语</h3><p>语境选填与选项辨析，附释义、出处与常考字义。</p></a>
-  </div>
- </div>
-</section>
 <footer><div class="wrap footer-inner"><div>广州 2025—2027 人教版动画讲义<br>同一届学生 · 初一至初三学习目录</div><div class="footer-links" id="footer-links"><a href="总体制作要求.md">总体制作要求 ↗</a></div></div></footer>
 <script type="application/json" id="catalog-data">
 {
@@ -64,6 +69,36 @@
     "初二": ["语文", "数学", "英语", "物理", "道德与法治", "历史"],
     "初三": ["语文", "数学", "英语", "物理", "化学", "道德与法治", "历史"]
   },
+  "topics": [
+    {
+      "id": "chinese",
+      "name": "初中语文专题",
+      "subtitle": "跨学期 · 2024 修订版",
+      "desc": "按知识点横贯六册，不按学期切割；依据广州 2026 统编人教版（2024 修订版）教材，课内与课外可过滤。",
+      "status": "open",
+      "base": "chinese/",
+      "index": "index.html",
+      "modules": [
+        {"number": 1, "label": "01 · 已开放", "title": "文言一字多义", "desc": "义项编号表 + 教材出处原句匹配，支持列表查阅与默写练习。", "file": "classical.html"},
+        {"number": 2, "label": "02 · 已开放", "title": "全诗歌背诵", "desc": "背诵讲解与填空默写，按学期/全初中随机抽篇，课内课外可过滤。", "file": "poems.html"},
+        {"number": 3, "label": "03 · 已开放", "title": "易错字 · 易错词", "desc": "列表查义项出处与形近字，默写支持考字与考拼音，全带声调。", "file": "words.html"},
+        {"number": 4, "label": "04 · 已开放", "title": "常考四字词语", "desc": "语境选填与选项辨析，附释义、出处与常考字义。", "file": "idioms.html"}
+      ]
+    },
+    {
+      "id": "chemistry",
+      "name": "初中化学专题",
+      "subtitle": "跨学期 · 人教版 2024",
+      "desc": "按知识点横贯初三上下册，围绕中考高频的周期表与化学用语、方程式、酸碱盐、气体制备、物质推断与实验探究组织专项训练。",
+      "status": "open",
+      "base": "chemistry/",
+      "index": "index.html",
+      "modules": [
+        {"number": 1, "label": "01 · 已开放", "title": "元素周期表 · 查背默", "desc": "118 元素完整周期表、点击看电子层与化合价、5 套速记谐音与 3 种默写模式。", "file": "periodic-table.html"},
+        {"number": 2, "label": "02 · 已开放", "title": "化学方程式与配平", "desc": "质量守恒微观动画、书写四步、5 种配平法、12 题互动配平器与 10 题闯关。", "file": "equations.html"}
+      ]
+    }
+  ],
   "semesters": [
     {"id":"2025初一上","grade":"初一","term":"上学期","year":2025,"chapters":{
       "数学":[
@@ -352,71 +387,127 @@ const main=document.getElementById('main');
 const breadcrumbs=document.getElementById('breadcrumbs');
 const status=document.getElementById('route-status');
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const route=(semester,subject)=>'#/'+[semester,subject].filter(Boolean).map(encodeURIComponent).join('/');
+const SEM='semesters',TOP='topics';
+const route=(...parts)=>'#/'+parts.filter(Boolean).map(encodeURIComponent).join('/');
 const subjectsFor=semester=>catalog.subjectsByGrade[semester.grade]||[];
 const chapters=(semester,subject)=>semester.chapters[subject]||[];
 const readyCount=items=>items.filter(item=>Boolean(item.file)).length;
 const semesterCount=semester=>Object.values(semester.chapters).reduce((sum,items)=>sum+readyCount(items),0);
 const semesterTitle=semester=>semester.grade+' · '+semester.term;
 const total=catalog.semesters.reduce((sum,semester)=>sum+semesterCount(semester),0);
+const openTopics=catalog.topics.filter(topic=>topic.status==='open');
 document.getElementById('ready-total').textContent=total;
+document.getElementById('topic-total').textContent=openTopics.length;
 function readRoute(){
   let parts;
-  try{parts=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(decodeURIComponent);}catch(error){return {semester:null,subject:null,invalid:true};}
-  if(parts.length===0)return {semester:null,subject:null,invalid:false};
-  const semester=catalog.semesters.find(item=>item.id===parts[0]);
-  if(!semester)return {semester:null,subject:null,invalid:true};
-  if(parts.length>2 || (parts[1]&&!subjectsFor(semester).includes(parts[1])))return {semester,subject:null,invalid:true};
-  return {semester,subject:parts[1]||null,invalid:false};
+  try{parts=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(decodeURIComponent);}catch(error){return {view:'home',invalid:true};}
+  if(parts.length===0)return {view:'home',invalid:false};
+  if(parts[0]===TOP){
+    if(parts.length===1)return {view:'topics',invalid:false};
+    if(parts.length===2){
+      const topic=catalog.topics.find(item=>item.id===parts[1]&&item.status==='open');
+      return topic?{view:'topic',topic,invalid:false}:{view:'topics',invalid:true};
+    }
+    return {view:'topics',invalid:true};
+  }
+  const rest=parts[0]===SEM?parts.slice(1):parts;
+  if(rest.length===0)return {view:'semesters',invalid:false};
+  const semester=catalog.semesters.find(item=>item.id===rest[0]);
+  if(!semester)return {view:'home',invalid:true};
+  if(rest.length>2 || (rest[1]&&!subjectsFor(semester).includes(rest[1])))return {view:'subjects',semester,subject:null,invalid:true};
+  return {view:rest[1]?'chapters':'subjects',semester,subject:rest[1]||null,invalid:false};
 }
 function sectionHead(step,title,description,backHref,backText){
   return '<div class="section-head"><div><div class="step">'+step+'</div><h2 id="view-title" tabindex="-1">'+escapeHTML(title)+'</h2><p>'+escapeHTML(description)+'</p></div>'+(backHref?'<a class="back" href="'+escapeHTML(backHref)+'">← '+escapeHTML(backText)+'</a>':'')+'</div>';
 }
 function homeView(){
-  return sectionHead('01 / 选择学期','从这个学期开始','选定学期后，查看该年级项目科目的章节与制作进度。')+'<div class="grid" id="semester-grid">'+catalog.semesters.map((semester,index)=>{
+  const moduleCount=openTopics.reduce((sum,topic)=>sum+topic.modules.length,0);
+  return sectionHead('01 / 选择学习方式','想按哪种方式学习？','按学期跟着课表逐章推进，或按专题横贯学期集中突破。')+
+  '<div class="path-grid" id="path-grid">'+
+    '<a class="path-card" data-path="semesters" href="'+route(SEM)+'"><div class="path-top"><span class="path-step">PATH 01</span><span class="path-tag">逐课同步</span></div><h3>按学期学习</h3><p>从初一上到初三下，按年级与科目进入对应学期的动画讲义，跟着课表逐章推进。</p><div class="path-chips"><span class="sem-chip"><b>6</b>个学期</span><span class="sem-chip"><b>7</b>类科目</span>'+catalog.semesters.map(semester=>'<span class="sem-chip">'+escapeHTML(semesterTitle(semester))+'</span>').join('')+'</div><div class="path-bottom"><span>'+total+' 项已完成 · 进入学期列表</span><span class="arrow" aria-hidden="true">↗</span></div></a>'+
+    '<a class="path-card" data-path="topics" href="'+route(TOP)+'"><div class="path-top"><span class="path-step">PATH 02</span><span class="path-tag">跨学期突破</span></div><h3>按专题学习</h3><p>不按学期切割，按知识点横贯六册集中训练；语文专题已开放，化学等专题将陆续加入。</p><div class="path-chips">'+catalog.topics.map(topic=>'<span class="sem-chip'+(topic.status==='open'?'':' none')+'"><b>'+escapeHTML(topic.name)+'</b>'+(topic.status==='open'?topic.modules.length+' 个模块':'规划中')+'</span>').join('')+'</div><div class="path-bottom"><span>'+openTopics.length+' 个专题已开放 · '+moduleCount+' 个模块</span><span class="arrow" aria-hidden="true">↗</span></div></a>'+
+  '</div><p class="note">两种入口的讲义内容互通：按学期可回到课内顺序，按专题适合复习与专项突破。</p>';
+}
+function semestersView(){
+  return sectionHead('02 / 选择学期','从这个学期开始','选定学期后，查看该年级项目科目的章节与制作进度。',route(),'返回学习方式')+'<div class="grid" id="semester-grid">'+catalog.semesters.map((semester,index)=>{
     const count=semesterCount(semester);
     const done=subjectsFor(semester).filter(sub=>readyCount(semester.chapters[sub]||[])>0).map(sub=>{
       const items=semester.chapters[sub]||[],n=readyCount(items);
       return '<span class="sem-chip'+(n<items.length?' partial':'')+'" title="'+escapeHTML(sub)+' 已完成 '+n+' / '+items.length+'"><b>'+escapeHTML(sub)+'</b>'+n+(n<items.length?'/'+items.length:'')+'</span>';
     }).join('');
     const chips=done?'<div class="sem-subjects" aria-label="已完善科目">'+done+'</div>':'<div class="sem-subjects"><span class="sem-chip none">尚未制作</span></div>';
-    return '<a class="card semester-card '+(count?'has-ready':'')+'" data-semester="'+escapeHTML(semester.id)+'" href="'+route(semester.id)+'"><div class="card-top"><span class="number">SEMESTER '+String(index+1).padStart(2,'0')+'</span><span class="year">'+semester.year+' 学年</span></div><h3>'+semesterTitle(semester)+'</h3><p>本项目 '+subjectsFor(semester).length+' 门科目 · 按章节与专题学习</p>'+chips+'<div class="card-bottom"><span class="status '+(count?'ready':'empty')+'">'+(count?count+' 项已完成':'尚未制作 / 后续补充')+'</span><span class="arrow" aria-hidden="true">↗</span></div></a>';
+    return '<a class="card semester-card '+(count?'has-ready':'')+'" data-semester="'+escapeHTML(semester.id)+'" href="'+route(SEM,semester.id)+'"><div class="card-top"><span class="number">SEMESTER '+String(index+1).padStart(2,'0')+'</span><span class="year">'+semester.year+' 学年</span></div><h3>'+semesterTitle(semester)+'</h3><p>本项目 '+subjectsFor(semester).length+' 门科目 · 按章节与专题学习</p>'+chips+'<div class="card-bottom"><span class="status '+(count?'ready':'empty')+'">'+(count?count+' 项已完成':'尚未制作 / 后续补充')+'</span><span class="arrow" aria-hidden="true">↗</span></div></a>';
   }).join('')+'</div><p class="note">年份按同一届学生的学年起始年份标记。例如，2026 学年初二下学期对应 2027 年春季。</p>';
 }
+function topicsView(){
+  return sectionHead('02 / 选择专题','按专题学习','按知识点横贯学期，点击专题下钻到具体模块列表。',route(),'返回学习方式')+
+  '<div class="ch-grid" id="topic-grid">'+catalog.topics.map(topic=>{
+    const open=topic.status==='open',count=topic.modules.length;
+    const tag=open?'<a class="ch-card topic-card" data-topic="'+escapeHTML(topic.id)+'" href="'+route(TOP,topic.id)+'">':'<article class="ch-card topic-card is-planned" data-topic="'+escapeHTML(topic.id)+'">';
+    const mods=count?'<div class="topic-modules">'+topic.modules.map(module=>'<i>'+escapeHTML(module.title)+'</i>').join('')+'</div>':'';
+    return tag+'<span class="topic-status'+(open?' open':'')+'">'+(open?'已开放 · '+count+' 个模块':'规划中')+'</span><h3>'+escapeHTML(topic.name)+'</h3><p>'+escapeHTML(topic.desc)+'</p>'+mods+(open?'<div class="card-bottom"><span class="status ready">进入专题模块 →</span><span class="arrow" aria-hidden="true">↗</span></div>':'')+'</'+(open?'a':'article')+'>';
+  }).join('')+'</div><p class="note">专题按知识点组织，不随学期切割；新增专题只需在入口数据 topics 中登记即可出现在列表里。</p>';
+}
+function topicView(topic){
+  let html=sectionHead('03 / 选择模块',topic.name,topic.subtitle+' · '+topic.modules.length+' 个模块；'+topic.desc,route(TOP),'返回专题列表');
+  html+='<div class="ch-grid" id="topic-module-grid">'+topic.modules.map(module=>'<a class="ch-card" data-module="'+escapeHTML(module.title)+'" href="'+escapeHTML(encodeURI(topic.base+module.file))+'"><span>'+escapeHTML(module.label)+'</span><h3>'+escapeHTML(module.title)+'</h3><p>'+escapeHTML(module.desc)+'</p></a>').join('')+'</div>';
+  if(topic.index)html+='<p class="note" style="margin-top:18px"><a href="'+escapeHTML(encodeURI(topic.base+topic.index))+'">查看「'+escapeHTML(topic.name)+'」专题导览与教材口径表 →</a></p>';
+  return html;
+}
 function subjectView(semester){
-  return sectionHead('02 / 选择科目',semesterTitle(semester),'按年级显示本项目科目；制作状态随讲义更新。',route(),'返回学期')+'<div class="grid" id="subject-grid">'+subjectsFor(semester).map(subject=>{
+  return sectionHead('03 / 选择科目',semesterTitle(semester),'按年级显示本项目科目；制作状态随讲义更新。',route(SEM),'返回学期')+'<div class="grid" id="subject-grid">'+subjectsFor(semester).map(subject=>{
     const items=chapters(semester,subject),count=readyCount(items),pending=items.length-count,complete=items.length>0&&pending===0,unit=subject==='英语'?'项':subject==='化学'?'单元':subject==='历史'?'课':'章';
-    return '<a class="card subject-card'+(complete?' is-complete':'')+'" data-subject="'+escapeHTML(subject)+'" href="'+route(semester.id,subject)+'"><div class="card-top"><span class="subject-mark" aria-hidden="true">'+escapeHTML(subject==='道德与法治'?'德':subject.slice(0,1))+'</span><span class="year">'+semester.year+' 学年</span></div><h3>'+escapeHTML(subject)+'</h3><p>'+(items.length?'已列 '+items.length+' '+unit+(pending?' · '+pending+' '+unit+'待制作':' · 全部可用'):'章节后续补充')+'</p><div class="card-bottom"><span class="status '+(complete?'complete':count?'ready':'empty')+'">'+(complete?count+' / '+items.length+' '+unit+'已完成':count?count+' '+unit+'已完成':items.length?'待制作':'尚未制作')+'</span><span class="arrow" aria-hidden="true">↗</span></div></a>';
+    return '<a class="card subject-card'+(complete?' is-complete':'')+'" data-subject="'+escapeHTML(subject)+'" href="'+route(SEM,semester.id,subject)+'"><div class="card-top"><span class="subject-mark" aria-hidden="true">'+escapeHTML(subject==='道德与法治'?'德':subject.slice(0,1))+'</span><span class="year">'+semester.year+' 学年</span></div><h3>'+escapeHTML(subject)+'</h3><p>'+(items.length?'已列 '+items.length+' '+unit+(pending?' · '+pending+' '+unit+'待制作':' · 全部可用'):'章节后续补充')+'</p><div class="card-bottom"><span class="status '+(complete?'complete':count?'ready':'empty')+'">'+(complete?count+' / '+items.length+' '+unit+'已完成':count?count+' '+unit+'已完成':items.length?'待制作':'尚未制作')+'</span><span class="arrow" aria-hidden="true">↗</span></div></a>';
   }).join('')+'</div>';
 }
 function chapterCard(semester,subject,item){
   const ready=Boolean(item.file);
-  const href=ready?' href="'+escapeHTML([semester.id,subject,item.file].map(encodeURIComponent).join('/'))+'"':'';
+  const href=ready?' href="'+escapeHTML(route(SEM,semester.id,subject,item.file))+'"':'';
   const tag=ready?'a':'article';
   return '<'+tag+' class="card chapter-card '+(ready?'available':'planned')+'" data-chapter="'+item.number+'" data-title="'+escapeHTML((item.label||('第'+item.number+'章'))+' '+item.title)+'"'+href+'><div class="card-top"><span class="number">'+(item.label||('第 '+item.number+' 章'))+'</span><span class="badge '+(ready?'':'pending')+'">'+(ready?'已完成':'待制作')+'</span></div><h3>'+escapeHTML(item.title)+'</h3><div class="card-bottom"><span class="status '+(ready?'ready':'empty')+'">'+(ready?(subject==='英语'?'打开专题页面':'打开动画讲义'):'讲义制作后开放')+'</span>'+(ready?'<span class="arrow" aria-hidden="true">↗</span>':'')+'</div></'+tag+'>';
 }
 function chapterView(semester,subject){
   const items=chapters(semester,subject),count=readyCount(items),complete=items.length>0&&count===items.length,unit=subject==='英语'?'项':subject==='化学'?'单元':subject==='历史'?'课':'章';
-  let html=sectionHead('03 / 选择章节',subject+' · '+semesterTitle(semester),count+' '+unit+'已完成'+(items.length-count?' · '+(items.length-count)+' '+unit+'待制作':''),route(semester.id),'返回科目');
-  if(!items.length)return html+'<section class="empty-state" id="empty-state"><div class="empty-symbol" aria-hidden="true">◇</div><h3>尚未制作 / 后续补充</h3><p>本学期的'+escapeHTML(subject)+'讲义暂未制作，章节会在内容准备好后加入。</p><a class="button" href="'+route(semester.id)+'">返回科目，看看其他讲义</a></section>';
+  let html=sectionHead('04 / 选择章节',subject+' · '+semesterTitle(semester),count+' '+unit+'已完成'+(items.length-count?' · '+(items.length-count)+' '+unit+'待制作':''),route(SEM,semester.id),'返回科目');
+  if(!items.length)return html+'<section class="empty-state" id="empty-state"><div class="empty-symbol" aria-hidden="true">◇</div><h3>尚未制作 / 后续补充</h3><p>本学期的'+escapeHTML(subject)+'讲义暂未制作，章节会在内容准备好后加入。</p><a class="button" href="'+route(SEM,semester.id)+'">返回科目，看看其他讲义</a></section>';
   if(complete)html+='<section class="completion-banner" aria-label="章节完成情况"><div><strong>本学科已列'+unit+'全部可用</strong><p>按顺序学习，或选择一个章节开始复习。</p></div><span class="completion-count">'+count+' / '+items.length+'</span></section>';
   html+='<div class="toolbar"><label class="search-label" for="chapter-search">查找本学科'+unit+'<input id="chapter-search" type="search" placeholder="输入章节名称或章号" autocomplete="off"></label><span class="result-count" id="result-count">共 '+items.length+' '+unit+'</span></div><div class="grid" id="chapter-grid">'+items.map(item=>chapterCard(semester,subject,item)).join('')+'<div class="no-results" id="no-results" hidden>没有找到匹配的'+unit+'。<br><button class="clear-search" id="clear-search" type="button">清空搜索</button></div></div>';
   return html+'<p class="note">'+(complete?(subject==='英语'?'三个专题分别为单词表、单词背诵与动词时态，均离线可用，顶部可相互切换。':subject==='化学'?'各单元按新版人教版课题编排，含 8 个知识模块、20 道分层例题与 28 个分步演示。':subject==='历史'?'按统编人教版（2024）逐课同步，含 3 则史料、8 个知识模块、20 道混合分层题与顶层全局历史库联动；主观题上方引导、下方 4 步答案。':'各章均含讲解动画、速记卡和20道分层例题。'):'已完成章节可直接打开；待制作章节将在讲义完成后开放。')+'</p>';
 }
 function render(focusHeading){
-  const current=readRoute(),semester=current.semester,subject=current.subject;
-  if(current.invalid){history.replaceState(null,'',route(semester&&semester.id));}
+  const current=readRoute(),view=current.view,semester=current.semester,subject=current.subject;
+  if(current.invalid){
+    let fallback=route();
+    if(view==='topics')fallback=route(TOP);
+    else if(view==='topic')fallback=route(TOP,current.topic&&current.topic.id);
+    else if(view==='semesters')fallback=route(SEM);
+    else if(view==='subjects')fallback=route(SEM,semester&&semester.id);
+    else if(view==='chapters')fallback=route(SEM,semester&&semester.id,subject);
+    history.replaceState(null,'',fallback);
+  }
   const crumb=[];
-  if(!semester)crumb.push('<span aria-current="page">全部学期</span>');
+  const homeLink='<a href="'+route()+'">学习方式</a><span class="separator" aria-hidden="true">/</span>';
+  if(view==='home')crumb.push('<span aria-current="page">选择学习方式</span>');
+  else if(view==='topics')crumb.push(homeLink+'<span aria-current="page">按专题学习</span>');
+  else if(view==='topic')crumb.push(homeLink+'<a href="'+route(TOP)+'">按专题学习</a><span class="separator" aria-hidden="true">/</span><span aria-current="page">'+escapeHTML(current.topic.name)+'</span>');
+  else if(view==='semesters')crumb.push(homeLink+'<span aria-current="page">按学期学习</span>');
   else{
-    crumb.push('<a href="'+route()+'">全部学期</a><span class="separator" aria-hidden="true">/</span>');
-    crumb.push(subject?'<a href="'+route(semester.id)+'">'+semesterTitle(semester)+'</a><span class="separator" aria-hidden="true">/</span><span aria-current="page">'+escapeHTML(subject)+'</span>':'<span aria-current="page">'+semesterTitle(semester)+'</span>');
+    crumb.push(homeLink+'<a href="'+route(SEM)+'">按学期学习</a><span class="separator" aria-hidden="true">/</span>');
+    crumb.push(view==='subjects'?'<span aria-current="page">'+semesterTitle(semester)+'</span>':'<a href="'+route(SEM,semester.id)+'">'+semesterTitle(semester)+'</a><span class="separator" aria-hidden="true">/</span><span aria-current="page">'+escapeHTML(subject)+'</span>');
   }
   breadcrumbs.innerHTML=crumb.join('');
-  main.innerHTML=semester?(subject?chapterView(semester,subject):subjectView(semester)):homeView();
+  main.innerHTML=view==='home'?homeView():view==='semesters'?semestersView():view==='topics'?topicsView():view==='topic'?topicView(current.topic):view==='subjects'?subjectView(semester):chapterView(semester,subject);
   document.getElementById('footer-links').innerHTML='<a href="总体制作要求.md">总体制作要求 ↗</a>'+(semester?'<a href="'+encodeURIComponent(semester.id)+'/章节清单与制作记录.md">本学期章节清单与制作记录 ↗</a>':'');
-  document.title=(semester?semesterTitle(semester)+(subject?' · '+subject:''):'广州 2025—2027')+' · 人教版动画讲义';
-  status.textContent=(current.invalid?'地址无效，已返回可用目录。':'')+(semester?semesterTitle(semester)+(subject?'，'+subject+'，'+readyCount(chapters(semester,subject))+' 项已完成':'，请选择科目'):'请选择学期，共六个学期，'+total+' 项已完成');
+  const title=view==='subjects'?semesterTitle(semester):view==='chapters'?semesterTitle(semester)+' · '+subject:view==='topic'?current.topic.name:view==='topics'?'按专题学习':view==='semesters'?'按学期学习':'广州 2025—2027';
+  document.title=title+' · 人教版动画讲义';
+  let statusText='';
+  if(view==='home')statusText='请选择学习方式：按学期学习，或按专题学习，共 '+total+' 项已完成';
+  else if(view==='semesters')statusText='请选择学期，共六个学期，'+total+' 项已完成';
+  else if(view==='topics')statusText='请选择专题，共 '+catalog.topics.length+' 个专题，'+openTopics.length+' 个已开放';
+  else if(view==='topic')statusText=current.topic.name+'，'+current.topic.modules.length+' 个模块';
+  else if(view==='subjects')statusText=semesterTitle(semester)+'，请选择科目';
+  else statusText=semesterTitle(semester)+'，'+subject+'，'+readyCount(chapters(semester,subject))+' 项已完成';
+  status.textContent=(current.invalid?'地址无效，已返回可用目录。':'')+statusText;
   const search=document.getElementById('chapter-search');
   if(search){
     const applySearch=()=>{
@@ -438,20 +529,27 @@ render(false);
 <!--
 维护目录（无需构建）：
 1. 数据唯一入口是 script#catalog-data 内的标准 JSON，请保留双引号且不要添加尾逗号。
-2. subjects 决定七科顺序；semesters 决定学期顺序。学期 id 同时是相对文件夹名，不要随意更改。
-   grade / term 为展示名称，year 是学年起始年份；2026初二下对应 2027 春季。
-3. semesters[].chapters 是以科目名为键的对象，每个值是条目数组，数组顺序就是展示顺序。
+2. 第一层是学习路径：按学期学习（semesters）与按专题学习（topics）。
+   subjects 决定七科顺序；semesters 决定学期顺序；topics 决定专题顺序。
+   学期 id 同时是相对文件夹名，不要随意更改；grade / term 为展示名称，year 是学年起始年份。
+3. 新增专题：在 topics 数组添加一项，id 为路由名，status 为 open（开放）或 planned（规划中占位），
+   base 是相对 study/index.html 的专题目录，index 是专题导览页，modules 列出模块（label/title/desc/file）。
+   开放专题会自动出现在「按专题学习」列表并支持下钻到模块列表，无需改动脚本。
+4. semesters[].chapters 是以科目名为键的对象，每个值是条目数组，数组顺序就是展示顺序。
    只有 number、title 而无 file 的条目表示待制作，不会产生链接。
    英语等非章号科目使用 "label":"专题 N" 覆盖卡片左上角的“第 N 章”，file 指向该科目目录内的 HTML。
    完成并检查后添加 "file":"对应章节文件名.html"，并放置文件到对应学期/科目目录。
    file 仅填该目录下的 HTML 文件名，不填绝对路径、URL 或前导斜杠。
    已完成数量由带有 file 的章节自动计算；新建科目章节时先确认实际文件已完成。
 4. 未制作的学期保留 chapters:{}；未制作的科目可省略对应键或使用空数组。
-5. 路由：#/（全部学期）、#/{encodeURIComponent(学期id)}（科目）、
-   #/{encodeURIComponent(学期id)}/{encodeURIComponent(科目)}（章节）。不依赖服务器重写。
+5. 路由：#/（学习方式）、#/semesters（全部学期）、#/semesters/{学期id}（科目）、
+   #/semesters/{学期id}/{科目}（章节）、#/topics（专题列表）、#/topics/{专题id}（专题模块列表）。
+   为兼容已有讲义页中的旧链接，#/{学期id} 与 #/{学期id}/{科目} 仍自动解析到对应学期/科目视图。
+   不依赖服务器重写。
 6. 章节链接统一组装为 学期id/科目/file；文档链接为 总体制作要求.md 和
    学期id/章节清单与制作记录.md。全部相对当前 index.html，支持 file:// 和任意 nginx 子目录。
-7. 主要测试选择器：#semester-grid [data-semester]、#subject-grid [data-subject]、
+7. 主要测试选择器：#path-grid [data-path]、#topic-grid [data-topic]、#topic-module-grid [data-module]、
+   #semester-grid [data-semester]、#subject-grid [data-subject]、
    #chapter-grid .available、#chapter-grid .planned、#chapter-search、#breadcrumbs、
    #view-title、#route-status、#empty-state、#footer-links。
 -->

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>元素周期表 · 初中化学专题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="periodic-table">
+<a class="skip" href="#main">跳到内容</a>
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span>初中化学专题 · 跨学期</span>
+    <a href="../index.html#/topics">← 专题列表</a>
+    <a href="index.html">专题导览</a>
+    <a href="periodic-table.html" class="active">元素周期表</a>
+    <a href="equations.html">化学方程式与配平</a>
+  </div>
+</div>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">CHEMISTRY · PERIODIC TABLE</div>
+  <h1>元素周期表 · 查、背、默</h1>
+  <p>完整 118 号元素按主流 18 列长式排列，点击任意元素查看电子层、化合价与初中考点；配谐音口诀、族记忆与三种默写训练，前 20 号标 ★ 为中考必背。</p>
+  <div class="badges"><span>118 种元素</span><span>前 20 号必背 ★</span><span>5 套速记法</span><span>3 种默写模式</span><span>离线可用</span></div>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="tabs" role="tablist" aria-label="周期表功能">
+    <button type="button" data-view="table" class="active" role="tab" aria-selected="true">① 周期表总览</button>
+    <button type="button" data-view="methods" role="tab" aria-selected="false">② 速记方法</button>
+    <button type="button" data-view="quiz" role="tab" aria-selected="false">③ 默写训练</button>
+  </div>
+
+  <section id="view-table" class="view">
+    <div class="section-head"><div><span class="step">PERIODIC TABLE</span><h2>完整周期表</h2><p>点元素看详情；搜索、类别图例与范围高亮可组合使用</p></div></div>
+    <div class="toolbar" id="tableToolbar">
+      <span class="label">高亮范围</span>
+      <div class="seg" id="scopeSeg"><button type="button" data-scope="all" class="active">全部</button><button type="button" data-scope="key20">前 20 号 ★</button><button type="button" data-scope="common">初中常见 32</button></div>
+      <input class="search" id="elSearch" type="search" placeholder="搜中文 / 符号 / 序号" aria-label="搜索元素">
+      <button type="button" class="tool-btn" id="zoomBtn">放大查看</button>
+      <button type="button" class="tool-btn" id="clearFilter">清除筛选</button>
+      <span class="label" id="tableHint" style="margin-left:auto"></span>
+    </div>
+    <div class="legend" id="legend" aria-label="元素分类图例"></div>
+    <div class="table-scroll" id="tableScroll"><div class="ptable" id="ptable" aria-label="元素周期表"></div></div>
+    <p class="note">★ 为初中必背前 20 号及高频元素（Fe、Cu、Zn、Ag、Ba、Mn、Hg、Pt、Au、Pb、Br、I）。镧系（57–71）与锕系（89–103）在主表第 6、7 周期以占位格引出，下方单独展开；相对原子质量带括号者为放射性元素半衰期最长同位素的质量数。手机端可左右滑动周期表，或点「放大查看」便于点按。</p>
+  </section>
+
+  <section id="view-methods" class="view" hidden>
+    <div class="section-head"><div><span class="step">MEMORY METHODS</span><h2>快速背诵法</h2><p>点谐音字可查看对应元素；点「在周期表高亮」可回到表中定位整组</p></div></div>
+    <div class="method-grid" id="methodGrid"></div>
+  </section>
+
+  <section id="view-quiz" class="view" hidden>
+    <div class="section-head"><div><span class="step">DICTATION</span><h2>默写训练</h2><p>三种考法：看中文选符号、看符号选中文（均为 4 个相似项单选，错题给辨析与记忆提示），以及 1–20 顺序随机挖空选择填空</p></div></div>
+    <div class="toolbar">
+      <span class="label">题型</span>
+      <div class="seg" id="modeSeg"><button type="button" data-mode="cn2sym" class="active">中文 → 符号</button><button type="button" data-mode="sym2cn">符号 → 中文</button><button type="button" data-mode="fill">顺序填空</button></div>
+      <span class="label">范围</span>
+      <div class="seg" id="quizScope"><button type="button" data-scope="key20" class="active">前 20 号</button><button type="button" data-scope="common">初中常见 32</button><button type="button" data-scope="first36">前 36 号</button></div>
+      <span class="label">题量</span>
+      <div class="seg" id="countSeg"><button type="button" data-count="10" class="active">10</button><button type="button" data-count="15">15</button><button type="button" data-count="20">20</button></div>
+    </div>
+    <div id="quizArea" class="quiz-box"></div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><span>初中化学专题 · 广州 2025—2027 人教版 · 元素周期表</span><span><a href="../index.html#/topics">← 返回专题列表</a> · <a href="index.html">专题导览</a> · <a href="../总体制作要求.md">总体制作要求 ↗</a></span></div></footer>
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal" id="modalBody"></div></div>
+<style id="wbBackTopStyle">
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);display:flex;align-items:center;justify-content:center}
+</style>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/periodic-data.js"></script>
+<script>
+(function(){
+  var ELS=window.CHEM_ELEMENTS||[],CATS=window.CHEM_CATS||{},BY={},BYCAT={};
+  ELS.forEach(function(e){BY[e.z]=e;(BYCAT[e.cat]=BYCAT[e.cat]||[]).push(e);});
+  var COMMON=ELS.filter(function(e){return e.z<=20||['Fe','Cu','Zn','Ag','Ba','Mn','Hg','Pt','Au','Pb','Br','I'].indexOf(e.sym)>=0;}).map(function(e){return e.z;});
+  var KEY20=ELS.filter(function(e){return e.z<=20;}).map(function(e){return e.z;});
+  var state={view:'table',scope:'all',cat:'',query:'',zoom:false,spot:[],modalZ:null,
+             mode:'cn2sym',qScope:'key20',count:10,questions:[],qi:0,answers:[],wrong:[],fill:null};
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
+  function activeSet(){
+    if(state.scope==='key20')return KEY20;
+    if(state.scope==='common')return COMMON;
+    return ELS.map(function(e){return e.z;});
+  }
+  function showView(v){
+    state.view=v;
+    document.querySelectorAll('.tabs button').forEach(function(b){
+      var on=b.dataset.view===v;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');
+    });
+    document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='view-'+v;});
+    if(v==='quiz')renderQuiz();
+  }
+  document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){showView(b.dataset.view);});});
+
+  function renderLegend(){
+    var h='<button type="button" data-cat="" class="'+(state.cat?'':'active')+'">全部类别</button>';
+    Object.keys(CATS).forEach(function(k){
+      h+='<button type="button" data-cat="'+k+'" class="'+(state.cat===k?'active':'')+'"><i style="background:'+catColor(k)+'"></i>'+CATS[k]+'</button>';
+    });
+    document.getElementById('legend').innerHTML=h;
+    document.querySelectorAll('#legend button').forEach(function(b){
+      b.addEventListener('click',function(){state.cat=b.dataset.cat;renderLegend();renderTable();});
+    });
+  }
+  function catColor(k){
+    var m={A:'#fde8df',E:'#fff0d6',T:'#e4ecf6',P:'#e9eef3',M:'#e2f2ea',N:'#dff3e3',H:'#e3e7fb',G:'#f0e6fa',L:'#fbe6ee',C:'#f7e2e2'};
+    return m[k]||'#eee';
+  }
+  function renderTable(){
+    var box=document.getElementById('ptable'),h='',scope=activeSet(),q=state.query.trim().toLowerCase();
+    h+='<div class="axis" style="grid-row:1;grid-column:1"></div>';
+    for(var c=1;c<=18;c++)h+='<div class="axis" style="grid-row:1;grid-column:'+(c+1)+'">'+c+'</div>';
+    for(var r=1;r<=7;r++)h+='<div class="axis" style="grid-row:'+(r+1)+';grid-column:1">'+r+'</div>';
+    h+='<div class="axis" style="grid-row:10;grid-column:1">镧</div><div class="axis" style="grid-row:11;grid-column:1">锕</div>';
+    h+='<div class="placeholder" data-open="57" style="grid-row:7;grid-column:4">57–71<br>镧系</div>';
+    h+='<div class="placeholder" data-open="89" style="grid-row:8;grid-column:4">89–103<br>锕系</div>';
+    h+='<div class="f-series-note" style="grid-row:9">镧系元素（57–71）· 锕系元素（89–103）</div>';
+    ELS.forEach(function(e){
+      var active=scope.indexOf(e.z)>=0,matched=true;
+      if(q)matched=[e.name,e.sym,String(e.z),e.catName].join(' ').toLowerCase().indexOf(q)>=0;
+      if(state.cat)matched=matched&&e.cat===state.cat;
+      var cls=['el'];
+      if(e.key)cls.push('key');
+      if(!active||!matched)cls.push('dim');
+      if(state.spot.indexOf(e.z)>=0)cls.push('spot');
+      var mass=e.mass.replace(/[()]/g,'');
+      h+='<div class="'+cls.join(' ')+'" data-z="'+e.z+'" data-cat="'+e.cat+'" tabindex="0" role="button" aria-label="'+e.z+'号元素 '+e.name+' '+e.sym+'" style="grid-row:'+(e.row+1)+';grid-column:'+(e.col+1)+'">'+
+         '<span class="z">'+e.z+'</span><span class="sym">'+esc(e.sym)+'</span><span class="nm">'+esc(e.name)+'</span><span class="ms">'+esc(mass)+'</span></div>';
+    });
+    box.innerHTML=h;
+    box.classList.toggle('zoomed',state.zoom);
+    document.getElementById('zoomBtn').textContent=state.zoom?'适应屏幕':'放大查看';
+    var shown=ELS.filter(function(e){return scope.indexOf(e.z)>=0&&(!state.cat||e.cat===state.cat)&&(!q||[e.name,e.sym,String(e.z),e.catName].join(' ').toLowerCase().indexOf(q)>=0);}).length;
+    document.getElementById('tableHint').textContent='显示 '+shown+' / 118 种';
+    box.querySelectorAll('.el').forEach(function(el){
+      el.addEventListener('click',function(){openDetail(+el.dataset.z);});
+      el.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openDetail(+el.dataset.z);}});
+    });
+    box.querySelectorAll('.placeholder').forEach(function(el){
+      el.addEventListener('click',function(){openDetail(+el.dataset.open,true);});
+    });
+  }
+  document.getElementById('scopeSeg').addEventListener('click',function(ev){
+    var b=ev.target.closest('button');if(!b)return;
+    state.scope=b.dataset.scope;
+    this.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);});
+    renderTable();
+  });
+  document.getElementById('elSearch').addEventListener('input',function(){state.query=this.value;renderTable();});
+  document.getElementById('zoomBtn').addEventListener('click',function(){state.zoom=!state.zoom;renderTable();});
+  document.getElementById('clearFilter').addEventListener('click',function(){
+    state.scope='all';state.cat='';state.query='';state.spot=[];document.getElementById('elSearch').value='';
+    document.getElementById('scopeSeg').querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x.dataset.scope==='all');});
+    renderLegend();renderTable();
+  });
+
+  function openDetail(z,isSeries){
+    var e=BY[z];if(!e)return;
+    state.modalZ=z;
+    var period=e.row<=7?e.row:(e.cat==='L'?6:7);
+    var group=e.row<=7?(e.col<=2?e.col:(e.col>=13?e.col-10:'副族 / Ⅷ族')):(e.cat==='L'?'镧系':'锕系');
+    var h='<div class="modal-head"><div class="big-sym" style="background:'+catColor(e.cat)+';color:'+catText(e.cat)+'">'+esc(e.sym)+'<span>'+e.z+' 号</span></div>'+
+      '<div><h3 id="modalTitle">'+esc(e.name)+' <small style="font-size:13px;color:var(--muted);font-weight:400">'+esc(e.catName)+(e.key?' · ★ 初中重点':'')+'</small></h3>'+
+      '<div style="font-size:12.5px;color:var(--muted)">第 '+period+' 周期 · '+(typeof group==='number'?'第 '+group+(group<=2?' 主族':' 主族'):group)+'</div></div>'+
+      '<button type="button" class="modal-close" id="modalClose" aria-label="关闭">×</button></div>';
+    h+='<div class="kv"><div><b>元素符号</b><strong>'+esc(e.sym)+'</strong></div><div><b>原子序数 / 质子数</b><strong>'+e.z+'</strong></div>'+
+      '<div><b>相对原子质量</b><strong>'+esc(e.mass)+'</strong>'+(e.approx?' <span style="color:var(--orange);font-size:12px">（初中计算常用 '+e.approx+'）</span>':'')+'</div>'+
+      '<div><b>常温常压状态</b><strong>'+esc(e.state)+'</strong></div>'+
+      '<div><b>常见化合价</b><strong>'+esc(e.val)+'</strong></div><div><b>元素分类</b><strong>'+esc(e.catName)+'</strong></div></div>';
+    h+='<div style="font-size:12.5px;color:var(--muted);font-weight:600">核外电子分层排布（各层电子数）</div><div class="shell-bar">'+
+      e.shells.map(function(n,i){return '<span>第 '+(i+1)+' 层：'+n+'</span>';}).join('')+'</div>';
+    h+='<div class="use">'+esc(e.note)+(isSeries?'　（本格代表下方展开的整个系列，可继续查看相邻元素）':'')+'</div>';
+    h+='<div class="foot"><button type="button" class="tool-btn" data-go="'+(z>1?z-1:118)+'">← 上一号</button>'+
+      '<button type="button" class="tool-btn" data-go="'+(z<118?z+1:1)+'">下一号 →</button>'+
+      '<button type="button" class="tool-btn primary" data-locate="'+e.cat+'">在周期表高亮同类</button></div>';
+    document.getElementById('modalBody').innerHTML=h;
+    document.getElementById('modalMask').classList.add('open');
+    document.getElementById('modalClose').addEventListener('click',closeDetail);
+    document.getElementById('modalBody').querySelectorAll('[data-go]').forEach(function(b){
+      b.addEventListener('click',function(){openDetail(+b.dataset.go);});
+    });
+    var loc=document.getElementById('modalBody').querySelector('[data-locate]');
+    loc.addEventListener('click',function(){
+      var cat=loc.dataset.locate;state.spot=(BYCAT[cat]||[]).map(function(x){return x.z;}).slice(0,36);
+      closeDetail();showView('table');state.cat=cat;renderLegend();renderTable();
+      document.getElementById('tableScroll').scrollLeft=0;
+    });
+  }
+  function catText(k){return ['A','E','H','C','L'].indexOf(k)>=0?'#6b2f16':'#173a4d';}
+  function closeDetail(){state.modalZ=null;document.getElementById('modalMask').classList.remove('open');}
+  document.getElementById('modalMask').addEventListener('click',function(ev){if(ev.target===this)closeDetail();});
+  document.addEventListener('keydown',function(ev){
+    if(state.modalZ===null)return;
+    if(ev.key==='Escape')closeDetail();
+    else if(ev.key==='ArrowLeft'&&state.modalZ>1)openDetail(state.modalZ-1);
+    else if(ev.key==='ArrowRight'&&state.modalZ<118)openDetail(state.modalZ+1);
+  });
+
+  // ---------- 速记方法 ----------
+  var RHYMES=[
+    {title:'① 前 20 号 · 按周期横背',sub:'按原子序数 1→20 分四句，读谐音即可按顺序默写符号',
+     rows:[
+      {sym:'H He Li Be B',cn:'氢 氦 锂 铍 硼',sound:['轻','孩','李','皮','蓬'],zs:[1,2,3,4,5]},
+      {sym:'C N O F Ne',cn:'碳 氮 氧 氟 氖',sound:['炭','蛋','养','福','奶'],zs:[6,7,8,9,10]},
+      {sym:'Na Mg Al Si P',cn:'钠 镁 铝 硅 磷',sound:['那','美','铝','归','林'],zs:[11,12,13,14,15]},
+      {sym:'S Cl Ar K Ca',cn:'硫 氯 氩 钾 钙',sound:['留','绿','牙','假','盖'],zs:[16,17,18,19,20]}
+     ],tip:'整句连读：轻孩李皮蓬，炭蛋养福奶；那美铝归林，留绿牙假盖。点任一谐音字可弹出对应元素详情。'},
+    {title:'② 主族元素 · 按族竖背',sub:'同族上下性质相近，竖着背更难混淆，也是中考推断题的基础',
+     rows:[
+      {sym:'H Li Na K Rb Cs Fr',cn:'氢 锂 钠 钾 铷 铯 钫',sound:['请','李','娜','加','入','私','访'],zs:[1,3,11,19,37,55,87]},
+      {sym:'Be Mg Ca Sr Ba Ra',cn:'铍 镁 钙 锶 钡 镭',sound:['媲','美','盖','茨','被','雷'],zs:[4,12,20,38,56,88]},
+      {sym:'B Al Ga In Tl',cn:'硼 铝 镓 铟 铊',sound:['碰','女','嫁','音','他'],zs:[5,13,31,49,81]},
+      {sym:'C Si Ge Sn Pb',cn:'碳 硅 锗 锡 铅',sound:['探','归','者','西','迁'],zs:[6,14,32,50,82]},
+      {sym:'N P As Sb Bi',cn:'氮 磷 砷 锑 铋',sound:['蛋','临','身','体','闭'],zs:[7,15,33,51,83]},
+      {sym:'O S Se Te Po',cn:'氧 硫 硒 碲 钋',sound:['养','牛','西','蹄','扑'],zs:[8,16,34,52,84]},
+      {sym:'F Cl Br I At',cn:'氟 氯 溴 碘 砹',sound:['父','女','绣','点','爱'],zs:[9,17,35,53,85]},
+      {sym:'He Ne Ar Kr Xe Rn',cn:'氦 氖 氩 氪 氙 氡',sound:['害','耐','亚','克','先','动'],zs:[2,10,18,36,54,86]}
+     ],tip:'按族竖背还能顺带记住最外层电子数：ⅠA 为 1、ⅡA 为 2、ⅢA 为 3……0 族为 8（He 为 2）。'}
+  ];
+  var PAIRS=[['Na 钠','K 钾'],['Cl 氯','Ca 钙'],['Mg 镁','Mn 锰'],['Fe 铁','F 氟'],['Cu 铜','Ca 钙'],['Ag 银','Ar 氩'],['Au 金','Al 铝'],['Hg 汞','He 氦'],['Si 硅','S 硫'],['P 磷','Pb 铅']];
+  var LATIN=[['Na 钠','Natrium'],['K 钾','Kalium'],['Fe 铁','Ferrum'],['Cu 铜','Cuprum'],['Ag 银','Argentum'],['Au 金','Aurum'],['Hg 汞','Hydrargyrum'],['Pb 铅','Plumbum'],['W 钨','Wolfram'],['Sn 锡','Stannum']];
+  function renderMethods(){
+    var h='';
+    RHYMES.forEach(function(m){
+      h+='<div class="card method-card"><h3>'+m.title+'</h3><p class="sub">'+m.sub+'</p><div class="rhyme">';
+      m.rows.forEach(function(row){
+        h+='<div class="rhyme-row"><span class="symbols">'+row.sym+'</span><span class="words">'+
+          row.sound.map(function(s,i){return '<button type="button" data-el="'+row.zs[i]+'" title="'+BY[row.zs[i]].name+' '+BY[row.zs[i]].sym+'">'+s+'<small>'+BY[row.zs[i]].name+'</small></button>';}).join('')+
+          '</span><button type="button" class="tool-btn" data-spot="'+row.zs.join(',')+'">定位</button></div>';
+      });
+      h+='</div><p class="note" style="margin-top:8px">'+m.tip+'</p></div>';
+    });
+    h+='<div class="card method-card"><h3>③ 分类记忆与周期律</h3><p class="sub">按金属性质分组，再叠加三条周期律，推断题更快定位</p>'+
+      '<div class="chip-list">'+
+      '<button type="button" data-spot="'+KEY20.filter(function(z){return ['A','E','T','P'].indexOf(BY[z].cat)>=0;}).join(',')+'">前 20 号中的金属</button>'+
+      '<button type="button" data-spot="'+KEY20.filter(function(z){return ['N','H'].indexOf(BY[z].cat)>=0;}).join(',')+'">前 20 号中的非金属</button>'+
+      '<button type="button" data-spot="'+KEY20.filter(function(z){return BY[z].cat==='G';}).join(',')+'">稀有气体（0 族）</button>'+
+      '<button type="button" data-spot="'+COMMON.filter(function(z){return BY[z].cat==='T';}).join(',')+'">初中常见过渡金属</button>'+
+      '<button type="button" data-spot="'+COMMON.join(',')+'">初中常见 32 种</button></div>'+
+      '<div class="kv" style="margin:6px 0"><div><b>周期数</b>= 核外电子层数</div><div><b>主族序数</b>= 最外层电子数</div>'+
+      '<div><b>同周期左→右</b>金属性减弱、非金属性增强</div><div><b>同主族上→下</b>金属性增强、非金属性减弱</div></div>'+
+      '<p class="note" style="margin-top:8px">化合价与最外层电子数紧密相关：金属一般显正价，最外层 1–3 电子常显 +1/+2/+3；非金属最高正价一般等于最外层电子数（O、F 例外）。</p></div>';
+    h+='<div class="card method-card"><h3>④ 易混符号对比 + 拉丁词源</h3><p class="sub">元素符号首字母必须大写、第二个字母小写；记不住时联想拉丁名</p>'+
+      '<div class="chip-list">'+PAIRS.map(function(p){return '<span>'+p[0]+' ≠ '+p[1]+'</span>';}).join('')+'</div>'+
+      '<div class="kv" style="margin:6px 0">'+LATIN.map(function(p){return '<div><b>'+p[0]+'</b>'+p[1]+'</div>';}).join('')+'</div>'+
+      '<p class="note" style="margin-top:8px">两个字母的符号，第二个字母小写是中考书写高频扣分点：Cl 不是 CL，Fe 不是 FE，Cu 不是 CU。</p></div>';
+    h+='<div class="card method-card"><h3>⑤ 化合价口诀（写化学式必背）</h3><p class="sub">先背口诀，再用「正负化合价代数和为零」检验</p>'+
+      '<div class="rhyme"><div class="rhyme-row" style="display:block;line-height:2.1;font-size:15px">'+
+      '一价钾钠氯氢银，二价氧钙钡镁锌；<br>三铝四硅五价磷，二三铁、二四碳；<br>二四六硫都齐全，铜汞二价最常见；<br>单质零价要记清。</div></div>'+
+      '<div class="chip-list"><span>OH⁻ −1</span><span>NO₃⁻ −1</span><span>CO₃²⁻ −2</span><span>SO₄²⁻ −2</span><span>NH₄⁺ +1</span><span>PO₄³⁻ −3</span></div>'+
+      '<p class="note" style="margin-top:8px">常见易错：Fe 有 +2（亚铁）与 +3（铁），Cu 常 +2，Mn 在 KMnO₄ 中为 +7、在 MnO₂ 中为 +4；H₂O₂ 中氧为 −1 而非 −2。</p></div>';
+    document.getElementById('methodGrid').innerHTML=h;
+    document.querySelectorAll('#methodGrid [data-el]').forEach(function(b){
+      b.addEventListener('click',function(){openDetail(+b.dataset.el);});
+    });
+    document.querySelectorAll('#methodGrid [data-spot]').forEach(function(b){
+      b.addEventListener('click',function(){
+        state.spot=b.dataset.spot.split(',').map(Number);state.cat='';state.scope='all';state.query='';
+        document.getElementById('elSearch').value='';
+        document.getElementById('scopeSeg').querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x.dataset.scope==='all');});
+        renderLegend();showView('table');renderTable();
+      });
+    });
+  }
+
+  // ---------- 默写训练 ----------
+  function pool(){
+    if(state.qScope==='key20')return KEY20.slice();
+    if(state.qScope==='common')return COMMON.slice();
+    return ELS.filter(function(e){return e.z<=36;}).map(function(e){return e.z;});
+  }
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var CONFUSE={1:['He','Li'],2:['H','Ne'],3:['Na','Be'],4:['B','Mg'],5:['Be','Al'],6:['N','Si'],7:['C','O'],8:['F','N'],9:['O','Cl'],10:['Ne','Na'],11:['Li','Ne'],12:['Mn','Mg'],13:['Cl','Al'],14:['S','Si'],15:['Fe','P'],16:['Si','S'],17:['Ca','Cl'],18:['Al','Ar'],19:['Na','Ca'],20:['K','Ca'],26:['F','Fe'],29:['Ca','Cu'],47:['Ar','Ag'],79:['Al','Au'],80:['He','Hg']};
+  var RHYME_HINT={1:'轻孩李皮蓬 → 氢（轻）',2:'轻孩李皮蓬 → 氦（孩）',3:'轻孩李皮蓬 → 锂（李）',4:'轻孩李皮蓬 → 铍（皮）',5:'轻孩李皮蓬 → 硼（蓬）',6:'炭蛋养福奶 → 碳（炭）',7:'炭蛋养福奶 → 氮（蛋）',8:'炭蛋养福奶 → 氧（养）',9:'炭蛋养福奶 → 氟（福）',10:'炭蛋养福奶 → 氖（奶）',11:'那美铝归林 → 钠（那）',12:'那美铝归林 → 镁（美）',13:'那美铝归林 → 铝（铝）',14:'那美铝归林 → 硅（归）',15:'那美铝归林 → 磷（林）',16:'留绿牙假盖 → 硫（留）',17:'留绿牙假盖 → 氯（绿）',18:'留绿牙假盖 → 氩（牙）',19:'留绿牙假盖 → 钾（假）',20:'留绿牙假盖 → 钙（盖）'};
+  var LATIN_HINT={11:'Na 源自拉丁名 Natrium',19:'K 源自 Kalium',26:'Fe 源自 Ferrum',29:'Cu 源自 Cuprum',47:'Ag 源自 Argentum',79:'Au 源自 Aurum',80:'Hg 源自 Hydrargyrum',82:'Pb 源自 Plumbum',74:'W 源自 Wolfram',50:'Sn 源自 Stannum'};
+  function optLabel(z,isSym){var e=BY[z];return isSym?e.sym:e.name;}
+  function makeOptions(e,isSym,scopeZs){
+    var cands=scopeZs.map(function(z){return BY[z];}).filter(function(t){return t.z!==e.z;});
+    var scored=cands.map(function(t){
+      var s=Math.random()*0.9;
+      if(t.sym[0]===e.sym[0])s+=4;
+      if(t.sym.length===e.sym.length)s+=2;
+      if(t.cat===e.cat)s+=2;
+      if(Math.abs(t.z-e.z)<=2)s+=2;else if(Math.abs(t.z-e.z)<=8)s+=1;
+      if((CONFUSE[e.z]||[]).indexOf(t.sym)>=0)s+=10;
+      if((CONFUSE[t.z]||[]).indexOf(e.sym)>=0)s+=8;
+      if(!isSym&&t.name[0]===e.name[0])s+=3;
+      return {z:t.z,s:s};
+    }).sort(function(a,b){return b.s-a.s;}).slice(0,3).map(function(x){return x.z;});
+    return shuffle([e.z].concat(scored));
+  }
+  function memoryHint(e){
+    if(RHYME_HINT[e.z])return '谐音速记：'+RHYME_HINT[e.z];
+    if(LATIN_HINT[e.sym])return '词源速记：'+LATIN_HINT[e.sym];
+    return '线索速记：第 '+e.z+' 号 · '+e.catName+' · '+e.note.slice(0,34)+(e.note.length>34?'…':'');
+  }
+  function explainOf(e,chosen,isSym){
+    var right=isSym?e.sym:e.name,wrong=chosen?BY[chosen]:null;
+    var h='<div><b>正确答案：'+esc(right)+'</b>　'+esc(e.name)+' '+esc(e.sym)+' · 第 '+e.z+' 号 · '+esc(e.catName)+'</div>';
+    if(wrong&&chosen!==e.z){
+      var why='';
+      if(wrong.sym[0]===e.sym[0])why='首字母相同，注意第二个字母与大小写：'+e.sym+' ≠ '+wrong.sym+'。';
+      else if((CONFUSE[e.z]||[]).indexOf(wrong.sym)>=0||(CONFUSE[wrong.z]||[]).indexOf(e.sym)>=0)why='这是一组常考易混元素，务必结合原子序数或口诀区分。';
+      else if(wrong.cat===e.cat)why='两者同属'+e.catName+'，但位置不同：'+e.name+' 第 '+e.z+' 号，'+wrong.name+' 第 '+wrong.z+' 号。';
+      else why='所选 '+wrong.name+' '+wrong.sym+' 为第 '+wrong.z+' 号（'+wrong.catName+'），与题眼 '+e.name+' 的类别和位置都不同。';
+      h+='<div class="diff">✗ 错选辨析：你选的 <b>'+esc(optLabel(chosen,isSym))+'</b> 是 '+esc(wrong.name)+' '+esc(wrong.sym)+'。'+why+'</div>';
+    }
+    h+='<div class="mem">💡 '+esc(memoryHint(e))+'</div>';
+    return h;
+  }
+  function startQuiz(onlyWrong){
+    var src=onlyWrong&&state.wrong.length?state.wrong.slice():pool();
+    var n=Math.min(state.count,src.length);
+    state.questions=shuffle(src.slice()).slice(0,n);
+    state.qi=0;state.answers=[];state.opts={};
+    renderQuiz();
+  }
+  function renderQuiz(){
+    var box=document.getElementById('quizArea');
+    if(state.mode==='fill'){renderFill(box);return;}
+    if(!state.questions.length){startQuiz(false);return;}
+    var z=state.questions[state.qi],e=BY[z],ans=state.answers[state.qi];
+    var isSym=state.mode==='cn2sym';
+    if(!state.opts[state.qi])state.opts[state.qi]=makeOptions(e,isSym,pool());
+    var opts=state.opts[state.qi];
+    var h='<div class="dict-head"><strong>第 '+(state.qi+1)+' / '+state.questions.length+' 题</strong>'+
+      '<button type="button" class="tool-btn" id="qStart">重新抽题</button>'+
+      (state.wrong.length?'<button type="button" class="tool-btn" id="qWrong">错题重练（'+state.wrong.length+'）</button>':'')+
+      '<span style="margin-left:auto;font-size:12.5px;color:var(--muted)">'+(isSym?'给中文选元素符号（四选一）':'给元素符号选中文名（四选一）')+'</span></div>';
+    h+='<p class="quiz-prompt">'+(isSym?'元素中文名称':'元素符号')+'</p>';
+    h+='<div class="quiz-target">'+(isSym?esc(e.name):esc(e.sym))+'</div>';
+    h+='<div class="opt-grid" id="qOpts">'+opts.map(function(oz,i){
+      var cls=ans?(oz===z?'ok':(oz===ans.val?'bad':'')):'';
+      return '<button type="button" class="opt '+cls+'" data-opt="'+oz+'"'+(ans?' disabled':'')+'><span class="letter">'+'ABCD'[i]+'</span><span>'+esc(optLabel(oz,isSym))+'</span></button>';
+    }).join('')+'</div>';
+    h+='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+
+      '<button type="button" class="tool-btn" id="qHint">提示</button>'+
+      '<button type="button" class="tool-btn primary" id="qNext"'+(ans?'':' disabled')+'>'+(state.qi+1<state.questions.length?'下一题 →':'看成绩')+'</button>'+
+      '<span id="qTip" style="font-size:12.5px;color:var(--muted)"></span></div>';
+    if(ans)h+='<div class="explain '+(ans.ok?'':'bad')+'" id="qExplain">'+explainOf(e,ans.val,isSym)+'</div>';
+    if(state.answers.length){
+      h+='<div class="quiz-list"><div style="font-size:12.5px;color:var(--muted);font-weight:600">已答记录</div>'+
+        state.answers.map(function(a,i){var q=BY[state.questions[i]];
+          return '<div class="qrow '+(a.ok?'ok':'bad')+'"><span class="no">'+(i+1)+'</span><span>'+(isSym?q.name:q.sym)+'</span><span class="res">'+(a.ok?'✓':'✗')+' '+esc(optLabel(a.val,isSym))+'</span>'+
+          '<span class="ans">正确：'+(isSym?q.sym:q.name)+' · 第 '+q.z+' 号</span></div>';}).join('')+'</div>';
+    }
+    box.innerHTML=h;
+    document.getElementById('qStart').addEventListener('click',function(){startQuiz(false);});
+    var wr=document.getElementById('qWrong');if(wr)wr.addEventListener('click',function(){startQuiz(true);});
+    document.querySelectorAll('#qOpts [data-opt]').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(ans)return;
+        var pick=+b.dataset.opt,ok=pick===z;
+        state.answers[state.qi]={val:pick,ok:ok};
+        if(!ok&&state.wrong.indexOf(z)<0)state.wrong.push(z);
+        if(ok){var idx=state.wrong.indexOf(z);if(idx>=0)state.wrong.splice(idx,1);}
+        renderQuiz();
+      });
+    });
+    document.getElementById('qHint').addEventListener('click',function(){
+      document.getElementById('qTip').textContent='提示：第 '+e.z+' 号 · '+e.catName+' · '+e.note.slice(0,18)+(e.note.length>18?'…':'');
+    });
+    document.getElementById('qNext').addEventListener('click',function(){
+      if(state.qi+1<state.questions.length){state.qi++;renderQuiz();}
+      else{
+        var right=state.answers.filter(function(a){return a.ok;}).length;
+        box.innerHTML='<div class="score-bar"><span>本次成绩</span><strong>'+right+' / '+state.questions.length+'</strong>'+
+          '<span>正确率 '+Math.round(right/state.questions.length*100)+'%</span>'+
+          '<button type="button" class="tool-btn primary" id="sAgain">再来一组</button>'+
+          (state.wrong.length?'<button type="button" class="tool-btn" id="sWrong">错题重练（'+state.wrong.length+'）</button>':'')+'</div>'+
+          '<div class="quiz-list">'+state.answers.map(function(a,i){var q=BY[state.questions[i]];
+            return '<div class="qrow '+(a.ok?'ok':'bad')+'"><span class="no">'+(i+1)+'</span><span>'+(isSym?q.name:q.sym)+'</span><span class="res">'+(a.ok?'✓':'✗')+' '+esc(optLabel(a.val,isSym))+'</span><span class="ans">正确：'+(isSym?q.sym:q.name)+'</span></div>';}).join('')+'</div>';
+        document.getElementById('sAgain').addEventListener('click',function(){startQuiz(false);});
+        var sw=document.getElementById('sWrong');if(sw)sw.addEventListener('click',function(){startQuiz(true);});
+      }
+    });
+  }
+  function renderFill(box){
+    var scope=state.qScope==='key20'?KEY20.slice():state.qScope==='common'?COMMON.slice():ELS.filter(function(e){return e.z<=36;}).map(function(e){return e.z;});
+    var seq=scope.slice(0,state.qScope==='first36'?20:Math.min(20,scope.length));
+    var n=Math.min(state.count===10?4:state.count===15?6:8,seq.length-3);
+    if(!state.fill||state.fill.key!==state.qScope+'-'+state.count){
+      var blanks=shuffle(seq.slice()).slice(0,n).sort(function(a,b){return a-b;});
+      state.fill={key:state.qScope+'-'+state.count,seq:seq,blanks:blanks,filled:{},checked:false};
+    }
+    var f=state.fill;
+    var h='<div class="dict-head"><strong>1—'+seq.length+' 号顺序填空</strong><span style="font-size:12.5px;color:var(--muted)">随机挖空 '+f.blanks.length+' 处，点空格或候选词填入（填元素符号）</span>'+
+      '<button type="button" class="tool-btn" id="fNew" style="margin-left:auto">换一组空位</button>'+
+      '<button type="button" class="tool-btn primary" id="fCheck">检查答案</button></div>';
+    if(f.checked){
+      var right=f.blanks.filter(function(z){return f.filled[z]===BY[z].sym;}).length;
+      h+='<div class="score-bar"><span>填空成绩</span><strong>'+right+' / '+f.blanks.length+'</strong><span>';
+      h+=right===f.blanks.length?'全对！顺序已经记牢了。':'错的空已标红，可点「换一组空位」再练。';
+      h+='</span><button type="button" class="tool-btn" id="fAgain">再练一次</button></div>';
+    }
+    h+='<div class="seq-wrap">'+f.seq.map(function(z,i){
+      var e=BY[z],isB=f.blanks.indexOf(z)>=0;
+      if(!isB)return '<div class="seq-cell"><div class="sn">'+z+'</div><div class="sv">'+esc(e.sym)+'</div><div class="sc">'+esc(e.name)+'</div></div>';
+      var val=f.filled[z]||'';
+      var cls=val?(f.checked?(val===e.sym?'ok':'bad'):'filled'):'';
+      return '<div class="seq-cell blank '+cls+'" data-blank="'+z+'" tabindex="0" role="button" aria-label="第 '+z+' 号填空">'+
+        '<div class="sn">'+z+' · '+(f.checked?'':'点击填')+'</div><div class="sv">'+(val?esc(val):'？')+'</div>'+
+        '<div class="sc">'+esc(e.name)+'</div></div>';
+    }).join('')+'</div>';
+    if(!f.checked){
+      var used=Object.keys(f.filled).map(Number);
+      var opts=f.blanks.map(function(z){return BY[z].sym;});
+      var others=shuffle(ELS.filter(function(e){return e.z<=36&&f.blanks.indexOf(e.z)<0;}).slice(0,60)).slice(0,Math.min(5,seq.length)).map(function(e){return e.sym;});
+      var poolOpts=shuffle(opts.concat(others));
+      h+='<div style="font-size:12.5px;color:var(--muted);margin-top:10px">候选符号（先点一个空格，再点候选填入；点已填空格可撤回）</div><div class="pool">'+
+        poolOpts.map(function(s,i){var usedUp=Object.keys(f.filled).some(function(z){return BY[z].sym===s;});
+          return '<button type="button" data-pick="'+esc(s)+'" class="'+(usedUp?'used':'')+'">'+esc(s)+'</button>';}).join('')+'</div>';
+    }
+    box.innerHTML=h;
+    box.querySelectorAll('[data-blank]').forEach(function(cell){
+      cell.addEventListener('click',function(){
+        if(f.checked){openDetail(+cell.dataset.blank);return;}
+        if(f.filled[cell.dataset.blank]){delete f.filled[cell.dataset.blank];f.active=null;renderFill(box);}
+        else{f.active=+cell.dataset.blank;renderFill(box);}
+      });
+    });
+    if(!f.checked)box.querySelectorAll('[data-pick]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var target=f.active||f.blanks.find(function(z){return !f.filled[z];});
+        if(!target)return;
+        f.filled[target]=b.dataset.pick;
+        f.active=f.blanks.find(function(z){return !f.filled[z];})||null;
+        renderFill(box);
+      });
+    });
+    document.getElementById('fNew').addEventListener('click',function(){state.fill=null;renderFill(box);});
+    var again=document.getElementById('fAgain');if(again)again.addEventListener('click',function(){state.fill=null;renderFill(box);});
+    document.getElementById('fCheck').addEventListener('click',function(){
+      f.blanks.forEach(function(z){if(!f.filled[z])f.filled[z]='—';});
+      f.checked=true;renderFill(box);
+    });
+  }
+  document.getElementById('modeSeg').addEventListener('click',function(ev){
+    var b=ev.target.closest('button');if(!b)return;
+    state.mode=b.dataset.mode;state.questions=[];state.fill=null;state.answers=[];
+    this.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);});
+    renderQuiz();
+  });
+  document.getElementById('quizScope').addEventListener('click',function(ev){
+    var b=ev.target.closest('button');if(!b)return;
+    state.qScope=b.dataset.scope;state.questions=[];state.fill=null;state.answers=[];
+    this.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);});
+    renderQuiz();
+  });
+  document.getElementById('countSeg').addEventListener('click',function(ev){
+    var b=ev.target.closest('button');if(!b)return;
+    state.count=+b.dataset.count;state.questions=[];state.fill=null;state.answers=[];
+    this.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);});
+    renderQuiz();
+  });
+
+  renderLegend();renderTable();renderMethods();startQuiz(false);
+  var b=document.getElementById('wbBackTop');
+  window.addEventListener('scroll',function(){b.classList.toggle('wb-show',(window.scrollY||document.documentElement.scrollTop||0)>320);},{passive:true});
+  b.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});
+})();
+</script>
+</body>
+</html>

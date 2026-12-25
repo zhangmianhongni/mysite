@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>化学方程式与配平 · 初中化学专题</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.eq-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.eq-tabs button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 16px;border-radius:9px;font-size:14px;font-weight:600}
+.eq-tabs button:hover{border-color:#98b8a6;color:var(--green)}
+.eq-tabs button.active{background:var(--green);border-color:var(--green);color:#fff}
+.stage{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px}
+.stage-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.stage-bar .step-now{font-size:12.5px;color:var(--green);font-weight:700;margin-left:auto}
+.visual{background:#f8faf6;border:1px solid var(--line);border-radius:10px;padding:10px;overflow:hidden}
+.visual svg{display:block;width:100%;height:auto;max-height:260px}
+.svg-step{display:none}
+.svg-step.on{display:block}
+.stage-caption{font-size:13.5px;color:var(--ink);background:#f4f8f3;border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:9px 13px;margin-top:10px}
+.kv-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.kv-table th,.kv-table td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+.kv-table th{background:#eef4ee;color:var(--green);font-weight:700}
+.kv-table td b{color:var(--deep)}
+.step-box{display:flex;gap:12px;align-items:flex-start;background:#f7f9f5;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.step-box .no{width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+.formula{font-family:"Cambria Math","Times New Roman",serif;font-size:20px;font-weight:700;color:var(--deep);letter-spacing:.3px}
+.formula sub{font-size:12px}
+.eq-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f7f9f5;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.eq-row .coef{display:inline-flex;align-items:center;gap:4px}
+.eq-row .coef button{width:26px;height:26px;border:1px solid var(--line);background:#fff;border-radius:6px;color:var(--green);font-weight:700;line-height:1}
+.eq-row .coef button:hover{background:var(--mint)}
+.eq-row .num{min-width:30px;text-align:center;font-size:20px;font-weight:800;color:var(--green)}
+.eq-row .arrow{font-size:20px;color:var(--orange);font-weight:700;padding:0 4px}
+.eq-row .cond{font-size:12px;color:var(--muted);display:block;text-align:center}
+.atom-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.atom-chip{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:13px;display:flex;align-items:center;gap:7px}
+.atom-chip.ok{border-color:#79c19b;background:#eef9f2;color:#166b44}
+.atom-chip.bad{border-color:#e2b39f;background:#fff4ef;color:#9b4427}
+.atom-chip .bar{width:54px;height:6px;border-radius:4px;background:#e6ebe4;overflow:hidden}
+.atom-chip .bar i{display:block;height:100%;background:#53a879}
+.atom-chip.bad .bar i{background:#d9846c}
+.method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.method-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;box-shadow:var(--shadow)}
+.method-card h3{margin:0 0 6px;font-size:16px;color:var(--deep)}
+.method-card .fit{font-size:12px;color:var(--orange);background:#fff4e0;border:1px solid #f0dfb8;border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:8px}
+.method-card .ex{background:#f7f9f5;border-radius:8px;padding:8px 11px;font-size:13px;margin-top:8px;line-height:1.7}
+.qa-item{border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:10px;overflow:hidden}
+.qa-item .q-head{padding:11px 14px;cursor:pointer;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center}
+.qa-item .q-head:hover{background:#f7f9f5}
+.qa-item .q-head .tag{font-size:11px;color:var(--orange);background:#fff4e0;border-radius:5px;padding:2px 7px;flex:none}
+.qa-item .q-ans{display:none;padding:0 14px 13px 14px;font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line)}
+.qa-item.open .q-ans{display:block;padding-top:10px}
+.qa-item .q-ans b{color:var(--deep)}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 13px;font-size:15px;font-weight:600;color:var(--deep);text-align:left;display:flex;align-items:center;gap:9px;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--green);background:var(--mint)}
+.opt .letter{width:25px;height:25px;border-radius:50%;background:#eef3ed;color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.opt.ok{border-color:#4ba57a;background:#eaf7f0}.opt.ok .letter{background:#4ba57a;color:#fff}
+.opt.bad{border-color:#d9846c;background:#fff1ed}.opt.bad .letter{background:#d9846c;color:#fff}
+.opt:disabled{cursor:default}
+.score-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--mint);border:1px solid #c9dfd0;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:14px}
+.score-bar strong{font-size:22px;color:var(--green)}
+.wrong-note{background:#fff8ec;border:1px solid #f0dfb8;border-radius:8px;padding:8px 12px;font-size:13px;color:#6b4f1d;margin-top:8px}
+@media(max-width:800px){.method-grid{grid-template-columns:1fr}}
+.zoom-btn{display:none}
+@media(max-width:640px){.eq-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.eq-tabs button{padding:7px 6px;font-size:13px}.stage{padding:12px}.opt-grid{grid-template-columns:1fr;gap:7px}.opt{font-size:14px}.formula{font-size:17px}.eq-row{padding:8px 10px}.kv-table{font-size:12.5px}.kv-table th,.kv-table td{padding:6px 7px}.zoom-btn{display:inline-block}.visual.zoomed{overflow-x:auto}.visual.zoomed svg{min-width:620px;width:620px!important}}
+</style>
+</head>
+<body data-page="equations">
+<a class="skip" href="#main">跳到内容</a>
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span>初中化学专题 · 跨学期</span>
+    <a href="../index.html#/topics">← 专题列表</a>
+    <a href="periodic-table.html">元素周期表</a>
+    <a href="equations.html" class="active">化学方程式与配平</a>
+    <a href="index.html">专题导览</a>
+  </div>
+</div>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">CHEMISTRY · EQUATIONS</div>
+  <h1>化学方程式与配平</h1>
+  <p>从质量守恒的微观本质出发，掌握「写、配、注、查」四步与五种配平方法；用互动配平器实时核对左右原子数，再用书写与计算、闯关检测巩固中考得分点。</p>
+  <div class="badges"><span>质量守恒微观动画</span><span>书写四步</span><span>5 种配平法</span><span>12 题互动配平器</span><span>10 题闯关</span><span>离线可用</span></div>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="eq-tabs" role="tablist" aria-label="专题板块">
+    <button type="button" data-view="learn" class="active" role="tab" aria-selected="true">① 知识与方法</button>
+    <button type="button" data-view="balance" role="tab" aria-selected="false">② 配平练习器</button>
+    <button type="button" data-view="calc" role="tab" aria-selected="false">③ 书写与计算</button>
+    <button type="button" data-view="test" role="tab" aria-selected="false">④ 闯关检测</button>
+  </div>
+
+  <section id="view-learn" class="view">
+    <div class="section-head"><div><span class="step">1 · 质量守恒定律</span><h2>为什么必须配平？</h2><p>化学反应的本质是原子重新组合，原子种类与数目都不变</p></div></div>
+    <div class="stage">
+      <div class="stage-bar">
+        <button type="button" class="tool-btn primary" id="msPlay">▶ 播放动画</button>
+        <button type="button" class="tool-btn" id="msPrev">← 上一步</button>
+        <button type="button" class="tool-btn" id="msNext">下一步 →</button>
+        <button type="button" class="tool-btn" id="msReset">重置</button>
+        <button type="button" class="tool-btn zoom-btn" id="msZoom">放大看图</button>
+        <span class="step-now" id="msStepNow">第 1 / 4 步</span>
+      </div>
+      <div class="visual" id="msVisual">
+        <svg viewBox="0 0 680 210" role="img" aria-label="氢气与氧气反应生成水的微观粒子变化">
+          <g class="svg-step on" data-step="0">
+            <text x="20" y="24" font-size="13" fill="#126a5c" font-weight="700">反应前：2 个 H₂ 分子 + 1 个 O₂ 分子（共 4 个 H、2 个 O）</text>
+            <rect x="20" y="42" width="640" height="146" rx="10" fill="#fff" stroke="#dce4df"/>
+            <g transform="translate(105,115)"><circle cx="-16" cy="0" r="16" fill="#dff3e3" stroke="#1c6331" stroke-width="2"/><circle cx="16" cy="0" r="16" fill="#dff3e3" stroke="#1c6331" stroke-width="2"/><text x="-16" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#1c6331">H</text><text x="16" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#1c6331">H</text><line x1="-2" y1="0" x2="2" y2="0" stroke="#1c6331" stroke-width="3"/></g>
+            <g transform="translate(245,115)"><circle cx="-16" cy="0" r="16" fill="#dff3e3" stroke="#1c6331" stroke-width="2"/><circle cx="16" cy="0" r="16" fill="#dff3e3" stroke="#1c6331" stroke-width="2"/><text x="-16" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#1c6331">H</text><text x="16" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#1c6331">H</text><line x1="-2" y1="0" x2="2" y2="0" stroke="#1c6331" stroke-width="3"/></g>
+            <g transform="translate(470,115)"><circle cx="-18" cy="0" r="18" fill="#fde8df" stroke="#8a3d1e" stroke-width="2"/><circle cx="18" cy="0" r="18" fill="#fde8df" stroke="#8a3d1e" stroke-width="2"/><text x="-18" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#8a3d1e">O</text><text x="18" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#8a3d1e">O</text><line x1="-2" y1="0" x2="2" y2="0" stroke="#8a3d1e" stroke-width="3"/></g>
+            <text x="340" y="175" text-anchor="middle" font-size="12" fill="#60717a">H : 4　　O : 2</text>
+          </g>
+          <g class="svg-step" data-step="1">
+            <text x="20" y="24" font-size="13" fill="#126a5c" font-weight="700">第二步：旧化学键断裂，分子拆成自由原子</text>
+            <rect x="20" y="42" width="640" height="146" rx="10" fill="#fff" stroke="#dce4df"/>
+            <g fill="#dff3e3" stroke="#1c6331" stroke-width="2"><circle cx="100" cy="92" r="15"/><circle cx="190" cy="150" r="15"/><circle cx="280" cy="90" r="15"/><circle cx="370" cy="150" r="15"/></g>
+            <g fill="#fde8df" stroke="#8a3d1e" stroke-width="2"><circle cx="470" cy="92" r="17"/><circle cx="570" cy="150" r="17"/></g>
+            <g font-size="13" font-weight="700" text-anchor="middle"><text x="100" y="97" fill="#1c6331">H</text><text x="190" y="155" fill="#1c6331">H</text><text x="280" y="95" fill="#1c6331">H</text><text x="370" y="155" fill="#1c6331">H</text><text x="470" y="97" fill="#8a3d1e">O</text><text x="570" y="155" fill="#8a3d1e">O</text></g>
+            <text x="340" y="175" text-anchor="middle" font-size="12" fill="#60717a">原子不会凭空消失，也不会凭空产生：H : 4　　O : 2</text>
+          </g>
+          <g class="svg-step" data-step="2">
+            <text x="20" y="24" font-size="13" fill="#126a5c" font-weight="700">第三步：原子按 2 个 H 与 1 个 O 重新组合</text>
+            <rect x="20" y="42" width="640" height="146" rx="10" fill="#fff" stroke="#dce4df"/>
+            <path d="M160 112 C210 60,250 60,300 112" fill="none" stroke="#cd6637" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+            <path d="M380 112 C430 60,470 60,520 112" fill="none" stroke="#cd6637" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+            <text x="230" y="152" text-anchor="middle" font-size="13" fill="#8a3d1e">每组：2H + 1O → 1 个 H₂O</text>
+            <text x="450" y="152" text-anchor="middle" font-size="13" fill="#8a3d1e">4 个 H、2 个 O 恰好组成 2 组</text>
+            <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#cd6637"/></marker></defs>
+          </g>
+          <g class="svg-step" data-step="3">
+            <text x="20" y="24" font-size="13" fill="#126a5c" font-weight="700">反应后：2 个 H₂O 分子（共 4 个 H、2 个 O，与反应前完全相同）</text>
+            <rect x="20" y="42" width="640" height="146" rx="10" fill="#fff" stroke="#dce4df"/>
+            <g transform="translate(220,115)"><circle cx="0" cy="0" r="19" fill="#fde8df" stroke="#8a3d1e" stroke-width="2"/><circle cx="-30" cy="14" r="14" fill="#dff3e3" stroke="#1c6331" stroke-width="2"/><circle cx="30" cy="14" r="14" fill="#dff3e3" stroke="#1c6331" stroke-width="2"/><text x="0" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#8a3d1e">O</text><text x="-30" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#1c6331">H</text><text x="30" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#1c6331">H</text></g>
+            <g transform="translate(460,115)"><circle cx="0" cy="0" r="19" fill="#fde8df" stroke="#8a3d1e" stroke-width="2"/><circle cx="-30" cy="14" r="14" fill="#dff3e3" stroke="#1c6331" stroke-width="2"/><circle cx="30" cy="14" r="14" fill="#dff3e3" stroke="#1c6331" stroke-width="2"/><text x="0" y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#8a3d1e">O</text><text x="-30" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#1c6331">H</text><text x="30" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#1c6331">H</text></g>
+            <text x="340" y="175" text-anchor="middle" font-size="12" fill="#126a5c" font-weight="700">2H₂ + O₂ —点燃→ 2H₂O　·　H : 4　O : 2</text>
+          </g>
+        </svg>
+      </div>
+      <div class="stage-caption" id="msCaption"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 8px;font-size:17px">质量守恒的「三不变、两必变、一可能变」</h3>
+      <table class="kv-table"><thead><tr><th>层次</th><th>一定不变</th><th>一定改变</th><th>可能改变</th></tr></thead><tbody>
+        <tr><td><b>宏观</b></td><td>物质总质量、元素种类、元素质量</td><td>物质种类</td><td>元素化合价</td></tr>
+        <tr><td><b>微观</b></td><td>原子种类、原子数目、原子质量</td><td>原子结合方式（分子种类）</td><td>分子总数</td></tr>
+      </tbody></table>
+      <div class="wrong-note">易错：必须是「<b>参加反应</b>」的各物质质量总和等于「<b>生成</b>」的各物质质量总和；未反应的剩余物不计入。有气体参加或生成的反应须在<b>密闭体系</b>中才能直接称量验证。</div>
+    </div>
+
+    <div class="section-head" style="margin-top:28px"><div><span class="step">2 · 五种配平方法</span><h2>按题型选最快的方法</h2><p>所有方法的终点都是「两边各元素原子数相等」，最后把箭头上的条件和 ↑↓ 补齐</p></div></div>
+    <div class="method-grid" id="methodCards"></div>
+
+    <div class="section-head" style="margin-top:28px"><div><span class="step">3 · 高频错因</span><h2>判断改错</h2><p>先自己找错，再点开看解析</p></div></div>
+    <div id="mistakeList"></div>
+  </section>
+
+  <section id="view-balance" class="view" hidden>
+    <div class="section-head"><div><span class="step">2 · 互动配平器</span><h2>调系数，实时核对原子数</h2><p>用 ± 调整各物质前的系数，左右各元素原子数全部相等即配平成功</p></div></div>
+    <div class="toolbar"><span class="label">题库</span><span id="balProgress" style="font-size:13px;color:var(--green);font-weight:700"></span>
+      <button type="button" class="tool-btn" id="balPrev">← 上一题</button>
+      <button type="button" class="tool-btn" id="balNext">下一题 →</button>
+      <button type="button" class="tool-btn" id="balTip">提示下一步</button>
+      <button type="button" class="tool-btn" id="balShow">显示答案</button>
+      <button type="button" class="tool-btn" id="balReset">重置系数</button>
+    </div>
+    <div class="stage" id="balStage"></div>
+  </section>
+
+  <section id="view-calc" class="view" hidden>
+    <div class="section-head"><div><span class="step">3 · 书写与计算</span><h2>从文字到方程式，再到定量计算</h2><p>书写四步与「设、写、找、列、解、答」六步，按中考评分点拆解</p></div></div>
+    <div class="card"><h3 style="margin:0 0 8px;font-size:17px">书写四步 + 条件与 ↑↓ 规则</h3>
+      <div class="step-box" style="margin-bottom:10px"><span class="no">1</span><div><b>写</b>：依据事实写出反应物和生成物的<b>正确化学式</b>（先背准化合价，不能臆造）。</div></div>
+      <div class="step-box" style="margin-bottom:10px"><span class="no">2</span><div><b>配</b>：配平系数，使两边各元素原子数相等；<b>只能改系数，不能改化学式下标</b>。</div></div>
+      <div class="step-box" style="margin-bottom:10px"><span class="no">3</span><div><b>注</b>：注明反应条件（点燃 / 加热 △ / 高温 / 催化剂 / 通电），并判断 ↑、↓。</div></div>
+      <div class="step-box" style="margin-bottom:10px"><span class="no">4</span><div><b>查</b>：核对化学式、系数、条件、↑↓ 与原子总数是否全部正确。</div></div>
+      <table class="kv-table"><thead><tr><th>符号</th><th>使用条件</th><th>典型正误</th></tr></thead><tbody>
+        <tr><td><b>↑</b></td><td>反应物中<b>无气体</b>，生成物中有气体</td><td>2KClO₃ △ 2KCl + 3O₂↑（对）；C + O₂ 点燃 CO₂↑（错，反应物 O₂ 已是气体）</td></tr>
+        <tr><td><b>↓</b></td><td>反应在<b>溶液中</b>进行，生成物中有难溶固体</td><td>Fe₂(SO₄)₃ + 6NaOH = 2Fe(OH)₃↓ + 3Na₂SO₄（对）；Fe + CuSO₄ = FeSO₄ + Cu↓（错，反应物 Fe 已是固体）</td></tr>
+        <tr><td><b>条件</b></td><td>点燃 ≠ 加热 △ ≠ 高温；催化剂写在箭头上</td><td>2H₂O₂ —MnO₂→ 2H₂O + O₂↑（漏 MnO₂ 不得分）</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:17px">三个必考方程式分步示范</h3><div id="writeExamples"></div></div>
+    <div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:17px">根据化学方程式计算 · 六步法</h3>
+      <div class="step-box" style="margin-bottom:10px"><span class="no">设</span><div>设未知量（一般设质量 <b>x</b>，不带单位写进方程）。</div></div>
+      <div class="step-box" style="margin-bottom:10px"><span class="no">写</span><div>写出<b>配平</b>的化学方程式（计算题配平错，后面全错）。</div></div>
+      <div class="step-box" style="margin-bottom:10px"><span class="no">找</span><div>找出已知量与未知量所在物质的<b>相对分子质量 × 化学计量数</b>，以及已知<b>纯净物</b>质量。</div></div>
+      <div class="step-box" style="margin-bottom:10px"><span class="no">列</span><div>列正比例式：<span class="formula">相对质量比 = 实际质量比</span>，上下对应、左右同物质。</div></div>
+      <div class="step-box" style="margin-bottom:10px"><span class="no">解</span><div>解比例式求 x，结果保留合理有效数字。</div></div>
+      <div class="step-box" style="margin-bottom:10px"><span class="no">答</span><div>写清单位与完整答语。</div></div>
+      <div id="calcExamples"></div>
+    </div>
+  </section>
+
+  <section id="view-test" class="view" hidden>
+    <div class="section-head"><div><span class="step">4 · 闯关检测</span><h2>10 题综合自测</h2><p>方程式正误判断、系数填空、质量守恒与方程式计算，选后即给解析</p></div></div>
+    <div class="toolbar"><span class="label" id="testProgress">已答 0 / 10</span><button type="button" class="tool-btn primary" id="testReset">重新挑战</button></div>
+    <div id="testArea"></div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><span>初中化学专题 · 广州 2025—2027 人教版 · 化学方程式与配平</span><span><a href="../index.html#/topics">← 返回专题列表</a> · <a href="index.html">专题导览</a> · <a href="periodic-table.html">元素周期表</a> · <a href="../总体制作要求.md">总体制作要求 ↗</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var state={view:'learn',msStep:0,msTimer:null,eqIdx:0,coeffs:[],eqDone:false,solved:{},testAns:{}};
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
+  function fmt(f){return esc(f).replace(/(\d+)/g,'<sub>$1</sub>');}
+  function showView(v){
+    state.view=v;
+    document.querySelectorAll('.eq-tabs button').forEach(function(b){var on=b.dataset.view===v;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');});
+    document.querySelectorAll('.view').forEach(function(s){s.hidden=s.id!=='view-'+v;});
+    if(v==='balance')renderBal();
+    if(v==='test')renderTest();
+  }
+  document.querySelectorAll('.eq-tabs button').forEach(function(b){b.addEventListener('click',function(){showView(b.dataset.view);});});
+  var bt=document.getElementById('wbBackTop');
+  window.addEventListener('scroll',function(){bt.classList.toggle('wb-show',(window.scrollY||document.documentElement.scrollTop||0)>320);},{passive:true});
+  bt.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});
+
+  // ---------- 质量守恒 4 步播放器 ----------
+  var CAP=['反应前是氢分子与氧分子：4 个 H 原子、2 个 O 原子。这是配平要守住的「原子账本」。',
+           '点燃条件下旧键断裂，分子拆成自由原子；原子的种类和数目一个没少。',
+           '每 2 个 H 原子与 1 个 O 原子结合成 1 个 H₂O；4 个 H 和 2 个 O 刚好组成 2 个水分子。',
+           '反应后仍是 4 个 H、2 个 O，只是组合方式变了。所以方程式必须写成 2H₂ + O₂ —点燃→ 2H₂O。'];
+  function msRender(){
+    document.querySelectorAll('#msVisual .svg-step').forEach(function(g){g.classList.toggle('on',+g.dataset.step===state.msStep);});
+    document.getElementById('msStepNow').textContent='第 '+(state.msStep+1)+' / 4 步';
+    document.getElementById('msCaption').textContent=CAP[state.msStep];
+  }
+  function msStop(){if(state.msTimer){clearInterval(state.msTimer);state.msTimer=null;document.getElementById('msPlay').textContent='▶ 播放动画';}}
+  document.getElementById('msNext').addEventListener('click',function(){msStop();state.msStep=(state.msStep+1)%4;msRender();});
+  document.getElementById('msPrev').addEventListener('click',function(){msStop();state.msStep=(state.msStep+3)%4;msRender();});
+  document.getElementById('msReset').addEventListener('click',function(){msStop();state.msStep=0;msRender();});
+  document.getElementById('msPlay').addEventListener('click',function(){
+    if(state.msTimer){msStop();return;}
+    document.getElementById('msPlay').textContent='⏸ 暂停';
+    state.msTimer=setInterval(function(){state.msStep=(state.msStep+1)%4;msRender();if(state.msStep===3)msStop();},1700);
+  });
+  document.getElementById('msZoom').addEventListener('click',function(){
+    var v=document.getElementById('msVisual'),on=v.classList.toggle('zoomed');
+    this.textContent=on?'适应屏幕':'放大看图';
+  });
+  msRender();
+
+  // ---------- 五种配平方法 ----------
+  var METHODS=[
+    ['最小公倍数法','某元素在两边各出现一次且原子数不等','Al + O₂ → Al₂O₃','① 氧原子左边 2、右边 3，最小公倍数 6；② O₂ 前配 3，Al₂O₃ 前配 2；③ 右边 Al 为 4，左边 Al 前配 4 → 4Al + 3O₂ 点燃 2Al₂O₃。'],
+    ['观察法','从最复杂的化学式入手，由生成物推反应物','Fe₂O₃ + CO —高温→ Fe + CO₂','① 1 个 Fe₂O₃ 含 2 个 Fe，故 Fe 前配 2；② Fe₂O₃ 提供 3 个 O，需 3 个 CO 各夺 1 个 O 变成 3 个 CO₂；③ 得 Fe₂O₃ + 3CO 高温 2Fe + 3CO₂。'],
+    ['奇数配偶法','某元素在一边为奇数、另一边为偶数','KClO₃ —MnO₂/△→ KCl + O₂','① 左边 O 为 3（奇数），先把 KClO₃ 配 2 使 O 变 6（偶数）；② 右边 O₂ 前配 3；③ 左边 K、Cl 均为 2，KCl 前配 2 → 2KClO₃ 2KCl + 3O₂↑。'],
+    ['设「1」法（定一法）','有机物燃烧或组成较复杂的反应','C₂H₅OH + O₂ —点燃→ CO₂ + H₂O','① 定 C₂H₅OH 系数为 1；② 由 C 得 2CO₂，由 H 得 3H₂O；③ 右边共 7 个 O，左边乙醇已有 1 个 O，O₂ 前配 3 → C₂H₅OH + 3O₂ 点燃 2CO₂ + 3H₂O。'],
+    ['原子团整体法','反应前后有未拆开的原子团（SO₄、OH、NO₃ 等）','Fe₂(SO₄)₃ + NaOH → Fe(OH)₃↓ + Na₂SO₄','① 把 SO₄ 当整体：左边 3 个 SO₄，Na₂SO₄ 前配 3；② Na 为 6，NaOH 前配 6；③ OH 为 6，Fe(OH)₃ 前配 2；④ Fe 为 2，配平 → Fe₂(SO₄)₃ + 6NaOH = 2Fe(OH)₃↓ + 3Na₂SO₄。']
+  ];
+  document.getElementById('methodCards').innerHTML=METHODS.map(function(m,i){
+    return '<div class="method-card"><h3>'+(i+1)+'. '+m[0]+'</h3><span class="fit">适用：'+m[1]+'</span>'+
+      '<div class="formula" style="font-size:15px;margin-top:6px">'+fmt(m[2])+'</div><div class="ex">'+m[3]+'</div></div>';
+  }).join('');
+
+  var MISTAKES=[
+    ['2Mg + O₂ = 2MgO（漏写反应条件）','错在「=」与条件：镁燃烧必须写「点燃」，且用箭头「→」。正确：2Mg + O₂ —点燃→ 2MgO。'],
+    ['C + O₂ 点燃 CO₂↑（多标气体符号）','反应物 O₂ 已是气体，生成的 CO₂ 不能再标 ↑。↑ 只在反应物无气体时使用。'],
+    ['Fe + CuSO₄ = FeSO₄ + Cu↓（多标沉淀符号）','反应物 Fe 是固体，生成 Cu 也是固体，溶液中生成的固体不标 ↓（反应物已有固体时一般不标）。'],
+    ['2Fe + 3CuSO₄ = Fe₂(SO₄)₃ + 3Cu（化学式写错）','铁与硫酸铜、盐酸发生置换反应生成的是<b>亚铁盐 FeSO₄ / FeCl₂</b>（+2 价），不是 Fe³⁺；正确：Fe + CuSO₄ = FeSO₄ + Cu。'],
+    ['H₂ + O₂ 点燃 H₂O（未配平）','左边 2 个 O、右边 1 个 O，违反质量守恒；正确：2H₂ + O₂ 点燃 2H₂O。']
+  ];
+  document.getElementById('mistakeList').innerHTML=MISTAKES.map(function(m,i){
+    return '<div class="qa-item" data-qa="'+i+'"><div class="q-head"><span class="tag">找错 '+(i+1)+'</span><span>'+esc(m[0])+'</span><span style="margin-left:auto;color:var(--green);font-size:12px">点开解析 ▾</span></div><div class="q-ans">'+m[1]+'</div></div>';
+  }).join('');
+  document.querySelectorAll('#mistakeList .q-head').forEach(function(h){h.addEventListener('click',function(){h.parentElement.classList.toggle('open');});});
+
+  // ---------- 化学式解析与配平练习器 ----------
+  function parseFormula(f){
+    var stack=[{}];
+    function add(obj,el,n){obj[el]=(obj[el]||0)+n;}
+    var re=/([A-Z][a-z]?)(\d*)|(\()|(\))(\d*)/g,m;
+    while((m=re.exec(f))!==null){
+      if(m[3])stack.push({});
+      else if(m[4]){var g=stack.pop(),k=+(m[5]||1);Object.keys(g).forEach(function(el){add(stack[stack.length-1],el,g[el]*k);});}
+      else add(stack[stack.length-1],m[1],+(m[2]||1));
+    }
+    return stack[0];
+  }
+  var EQ=[
+    {method:'观察法',L:[['Mg',1],['O2',1]],R:[['MgO',1]],ans:[2,1,2],cond:'点燃',up:'',down:'',tip:'氧原子左 2 右 1，先给 MgO 配 2，再给 Mg 配 2。',hint:'先数氧原子：左边 O₂ 有 2 个 O，右边 MgO 只有 1 个 O。'},
+    {method:'最小公倍数法',L:[['P',1],['O2',1]],R:[['P2O5',1]],ans:[4,5,2],cond:'点燃',up:'',down:'',tip:'氧原子 2 与 5 的最小公倍数为 10 → 5O₂、2P₂O₅，再配 4P。',hint:'氧原子左边 2、右边 5，找最小公倍数 10。'},
+    {method:'最小公倍数法',L:[['Al',1],['O2',1]],R:[['Al2O3',1]],ans:[4,3,2],cond:'点燃',up:'',down:'',tip:'氧原子 2 与 3 的最小公倍数为 6 → 3O₂、2Al₂O₃，再配 4Al。',hint:'氧原子左边 2、右边 3，找最小公倍数 6。'},
+    {method:'观察法',L:[['Fe',1],['O2',1]],R:[['Fe3O4',1]],ans:[3,2,1],cond:'点燃',up:'',down:'',tip:'Fe₃O₄ 含 3 个 Fe、4 个 O → 3Fe、2O₂、1Fe₃O₄。',hint:'从最右侧 Fe₃O₄ 直接读出 Fe 与 O 的个数。'},
+    {method:'奇数配偶法',L:[['KClO3',1]],R:[['KCl',1],['O2',1]],ans:[2,2,3],cond:'MnO₂ / △',up:'O2',down:'',tip:'左边 O 为 3（奇数），先配 2KClO₃ 使 O 为 6，再配 3O₂ 与 2KCl。',hint:'先把左边奇数个氧变成偶数。'},
+    {method:'奇数配偶法',L:[['H2O2',1]],R:[['H2O',1],['O2',1]],ans:[2,2,1],cond:'MnO₂',up:'O2',down:'',tip:'先配 2H₂O₂ 使 H 为 4、O 为 4，再配 2H₂O 与 1O₂。',hint:'左边 H₂O₂ 的氧为 2，右边 H₂O 与 O₂ 相加较难，先定 H₂O₂ 为 2。'},
+    {method:'观察法',L:[['Fe2O3',1],['CO',1]],R:[['Fe',1],['CO2',1]],ans:[1,3,2,3],cond:'高温',up:'',down:'',tip:'Fe₂O₃ 提供 3 个 O，需 3 个 CO 各夺 1 个 O → 3CO₂ 与 2Fe。',hint:'每个 CO 夺走 1 个 O 变成 CO₂，Fe₂O₃ 有 3 个 O 可被夺走。'},
+    {method:'设「1」法',L:[['C2H5OH',1],['O2',1]],R:[['CO2',1],['H2O',1]],ans:[1,3,2,3],cond:'点燃',up:'',down:'',tip:'定乙醇为 1 → 2CO₂、3H₂O，右侧共 7 个 O，减去乙醇中的 1 个 O，O₂ 配 3。',hint:'定最复杂的 C₂H₅OH 系数为 1，按 C、H、O 顺序推。'},
+    {method:'原子团整体法',L:[['Fe2(SO4)3',1],['NaOH',1]],R:[['Fe(OH)3',1],['Na2SO4',1]],ans:[1,6,2,3],cond:'',up:'',down:'Fe(OH)3',tip:'把 SO₄ 当整体配 3 个 Na₂SO₄ → 6NaOH → 2Fe(OH)₃。',hint:'先把 SO₄ 看成不可分割的整体，数左边有 3 个 SO₄。'},
+    {method:'设「1」法',L:[['CH4',1],['O2',1]],R:[['CO2',1],['H2O',1]],ans:[1,2,1,2],cond:'点燃',up:'',down:'',tip:'定 CH₄ 为 1 → 1CO₂、2H₂O，右侧共 4 个 O → 2O₂。',hint:'定 CH₄ 系数为 1，先配 C、后配 H，最后配 O。'},
+    {method:'观察法',L:[['Al',1],['HCl',1]],R:[['AlCl3',1],['H2',1]],ans:[2,6,2,3],cond:'',up:'H2',down:'',tip:'先配 2AlCl₃ 使 Cl 为 6，再配 6HCl，H 为 6 → 3H₂，最后 2Al。',hint:'由生成物 AlCl₃ 的 Cl 为 3、HCl 的 Cl 为 1 找 3 的倍数，注意 H₂ 会带出偶数。'},
+    {method:'观察法',L:[['CaCO3',1],['HCl',1]],R:[['CaCl2',1],['H2O',1],['CO2',1]],ans:[1,2,1,1,1],cond:'',up:'CO2',down:'',tip:'CaCO₃ 定为 1，右边 CaCl₂ 需要 2 个 Cl → 2HCl，H 与 O 随之配平。',hint:'先定 CaCO₃ 为 1，再由 CaCl₂ 中的 2 个 Cl 推出 HCl 的系数。'}
+  ];
+  function eqTotals(eq,cs){
+    var out={},sides=[eq.L,eq.R];
+    sides.forEach(function(side,si){
+      side.forEach(function(item,i){
+        var f=parseFormula(item[0]),c=cs[si===0?i:eq.L.length+i];
+        Object.keys(f).forEach(function(el){var k=el+'@'+si;out[k]=(out[k]||0)+f[el]*c;});
+      });
+    });
+    return out;
+  }
+  function eqElements(eq){
+    var set=[];
+    eq.L.concat(eq.R).forEach(function(it){Object.keys(parseFormula(it[0])).forEach(function(el){if(set.indexOf(el)<0)set.push(el);});});
+    return set;
+  }
+  function renderBal(){
+    var eq=EQ[state.eqIdx],all=eq.L.concat(eq.R),els=eqElements(eq),tot=eqTotals(eq,state.coeffs);
+    var ok=els.every(function(el){return tot[el+'@0']===tot[el+'@1'];});
+    state.eqDone=ok;
+    var h='<div class="stage-bar"><span class="fit" style="font-size:12px;color:var(--orange);background:#fff4e0;border:1px solid #f0dfb8;border-radius:6px;padding:2px 8px">方法：'+eq.method+'</span>'+
+      '<span class="step-now">第 '+(state.eqIdx+1)+' / '+EQ.length+' 题</span></div>';
+    h+='<div class="eq-row">';
+    eq.L.forEach(function(it,i){h+=coefHTML(i)+'<span class="formula">'+fmt(it[0])+'</span><span style="color:var(--muted)">+</span>';});
+    h=h.replace(/<span style="color:var\(--muted\)">\+<\/span>$/,'');
+    h+='<div style="display:flex;flex-direction:column;align-items:center"><span class="cond">'+(eq.cond?esc(eq.cond):'')+'</span><span class="arrow">→</span></div>';
+    eq.R.forEach(function(it,i){
+      var idx=eq.L.length+i;
+      h+=coefHTML(idx)+'<span class="formula">'+fmt(it[0])+(eq.up===it[0]?'↑':'')+(eq.down===it[0]?'↓':'')+'</span><span style="color:var(--muted)">+</span>';
+    });
+    h=h.replace(/<span style="color:var\(--muted\)">\+<\/span>$/,'');
+    h+='</div>';
+    h+='<div class="atom-bar">'+els.map(function(el){
+      var l=tot[el+'@0']||0,r=tot[el+'@1']||0,good=l===r;
+      return '<div class="atom-chip '+(good?'ok':'bad')+'"><b>'+el+'</b><span>左 '+l+' / 右 '+r+'</span><span class="bar"><i style="width:'+(good?100:Math.round(Math.min(l,r)/Math.max(l,r,1)*100))+'%"></i></span></div>';
+    }).join('')+'</div>';
+    if(ok){
+      state.solved[state.eqIdx]=true;
+      h+='<div class="score-bar"><strong style="font-size:17px">✓ 配平成功！</strong><span>'+eq.tip+'</span></div>';
+    }else{
+      h+='<div class="wrong-note">各元素左右原子数全部相等才算配平；<b>只能改系数，不能改化学式下标</b>。需要线索可点「提示下一步」。</div>';
+    }
+    if(state.tipIdx===state.eqIdx&&!ok)h+='<div class="wrong-note" id="balTipBox">💡 提示：'+esc(eq.hint)+'</div>';
+    document.getElementById('balStage').innerHTML=h;
+    document.getElementById('balProgress').textContent='第 '+(state.eqIdx+1)+' / '+EQ.length+' 题 · 已配平 '+Object.keys(state.solved).length+' 题';
+    document.querySelectorAll('#balStage [data-adj]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var idx=+b.dataset.adj,d=+b.dataset.d,v=state.coeffs[idx]+d;
+        if(v>=1&&v<=9){state.coeffs[idx]=v;renderBal();}
+      });
+    });
+  }
+  function coefHTML(i){
+    return '<span class="coef"><button type="button" data-adj="'+i+'" data-d="-1" aria-label="减少系数">−</button><span class="num">'+state.coeffs[i]+'</span><button type="button" data-adj="'+i+'" data-d="1" aria-label="增加系数">+</button></span>';
+  }
+  function loadEq(i){state.eqIdx=(i+EQ.length)%EQ.length;state.coeffs=EQ[state.eqIdx].L.concat(EQ[state.eqIdx].R).map(function(){return 1;});renderBal();}
+  document.getElementById('balPrev').addEventListener('click',function(){loadEq(state.eqIdx-1);});
+  document.getElementById('balNext').addEventListener('click',function(){loadEq(state.eqIdx+1);});
+  document.getElementById('balReset').addEventListener('click',function(){loadEq(state.eqIdx);});
+  document.getElementById('balTip').addEventListener('click',function(){state.tipIdx=state.eqIdx;renderBal();});
+  document.getElementById('balShow').addEventListener('click',function(){state.coeffs=EQ[state.eqIdx].ans.slice();renderBal();});
+  loadEq(0);
+
+  // ---------- 书写示范与计算例题 ----------
+  var WRITES=[
+    ['红磷燃烧测空气中氧气含量','P + O₂ → P₂O₅','4P + 5O₂ —点燃→ 2P₂O₅','生成白色固体五氧化二磷（烟），不是白雾；条件「点燃」不可漏，产物化学式是 P₂O₅ 不是 P₂O₃。'],
+    ['实验室用大理石与稀盐酸制 CO₂','CaCO₃ + HCl → CaCl₂ + H₂O + CO₂','CaCO₃ + 2HCl = CaCl₂ + H₂O + CO₂↑','反应物无气体、生成 CO₂ 气体，须标 ↑；不用稀硫酸（生成微溶 CaSO₄ 覆盖大理石阻止反应）。'],
+    ['铁钉浸入硫酸铜溶液','Fe + CuSO₄ → FeSO₄ + Cu','Fe + CuSO₄ = FeSO₄ + Cu','置换出红色的铜，溶液由蓝色变浅绿；生成 Fe²⁺（浅绿色），不标 ↓，因为反应物 Fe 已是固体。']
+  ];
+  document.getElementById('writeExamples').innerHTML=WRITES.map(function(w,i){
+    return '<div class="qa-item" data-qa="w'+i+'"><div class="q-head"><span class="tag">示范 '+(i+1)+'</span><span>'+esc(w[0])+'</span><span style="margin-left:auto;color:var(--green);font-size:12px">展开四步 ▾</span></div>'+
+      '<div class="q-ans"><div>① <b>写</b>：<span class="formula">'+fmt(w[1])+'</span></div><div>② <b>配 + 注</b>：<span class="formula">'+fmt(w[2])+'</span></div><div>③ <b>查</b>：左右各元素原子数相等，条件与 ↑↓ 无误。</div><div>④ <b>易错</b>：'+w[3]+'</div></div></div>';
+  }).join('');
+
+  var CALCS=[
+    ['例 1 · 加热高锰酸钾制氧气','完全分解 31.6 g 高锰酸钾（KMnO₄），可制得氧气多少克？（K-39 Mn-55 O-16）',
+     '解：设生成 O₂ 质量为 x。<br>2KMnO₄ —△→ K₂MnO₄ + MnO₂ + O₂↑<br>相对质量：2×(39+55+64)=316　→　32<br>实际质量：31.6 g　→　x<br>列式 316 / 32 = 31.6 g / x，解得 <b>x = 3.2 g</b>。<br>答：可制得氧气 3.2 g。',
+     '易错：相对质量必须用「相对分子质量 × 化学计量数」，即 2×158=316，不是 158；x 不能在设未知量时带单位。'],
+    ['例 2 · 含杂质石灰石制 CO₂','125 g 含 CaCO₃ 80% 的石灰石与足量稀盐酸充分反应，生成 CO₂ 多少克？（Ca-40 C-12 O-16）',
+     '解：纯 CaCO₃ 质量 = 125 g × 80% = 100 g。设生成 CO₂ 质量为 x。<br>CaCO₃ + 2HCl = CaCl₂ + H₂O + CO₂↑<br>相对质量：100　→　44<br>实际质量：100 g　→　x<br>列式 100 / 44 = 100 g / x，解得 <b>x = 44 g</b>。<br>答：生成二氧化碳 44 g。',
+     '易错：代入方程式的必须是<b>纯净物</b>质量（100 g），不能把含杂质的 125 g 直接代入；生成气体 ↑ 与条件书写也要检查。']
+  ];
+  document.getElementById('calcExamples').innerHTML=CALCS.map(function(c,i){
+    return '<div class="qa-item" data-qa="c'+i+'" style="margin-top:10px"><div class="q-head"><span class="tag">计算 '+(i+1)+'</span><span>'+esc(c[0])+'：'+esc(c[1])+'</span><span style="margin-left:auto;color:var(--green);font-size:12px">分步解答 ▾</span></div>'+
+      '<div class="q-ans">'+c[2]+'<div class="wrong-note">'+c[3]+'</div></div></div>';
+  }).join('');
+  document.querySelectorAll('[data-qa] .q-head').forEach(function(h){h.addEventListener('click',function(){h.parentElement.classList.toggle('open');});});
+
+  // ---------- 闯关检测 10 题 ----------
+  var TEST=[
+    {q:'下列化学方程式书写完全正确的是',opts:['2Mg + O₂ = 2MgO','4P + 5O₂ —点燃→ 2P₂O₅','2H₂O₂ = 2H₂O + O₂↑','Fe + CuSO₄ = FeSO₄ + Cu↓'],ans:1,
+     ex:'A 漏「点燃」且用等号；C 漏催化剂 MnO₂；D 反应物 Fe 已是固体，Cu 不标 ↓。B 化学式、配平、条件均正确。'},
+    {q:'配平 Al + O₂ —点燃→ Al₂O₃，各物质系数依次为',opts:['2、1、1','4、3、2','2、3、1','1、2、3'],ans:1,
+     ex:'氧原子 2 与 3 的最小公倍数为 6 → 3O₂、2Al₂O₃，右边 4 个 Al → 4Al，系数 4、3、2。'},
+    {q:'A + B → C + D 中，10 g A 与 8 g B 恰好完全反应，生成 6 g C，则生成 D 的质量为',opts:['6 g','8 g','12 g','18 g'],ans:2,
+     ex:'由质量守恒：参加反应总质量 10+8=18 g，故 D = 18−6 = 12 g。注意「恰好完全反应」，没有剩余物。'},
+    {q:'配平 KClO₃ —MnO₂/△→ KCl + O₂↑，系数依次为',opts:['1、1、1','2、2、3','3、3、2','2、3、2'],ans:1,
+     ex:'奇数配偶法：左边 3 个 O 为奇数，先配 2KClO₃ 使 O 为 6 → 3O₂，再配 2KCl。'},
+    {q:'关于质量守恒定律，下列说法<b>错误</b>的是',opts:['参加反应各物质质量总和等于生成各物质质量总和','反应前后原子种类、数目均不变','反应前后分子种类一定不变','化学反应前后元素种类不变'],ans:2,
+     ex:'分子种类一定改变（否则就不是化学变化）；分子总数可能改变。原子种类、数目、质量与元素种类、质量一定不变。'},
+    {q:'配平 Fe₂O₃ + CO —高温→ Fe + CO₂，系数依次为',opts:['1、2、2、2','1、3、2、3','2、3、4、3','1、1、2、1'],ans:1,
+     ex:'观察法：1 个 Fe₂O₃ 含 2 个 Fe → 2Fe；3 个 O 需 3 个 CO 夺走 → 3CO₂，系数 1、3、2、3。'},
+    {q:'配平 C₂H₅OH + O₂ —点燃→ CO₂ + H₂O，系数依次为',opts:['1、2、2、3','1、3、2、3','2、6、4、6','1、4、2、3'],ans:1,
+     ex:'定乙醇为 1 → 2CO₂（C 守恒）、3H₂O（H 守恒）；右侧 O 共 4+3=7，减去乙醇自带 1 个 O，需 3O₂。'},
+    {q:'密闭容器中反应前后各物质质量：X 增加 8 g、Y 减少 12 g、Z 不变、Q 增加 4 g。下列判断正确的是',opts:['Y 是生成物','X 与 Q 是反应物','Z 一定是催化剂','该反应可表示为 Y → X + Q'],ans:3,
+     ex:'质量减少的是反应物（Y 减 12 g），增加的是生成物（X 增 8 g、Q 增 4 g），8+4=12 符合守恒，故 Y → X + Q。Z 质量不变，可能是催化剂，也可能未参与反应，不能断定「一定」。'},
+    {q:'加热分解 31.6 g KMnO₄（相对分子质量 158），生成 O₂（相对分子质量 32）的质量为',opts:['1.6 g','3.2 g','6.4 g','16 g'],ans:1,
+     ex:'2KMnO₄ → O₂，相对质量比 (2×158):32 = 316:32 = 31.6:x，解得 x=3.2 g。漏乘系数 2 会误算成 6.4 g。'},
+    {q:'125 g 含 CaCO₃ 80% 的石灰石与足量盐酸反应（CaCO₃ : CO₂ = 100 : 44），生成 CO₂ 质量为',opts:['35.2 g','44 g','55 g','125 g'],ans:1,
+     ex:'纯 CaCO₃ = 125×80% = 100 g；100:44 = 100:x → x=44 g。不能直接把 125 g 代入方程式。'}
+  ];
+  function renderTest(){
+    var h='';
+    TEST.forEach(function(t,i){
+      var a=state.testAns[i],done=a!==undefined;
+      h+='<div class="card" style="margin-bottom:12px"><div style="font-weight:700;font-size:14.5px;margin-bottom:8px"><span style="color:var(--green)">'+(i+1)+'.</span> '+t.q+'</div>';
+      h+='<div class="opt-grid">'+t.opts.map(function(o,j){
+        var cls=done?(j===t.ans?'ok':(j===a?'bad':'')):'';
+        return '<button type="button" class="opt '+cls+'" data-t="'+i+'" data-o="'+j+'"'+(done?' disabled':'')+'><span class="letter">'+'ABCD'[j]+'</span><span>'+o+'</span></button>';
+      }).join('')+'</div>';
+      if(done)h+='<div class="explain '+(a===t.ans?'':'bad')+'"><b>'+(a===t.ans?'✓ 正确':'✗ 答错了')+'</b> · '+t.ex+'</div>';
+      h+='</div>';
+    });
+    var answered=Object.keys(state.testAns).length,right=Object.keys(state.testAns).filter(function(k){return state.testAns[k]===TEST[k].ans;}).length;
+    h+='<div class="score-bar"><span>已答 '+answered+' / '+TEST.length+'</span><strong>'+right+' 题正确</strong>'+
+      (answered===TEST.length?'<span>正确率 '+Math.round(right/TEST.length*100)+'%</span>':'')+
+      '<button type="button" class="tool-btn primary" id="tAgain" style="margin-left:auto">重新挑战</button></div>';
+    document.getElementById('testProgress').textContent='已答 '+answered+' / '+TEST.length;
+    document.getElementById('testArea').innerHTML=h;
+    document.querySelectorAll('#testArea [data-t]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var i=+b.dataset.t;if(state.testAns[i]!==undefined)return;
+        state.testAns[i]=+b.dataset.o;renderTest();
+      });
+    });
+    document.getElementById('tAgain').addEventListener('click',function(){state.testAns={};renderTest();});
+    document.getElementById('testReset').addEventListener('click',function(){state.testAns={};renderTest();});
+  }
+})();
+</script>
+</body>
+</html>
