@@ -21,6 +21,12 @@
 table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
 th,td{padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7}
 th{background:rgba(18,106,92,.05);color:var(--green);font-weight:700;white-space:nowrap}
+.secnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.9);border:1px solid var(--line);box-shadow:var(--shadow);margin:4px 0 14px}
+.secnav b{font-size:12px;color:var(--green);margin-right:4px;white-space:nowrap}
+.secnav a{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#f7f9f6;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.secnav a:hover,.secnav a.on{background:var(--mint);border-color:var(--green);color:var(--green);font-weight:700;text-decoration:none}
+.section-head{scroll-margin-top:82px}
+
 @media(max-width:640px){.formula{flex-direction:column;gap:4px;font-size:14.5px;padding:10px 12px}.formula .fch{min-width:0}}
 </style>
 </head>
@@ -39,26 +45,28 @@ th{background:rgba(18,106,92,.05);color:var(--green);font-weight:700;white-space
     <div class="badges"><span>4 单元必拿分清单</span><span>24 道基础训练</span><span>18 条必背观点</span><span>主观题模板</span><span>离线可用</span></div>
   </header>
 
+  <nav class="secnav" aria-label="章节快速导航"><b>章节速达</b><a href="#sec1">1 · 必拿分清单</a><a href="#sec2">2 · 基础保底 24 题</a><a href="#sec3">3 · 核心观点速查</a><a href="#sec4">4 · 主观题模板</a><a href="#sec5">5 · 自查与检查单</a><a href="#sec6">6 · 4 天安排</a></nav>
+
   <div class="note"><b>怎么用：</b>广州中考道法为全闭卷，先背准「一行一个核心观点」，再做选择题练辨析、主观题练「审设问 → 划材料 → 调观点 → 分点作答」；主观题不设唯一答案，按采分维度自检。</div>
 
-  <div class="section-head"><h2>一、按单元必拿分清单</h2><p>4 个单元 · 点击单元名回原讲义看材料批注与完整训练</p></div>
+  <div class="section-head" id="sec1"><h2>一、按单元必拿分清单</h2><p>4 个单元 · 点击单元名回原讲义看材料批注与完整训练</p></div>
   <div class="card" id="mustList"></div>
 
-  <div class="section-head"><h2>二、基础保底训练（24 题）</h2><p>16 道情境选择即判 + 8 道主观题分步展开采分点</p></div>
+  <div class="section-head" id="sec2"><h2>二、基础保底训练（24 题）</h2><p>16 道情境选择即判 + 8 道主观题分步展开采分点</p></div>
   <div class="pill-row" id="chTabs"></div>
   <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><span class="mini muted" id="qScore"></span></div>
   <div id="qArea" style="margin-top:12px"></div>
 
-  <div class="section-head"><h2>三、核心观点速查<span class="must">必须背★</span></h2><p>八上 18 条教材规范表述，一行一个，全闭卷直接背</p></div>
+  <div class="section-head" id="sec3"><h2>三、核心观点速查<span class="must">必须背★</span></h2><p>八上 18 条教材规范表述，一行一个，全闭卷直接背</p></div>
   <div id="viewList"></div>
 
-  <div class="section-head"><h2>四、主观题模板速查</h2><p>先套骨架再写内容，分点序号化</p></div>
+  <div class="section-head" id="sec4"><h2>四、主观题模板速查</h2><p>先套骨架再写内容，分点序号化</p></div>
   <div class="formula-list" id="tplBrief"></div>
 
-  <div class="section-head"><h2>五、错因自查与考场检查单</h2><p>勾选记录，浏览器本地保存</p></div>
+  <div class="section-head" id="sec5"><h2>五、错因自查与考场检查单</h2><p>勾选记录，浏览器本地保存</p></div>
   <div class="card"><div id="checkList"></div></div>
 
-  <div class="section-head"><h2>六、4 天冲刺安排</h2><p>每天 40—50 分钟，背观点 + 做基础题 + 订正</p></div>
+  <div class="section-head" id="sec6"><h2>六、4 天冲刺安排</h2><p>每天 40—50 分钟，背观点 + 做基础题 + 订正</p></div>
   <div class="card table-wrap"><table><thead><tr><th style="width:80px">天数</th><th>任务（基础优先）</th><th style="width:180px">达标标准</th></tr></thead><tbody>
     <tr><td>第 1 天</td><td>第1单元走进社会生活 + 第2单元维护社会秩序：背 9 条观点，做前 8 道选择 + 4 道主观</td><td>网络、规则、诚信、法治素养观点能默写</td></tr>
     <tr><td>第 2 天</td><td>第3单元勇担社会责任 + 第4单元维护国家利益：背 9 条观点，做后 8 道选择 + 4 道主观</td><td>公平、责任、国家利益、国家安全观点不混</td></tr>
@@ -139,6 +147,21 @@ th{background:rgba(18,106,92,.05);color:var(--green);font-weight:700;white-space
   $('checkList').innerHTML=checks.map(function(t,i){return '<label class="chk"><input type="checkbox" data-c="'+i+'"'+(saved.indexOf(i)>=0?' checked':'')+'> '+t+'</label>';}).join('');
   $('checkList').addEventListener('change',function(e){var i=+e.target.getAttribute('data-c');if(e.target.checked&&saved.indexOf(i)<0)saved.push(i);if(!e.target.checked)saved=saved.filter(function(x){return x!==i;});POL.save('politics_sprint_8a_checks',saved);});
   render();
+})();
+</script>
+<script>
+(function(){
+  var bar=document.querySelector('.secnav');if(!bar)return;
+  var links=[].slice.call(bar.querySelectorAll('a[href^="#sec"]'));
+  var heads=links.map(function(l){return document.querySelector(l.getAttribute('href'));});
+  function mark(id){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+id);});}
+  links.forEach(function(l){l.addEventListener('click',function(){mark(l.getAttribute('href').slice(1));});});
+  var tick=false;
+  window.addEventListener('scroll',function(){if(tick)return;tick=true;window.requestAnimationFrame(function(){
+    var y=(window.scrollY||document.documentElement.scrollTop||0)+130,cur=null;
+    heads.forEach(function(h){if(h&&h.offsetTop<=y)cur=h;});
+    if(cur)mark(cur.id);tick=false;
+  });},{passive:true});
 })();
 </script>
 <!-- back-to-top (non-invasive) -->

@@ -71,6 +71,12 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
 .wb-backtop-btn:hover{background:#0891b2;color:#fff}.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
 .wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.secnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.9);border:1px solid var(--line);box-shadow:var(--shadow);margin:4px 0 14px}
+.secnav b{font-size:12px;color:var(--green);margin-right:4px;white-space:nowrap}
+.secnav a{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#f7f9f6;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.secnav a:hover,.secnav a.on{background:var(--mint);border-color:var(--green);color:var(--green);font-weight:700;text-decoration:none}
+.section-head{scroll-margin-top:82px}
+
 @media(max-width:640px){.wrap,.topbar,.footer-inner{width:calc(100% - 28px)}.topbar{border-radius:14px;gap:5px;padding:8px 10px}.topbar .brand{width:100%;margin-right:0}.topbar a{font-size:12px;padding:3px 8px}.hero{padding:22px 0 10px}.card{padding:14px}.list-row{flex-direction:column;gap:5px}.list-row .ch{min-width:0}.formula{flex-direction:column;gap:4px;font-size:14.5px;padding:10px 12px}.formula .fch{min-width:0}.q-card{padding:11px 12px}.table-wrap{overflow-x:auto}.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
 </style>
 </head>
@@ -89,24 +95,26 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
     <div class="badges"><span>5 章必拿分清单</span><span>24 道基础题</span><span>7 专题 × 50 题 = 350 题</span><span>错因归类</span><span>必须背★ 速查</span><span>离线可用</span></div>
   </header>
 
+  <nav class="secnav" aria-label="章节快速导航"><b>章节速达</b><a href="#sec1">1 · 必拿分清单</a><a href="#sec2">2 · 基础保底 24 题</a><a href="#sec3">3 · 专项提分 350 题</a><a href="#sec4">4 · 公式速查</a><a href="#sec5">5 · 自查与检查单</a><a href="#sec6">6 · 4 天安排</a></nav>
+
   <div class="note"><b>怎么用：</b>先做训练题，错了才回看对应讲解与公式卡；★基础题连续两章全对后再回原讲义做中档题。每道错题只记「错因类型 + 正确步骤首行」，不抄整题。</div>
 
-  <div class="section-head"><h2>一、按章必拿分清单</h2><p>只列 40—50 分段最该稳稳拿下的题型，点章名回原讲义看动画讲解</p></div>
+  <div class="section-head" id="sec1"><h2>一、按章必拿分清单</h2><p>只列 40—50 分段最该稳稳拿下的题型，点章名回原讲义看动画讲解</p></div>
   <div class="card" id="mustList"></div>
 
-  <div class="section-head"><h2>二、基础保底训练（24 题）</h2><p>全部四选一、基础 / 中档偏易，按章筛选，点选即判并给解析与错因标签</p></div>
+  <div class="section-head" id="sec2"><h2>二、基础保底训练（24 题）</h2><p>全部四选一、基础 / 中档偏易，按章筛选，点选即判并给解析与错因标签</p></div>
   <div class="pill-row" id="chTabs"></div>
   <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><button type="button" class="btn ghost" id="resetBtn">清空作答重做</button><span class="mini muted" id="qScore"></span></div>
   <div id="qArea" style="margin-top:12px"></div>
 
-  <div class="section-head"><h2>三、专项提分训练（7 个小专题）</h2><p>中等难度，按人教版（2024 修订版）第 14、16、17、18 章口径；选专题后每次随机抽 10 题</p></div>
+  <div class="section-head" id="sec3"><h2>三、专项提分训练（7 个小专题）</h2><p>中等难度，按人教版（2024 修订版）第 14、16、17、18 章口径；选专题后每次随机抽 10 题</p></div>
   <div class="card">
     <div class="sp-grid" id="spTabs"></div>
     <div class="controls" style="margin-top:14px"><button type="button" class="btn" id="spStart">开始本专题（随机 10 题）</button><button type="button" class="btn ghost" id="spRedraw">换 10 题</button><span class="mini muted" id="spScore"></span></div>
     <div id="spArea" style="margin-top:12px"></div>
   </div>
 
-  <div class="section-head"><h2>四、公式与规则速查<span class="must">必须背★</span></h2><p>一行一个定理，进考场前逐条过一遍；站内同步讲义沿用旧合并章号，新教材为第 14 章全等、第 16 章整式乘法、第 17 章因式分解、第 18 章分式</p></div>
+  <div class="section-head" id="sec4"><h2>四、公式与规则速查<span class="must">必须背★</span></h2><p>一行一个定理，进考场前逐条过一遍；站内同步讲义沿用旧合并章号，新教材为第 14 章全等、第 16 章整式乘法、第 17 章因式分解、第 18 章分式</p></div>
   <div class="formula-list">
     <div class="formula"><span class="fch">第13章</span><span class="ft"><b>三角形内角和</b>：三个内角之和恒等于 180°。</span></div>
     <div class="formula"><span class="fch">第13章</span><span class="ft"><b>三角形外角定理</b>：一个外角等于与它不相邻的两个内角之和。</span></div>
@@ -129,13 +137,13 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
     <div class="formula"><span class="fch">第17章</span><span class="ft"><b>分式方程验根</b>：去分母求出未知数后，必须代回最简公分母检验是否为增根。</span></div>
   </div>
 
-  <div class="section-head"><h2>五、错因自查与考场检查单</h2><p>勾选记录本次考前自查，浏览器本地保存</p></div>
+  <div class="section-head" id="sec5"><h2>五、错因自查与考场检查单</h2><p>勾选记录本次考前自查，浏览器本地保存</p></div>
   <div class="card">
     <div style="font-weight:700;margin-bottom:6px">计算与证明自查（做完卷子逐条打勾）</div>
     <div id="checkList"></div>
   </div>
 
-  <div class="section-head"><h2>六、4 天冲刺安排</h2><p>每天 40—50 分钟，只做基础题 + 订正，不贪多</p></div>
+  <div class="section-head" id="sec6"><h2>六、4 天冲刺安排</h2><p>每天 40—50 分钟，只做基础题 + 订正，不贪多</p></div>
   <div class="card table-wrap"><table><thead><tr><th style="width:80px">天数</th><th>任务（基础题优先）</th><th style="width:180px">达标标准</th></tr></thead><tbody>
     <tr><td>第 1 天</td><td>第13章三角形 + 第14章全等：内角和、外角、三边关系、多边形内角和；5 种判定与证明格式；做前 9 题</td><td>公式直接写出；证明先列条件再写判定，对应顺序不错位</td></tr>
     <tr><td>第 2 天</td><td>第15章轴对称 + 第16章整式乘法与因式分解：坐标对称、等腰分类讨论、幂运算、乘法公式、一提二套；做第 10—18 题</td><td>遇到等腰主动想「两种可能」；因式分解分到底</td></tr>
@@ -270,6 +278,21 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
     ans[i]=+o.getAttribute('data-o');render();
   });
   draw();
+})();
+</script>
+<script>
+(function(){
+  var bar=document.querySelector('.secnav');if(!bar)return;
+  var links=[].slice.call(bar.querySelectorAll('a[href^="#sec"]'));
+  var heads=links.map(function(l){return document.querySelector(l.getAttribute('href'));});
+  function mark(id){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+id);});}
+  links.forEach(function(l){l.addEventListener('click',function(){mark(l.getAttribute('href').slice(1));});});
+  var tick=false;
+  window.addEventListener('scroll',function(){if(tick)return;tick=true;window.requestAnimationFrame(function(){
+    var y=(window.scrollY||document.documentElement.scrollTop||0)+130,cur=null;
+    heads.forEach(function(h){if(h&&h.offsetTop<=y)cur=h;});
+    if(cur)mark(cur.id);tick=false;
+  });},{passive:true});
 })();
 </script>
 <!-- back-to-top (non-invasive) -->

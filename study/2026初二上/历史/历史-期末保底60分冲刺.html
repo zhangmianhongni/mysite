@@ -73,6 +73,12 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
 .wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
 .wb-backtop-btn:hover{background:#0891b2;color:#fff}.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
 .wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.secnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.9);border:1px solid var(--line);box-shadow:var(--shadow);margin:4px 0 14px}
+.secnav b{font-size:12px;color:var(--green);margin-right:4px;white-space:nowrap}
+.secnav a{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#f7f9f6;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.secnav a:hover,.secnav a.on{background:var(--mint);border-color:var(--green);color:var(--green);font-weight:700;text-decoration:none}
+.section-head{scroll-margin-top:82px}
+
 @media(max-width:640px){.wrap,.topbar,.footer-inner{width:calc(100% - 28px)}.topbar{border-radius:14px;gap:5px;padding:8px 10px}.topbar .brand{width:100%;margin-right:0}.topbar a{font-size:12px;padding:3px 8px}.hero{padding:22px 0 10px}.card{padding:14px}.list-row{flex-direction:column;gap:5px}.list-row .ch{min-width:0}.formula{flex-direction:column;gap:4px;font-size:14.5px;padding:10px 12px}.formula .fch{min-width:0}.q-card{padding:11px 12px}.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
 </style>
 </head>
@@ -91,41 +97,43 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
     <div class="badges"><span>4 大板块必拿分</span><span>24 道基础史实题</span><span>26 条必背史实</span><span>8 篇小论文模板拆解</span><span>关键时间节点考核</span><span>离线可用</span></div>
   </header>
 
+  <nav class="secnav" aria-label="章节快速导航"><b>章节速达</b><a href="#sec1">1 · 必拿分清单</a><a href="#sec2">2 · 基础保底 24 题</a><a href="#sec3">3 · 必背史实速查</a><a href="#sec4">4 · 主观题模板</a><a href="#sec5">5 · 小论文精讲</a><a href="#sec6">6 · 时间节点考核</a><a href="#sec7">7 · 自查与检查单</a><a href="#sec8">8 · 4 天安排</a></nav>
+
   <div class="note"><b>怎么用：</b>先按时间轴背「26 条必背史实」，再做 24 题；选择题重点辨析「开始 / 大大加深 / 完全陷入」程度词与条约条款，主观题务必分点、史论结合。</div>
 
-  <div class="section-head"><h2>一、按板块必拿分清单</h2><p>覆盖第 1—22 课主干，点课名回原讲义看 112 步动画与分层题</p></div>
+  <div class="section-head" id="sec1"><h2>一、按板块必拿分清单</h2><p>覆盖第 1—22 课主干，点课名回原讲义看 112 步动画与分层题</p></div>
   <div class="card" id="mustList"></div>
 
-  <div class="section-head"><h2>二、基础保底训练（24 题）</h2><p>全部四选一，按板块筛选，点选即判并给解析与错因标签</p></div>
+  <div class="section-head" id="sec2"><h2>二、基础保底训练（24 题）</h2><p>全部四选一，按板块筛选，点选即判并给解析与错因标签</p></div>
   <div class="pill-row" id="chTabs"></div>
   <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><button type="button" class="btn ghost" id="resetBtn">清空作答重做</button><span class="mini muted" id="qScore"></span></div>
   <div id="qArea" style="margin-top:12px"></div>
 
-  <div class="section-head"><h2>三、必背史实速查<span class="must">必须背★</span></h2><p>一行一个时间 / 条约 / 事件 / 意义，按时间顺序排列</p></div>
+  <div class="section-head" id="sec3"><h2>三、必背史实速查<span class="must">必须背★</span></h2><p>一行一个时间 / 条约 / 事件 / 意义，按时间顺序排列</p></div>
   <div class="formula-list" id="factList"></div>
 
-  <div class="section-head"><h2>四、主观题答题模板</h2><p>沿用历史课「引导与答案分离」规格，开放题不设唯一答案</p></div>
+  <div class="section-head" id="sec4"><h2>四、主观题答题模板</h2><p>沿用历史课「引导与答案分离」规格，开放题不设唯一答案</p></div>
   <div class="formula-list">
     <div class="formula"><span class="fch">通用四步</span><span class="ft"><b>审设问 → 读材料/定范围 → 分点列采分点 → 规范自检</b>：审时间、主体、角度与分值，标注「据材料 / 据所学」，分点序号化。</span></div>
     <div class="formula"><span class="fch">论述小论文</span><span class="ft"><b>观点—史实（≥2）—论证—结论</b>：观点明确，至少用两个准确史实支撑，史论结合、表述成文，不空喊口号。</span></div>
     <div class="formula"><span class="fch">程度词</span><span class="ft"><b>半殖民地半封建化三步</b>：《南京条约》「开始沦为」→《马关条约》「大大加深」→《辛丑条约》「完全陷入」，程度词不能混。</span></div>
   </div>
 
-  <div class="section-head"><h2>五、论述小论文模板精讲（8 题）</h2><p>按「观点—史实（≥2）—论证—结论」四步逐项拆解，再合成完整成文示范，直观看出模板怎样变答案</p></div>
+  <div class="section-head" id="sec5"><h2>五、论述小论文模板精讲（8 题）</h2><p>按「观点—史实（≥2）—论证—结论」四步逐项拆解，再合成完整成文示范，直观看出模板怎样变答案</p></div>
   <div class="essay-tabs" id="essayTabs"></div>
   <div class="essay-card" id="essayCard"></div>
 
-  <div class="section-head"><h2>六、关键时间节点考核</h2><p>全部取自上方 26 条必背史实，每次随机 10 题，可切换「事件选时间 / 时间选事件」</p></div>
+  <div class="section-head" id="sec6"><h2>六、关键时间节点考核</h2><p>全部取自上方 26 条必背史实，每次随机 10 题，可切换「事件选时间 / 时间选事件」</p></div>
   <div class="card">
     <div class="pill-row" id="tmMode"><button type="button" class="pill on" data-m="ev">给事件选时间</button><button type="button" class="pill" data-m="time">给时间选事件</button></div>
     <div class="controls" style="margin-top:12px"><button type="button" class="btn" id="tmDraw">随机抽 10 题</button><span class="mini muted" id="tmScore"></span></div>
     <div id="tmArea" style="margin-top:12px"></div>
   </div>
 
-  <div class="section-head"><h2>七、错因自查与考场检查单</h2><p>勾选记录，浏览器本地保存</p></div>
+  <div class="section-head" id="sec7"><h2>七、错因自查与考场检查单</h2><p>勾选记录，浏览器本地保存</p></div>
   <div class="card"><div id="checkList"></div></div>
 
-  <div class="section-head"><h2>八、4 天冲刺安排</h2><p>每天 40—50 分钟，背时间轴 + 做基础题 + 订正</p></div>
+  <div class="section-head" id="sec8"><h2>八、4 天冲刺安排</h2><p>每天 40—50 分钟，背时间轴 + 做基础题 + 订正</p></div>
   <div class="card table-wrap"><table><thead><tr><th style="width:80px">天数</th><th>任务（基础优先）</th><th style="width:180px">达标标准</th></tr></thead><tbody>
     <tr><td>第 1 天</td><td>板块一 + 板块二（第1—7课）：背条约与程度词，做前 10 题</td><td>三个条约内容与影响不混，程度词准确</td></tr>
     <tr><td>第 2 天</td><td>板块三（第8—15课）：背同盟会、辛亥、五四、建党、长征，做第 11—18 题</td><td>标志性事件与年份对应准确</td></tr>
@@ -385,6 +393,21 @@ var TIMELINE=[
     ans[i]={got:got,ok:got===q.a};render();
   });
   draw();
+})();
+</script>
+<script>
+(function(){
+  var bar=document.querySelector('.secnav');if(!bar)return;
+  var links=[].slice.call(bar.querySelectorAll('a[href^="#sec"]'));
+  var heads=links.map(function(l){return document.querySelector(l.getAttribute('href'));});
+  function mark(id){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+id);});}
+  links.forEach(function(l){l.addEventListener('click',function(){mark(l.getAttribute('href').slice(1));});});
+  var tick=false;
+  window.addEventListener('scroll',function(){if(tick)return;tick=true;window.requestAnimationFrame(function(){
+    var y=(window.scrollY||document.documentElement.scrollTop||0)+130,cur=null;
+    heads.forEach(function(h){if(h&&h.offsetTop<=y)cur=h;});
+    if(cur)mark(cur.id);tick=false;
+  });},{passive:true});
 })();
 </script>
 <!-- back-to-top (non-invasive) -->

@@ -70,6 +70,12 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
 .wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
 .wb-backtop-btn:hover{background:#0891b2;color:#fff}.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
 .wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.secnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.9);border:1px solid var(--line);box-shadow:var(--shadow);margin:4px 0 14px}
+.secnav b{font-size:12px;color:var(--green);margin-right:4px;white-space:nowrap}
+.secnav a{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#f7f9f6;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.secnav a:hover,.secnav a.on{background:var(--mint);border-color:var(--green);color:var(--green);font-weight:700;text-decoration:none}
+.section-head{scroll-margin-top:82px}
+
 @media(max-width:640px){.wrap,.topbar,.footer-inner{width:calc(100% - 28px)}.topbar{border-radius:14px;gap:5px;padding:8px 10px}.topbar .brand{width:100%;margin-right:0}.topbar a{font-size:12px;padding:3px 8px}.hero{padding:22px 0 10px}.card{padding:14px}.list-row{flex-direction:column;gap:5px}.list-row .ch{min-width:0}.formula{flex-direction:column;gap:4px;font-size:14.5px;padding:10px 12px}.formula .fch{min-width:0}.q-card{padding:11px 12px}.table-wrap{overflow-x:auto}.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
 </style>
 </head>
@@ -88,24 +94,26 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
     <div class="badges"><span>6 章必拿分清单</span><span>24 道基础题</span><span>6 专题 × 50 题 = 300 题</span><span>146 道配图题</span><span>读数规范自查</span><span>离线可用</span></div>
   </header>
 
+  <nav class="secnav" aria-label="章节快速导航"><b>章节速达</b><a href="#sec1">1 · 必拿分清单</a><a href="#sec2">2 · 基础保底 24 题</a><a href="#sec3">3 · 专项提分 300 题</a><a href="#sec4">4 · 公式规律速查</a><a href="#sec5">5 · 读数与检查单</a><a href="#sec6">6 · 4 天安排</a></nav>
+
   <div class="note"><b>怎么用：</b>物理提分先抓「公式 + 单位 + 读数 + 规律表」，不碰综合压轴。先做训练题，错题回看对应规律卡与原讲义「必须背★」卡；读数题务必注意分度值、估读与视线。</div>
 
-  <div class="section-head"><h2>一、按章必拿分清单</h2><p>只列 40—50 分段最该稳稳拿下的题型，点章名回原讲义看动画讲解</p></div>
+  <div class="section-head" id="sec1"><h2>一、按章必拿分清单</h2><p>只列 40—50 分段最该稳稳拿下的题型，点章名回原讲义看动画讲解</p></div>
   <div class="card" id="mustList"></div>
 
-  <div class="section-head"><h2>二、基础保底训练（24 题）</h2><p>全部四选一、基础 / 中档偏易，按章筛选，点选即判并给解析与错因标签</p></div>
+  <div class="section-head" id="sec2"><h2>二、基础保底训练（24 题）</h2><p>全部四选一、基础 / 中档偏易，按章筛选，点选即判并给解析与错因标签</p></div>
   <div class="pill-row" id="chTabs"></div>
   <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><button type="button" class="btn ghost" id="resetBtn">清空作答重做</button><span class="mini muted" id="qScore"></span></div>
   <div id="qArea" style="margin-top:12px"></div>
 
-  <div class="section-head"><h2>三、专项提分训练（6 个小专题）</h2><p>中等难度，按人教版（2024 修订版）八上口径；选专题后每次随机抽 10 题，波形图 / 曲线图 / 光路图随题显示</p></div>
+  <div class="section-head" id="sec3"><h2>三、专项提分训练（6 个小专题）</h2><p>中等难度，按人教版（2024 修订版）八上口径；选专题后每次随机抽 10 题，波形图 / 曲线图 / 光路图随题显示</p></div>
   <div class="card">
     <div class="sp-grid" id="spTabs"></div>
     <div class="controls" style="margin-top:14px"><button type="button" class="btn" id="spStart">开始本专题（随机 10 题）</button><button type="button" class="btn ghost" id="spRedraw">换 10 题</button><span class="mini muted" id="spScore"></span></div>
     <div id="spArea" style="margin-top:12px"></div>
   </div>
 
-  <div class="section-head"><h2>四、公式与规律速查<span class="must">必须背★</span></h2><p>一行一个定理或规律，进考场前逐条过一遍</p></div>
+  <div class="section-head" id="sec4"><h2>四、公式与规律速查<span class="must">必须背★</span></h2><p>一行一个定理或规律，进考场前逐条过一遍</p></div>
   <div class="formula-list">
     <div class="formula"><span class="fch">第1章</span><span class="ft"><b>速度公式</b>：v = s / t（路程除以时间）。</span></div>
     <div class="formula"><span class="fch">第1章</span><span class="ft"><b>速度单位换算</b>：1 m/s = 3.6 km/h，km/h 换 m/s 除以 3.6。</span></div>
@@ -132,13 +140,13 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
     <div class="formula"><span class="fch">第6章</span><span class="ft"><b>天平与量筒读数</b>：天平「左物右码」；量筒视线与凹液面底部相平。</span></div>
   </div>
 
-  <div class="section-head"><h2>五、读数与考场检查单</h2><p>做完卷子逐条打勾，浏览器本地保存</p></div>
+  <div class="section-head" id="sec5"><h2>五、读数与考场检查单</h2><p>做完卷子逐条打勾，浏览器本地保存</p></div>
   <div class="card">
     <div style="font-weight:700;margin-bottom:6px">物理易丢分自查（尤其读数与单位）</div>
     <div id="checkList"></div>
   </div>
 
-  <div class="section-head"><h2>六、4 天冲刺安排</h2><p>每天 40—50 分钟，只做基础题 + 订正</p></div>
+  <div class="section-head" id="sec6"><h2>六、4 天冲刺安排</h2><p>每天 40—50 分钟，只做基础题 + 订正</p></div>
   <div class="card table-wrap"><table><thead><tr><th style="width:80px">天数</th><th>任务（基础题优先）</th><th style="width:180px">达标标准</th></tr></thead><tbody>
     <tr><td>第 1 天</td><td>第1章机械运动 + 第2章声现象：速度换算、刻度尺估读、s-t 图、传播条件、三特性与声速；做前 8 题</td><td>换算不出错，读数带估读位，三特性不混</td></tr>
     <tr><td>第 2 天</td><td>第3章物态变化 + 第4章光现象：吸放热表、晶体熔化图像、温度计、光速、反射定律、平面镜与折射；做第 9—16 题</td><td>吸放热不写反，反射角与入射角不混淆</td></tr>
@@ -274,6 +282,21 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
     ans[i]=+o.getAttribute('data-o');render();
   });
   draw();
+})();
+</script>
+<script>
+(function(){
+  var bar=document.querySelector('.secnav');if(!bar)return;
+  var links=[].slice.call(bar.querySelectorAll('a[href^="#sec"]'));
+  var heads=links.map(function(l){return document.querySelector(l.getAttribute('href'));});
+  function mark(id){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+id);});}
+  links.forEach(function(l){l.addEventListener('click',function(){mark(l.getAttribute('href').slice(1));});});
+  var tick=false;
+  window.addEventListener('scroll',function(){if(tick)return;tick=true;window.requestAnimationFrame(function(){
+    var y=(window.scrollY||document.documentElement.scrollTop||0)+130,cur=null;
+    heads.forEach(function(h){if(h&&h.offsetTop<=y)cur=h;});
+    if(cur)mark(cur.id);tick=false;
+  });},{passive:true});
 })();
 </script>
 <!-- back-to-top (non-invasive) -->
