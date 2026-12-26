@@ -46,14 +46,20 @@ button,input,select{font:inherit;color:inherit;-webkit-tap-highlight-color:trans
 .opt{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font-size:13.5px;line-height:1.7;cursor:pointer;display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}
 .opt:hover{border-color:var(--green)}.opt.ok{border-color:#7cc79b;background:#eef8f1}.opt.bad{border-color:#e2a07e;background:#fff4ed}
 .opt .letter{width:22px;height:22px;border-radius:50%;background:#eef3ed;color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none}
-.ans-input{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;outline:none;font-size:14px;background:#fff}
-.ans-input:focus{border-color:var(--green)}
 .explain{padding:9px 12px;border-radius:8px;background:#f7f9f6;border-left:3px solid var(--green);font-size:13px;margin-top:8px;line-height:1.8}
 .formula-list{display:flex;flex-direction:column;gap:8px}
 .formula{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:11px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);font-size:15.5px;line-height:1.9}
 .formula .fch{flex:none;font-size:12px;font-weight:700;color:var(--green);background:var(--mint);border:1px solid #c9dfd0;padding:2px 9px;border-radius:6px;min-width:112px;text-align:center;margin-top:3px}
 .formula .ft{flex:1}
 .formula b{color:var(--deep);font-weight:700}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:9px;margin-top:10px}
+.sp-card{border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:10px 13px;cursor:pointer;transition:border-color .15s,background .15s}
+.sp-card:hover{border-color:var(--green)}.sp-card.on{border-color:var(--green);background:var(--mint)}
+.sp-card b{display:block;font-size:13.5px;color:var(--deep)}
+.sp-card .sub{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.sp-card .cnt{float:right;font-size:11px;color:var(--green);font-weight:700}
+.qfig{background:#fbfcfa;border:1px solid var(--line);border-radius:9px;padding:8px;margin:8px 0;text-align:center}
+.qfig svg{max-width:100%;height:auto;display:inline-block}
 .chk{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;padding:5px 0;cursor:pointer}
 .chk input{margin-top:5px}
 table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
@@ -79,8 +85,8 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
   <header class="hero">
     <div class="eyebrow">GRADE 8 · MATH SPRINT</div>
     <h1><small>2026 初二上 · 人教版 · 40—50 分 → 60+ 提分路线</small>八上数学 · 期末保底 60 分冲刺</h1>
-    <p class="lead">不碰压轴，只抢基础分。按 5 章列出必拿分清单、24 道基础保底训练（即时判分 + 错因归类）、公式规则速查卡、考场检查单与 7 天安排。</p>
-    <div class="badges"><span>5 章必拿分清单</span><span>24 道基础题</span><span>错因归类</span><span>必须背★ 速查</span><span>离线可用</span></div>
+    <p class="lead">不碰压轴，只抢基础分。按 5 章列出必拿分清单、24 道四选一基础保底训练，另设 7 个中档小专题（每专题 50 题、每次随机 10 题），配公式规则速查卡、考场检查单与 4 天安排。</p>
+    <div class="badges"><span>5 章必拿分清单</span><span>24 道基础题</span><span>7 专题 × 50 题 = 350 题</span><span>错因归类</span><span>必须背★ 速查</span><span>离线可用</span></div>
   </header>
 
   <div class="note"><b>怎么用：</b>先做训练题，错了才回看对应讲解与公式卡；★基础题连续两章全对后再回原讲义做中档题。每道错题只记「错因类型 + 正确步骤首行」，不抄整题。</div>
@@ -88,12 +94,19 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
   <div class="section-head"><h2>一、按章必拿分清单</h2><p>只列 40—50 分段最该稳稳拿下的题型，点章名回原讲义看动画讲解</p></div>
   <div class="card" id="mustList"></div>
 
-  <div class="section-head"><h2>二、基础保底训练（24 题）</h2><p>全部为基础 / 中档偏易，按章筛选，答后即给解析与错因标签</p></div>
+  <div class="section-head"><h2>二、基础保底训练（24 题）</h2><p>全部四选一、基础 / 中档偏易，按章筛选，点选即判并给解析与错因标签</p></div>
   <div class="pill-row" id="chTabs"></div>
   <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><button type="button" class="btn ghost" id="resetBtn">清空作答重做</button><span class="mini muted" id="qScore"></span></div>
   <div id="qArea" style="margin-top:12px"></div>
 
-  <div class="section-head"><h2>三、公式与规则速查<span class="must">必须背★</span></h2><p>一行一个定理，进考场前逐条过一遍</p></div>
+  <div class="section-head"><h2>三、专项提分训练（7 个小专题）</h2><p>中等难度，按人教版（2024 修订版）第 14、16、17、18 章口径；选专题后每次随机抽 10 题</p></div>
+  <div class="card">
+    <div class="sp-grid" id="spTabs"></div>
+    <div class="controls" style="margin-top:14px"><button type="button" class="btn" id="spStart">开始本专题（随机 10 题）</button><button type="button" class="btn ghost" id="spRedraw">换 10 题</button><span class="mini muted" id="spScore"></span></div>
+    <div id="spArea" style="margin-top:12px"></div>
+  </div>
+
+  <div class="section-head"><h2>四、公式与规则速查<span class="must">必须背★</span></h2><p>一行一个定理，进考场前逐条过一遍；站内同步讲义沿用旧合并章号，新教材为第 14 章全等、第 16 章整式乘法、第 17 章因式分解、第 18 章分式</p></div>
   <div class="formula-list">
     <div class="formula"><span class="fch">第13章</span><span class="ft"><b>三角形内角和</b>：三个内角之和恒等于 180°。</span></div>
     <div class="formula"><span class="fch">第13章</span><span class="ft"><b>三角形外角定理</b>：一个外角等于与它不相邻的两个内角之和。</span></div>
@@ -116,13 +129,13 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
     <div class="formula"><span class="fch">第17章</span><span class="ft"><b>分式方程验根</b>：去分母求出未知数后，必须代回最简公分母检验是否为增根。</span></div>
   </div>
 
-  <div class="section-head"><h2>四、错因自查与考场检查单</h2><p>勾选记录本次考前自查，浏览器本地保存</p></div>
+  <div class="section-head"><h2>五、错因自查与考场检查单</h2><p>勾选记录本次考前自查，浏览器本地保存</p></div>
   <div class="card">
     <div style="font-weight:700;margin-bottom:6px">计算与证明自查（做完卷子逐条打勾）</div>
     <div id="checkList"></div>
   </div>
 
-  <div class="section-head"><h2>五、4 天冲刺安排</h2><p>每天 40—50 分钟，只做基础题 + 订正，不贪多</p></div>
+  <div class="section-head"><h2>六、4 天冲刺安排</h2><p>每天 40—50 分钟，只做基础题 + 订正，不贪多</p></div>
   <div class="card table-wrap"><table><thead><tr><th style="width:80px">天数</th><th>任务（基础题优先）</th><th style="width:180px">达标标准</th></tr></thead><tbody>
     <tr><td>第 1 天</td><td>第13章三角形 + 第14章全等：内角和、外角、三边关系、多边形内角和；5 种判定与证明格式；做前 9 题</td><td>公式直接写出；证明先列条件再写判定，对应顺序不错位</td></tr>
     <tr><td>第 2 天</td><td>第15章轴对称 + 第16章整式乘法与因式分解：坐标对称、等腰分类讨论、幂运算、乘法公式、一提二套；做第 10—18 题</td><td>遇到等腰主动想「两种可能」；因式分解分到底</td></tr>
@@ -143,28 +156,28 @@ var MUST=[
 var QS=[
  {ch:13,tag:'基础·内角和',d:1,type:'选',q:'三角形两个内角分别是 45° 和 65°，第三个内角是（　）',o:['60°','70°','80°','90°'],a:1,sol:'180°−45°−65°=70°。',err:'概念：内角和记错'},
  {ch:13,tag:'基础·三边关系',d:1,type:'选',q:'下列长度的三条线段能组成三角形的是（　）',o:['1，2，3','3，4，5','2，2，5','1，1，3'],a:1,sol:'只需检验较短两边之和是否大于最长边：3+4=7&gt;5；其余 1+2=3、2+2=4&lt;5、1+1=2&lt;3 均不能。',err:'概念：三边关系漏等号条件'},
- {ch:13,tag:'基础·外角',d:1,type:'填',q:'三角形一个外角为 120°，与它不相邻的一个内角为 50°，另一个不相邻内角为 ______°。',a:'70',sol:'外角等于与它不相邻的两个内角之和：120°−50°=70°。',err:'公式：外角定理记混'},
- {ch:13,tag:'基础·多边形',d:1,type:'填',q:'六边形的内角和是 ______°。',a:'720',sol:'(6−2)×180°=720°。',err:'公式：n 边形内角和少减 2'},
- {ch:13,tag:'基础·等腰',d:1,type:'填',q:'等腰三角形的顶角是 40°，每个底角是 ______°。',a:'70',sol:'(180°−40°)÷2=70°。',err:'计算：两底角相等未用'},
+ {ch:13,tag:'基础·外角',d:1,type:'选',q:'三角形一个外角为 120°，与它不相邻的一个内角为 50°，另一个不相邻内角为（　）',o:['60°','70°','80°','90°'],a:1,sol:'外角等于与它不相邻的两个内角之和：120°−50°=70°。',err:'公式：外角定理记混'},
+ {ch:13,tag:'基础·多边形',d:1,type:'选',q:'六边形的内角和是（　）',o:['540°','720°','900°','1080°'],a:1,sol:'(6−2)×180°=720°。',err:'公式：n 边形内角和少减 2'},
+ {ch:13,tag:'基础·等腰',d:1,type:'选',q:'等腰三角形的顶角是 40°，每个底角是（　）',o:['40°','50°','70°','80°'],a:2,sol:'(180°−40°)÷2=70°。',err:'计算：两底角相等未用'},
  {ch:14,tag:'基础·判定辨析',d:1,type:'选',q:'下列条件中，不能判定两个三角形全等的是（　）',o:['SSS','SAS','ASA','SSA'],a:3,sol:'SSA（两边及其中一边的对角）不能判定全等；直角三角形另有 HL。',err:'概念：把 SSA 当成全等判定'},
  {ch:14,tag:'基础·选判定',d:1,type:'选',q:'已知 AB=DE，∠B=∠E，BC=EF，则判定 △ABC≌△DEF 的依据是（　）',o:['SSS','SAS','ASA','AAS'],a:1,sol:'两边及其夹角对应相等：AB、BC 与 DE、EF，夹角 ∠B=∠E，故用 SAS。',err:'概念：夹角与对角分不清'},
- {ch:14,tag:'基础·对应元素',d:1,type:'填',q:'若 △ABC≌△DEF，则 ∠A=______，BC=______。（用字母与角表示）',a:'∠D；EF',sol:'全等对应顶点 A↔D、B↔E、C↔F，故 ∠A=∠D，BC=EF。',err:'规范：对应顶点顺序写错'},
- {ch:14,tag:'中档偏易·证明',d:2,type:'填',q:'已知 AB=CD，AC=BD，求证 △ABC≌△DCB。还需要的公共边条件是 ______，判定依据是 ______。（两空用分号隔开）',a:'BC=CB；SSS',sol:'BC=CB（公共边），结合 AB=CD、AC=BD，三边对应相等，故 SSS。',err:'规范：漏写公共边或判定依据'},
+ {ch:14,tag:'基础·对应元素',d:1,type:'选',q:'若 △ABC≌△DEF，则下列对应正确的是（　）',o:['∠A=∠D，BC=DF','∠A=∠D，BC=EF','∠B=∠E，AB=DF','∠C=∠E，AC=DE'],a:1,sol:'对应顶点 A↔D、B↔E、C↔F，故 ∠A=∠D，BC=EF。',err:'规范：对应顶点顺序写错'},
+ {ch:14,tag:'中档偏易·证明',d:2,type:'选',q:'已知 AB=CD，AC=BD，求证 △ABC≌△DCB，还需补上的公共边条件与判定依据是（　）',o:['BC=CB，SSS','∠A=∠D，SAS','BC=CB，SAS','∠ABC=∠DCB，ASA'],a:0,sol:'公共边 BC=CB，结合 AB=CD、AC=BD，三边对应相等，故用 SSS；最后一项实为 SSA，不能判定。',err:'规范：漏写公共边或判定依据'},
  {ch:15,tag:'基础·坐标对称',d:1,type:'选',q:'点 P(3,−2) 关于 x 轴对称的点的坐标是（　）',o:['(−3,−2)','(3,2)','(−3,2)','(3,−2)'],a:1,sol:'关于 x 轴对称：横坐标不变，纵坐标变为相反数，得 (3,2)。',err:'概念：x 轴与 y 轴对称混淆'},
  {ch:15,tag:'基础·分类讨论',d:1,type:'选',q:'等腰三角形两边长分别为 3 和 7，则它的周长是（　）',o:['13','17','13 或 17','14'],a:1,sol:'若腰为 3，则 3+3=6&lt;7 不能构成三角形；故腰为 7，周长 7+7+3=17。',err:'规范：等腰题忘记检验三边关系'},
- {ch:15,tag:'基础·对称轴',d:1,type:'填',q:'等边三角形共有 ______ 条对称轴。',a:'3',sol:'每条高所在直线都是对称轴，共 3 条。',err:'概念：与等腰混淆'},
- {ch:15,tag:'中档偏易·外角分类',d:2,type:'填',q:'等腰三角形一个外角等于 100°，则它的顶角为 ______°。（多个答案用「或」连接）',a:'80°或20°',sol:'外角 100° 对应内角 80°。若 80° 为顶角，则顶角 80°；若 80° 为底角，则顶角 180°−80°×2=20°。',err:'规范：等腰角度未分类讨论'},
+ {ch:15,tag:'基础·对称轴',d:1,type:'选',q:'等边三角形共有几条对称轴？（　）',o:['1 条','2 条','3 条','6 条'],a:2,sol:'每条高所在直线都是对称轴，共 3 条。',err:'概念：与等腰混淆'},
+ {ch:15,tag:'中档偏易·外角分类',d:2,type:'选',q:'等腰三角形一个外角等于 100°，则它的顶角为（　）',o:['80°','20°','80°或20°','50°或65°'],a:2,sol:'外角 100° 对应内角 80°。若 80° 为顶角则顶角 80°；若 80° 为底角则顶角 180°−80°×2=20°。',err:'规范：等腰角度未分类讨论'},
  {ch:16,tag:'基础·幂运算',d:1,type:'选',q:'计算 (2x)³ 的结果是（　）',o:['6x³','8x³','2x³','8x'],a:1,sol:'(2x)³=2³·x³=8x³。',err:'计算：系数与指数分别漏乘方'},
  {ch:16,tag:'基础·公式识别',d:1,type:'选',q:'下列各式能用平方差公式计算的是（　）',o:['(a+b)(a+b)','(a−b)(b−a)','(a+b)(a−b)','(a+b)(−a−b)'],a:2,sol:'平方差公式为 (a+b)(a−b)=a²−b²；需一项同号、一项异号。',err:'概念：平方差与完全平方混淆'},
- {ch:16,tag:'基础·因式分解',d:1,type:'填',q:'分解因式：x²−9 = ______。',a:'(x+3)(x−3)',sol:'x²−9=x²−3²=(x+3)(x−3)。',err:'计算：平方差公式记错'},
- {ch:16,tag:'基础·提公因式',d:1,type:'填',q:'分解因式：2x²−8x+8 = ______。',a:'2(x−2)²',sol:'先提 2：2(x²−4x+4)=2(x−2)²。',err:'规范：未提公因式或分解不彻底'},
- {ch:16,tag:'基础·整式化简',d:1,type:'填',q:'化简：(x+2)²−x(x+4) = ______。',a:'4',sol:'x²+4x+4−(x²+4x)=4。',err:'计算：去括号符号出错'},
+ {ch:16,tag:'基础·因式分解',d:1,type:'选',q:'分解因式 x²−9 的结果是（　）',o:['(x−3)²','(x+3)(x−3)','(x−9)(x+1)','(x+3)²'],a:1,sol:'x²−9=x²−3²=(x+3)(x−3)。',err:'计算：平方差公式记错'},
+ {ch:16,tag:'基础·提公因式',d:1,type:'选',q:'分解因式 2x²−8x+8 的结果是（　）',o:['2(x−2)²','2(x+2)²','2(x−2)(x+2)','(x−2)²'],a:0,sol:'先提公因式 2：2(x²−4x+4)=2(x−2)²。',err:'规范：未提公因式或分解不彻底'},
+ {ch:16,tag:'基础·整式化简',d:1,type:'选',q:'化简 (x+2)²−x(x+4) 的结果是（　）',o:['0','2','4','4x+4'],a:2,sol:'x²+4x+4−(x²+4x)=4。',err:'计算：去括号符号出错'},
  {ch:17,tag:'基础·有意义',d:1,type:'选',q:'使分式 1/(x−2) 有意义的条件是（　）',o:['x&gt;2','x≠2','x=2','x≠0'],a:1,sol:'分母不为 0，即 x−2≠0，x≠2。',err:'概念：分式有意义与值为 0 混淆'},
  {ch:17,tag:'基础·值为0',d:1,type:'选',q:'若分式 (x²−1)/(x−1) 的值为 0，则 x 的值为（　）',o:['1','−1','±1','0'],a:1,sol:'分子 x²−1=0 得 x=±1；但 x=1 使分母为 0 必须舍去，故 x=−1。',err:'规范：忘记排除使分母为 0 的根'},
- {ch:17,tag:'基础·分式化简',d:1,type:'填',q:'化简：(x²−4)/(x²+2x+1) ÷ (x−2)/(x+1) = ______。',a:'(x+2)/(x+1)',sol:'=[(x−2)(x+2)/(x+1)²]×[(x+1)/(x−2)]=(x+2)/(x+1)。',err:'计算：先分解再约分，除法未乘倒数'},
- {ch:17,tag:'中档偏易·化简求值',d:2,type:'填',q:'先化简 (1−1/(x+1)) ÷ (x/(x²−1))，再代入 x=2，结果为 ______。',a:'1',sol:'原式=[x/(x+1)]×[(x−1)(x+1)/x]=x−1；x=2 时得 1。',err:'计算：通分与约分顺序出错'},
+ {ch:17,tag:'基础·分式化简',d:1,type:'选',q:'化简 (x²−4)/(x²+2x+1) ÷ (x−2)/(x+1) 的结果是（　）',o:['(x+2)/(x+1)','(x−2)/(x+1)','(x+2)/(x−1)','(x+2)(x+1)'],a:0,sol:'=[(x−2)(x+2)/(x+1)²]×[(x+1)/(x−2)]=(x+2)/(x+1)。',err:'计算：先分解再约分，除法未乘倒数'},
+ {ch:17,tag:'中档偏易·化简求值',d:2,type:'选',q:'先化简 (1−1/(x+1)) ÷ (x/(x²−1))，再代入 x=2，结果为（　）',o:['−1','0','1','2'],a:2,sol:'原式=[x/(x+1)]×[(x−1)(x+1)/x]=x−1；x=2 时得 1。',err:'计算：通分与约分顺序出错'},
  {ch:17,tag:'基础·分式方程',d:1,type:'选',q:'分式方程 2/(x−1)=3/(x+1) 的解是（　）',o:['x=3','x=5','x=−5','无解'],a:1,sol:'去分母：2(x+1)=3(x−1) → 2x+2=3x−3 → x=5；检验 x≠1、−1，成立。',err:'规范：分式方程未验根'},
- {ch:17,tag:'中档偏易·整体代入',d:2,type:'填',q:'若 1/x + 1/y = 3，则 (x+y)/(xy) = ______。',a:'3',sol:'通分：1/x+1/y=(x+y)/(xy)=3，直接整体代入。',err:'概念：通分后未识别整体'}
+ {ch:17,tag:'中档偏易·整体代入',d:2,type:'选',q:'若 1/x + 1/y = 3，则 (x+y)/(xy) 的值为（　）',o:['1/3','1','3','9'],a:2,sol:'通分：1/x+1/y=(x+y)/(xy)=3，直接整体代入。',err:'概念：通分后未识别整体'}
 ];
 var CHECKS=['去括号时括号前是负号，里面每一项都变号','移项变号，合并同类项不漏项','分式通分找的是最简公分母，分子同步乘','因式分解已分到每个因式不能再分','全等证明先列齐条件，再写判定依据','全等对应顶点顺序一致，对应边角不错位','等腰题已考虑「腰/底」或「顶角/底角」两种可能','分式方程求出解后已验根','几何题单位、角度符号 ° 写全'];
 var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},save:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
@@ -187,14 +200,9 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
     $('qArea').innerHTML=list.length?list.map(function(x){
       var q=x.q,i=x.i,a=ans[i],done=!!a;
       var h='<div class="q-card"><span class="tag">'+q.tag+'</span>'+(done?'<span class="etag">'+q.err+'</span>':'')+'<div class="qt">'+(i+1)+'. '+q.q+'</div>';
-      if(q.type==='选'){
-        h+=q.o.map(function(o,j){var c=done?(j===q.a?'ok':(j===a.got?'bad':'')):'';
-          return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+o+'</span></div>';}).join('');
-      }else{
-        h+='<input class="ans-input" data-i="'+i+'" placeholder="输入答案后点核对"'+(done?' disabled':'')+' value="'+(done?a.got.replace(/"/g,'&quot;'):'')+'">'+
-          '<div class="controls"><button type="button" class="btn" data-check="'+i+'"'+(done?' disabled':'')+'>核对答案</button><button type="button" class="btn ghost" data-show="'+i+'">'+(a&&a.show?'收起解析':'直接看解析')+'</button></div>';
-      }
-      if(done||(a&&a.show))h+='<div class="explain"><b>'+(done?(a.ok?'✓ 正确':'✗ 答错'):'标准答案')+'</b> · 答案：'+q.a+'<br>'+q.sol+'<br><span class="muted">错因提醒：'+q.err+'</span></div>';
+      h+=q.o.map(function(o,j){var c=done?(j===q.a?'ok':(j===a.got?'bad':'')):'';
+        return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+o+'</span></div>';}).join('');
+      if(done)h+='<div class="explain"><b>'+(a.ok?'✓ 正确':'✗ 答错')+'</b> · 答案：'+'ABCD'[q.a]+'<br>'+q.sol+'<br><span class="muted">错因提醒：'+q.err+'</span></div>';
       return h+'</div>';
     }).join(''):'<div class="note">当前筛选下没有题目。</div>';
     var doneN=Object.keys(ans).length,okN=Object.values(ans).filter(function(x){return x.ok;}).length;
@@ -206,17 +214,62 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
   $('resetBtn').onclick=function(){if(!confirm('清空本页作答记录并重做？'))return;ans={};POL.save('math_sprint_8a_ans',ans);render();};
   $('qArea').addEventListener('click',function(e){
     var o=e.target.closest('[data-o]');
-    if(o){var i=+o.getAttribute('data-i'),got=+o.getAttribute('data-o'),ok=got===QS[i].a;
-      ans[i]={got:got,ok:ok};POL.save('math_sprint_8a_ans',ans);render();return;}
-    var c=e.target.closest('[data-check]');
-    if(c){var k=+c.getAttribute('data-check'),inp=document.querySelector('.ans-input[data-i="'+k+'"]'),v=inp?inp.value.trim():'';
-      ans[k]={got:v,ok:v.length>0&&norm(v)===norm(QS[k].a)};POL.save('math_sprint_8a_ans',ans);render();return;}
-    var s=e.target.closest('[data-show]');
-    if(s){var t=+s.getAttribute('data-show');ans[t]=ans[t]||{got:'',ok:false};ans[t].show=!ans[t].show;POL.save('math_sprint_8a_ans',ans);render();}
+    if(!o)return;
+    var i=+o.getAttribute('data-i');if(ans[i]!==undefined)return;
+    var got=+o.getAttribute('data-o');
+    ans[i]={got:got,ok:got===QS[i].a};POL.save('math_sprint_8a_ans',ans);render();
   });
   $('checkList').innerHTML=CHECKS.map(function(t,i){return '<label class="chk"><input type="checkbox" data-c="'+i+'"'+(checks.indexOf(i)>=0?' checked':'')+'> '+t+'</label>';}).join('');
   $('checkList').addEventListener('change',function(e){var i=+e.target.getAttribute('data-c');if(e.target.checked&&checks.indexOf(i)<0)checks.push(i);if(!e.target.checked)checks=checks.filter(function(x){return x!==i;});POL.save('math_sprint_8a_checks',checks);});
   render();
+})();
+</script>
+<script src="数学-期末保底60分冲刺-专题题库.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var T=(window.MATH_SPRINT_TOPICS&&window.MATH_SPRINT_TOPICS.topics)||[];
+  if(!T.length){$('spArea').innerHTML='<div class="note">题库未加载，请确认同目录的「数学-期末保底60分冲刺-专题题库.js」存在。</div>';return;}
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
+  function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var cur=T[0],qs=[],ans={},times=0;
+  $('spTabs').innerHTML=T.map(function(t,i){
+    return '<div class="sp-card'+(i===0?' on':'')+'" data-t="'+t.id+'"><span class="cnt">'+t.count+' 题</span><b>'+esc(t.name)+'</b><span class="sub">'+esc(t.desc)+'</span></div>';
+  }).join('');
+  function draw(){
+    qs=shuf(cur.qs.slice()).slice(0,10);ans={};times++;
+    $('spScore').textContent='题库 '+cur.count+' 题 · 本次随机 10 题（第 '+times+' 组）';
+    render();
+  }
+  function render(){
+    var done=0,ok=0;
+    $('spArea').innerHTML=qs.map(function(q,i){
+      var a=ans[i],isDone=a!==undefined;
+      if(isDone){done++;if(a.ok)ok++;}
+      var h='<div class="q-card"><span class="tag">'+esc(cur.name)+' · 中等</span>'+(isDone?'<span class="etag" style="margin-left:6px">'+esc(q.err)+'</span>':'')+'<div class="qt">'+(i+1)+'. '+esc(q.q)+'</div>';
+      if(q.svg)h+='<div class="qfig">'+q.svg+'</div>';
+      h+=q.opts.map(function(o,j){
+        var c=isDone?(j===q.a?'ok':(j===a?'bad':'')):'';
+        return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></div>';
+      }).join('');
+      if(isDone)h+='<div class="explain"><b>'+(a===q.a?'✓ 正确':'✗ 答错')+'</b> · 答案：'+'ABCD'[q.a]+'<br>'+esc(q.sol)+'<br><span class="muted">错因提醒：'+esc(q.err)+'</span></div>';
+      return h+'</div>';
+    }).join('');
+    if(done===qs.length)$('spScore').textContent='本组完成 · 正确 '+ok+' / '+qs.length+'（'+Math.round(ok/qs.length*100)+'%）· 可点「换 10 题」继续';
+  }
+  $('spTabs').addEventListener('click',function(e){
+    var c=e.target.closest('[data-t]');if(!c)return;
+    cur=T.filter(function(t){return t.id===c.getAttribute('data-t');})[0];times=0;
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===c);});
+    draw();
+  });
+  $('spStart').onclick=draw;$('spRedraw').onclick=draw;
+  $('spArea').addEventListener('click',function(e){
+    var o=e.target.closest('[data-o]');if(!o)return;
+    var i=+o.getAttribute('data-i');if(ans[i]!==undefined)return;
+    ans[i]=+o.getAttribute('data-o');render();
+  });
+  draw();
 })();
 </script>
 <!-- back-to-top (non-invasive) -->

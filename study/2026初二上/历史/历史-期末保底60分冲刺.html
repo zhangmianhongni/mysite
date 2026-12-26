@@ -49,10 +49,21 @@ button,input,select{font:inherit;color:inherit;-webkit-tap-highlight-color:trans
 .opt{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font-size:13.5px;line-height:1.7;cursor:pointer;display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}
 .opt:hover{border-color:var(--green)}.opt.ok{border-color:#7cc79b;background:#eef8f1}.opt.bad{border-color:#e2a07e;background:#fff4ed}
 .opt .letter{width:22px;height:22px;border-radius:50%;background:#eef3ed;color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none}
-.ans-input{width:100%;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;outline:none;font-size:14px;background:#fff}
-.ans-input:focus{border-color:var(--green)}
 .explain{padding:9px 12px;border-radius:8px;background:#f7f9f6;border-left:3px solid var(--green);font-size:13px;margin-top:8px;line-height:1.8}
 .chk{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;padding:5px 0;cursor:pointer}.chk input{margin-top:5px}
+.essay-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.essay-card{border:1px solid var(--line);border-radius:11px;background:#fff;padding:14px 16px;margin-top:12px}
+.essay-card h3{margin:0 0 6px;font-size:15px;color:var(--deep)}
+.essay-q{font-size:13.5px;line-height:1.8;background:#f7f9f6;border-left:3px solid var(--green);padding:9px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.step-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.8}
+.step-row:last-child{border-bottom:0}
+.step-no{flex:none;font-size:11.5px;font-weight:700;color:var(--green);background:var(--mint);border:1px solid #c9dfd0;padding:2px 9px;border-radius:6px;min-width:92px;text-align:center;margin-top:2px}
+.step-body{flex:1}
+.essay-txt{font-size:14px;line-height:2;background:#fbfcfa;border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin-top:10px}
+.essay-txt .m{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:4px;margin-right:4px;vertical-align:1px}
+.m-v{background:#fdf0e7;color:#a34b1c}.m-f{background:#e6f3eb;color:#126a5c}.m-a{background:#e8eff9;color:#24486e}.m-c{background:#f4eaf8;color:#6b3c84}
+.rubric{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.rubric span{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#f7f9f6;border:1px solid var(--line);color:var(--muted)}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
 th,td{padding:9px 11px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7}
@@ -76,8 +87,8 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
   <header class="hero">
     <div class="eyebrow">GRADE 8 · HISTORY SPRINT</div>
     <h1><small>2026 初二上 · 统编人教版（2024 修订版）· 中国近代史 22 课</small>八上历史 · 期末保底 60 分冲刺</h1>
-    <p class="lead">历史提分靠「时间—事件—条约—意义」四件事背准。按 4 大板块列必拿分清单，24 道基础史实训练，26 条必背史实一行一个，主观题按「观点—史实—论证—结论」作答。</p>
-    <div class="badges"><span>4 大板块必拿分</span><span>24 道基础史实题</span><span>26 条必背史实</span><span>主观题模板</span><span>离线可用</span></div>
+    <p class="lead">历史提分靠「时间—事件—条约—意义」四件事背准。按 4 大板块列必拿分清单，24 道四选一基础史实训练，26 条必背史实一行一个，另有 8 篇论述小论文「模板→成文」拆解与关键时间节点随机考核。</p>
+    <div class="badges"><span>4 大板块必拿分</span><span>24 道基础史实题</span><span>26 条必背史实</span><span>8 篇小论文模板拆解</span><span>关键时间节点考核</span><span>离线可用</span></div>
   </header>
 
   <div class="note"><b>怎么用：</b>先按时间轴背「26 条必背史实」，再做 24 题；选择题重点辨析「开始 / 大大加深 / 完全陷入」程度词与条约条款，主观题务必分点、史论结合。</div>
@@ -85,7 +96,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
   <div class="section-head"><h2>一、按板块必拿分清单</h2><p>覆盖第 1—22 课主干，点课名回原讲义看 112 步动画与分层题</p></div>
   <div class="card" id="mustList"></div>
 
-  <div class="section-head"><h2>二、基础保底训练（24 题）</h2><p>按板块筛选，选择即判、填空核对，逐题给解析与错因标签</p></div>
+  <div class="section-head"><h2>二、基础保底训练（24 题）</h2><p>全部四选一，按板块筛选，点选即判并给解析与错因标签</p></div>
   <div class="pill-row" id="chTabs"></div>
   <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><button type="button" class="btn ghost" id="resetBtn">清空作答重做</button><span class="mini muted" id="qScore"></span></div>
   <div id="qArea" style="margin-top:12px"></div>
@@ -100,10 +111,21 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
     <div class="formula"><span class="fch">程度词</span><span class="ft"><b>半殖民地半封建化三步</b>：《南京条约》「开始沦为」→《马关条约》「大大加深」→《辛丑条约》「完全陷入」，程度词不能混。</span></div>
   </div>
 
-  <div class="section-head"><h2>五、错因自查与考场检查单</h2><p>勾选记录，浏览器本地保存</p></div>
+  <div class="section-head"><h2>五、论述小论文模板精讲（8 题）</h2><p>按「观点—史实（≥2）—论证—结论」四步逐项拆解，再合成完整成文示范，直观看出模板怎样变答案</p></div>
+  <div class="essay-tabs" id="essayTabs"></div>
+  <div class="essay-card" id="essayCard"></div>
+
+  <div class="section-head"><h2>六、关键时间节点考核</h2><p>全部取自上方 26 条必背史实，每次随机 10 题，可切换「事件选时间 / 时间选事件」</p></div>
+  <div class="card">
+    <div class="pill-row" id="tmMode"><button type="button" class="pill on" data-m="ev">给事件选时间</button><button type="button" class="pill" data-m="time">给时间选事件</button></div>
+    <div class="controls" style="margin-top:12px"><button type="button" class="btn" id="tmDraw">随机抽 10 题</button><span class="mini muted" id="tmScore"></span></div>
+    <div id="tmArea" style="margin-top:12px"></div>
+  </div>
+
+  <div class="section-head"><h2>七、错因自查与考场检查单</h2><p>勾选记录，浏览器本地保存</p></div>
   <div class="card"><div id="checkList"></div></div>
 
-  <div class="section-head"><h2>六、4 天冲刺安排</h2><p>每天 40—50 分钟，背时间轴 + 做基础题 + 订正</p></div>
+  <div class="section-head"><h2>八、4 天冲刺安排</h2><p>每天 40—50 分钟，背时间轴 + 做基础题 + 订正</p></div>
   <div class="card table-wrap"><table><thead><tr><th style="width:80px">天数</th><th>任务（基础优先）</th><th style="width:180px">达标标准</th></tr></thead><tbody>
     <tr><td>第 1 天</td><td>板块一 + 板块二（第1—7课）：背条约与程度词，做前 10 题</td><td>三个条约内容与影响不混，程度词准确</td></tr>
     <tr><td>第 2 天</td><td>板块三（第8—15课）：背同盟会、辛亥、五四、建党、长征，做第 11—18 题</td><td>标志性事件与年份对应准确</td></tr>
@@ -152,28 +174,109 @@ var FACTS=[
 var QS=[
  {g:1,type:'选',tag:'第1课·爆发标志',q:'鸦片战争爆发的标志是（　）',o:['1839 年虎门销烟','1840 年 6 月英国封锁珠江口','1842 年《南京条约》签订','1841 年英军强占香港岛'],a:1,sol:'1840 年 6 月英军封锁珠江口，鸦片战争爆发；虎门销烟是直接原因（导火线）。',err:'程度：导火线当爆发标志'},
  {g:1,type:'选',tag:'第1课·条约内容',q:'《南京条约》规定割让给英国的是（　）',o:['香港','香港岛','九龙司地方一区','澳门'],a:1,sol:'条约原文为「割香港岛给英国」；九龙司地方一区是 1860 年《北京条约》割让。',err:'史实：香港岛与香港范围混淆'},
- {g:1,type:'填',tag:'第1课·历史地位',q:'______ 是中国近代史的开端。',a:'鸦片战争',sol:'鸦片战争后中国开始沦为半殖民地半封建社会，成为中国近代史的开端。',err:'概念：近代史开端记错'},
+ {g:1,type:'选',tag:'第1课·历史地位',q:'中国近代史的开端是（　）',o:['鸦片战争','第二次鸦片战争','甲午中日战争','八国联军侵华'],a:0,sol:'鸦片战争后中国开始沦为半殖民地半封建社会，成为中国近代史的开端。',err:'概念：近代史开端记错'},
  {g:1,type:'选',tag:'第3课·太平天国',q:'太平天国运动爆发的地点是（　）',o:['广西金田','湖南长沙','江苏南京','广东虎门'],a:0,sol:'1851 年洪秀全在广西桂平金田村发动起义，建号太平天国。',err:'史实：起义地点记错'},
  {g:2,type:'选',tag:'第2课·第二次鸦片战争',q:'第二次鸦片战争期间，被英法联军焚毁的皇家园林是（　）',o:['颐和园','圆明园','避暑山庄','故宫'],a:1,sol:'1860 年英法联军攻入北京，劫掠并焚毁圆明园。',err:'史实：圆明园与颐和园混淆'},
- {g:2,type:'填',tag:'第5课·战争年份',q:'甲午中日战争爆发于 ______ 年。',a:'1894',sol:'1894 年（农历甲午年）日本发动侵华战争，1895 年签订《马关条约》。',err:'时间：甲午年与条约年份混淆'},
+ {g:2,type:'选',tag:'第5课·战争年份',q:'甲午中日战争爆发于（　）',o:['1840 年','1894 年','1895 年','1901 年'],a:1,sol:'1894 年（农历甲午年）日本发动侵华战争，1895 年签订《马关条约》。',err:'时间：甲午年与条约年份混淆'},
  {g:2,type:'选',tag:'第5课·条款辨析',q:'《马关条约》中最能体现列强资本输出要求的条款是（　）',o:['割辽东半岛等给日本','赔款 2 亿两白银','开放沙市、重庆、苏州、杭州','允许日本在通商口岸开设工厂'],a:3,sol:'允许开设工厂标志列强侵华由商品输出为主转向资本输出为主。',err:'程度：条款与侵华阶段特征对应错'},
  {g:2,type:'选',tag:'第6课·戊戌变法',q:'下列与戊戌变法相关的人物组合是（　）',o:['林则徐、魏源','康有为、梁启超','孙中山、黄兴','陈独秀、李大钊'],a:1,sol:'康有为、梁启超、谭嗣同等推动戊戌变法（百日维新）。',err:'人物：与对应历史事件错位'},
- {g:2,type:'填',tag:'第7课·条约影响',q:'《辛丑条约》使中国完全陷入 ______ 的深渊。',a:'半殖民地半封建社会',sol:'1901 年《辛丑条约》签订，清政府沦为列强统治中国的工具，中国完全陷入半殖民地半封建社会的深渊。',err:'程度：「开始/大大加深/完全陷入」混用'},
+ {g:2,type:'选',tag:'第7课·条约影响',q:'《辛丑条约》的签订使中国（　）',o:['开始沦为半殖民地半封建社会','大大加深了半殖民地化程度','完全陷入半殖民地半封建社会的深渊','沦为完全殖民地'],a:2,sol:'1901 年《辛丑条约》签订，清政府沦为列强统治中国的工具，中国完全陷入半殖民地半封建社会的深渊。',err:'程度：「开始/大大加深/完全陷入」混用'},
  {g:3,type:'选',tag:'第8课·同盟会',q:'中国同盟会成立的地点是（　）',o:['上海','北京','日本东京','广州'],a:2,sol:'1905 年孙中山在日本东京成立中国同盟会，是第一个全国规模的、统一的资产阶级革命政党。',err:'史实：成立地点记错'},
  {g:3,type:'选',tag:'第8课·指导思想',q:'辛亥革命的指导思想是（　）',o:['自强、求富','三民主义','民主与科学','师夷长技以制夷'],a:1,sol:'三民主义（民族、民权、民生）是孙中山领导资产阶级革命的指导思想。',err:'概念：各运动口号混淆'},
- {g:3,type:'填',tag:'第9课·民国成立',q:'中华民国成立于 ______ 年。',a:'1912',sol:'1912 年 1 月 1 日中华民国成立，孙中山就任临时大总统。',err:'时间：1911 武昌起义与 1912 民国成立混淆'},
+ {g:3,type:'选',tag:'第9课·民国成立',q:'中华民国成立于（　）',o:['1911 年','1912 年','1915 年','1919 年'],a:1,sol:'1912 年 1 月 1 日中华民国成立，孙中山就任临时大总统。',err:'时间：1911 武昌起义与 1912 民国成立混淆'},
  {g:3,type:'选',tag:'第11课·五四运动',q:'五四运动爆发的导火线是（　）',o:['巴黎和会上中国外交失败','辛亥革命的胜利','新文化运动兴起','中国共产党的成立'],a:0,sol:'1919 年巴黎和会决定将德国在山东的特权转交给日本，引发五四运动。',err:'因果：导火线与其他事件混淆'},
- {g:3,type:'填',tag:'第12课·建党',q:'中国共产党诞生于 ______ 年。',a:'1921',sol:'1921 年 7 月中共一大召开，中国共产党诞生，中国革命面貌焕然一新。',err:'时间：1921 建党与 1919 五四混淆'},
+ {g:3,type:'选',tag:'第12课·建党',q:'中国共产党诞生于（　）',o:['1919 年','1921 年','1924 年','1927 年'],a:1,sol:'1921 年 7 月中共一大召开，中国共产党诞生，中国革命面貌焕然一新。',err:'时间：1921 建党与 1919 五四混淆'},
  {g:3,type:'选',tag:'第14课·南昌起义',q:'打响武装反抗国民党反动派第一枪的是（　）',o:['秋收起义','南昌起义','广州起义','井冈山会师'],a:1,sol:'1927 年 8 月 1 日南昌起义，打响武装反抗国民党反动派第一枪。',err:'史实：三大起义地位记混'},
- {g:3,type:'填',tag:'第14课·根据地',q:'第一个农村革命根据地是 ______ 革命根据地。',a:'井冈山',sol:'1927 年 10 月毛泽东创建井冈山革命根据地，开辟农村包围城市的道路。',err:'史实：第一个根据地记错'},
+ {g:3,type:'选',tag:'第14课·根据地',q:'第一个农村革命根据地是（　）',o:['南昌革命根据地','井冈山革命根据地','遵义革命根据地','延安革命根据地'],a:1,sol:'1927 年 10 月毛泽东创建井冈山革命根据地，开辟农村包围城市的道路。',err:'史实：第一个根据地记错'},
  {g:3,type:'选',tag:'第15课·遵义会议',q:'党的历史上一个生死攸关的转折点是（　）',o:['中共一大','八七会议','遵义会议','中共七大'],a:2,sol:'1935 年 1 月遵义会议开始确立以毛泽东为主要代表的马克思主义正确路线的领导地位，是生死攸关的转折点。',err:'概念：会议历史地位混淆'},
- {g:4,type:'填',tag:'第16课·抗战起点',q:'______ 是中国人民抗日战争的起点。',a:'九一八事变',sol:'1931 年 9 月 18 日九一八事变，是中国人民抗日战争的起点，揭开世界反法西斯战争序幕。',err:'程度：九一八（起点）与七七（全民族抗战开始）混用'},
+ {g:4,type:'选',tag:'第16课·抗战起点',q:'中国人民抗日战争的起点是（　）',o:['九一八事变','西安事变','七七事变','南京大屠杀'],a:0,sol:'1931 年 9 月 18 日九一八事变，是中国人民抗日战争的起点，揭开世界反法西斯战争序幕。',err:'程度：九一八（起点）与七七（全民族抗战开始）混用'},
  {g:4,type:'选',tag:'第16课·西安事变',q:'西安事变和平解决的历史意义是（　）',o:['全民族抗战开始','抗日民族统一战线初步形成','抗日战争取得胜利','国共第一次合作形成'],a:1,sol:'1936 年西安事变和平解决，十年内战基本结束，抗日民族统一战线初步形成。',err:'程度：初步形成与正式建立混用'},
- {g:4,type:'填',tag:'第17课·全民族抗战',q:'______ 标志着全民族抗战的开始。',a:'七七事变',sol:'1937 年 7 月 7 日卢沟桥事变（七七事变）标志着全民族抗战的开始。',err:'程度：与九一八事变意义混用'},
+ {g:4,type:'选',tag:'第17课·全民族抗战',q:'标志着全民族抗战开始的是（　）',o:['九一八事变','西安事变','七七事变','台儿庄战役'],a:2,sol:'1937 年 7 月 7 日卢沟桥事变（七七事变）标志着全民族抗战的开始。',err:'程度：与九一八事变意义混用'},
  {g:4,type:'选',tag:'第18课·正面战场',q:'抗战以来中国正面战场取得的最大一场胜仗是（　）',o:['平型关大捷','台儿庄战役','百团大战','武汉会战'],a:1,sol:'1938 年李宗仁指挥台儿庄战役，是抗战以来中国正面战场取得的最大一场胜仗。',err:'战场：正面战场与敌后战场战役混用'},
- {g:4,type:'填',tag:'第19课·胜利年份',q:'抗日战争胜利是在 ______ 年。',a:'1945',sol:'1945 年 8 月 15 日日本宣布无条件投降，9 月 2 日正式签署投降书。',err:'时间：与解放战争年份混淆'},
+ {g:4,type:'选',tag:'第19课·胜利年份',q:'抗日战争胜利是在（　）',o:['1937 年','1945 年','1946 年','1949 年'],a:1,sol:'1945 年 8 月 15 日日本宣布无条件投降，9 月 2 日正式签署投降书。',err:'时间：与解放战争年份混淆'},
  {g:4,type:'选',tag:'第20课·内战爆发',q:'全面内战爆发的标志是（　）',o:['重庆谈判','国民党军队进攻中原解放区','三大战役开始','渡江战役'],a:1,sol:'1946 年 6 月，国民党军队大举进攻中原解放区，全面内战爆发。',err:'标志：谈判、进攻与战役区分不清'},
- {g:4,type:'填',tag:'第21课·南京解放',q:'1949 年 4 月 ______ 解放南京，宣告国民党反动统治覆灭。',a:'渡江战役',sol:'1949 年 4 月人民解放军发起渡江战役，解放南京，宣告国民党反动统治覆灭。',err:'战役：三大战役与渡江战役混淆'}
+ {g:4,type:'选',tag:'第21课·南京解放',q:'1949 年 4 月解放南京、宣告国民党反动统治覆灭的是（　）',o:['辽沈战役','淮海战役','平津战役','渡江战役'],a:3,sol:'1949 年 4 月人民解放军发起渡江战役，解放南京，宣告国民党反动统治覆灭。',err:'战役：三大战役与渡江战役混淆'}
+];
+var ESSAYS=[
+ {title:'01 · 列强侵华与中国社会性质变化',q:'材料：1842 年《南京条约》、1895 年《马关条约》、1901 年《辛丑条约》相继签订。设问：结合所学，围绕「列强侵华与中国社会性质变化」提炼一个观点，加以论述。（要求：观点明确，至少用两个准确史实，史论结合，表述成文）',
+  steps:[['① 观点','列强接连发动侵华战争，使中国一步步陷入半殖民地半封建社会的深渊。'],
+   ['② 史实一','1842 年鸦片战争后签订《南京条约》：割香港岛、赔 2100 万银元、开放广厦福宁上五口、协定关税；中国开始沦为半殖民地半封建社会，是中国近代史的开端。→ 支撑「开始沦为」。'],
+   ['③ 史实二','1895 年甲午中日战争后签订《马关条约》：割辽东半岛、台湾全岛及所有附属各岛屿、澎湖列岛，赔 2 亿两白银，允许日本在通商口岸开设工厂；大大加深了中国的半殖民地化程度。→ 支撑「大大加深」。'],
+   ['④ 史实三（补充）','1901 年《辛丑条约》赔 4.5 亿两白银，清政府保证严禁人民参加反帝活动；中国完全陷入半殖民地半封建社会的深渊。→ 支撑「完全陷入」。'],
+   ['⑤ 论证与结论','把三个条约按时间排列，危害从割地赔款、资本输出到控制清政府层层加重，正好对应「开始沦为—大大加深—完全陷入」；结论回扣观点：半殖民地化是逐步加深的过程，落后就要挨打，国家独立与强大是民族生存的根本保障。']],
+  essay:[['m-v','观点','列强接连发动侵华战争，使中国一步步陷入半殖民地半封建社会的深渊。'],['m-f','史实一','1842 年鸦片战争后《南京条约》签订，割香港岛、协定关税，中国开始沦为半殖民地半封建社会，成为中国近代史的开端'],['m-a','论证一','这说明此时列强主要以打开中国市场、攫取关税与通商特权为目的，社会性质开始变化'],['m-f','史实二','1895 年甲午战败后《马关条约》允许日本在通商口岸开设工厂，大大加深了中国的半殖民地化程度'],['m-a','论证二','允许设厂反映列强侵华由商品输出为主转向资本输出为主，危害明显加深；1901 年《辛丑条约》更使清政府沦为列强统治中国的工具，中国完全陷入半殖民地半封建社会的深渊'],['m-c','结论','三个条约的影响层层递进，充分印证中国半殖民地化是逐步加深的过程，也警示我们落后就要挨打、必须维护国家独立与强大。']]},
+ {title:'02 · 近代化探索的历程',q:'材料：洋务运动、戊戌变法、辛亥革命、新文化运动相继兴起。设问：结合所学，围绕「中国近代化探索的特点」提炼观点并论述。（至少两个史实，史论结合）',
+  steps:[['① 观点','中国近代化探索经历了从学习西方器物到学习制度、再到学习思想文化的由表及里、逐步深入的过程。'],
+   ['② 史实一','19 世纪 60—90 年代洋务派开展洋务运动，以「自强」「求富」为口号创办军事工业与民用工业，只引进技术而不改变封建制度，甲午中日战争失败宣告其破产。→ 支撑「器物层」。'],
+   ['③ 史实二','1898 年戊戌变法主张变法图强、实行君主立宪；1911 年辛亥革命推翻清王朝、1912 年建立中华民国并颁布《中华民国临时约法》。→ 支撑「制度层」。'],
+   ['④ 史实三（补充）','1915 年新文化运动高举民主与科学旗帜，批判封建旧思想旧文化。→ 支撑「思想文化层」。'],
+   ['⑤ 论证与结论','由「师夷长技」到改制度再到改思想，一步比一步触及根本；结论：近代化不能只靠引进技术，制度与思想变革必须协同推进，且必须立足国情。']],
+  essay:[['m-v','观点','中国近代化探索经历了从学习器物到学习制度、再到学习思想文化的由表及里、逐步深入的过程。'],['m-f','史实一','19 世纪 60—90 年代的洋务运动以「自强」「求富」为口号创办近代工业，仅学习西方技术，甲午战败说明单靠器物无法救国'],['m-a','论证一','这属于器物层面的探索，未触动封建制度，因此不可能使中国富强'],['m-f','史实二','1898 年戊戌变法试图实行君主立宪，1911 年辛亥革命推翻清王朝、1912 年建立中华民国并颁布《中华民国临时约法》'],['m-a','论证二','探索由此进入制度层面，比洋务运动更深入，但辛亥革命并未改变中国半殖民地半封建社会性质；1915 年新文化运动高举民主与科学，又把探索推进到思想文化层面'],['m-c','结论','三层探索逐层深入，说明近代化是系统工程，技术、制度与思想必须协同变革，且要从本国国情出发。']]},
+ {title:'03 · 辛亥革命的历史地位',q:'设问：为什么说「辛亥革命是 20 世纪中国第一次历史性巨变」？结合史实简要论述。（至少两个史实）',
+  steps:[['① 观点','辛亥革命是 20 世纪中国第一次历史性巨变，开创了完全意义上的近代民族民主革命。'],
+   ['② 史实一','1905 年孙中山在日本东京成立中国同盟会，提出三民主义（民族、民权、民生），成为辛亥革命的指导思想与统一组织。→ 支撑「有纲领有政党」。'],
+   ['③ 史实二','1911 年 10 月 10 日武昌起义爆发，各省响应；1912 年 1 月 1 日中华民国成立，颁布《中华民国临时约法》。→ 支撑「推翻帝制、建立共和」。'],
+   ['④ 论证与结论','辛亥革命推翻清王朝反动统治，宣告中国两千多年君主专制制度终结，使民主共和观念深入人心，故称「第一次历史性巨变」；但它没有完成反帝反封建任务，说明资产阶级共和国方案在半殖民地中国行不通。']],
+  essay:[['m-v','观点','辛亥革命是 20 世纪中国第一次历史性巨变，开创了完全意义上的近代民族民主革命。'],['m-f','史实一','1905 年中国同盟会在日本东京成立，孙中山提出三民主义，为革命提供了统一政党和明确纲领'],['m-a','论证一','这说明辛亥革命已是有组织、有纲领的近代民主革命，不同于旧式农民起义'],['m-f','史实二','1911 年武昌起义爆发后各省纷纷独立，1912 年中华民国成立并颁布《中华民国临时约法》'],['m-a','论证二','辛亥革命推翻清王朝反动统治，宣告中国两千多年君主专制制度终结，使民主共和观念深入人心'],['m-c','结论','正因它结束了帝制、开启了共和，才被称为「第一次历史性巨变」；但它未改变半殖民地半封建社会性质，说明资产阶级共和国方案在半殖民地中国行不通。']]},
+ {title:'04 · 中国共产党诞生',q:'材料：1919 年五四运动、1921 年中共一大、1927 年南昌起义与井冈山根据地。设问：围绕「中国共产党诞生使中国革命面貌焕然一新」展开论述。',
+  steps:[['① 观点','中国共产党的诞生是中国历史上开天辟地的大事，中国革命的面貌从此焕然一新。'],
+   ['② 史实一','1919 年五四运动爆发，工人阶级开始登上政治舞台，马克思主义广泛传播，为中国共产党成立作了思想上和阶级上的准备。→ 支撑「诞生条件」。'],
+   ['③ 史实二','1921 年 7 月中共一大召开，中国共产党诞生，以马克思主义为指导、以实现共产主义为奋斗目标。→ 支撑「新的领导核心与科学理论」。'],
+   ['④ 史实三（补充）','1927 年 8 月 1 日南昌起义打响武装反抗国民党反动派第一枪；同年毛泽东创建井冈山革命根据地，开辟农村包围城市、武装夺取政权的道路。→ 支撑「找到正确道路」。'],
+   ['⑤ 论证与结论','有了马克思主义指导、无产阶级政党领导和符合国情的革命道路，中国革命由旧民主主义转向新民主主义并不断走向胜利，故「焕然一新」。']],
+  essay:[['m-v','观点','中国共产党的诞生是中国历史上开天辟地的大事，中国革命的面貌从此焕然一新。'],['m-f','史实一','1919 年五四运动中工人阶级开始登上政治舞台，马克思主义广泛传播，为中国共产党的成立准备了思想与阶级条件'],['m-a','论证一','这使中国革命有了新的阶级基础和理论方向'],['m-f','史实二','1921 年 7 月中共一大召开，中国共产党诞生；1927 年南昌起义打响武装反抗国民党反动派第一枪，毛泽东随后创建井冈山革命根据地'],['m-a','论证二','党以马克思主义为指导，独立领导武装斗争，并开辟农村包围城市、武装夺取政权的正确道路，与旧式革命根本不同'],['m-c','结论','科学理论、坚强政党与正确道路三者具备，中国革命面貌从此焕然一新，历史证明没有共产党就没有新中国。']]},
+ {title:'05 · 抗日战争的胜利',q:'设问：为什么说「抗日战争的胜利是近代以来中国人民反抗外敌入侵第一次取得完全胜利的民族解放斗争」？结合史实论述。',
+  steps:[['① 观点','全民族抗战是抗日战争取得完全胜利的根本保证，抗战胜利是近代以来反侵略斗争的第一次完全胜利。'],
+   ['② 史实一','1931 年九一八事变是中国人民抗日战争的起点；1937 年七七事变后全民族抗战开始，第二次国共合作正式形成，抗日民族统一战线建立。→ 支撑「全民族抗战」。'],
+   ['③ 史实二','1938 年李宗仁指挥台儿庄战役，是抗战以来中国正面战场取得的最大一场胜仗；彭德怀指挥百团大战，有力打击日军侵略气焰。→ 支撑「两个战场配合」。'],
+   ['④ 史实三（补充）','1945 年 8 月 15 日日本宣布无条件投降，9 月 2 日正式签署投降书，台湾回到祖国怀抱。→ 支撑「完全胜利」。'],
+   ['⑤ 论证与结论','与近代历次反侵略战争失败不同，这次在统一战线旗帜下正面与敌后战场配合、军民共同浴血奋战，最终迫使日本无条件投降并收复台湾，故称「第一次完全胜利」，成为中华民族由衰败走向振兴的转折点。']],
+  essay:[['m-v','观点','全民族抗战是抗日战争取得完全胜利的根本保证，抗战胜利是近代以来中国人民反抗外敌入侵第一次取得完全胜利的民族解放斗争。'],['m-f','史实一','1931 年九一八事变揭开抗战序幕，1937 年七七事变后全民族抗战开始，第二次国共合作正式形成，抗日民族统一战线建立'],['m-a','论证一','这说明抗战不再是单一阶级或军队的抵抗，而是全体中华儿女的共同斗争'],['m-f','史实二','1938 年台儿庄战役是正面战场最大胜仗，百团大战有力打击日军，两个战场相互配合'],['m-a','论证二','正面战场与敌后战场共同消耗日军有生力量，1945 年日本宣布无条件投降、9 月 2 日签署投降书，台湾回到祖国怀抱'],['m-c','结论','与近代历次反侵略战争屡战屡败相比，这一次彻底打败侵略者、收复失地，因而被称为「第一次完全胜利」，成为中华民族由衰败走向振兴的转折点。']]},
+ {title:'06 · 遵义会议的转折意义',q:'设问：为什么把遵义会议称为「党的历史上一个生死攸关的转折点」？结合长征相关史实说明。',
+  steps:[['① 观点','遵义会议在危急关头挽救了党、挽救了红军、挽救了中国革命，是党从幼年走向成熟的标志。'],
+   ['② 史实一','1934 年红军开始长征，由于「左」倾错误导致第五次反「围剿」失败，长征初期又遭受严重损失，党和红军面临生死考验。→ 交代「危急关头」。'],
+   ['③ 史实二','1935 年 1 月遵义会议集中解决军事和组织问题，开始确立以毛泽东为主要代表的马克思主义正确路线的领导地位。→ 支撑「纠正错误、确立正确领导」。'],
+   ['④ 论证与结论','此后红军在正确路线指引下巧渡金沙江、飞夺泸定桥，1936 年三大主力会师，长征胜利结束；党第一次独立自主地运用马克思主义解决自身问题，故为「生死攸关的转折点」。']],
+  essay:[['m-v','观点','遵义会议在危急关头挽救了党、挽救了红军、挽救了中国革命，是党的历史上一个生死攸关的转折点。'],['m-f','史实一','1934 年因「左」倾错误导致第五次反「围剿」失败，红军被迫长征，长征初期损失惨重'],['m-a','论证一','这构成会议召开的危急背景，若不纠正错误军事路线，党和红军将面临覆灭危险'],['m-f','史实二','1935 年 1 月遵义会议集中解决军事和组织问题，开始确立以毛泽东为主要代表的马克思主义正确路线的领导地位'],['m-a','论证二','此后红军摆脱被动，巧渡金沙江、飞夺泸定桥，1936 年长征胜利会师，证明正确路线挽救了革命'],['m-c','结论','遵义会议是党第一次独立自主地运用马克思主义解决自身重大问题，标志着党从幼年走向成熟，因此是「生死攸关的转折点」。']]},
+ {title:'07 · 没有共产党就没有新中国',q:'设问：结合 1921—1949 年的史实，论证「没有共产党就没有新中国」。（至少两个史实，史论结合）',
+  steps:[['① 观点','没有共产党就没有新中国，中国共产党领导人民取得新民主主义革命胜利是历史的选择、人民的选择。'],
+   ['② 史实一','1921 年中国共产党诞生；1924 年促成国共第一次合作，1926 年北伐战争基本推翻北洋军阀统治；大革命失败后独立领导南昌起义、创建井冈山革命根据地。→ 支撑「探索革命道路」。'],
+   ['③ 史实二','1935 年遵义会议确立正确领导，1945 年领导抗日战争取得完全胜利；1946 年全面内战爆发后，党领导辽沈、淮海、平津三大战役，1949 年 4 月渡江战役解放南京。→ 支撑「领导革命胜利」。'],
+   ['④ 论证与结论','从建党、开辟农村包围城市道路，到领导抗战与解放战争，党始终站在反帝反封建最前列并依靠人民赢得胜利；南京解放宣告国民党反动统治覆灭，历史充分证明「没有共产党就没有新中国」。']],
+  essay:[['m-v','观点','没有共产党就没有新中国，中国共产党领导人民取得新民主主义革命胜利是历史的选择、人民的选择。'],['m-f','史实一','1921 年中国共产党诞生，1924 年促成国共第一次合作推动北伐；大革命失败后，1927 年南昌起义打响第一枪，毛泽东创建井冈山革命根据地'],['m-a','论证一','党在挫折中独立探索出农村包围城市、武装夺取政权的道路，为中国革命指明方向'],['m-f','史实二','1935 年遵义会议确立正确领导，1945 年抗日战争取得完全胜利；1946 年全面内战爆发后，党领导三大战役，1949 年 4 月渡江战役解放南京'],['m-a','论证二','党领导人民赢得抗战与解放战争，解放南京宣告国民党反动统治覆灭，为新中国的建立奠定基础'],['m-c','结论','二十八年奋斗证明，只有中国共产党才能领导反帝反封建斗争取得彻底胜利，没有共产党就没有新中国。']]},
+ {title:'08 · 青年担当（开放认识类）',q:'材料：1919 年五四运动中青年学生率先行动；1937 年全民族抗战爆发后大批青年奔赴前线；1949 年人民解放战争胜利。设问：围绕「新时代青年应如何传承近代青年的精神」自拟观点并论述。',
+  steps:[['① 观点','青年学生应传承五四运动的爱国担当精神，把个人理想融入民族复兴的时代洪流。'],
+   ['② 史实一','1919 年巴黎和会外交失败引发五四运动，北京青年学生率先集会游行，高呼「外争主权，内除国贼」，成为运动先锋，推动马克思主义传播与中国共产党诞生。→ 支撑「爱国与先锋」。'],
+   ['③ 史实二','1931 年九一八事变后抗日救亡浪潮兴起，1937 年七七事变后全民族抗战开始，无数青年奔赴前线、投身敌后战场，1945 年抗战取得完全胜利。→ 支撑「在民族危亡时挺身而出」。'],
+   ['④ 论证与结论','一代代青年在国家危难之际把个人命运与民族命运相连，以行动承担时代责任；今天的中学生应勤学修德、锤炼本领、报效祖国，不空喊口号，而落实为具体行动。']],
+  essay:[['m-v','观点','青年学生应传承五四运动的爱国担当精神，把个人理想融入民族复兴的时代洪流。'],['m-f','史实一','1919 年巴黎和会外交失败引发五四运动，北京青年学生率先集会游行，高呼「外争主权，内除国贼」，成为运动先锋'],['m-a','论证一','青年以实际行动捍卫国家主权，并推动马克思主义传播，为中国革命新阶段准备了条件'],['m-f','史实二','1931 年九一八事变后抗日救亡浪潮兴起，1937 年七七事变后全民族抗战开始，大批青年奔赴前线投身抗战，1945 年抗战取得完全胜利'],['m-a','论证二','他们在民族危亡时挺身而出，把个人前途与国家存亡紧紧相连，用奉献换来民族独立'],['m-c','结论','从五四到抗战，一代代青年的共同底色是爱国与担当；今天的中学生应勤学修德、锤炼本领，把报国之志落实为每天的具体行动。']]}
+];
+var TIMELINE=[
+ ['1839.6','林则徐虎门销烟',0],
+ ['1840.6','鸦片战争爆发',1],
+ ['1842','《南京条约》签订',2],
+ ['1851','金田起义，太平天国运动爆发',3],
+ ['1860','英法联军火烧圆明园',4],
+ ['1894','甲午中日战争爆发',5],
+ ['1895','《马关条约》签订',6],
+ ['1898','戊戌变法（百日维新）',7],
+ ['1901','《辛丑条约》签订',8],
+ ['1905','中国同盟会成立',9],
+ ['1911.10.10','武昌起义，辛亥革命爆发',10],
+ ['1912.1.1','中华民国成立',11],
+ ['1915','新文化运动开始',13],
+ ['1919.5.4','五四运动爆发',14],
+ ['1921.7','中国共产党诞生（中共一大）',15],
+ ['1924','国共第一次合作正式形成',16],
+ ['1927.8.1','南昌起义',17],
+ ['1931.9.18','九一八事变',19],
+ ['1935.1','遵义会议',18],
+ ['1936.12.12','西安事变和平解决',20],
+ ['1937.7.7','七七事变，全民族抗战开始',21],
+ ['1937.12','南京大屠杀',22],
+ ['1945','抗日战争胜利',24],
+ ['1946.6','全面内战爆发',25],
+ ['1949.4','渡江战役解放南京',25]
 ];
 (function(){
   var $=function(id){return document.getElementById(id);},esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
@@ -191,14 +294,9 @@ var QS=[
     $('qArea').innerHTML=list.length?list.map(function(x){
       var q=x.q,i=x.i,a=ans[i],done=!!a;
       var h='<div class="q-card"><span class="tag">'+esc(q.tag)+'</span><div class="qt">'+(i+1)+'. '+esc(q.q)+'</div>';
-      if(q.type==='选'){
-        h+=q.o.map(function(o,j){var c=done?(j===q.a?'ok':(j===a.got?'bad':'')):'';
-          return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></div>';}).join('');
-      }else{
-        h+='<input class="ans-input" data-i="'+i+'" placeholder="输入答案后点核对"'+(done?' disabled':'')+' value="'+(done?esc(a.got):'')+'">'+
-          '<div class="controls"><button type="button" class="btn" data-check="'+i+'"'+(done?' disabled':'')+'>核对答案</button><button type="button" class="btn ghost" data-show="'+i+'">'+(a&&a.show?'收起解析':'直接看解析')+'</button></div>';
-      }
-      if(done||(a&&a.show))h+='<div class="explain"><b>'+(done?(a.ok?'✓ 正确':'✗ 答错'):'标准答案')+'</b> · 答案：'+esc(q.a)+'<br>'+esc(q.sol)+'<br><span class="muted">错因提醒：'+esc(q.err)+'</span></div>';
+      h+=q.o.map(function(o,j){var c=done?(j===q.a?'ok':(j===a.got?'bad':'')):'';
+        return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></div>';}).join('');
+      if(done)h+='<div class="explain"><b>'+(a.ok?'✓ 正确':'✗ 答错')+'</b> · 答案：'+'ABCD'[q.a]+'<br>'+esc(q.sol)+'<br><span class="muted">错因提醒：'+esc(q.err)+'</span></div>';
       return h+'</div>';
     }).join(''):'<div class="note">当前筛选下没有题目。</div>';
     var n=Object.keys(ans).length,ok=Object.values(ans).filter(function(x){return x.ok;}).length;
@@ -210,18 +308,83 @@ var QS=[
   $('resetBtn').onclick=function(){if(!confirm('清空作答记录并重做？'))return;ans={};POL.save('history_sprint_8a_ans',ans);render();};
   $('qArea').addEventListener('click',function(e){
     var o=e.target.closest('[data-o]');
-    if(o){var i=+o.getAttribute('data-i');if(ans[i]!==undefined)return;ans[i]={got:+o.getAttribute('data-o')};ans[i].ok=ans[i].got===QS[i].a;POL.save('history_sprint_8a_ans',ans);render();return;}
-    var c=e.target.closest('[data-check]');
-    if(c){var k=+c.getAttribute('data-check'),inp=document.querySelector('.ans-input[data-i="'+k+'"]'),v=inp?inp.value.trim():'';
-      ans[k]={got:v,ok:v.length>0&&norm(v)===norm(QS[k].a)};POL.save('history_sprint_8a_ans',ans);render();return;}
-    var s=e.target.closest('[data-show]');
-    if(s){var t=+s.getAttribute('data-show');ans[t]=ans[t]||{got:'',ok:false};ans[t].show=!ans[t].show;POL.save('history_sprint_8a_ans',ans);render();}
+    if(!o)return;
+    var i=+o.getAttribute('data-i');if(ans[i]!==undefined)return;
+    var got=+o.getAttribute('data-o');
+    ans[i]={got:got,ok:got===QS[i].a};POL.save('history_sprint_8a_ans',ans);render();
   });
   var checks=['时间轴：事件与年份对应正确，不把导火线当爆发标志','程度词：「开始沦为 / 大大加深 / 完全陷入」不混用','条约内容：割地、赔款、通商、设厂逐项核对，香港岛≠香港','人物与事件对应准确（林则徐、邓世昌、康梁、孙中山、李宗仁、彭德怀）','正面战场与敌后战场代表战役不混','主观题分点序号化、史论结合，至少两个准确史实','不写「完全殖民地」等错误表述，不把近代史开端写错'];
   var saved=POL.read('history_sprint_8a_checks',[]);
   $('checkList').innerHTML=checks.map(function(t,i){return '<label class="chk"><input type="checkbox" data-c="'+i+'"'+(saved.indexOf(i)>=0?' checked':'')+'> '+t+'</label>';}).join('');
   $('checkList').addEventListener('change',function(e){var i=+e.target.getAttribute('data-c');if(e.target.checked&&saved.indexOf(i)<0)saved.push(i);if(!e.target.checked)saved=saved.filter(function(x){return x!==i;});POL.save('history_sprint_8a_checks',saved);});
   render();
+})();
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);},esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
+  var cur=0,show=false;
+  $('essayTabs').innerHTML=ESSAYS.map(function(e,i){return '<button type="button" class="pill'+(i===0?' on':'')+'" data-e="'+i+'">'+esc(e.title)+'</button>';}).join('');
+  function render(){
+    var e=ESSAYS[cur],h='<h3>'+esc(e.title)+'</h3><div class="essay-q">'+esc(e.q)+'</div>';
+    h+='<div class="controls"><button type="button" class="btn" id="essayToggle">'+(show?'收起模板拆解与范文':'展开模板拆解与范文')+'</button><span class="mini muted">建议先自己写出观点与两个史实，再对照模板</span></div>';
+    if(show){
+      h+='<div style="margin-top:12px;font-weight:700">一、按「观点—史实（≥2）—论证—结论」逐项拆解</div>';
+      h+=e.steps.map(function(s){return '<div class="step-row"><span class="step-no">'+esc(s[0])+'</span><div class="step-body">'+esc(s[1])+'</div></div>';}).join('');
+      h+='<div style="font-weight:700;margin:14px 0 4px">二、成文示范（彩色标签对应模板各部分）</div><div class="essay-txt">';
+      h+=e.essay.map(function(p){return '<span class="m '+p[0]+'">'+esc(p[1])+'</span>'+esc(p[2]);}).join('');
+      h+='</div><div class="rubric"><span>✓ 观点明确</span><span>✓ 至少两个准确史实</span><span>✓ 史论结合</span><span>✓ 表述成文、不空喊口号</span></div>';
+    }
+    $('essayCard').innerHTML=h;
+  }
+  $('essayTabs').addEventListener('click',function(e){
+    var b=e.target.closest('[data-e]');if(!b)return;cur=+b.getAttribute('data-e');
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});render();
+  });
+  $('essayCard').addEventListener('click',function(e){if(e.target.closest('#essayToggle')){show=!show;render();}});
+  render();
+})();
+(function(){
+  var $=function(id){return document.getElementById(id);},esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
+  function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var mode='ev',qs=[],ans={};
+  function draw(){
+    qs=shuf(TIMELINE.slice()).slice(0,10).map(function(it){
+      var right=mode==='ev'?it[0]:it[1];
+      var dist=shuf(TIMELINE.filter(function(x){return x!==it;})).slice(0,3).map(function(x){return mode==='ev'?x[0]:x[1];});
+      return {it:it,opts:shuf([right].concat(dist)),a:-1};
+    });
+    qs.forEach(function(q){q.a=q.opts.indexOf(mode==='ev'?q.it[0]:q.it[1]);});
+    ans={};render();
+  }
+  function render(){
+    var done=0,ok=0;
+    $('tmArea').innerHTML=qs.map(function(q,i){
+      var a=ans[i],isDone=a!==undefined;
+      if(isDone){done++;if(a.ok)ok++;}
+      var stem=mode==='ev'?('「'+q.it[1]+'」发生的时间是（　）'):('「'+q.it[0]+'」对应的史实是（　）');
+      var h='<div class="q-card"><span class="tag">关键时间节点 · '+(mode==='ev'?'事件选时间':'时间选事件')+'</span>'+
+        (isDone?'<span class="etag" style="margin-left:6px">'+esc(q.err)+'</span>':'')+'<div class="qt">'+(i+1)+'. '+esc(stem)+'</div>';
+      h+=q.opts.map(function(o,j){var c=isDone?(j===q.a?'ok':(j===a.got?'bad':'')):'';
+        return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></div>';}).join('');
+      if(isDone)h+='<div class="explain"><b>'+(a.ok?'✓ 正确':'✗ 答错')+'</b> · 答案：'+esc(mode==='ev'?q.it[0]:q.it[1])+'<br>'+esc(FACTS[q.it[2]][1])+'</div>';
+      return h+'</div>';
+    }).join('');
+    $('tmScore').textContent=done?'已答 '+done+' / 10 · 正确 '+ok+'（'+Math.round(ok/done*100)+'%）':'从 '+TIMELINE.length+' 个关键节点中随机抽 10 题';
+  }
+  $('tmMode').addEventListener('click',function(e){
+    var b=e.target.closest('[data-m]');if(!b)return;mode=b.getAttribute('data-m');
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});draw();
+  });
+  $('tmDraw').onclick=draw;
+  $('tmArea').addEventListener('click',function(e){
+    var o=e.target.closest('[data-o]');if(!o)return;
+    var i=+o.getAttribute('data-i');if(ans[i]!==undefined)return;
+    var got=+o.getAttribute('data-o'),q=qs[i];
+    q.err=got===q.a?'时间节点准确':'时间节点混淆';
+    ans[i]={got:got,ok:got===q.a};render();
+  });
+  draw();
 })();
 </script>
 <!-- back-to-top (non-invasive) -->
