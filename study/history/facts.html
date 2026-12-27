@@ -21,7 +21,7 @@
   <div class="section-head" id="sec1"><h2>一、程度词与历史地位对照<span class="must">必须背★</span></h2><p>选择题最爱偷换程度，材料题写错一个词就丢采分点</p></div>
   <div class="card table-wrap"><table><thead><tr><th style="width:150px">程度 / 定位词</th><th style="width:270px">准确对应</th><th>规范表述与提醒</th></tr></thead><tbody id="degreeBody"></tbody></table></div>
 
-  <div class="section-head" id="sec2"><h2>二、必背结论速查（逐条遮挡背诵）</h2><p>每条标题旁都有「遮挡 / 显示」按钮，橙色底为采分关键词，点击关键词也可单独揭示</p></div>
+  <div class="section-head" id="sec2"><h2>二、必背结论速查（逐条遮挡背诵）</h2><p>每条标题旁都有「遮挡 / 显示」按钮，橙色底为遮挡空位（不预先显示答案），点击空位可单独揭示</p></div>
   <div class="controls" id="fFilters"></div>
   <div class="controls">
     <input class="txt" id="fSearch" placeholder="输入年份、事件或关键词，如 半殖民地、改革开放、明治维新">
@@ -64,8 +64,7 @@
       return '<div class="card" data-fid="'+f.id+'"><div style="margin-bottom:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+
         '<span class="tag">'+esc(f.g)+'</span><b>'+esc(f.t)+' · '+esc(f.e)+'</b>'+
         '<button type="button" class="cn-btn" data-mc="'+f.id+'">显示答案</button></div>'+
-        '<div class="fact-line">'+HIS.maskText(f.c,f.k)+'</div>'+
-        '<div class="muted" style="margin-top:5px">采分词：'+f.k.map(function(k){return '<span class="wl">'+esc(k)+'</span>';}).join('')+'</div></div>';
+        '<div class="fact-line">'+HIS.maskText(f.c,f.k)+'</div></div>';
     }).join(''):'<div class="note">没有匹配的史实，换个关键词试试。</div>';
   }
   function toggleCard(btn,show){

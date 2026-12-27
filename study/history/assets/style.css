@@ -77,7 +77,7 @@ tr:nth-child(even) td{background:#fcfdfb}
 .hidden{display:none!important}
 .mask{display:inline-block;min-width:42px;text-align:center;border-bottom:2px solid var(--orange);color:transparent;background:#fdf0e6;border-radius:3px;padding:0 4px;margin:0 1px;cursor:pointer;user-select:none}
 .mask.reveal{color:var(--orange);background:transparent}
-.mask:hover{color:var(--orange)}
+.mask:hover{border-bottom-color:var(--orange)}
 .tl-item{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line)}
 .tl-item:last-child{border-bottom:0}
 .tl-year{flex:0 0 86px;font-weight:700;color:var(--green);font-size:13px}
