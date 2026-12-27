@@ -104,6 +104,22 @@
     var same=all.filter(function(x){return x.g===f.g&&x.e!==f.e&&x.c!==f.c;});
     return HIS.shuffle(same).sort(function(x,y){return similarity(f,y)-similarity(f,x);}).slice(0,3);
   }
+  function maskEvent(text,ev){
+    var s=text,parts=ev.split(/[、，,/\/与及]/).map(function(x){return x.trim();}).filter(function(x){return x.length>=2;});
+    var keys=[];
+    parts.forEach(function(p){
+      keys.push(p);
+      if(p.length>=4){
+        var core=p.replace(/(爆发|开始|签订|颁布|建立|成立|改革|运动|战争|事件|召开|胜利|结束|回归|解放|创建|设置|设立|发明|改进|开通|开凿|迁都)$/,'');
+        if(core.length>=2)keys.push(core);
+      }
+    });
+    keys.sort(function(a,b){return b.length-a.length;});
+    keys.forEach(function(k){if(k.length>=2)s=s.split(k).join('______');});
+    // 兜底：若答案专名仍出现在题干中，继续挖去
+    parts.forEach(function(p){var c=p.replace(/(爆发|开始|签订|颁布|建立|成立)$/,'');if(c.length>=3)s=s.split(c).join('______');});
+    return s.replace(/(______[、，,\s]*)+/g,'______');
+  }
   function makeQ(f,all,i){
     var dist=pickDist(f,all);if(dist.length<3)return null;
     var mode=i%2;
@@ -115,9 +131,10 @@
         other:dist.map(function(x){return '该项描述的是「'+x.t+' '+x.e+'」，与本题对象不符。';}).join('')};
     }
     var opts2=HIS.shuffle([f.e].concat(dist.map(function(x){return x.e;})));
-    return {fid:f.id,tag:'史实对应 · '+f.g,q:'「'+f.c+'」描述的历史事件或制度是（　）',opts:opts2,a:opts2.indexOf(f.e),
+    var stem=maskEvent(f.c,f.e),left=f.k.filter(function(k){return stem.indexOf(k)>=0;});
+    return {fid:f.id,tag:'史实对应 · '+f.g,q:'「'+stem+'」描述的历史事件或制度是（　）',opts:opts2,a:opts2.indexOf(f.e),
       why:f.e+'（'+f.t+'）：'+f.c,
-      clue:'抓结论中的采分关键词「'+f.k.join('、')+'」，回扣对应事件。',
+      clue:left.length?'抓结论中保留的线索「'+left.join('、')+'」，回扣对应事件。':'结合题干保留的史实线索与「'+f.t+'」所属板块，回扣对应事件。',
       other:dist.map(function(x){return '「'+x.e+'」的规范结论是「'+x.c.slice(0,42)+'…」，与本题不符。';}).join('')};
   }
   function draw(){
