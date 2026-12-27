@@ -46,7 +46,7 @@
     <div class="rule"><span class="rk">避坑 · 别只看时间词</span><span class="rb">小红书速记口诀好用，但<b>标志词只是线索，不是唯一依据</b>：看到 <b>since / for / already / yet / ever / never / so far</b> 优先想现在完成；看到 <b>yesterday / last… / ago / in + 过去年份</b> 只能用一般过去；两句并列时还要看动作先后与语境，不能看到 since 就无脑选完成。</span></div>
   </div>
 
-  <div class="section-head" id="sec4"><h2>四、随机专项训练（160 题）</h2><p>点击按钮随机抽 10 / 15 / 20 题；逐题给「为什么选它 + 解题线索 + 其他选项辨析」</p></div>
+  <div class="section-head" id="sec4"><h2>四、随机专项训练（160 题）</h2><p>题干不预先标注时态，先自己判断；点击按钮随机抽 10 / 15 / 20 题，答后展开「时态归属 + 为什么选它 + 解题线索 + 其他选项辨析」</p></div>
   <div class="card">
     <div class="pill-row" id="tabs"></div>
     <div class="controls">
@@ -69,7 +69,8 @@
 (function(){
   var $=function(id){return document.getElementById(id);},esc=ENG.esc;
   var D=window.ENG_TENSES,rules=D.rules,qs=D.qs;
-  $('tenseTable').innerHTML=rules.map(function(r){return '<tr><td><b>'+esc(r.k)+'</b></td><td>'+esc(r.s)+'</td><td>'+esc(r.m)+'</td><td><b>用法：</b>'+esc(r.u)+'<br><b>易错：</b>'+esc(r.e)+'</td></tr>';}).join('');
+  function words(s,cls){return String(s||'').split(/[,，]/).map(function(x){x=x.trim();return x?'<span class="wl'+(cls?' '+cls:'')+'">'+esc(x)+'</span>':'';}).join('');}
+  $('tenseTable').innerHTML=rules.map(function(r){return '<tr><td><b>'+esc(r.k)+'</b></td><td>'+esc(r.s)+'</td><td>'+words(r.m)+'</td><td><b>用法：</b>'+esc(r.u)+'<br><b>易错：</b>'+esc(r.e)+'</td></tr>';}).join('');
   var tags=['全部'].concat(rules.map(function(r){return r.k;}));
   var cur='全部',num=15,onlyWrong=false,pool=[],ans={};
   $('tabs').innerHTML=tags.map(function(t){return '<button type="button" class="pill'+(t===cur?' on':'')+'" data-t="'+esc(t)+'">'+(t==='全部'?'全部 8 个时态':esc(t)+' 20 题')+'</button>';}).join('');
@@ -80,18 +81,21 @@
     score();render();
   }
   function score(){
-    var s=ENG.renderQuiz($('quizBox'),pool,ans);
-    $('score').textContent='已答 '+s.done+' / '+pool.length+' · 正确 '+s.ok+(s.done?'（'+Math.round(s.ok/s.done*100)+'%）':'');
+    var done=0,ok=0;
+    pool.forEach(function(q,i){if(ans[i]!==undefined){done++;if(ans[i].ok)ok++;}});
+    $('score').textContent='已答 '+done+' / '+pool.length+' · 正确 '+ok+(done?'（'+Math.round(ok/done*100)+'%）':'');
   }
+  // 题干不预先暴露时态，答完展开解析时才说明
+  function mask(q){return {q:q.q,opts:q.opts,a:q.a,why:'【时态：'+q.tag+'】'+q.why,clue:q.clue,other:q.other};}
   function render(){
     var list=pool.map(function(q,i){return {q:q,i:i};}).filter(function(x){
       return !onlyWrong||(ans[x.i]!==undefined&&!ans[x.i].ok);
     });
     $('quizBox').innerHTML='';
-    if(!list.length){$('quizBox').innerHTML='<div class="note">'+(onlyWrong?'当前筛选下没有错题。':'暂无题目。')+'</div>';$('score').textContent='';return;}
+    if(!list.length){$('quizBox').innerHTML='<div class="note">'+(onlyWrong?'当前筛选下没有错题。':'暂无题目。')+'</div>';score();return;}
     // 用临时容器渲染筛选后的题，保留全局编号
     var tmp=document.createElement('div');
-    ENG.renderQuiz(tmp,list.map(function(x){return x.q;}),list.map(function(x){return ans[x.i];}));
+    ENG.renderQuiz(tmp,list.map(function(x){return mask(x.q);}),list.map(function(x){return ans[x.i];}));
     // 重编号
     tmp.innerHTML=tmp.innerHTML.replace(/<div class="qt">(\d+)\. /g,function(m,n){return '<div class="qt">'+list[+n-1].i+1+'. ';});
     tmp.addEventListener('click',function(e){

@@ -26,6 +26,9 @@ button,input,select{font:inherit;color:inherit;-webkit-tap-highlight-color:trans
 .pill-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 .pill{border:1px solid var(--line);background:#fff;color:var(--muted);padding:5px 12px;border-radius:999px;font-size:12.5px}
 .pill:hover,.pill.on{border-color:var(--green);color:var(--green);background:var(--mint);font-weight:700}
+.wl{display:inline-block;font-size:12px;line-height:1.5;padding:2px 8px;margin:2px 4px 2px 0;border-radius:6px;background:#edf5f0;border:1px solid #cfe3d6;color:#1e6048;font-weight:600;white-space:nowrap}
+.wl.o{background:#fff3e9;border-color:#f2d5be;color:#a34b1c}
+.wl.b{background:#eaf1fa;border-color:#cfdff0;color:#24486e}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 15px;border-radius:10px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:13px;font-weight:600}
 .btn:hover{background:#0d554a;color:#fff;text-decoration:none}.btn.ghost{background:#fff;color:var(--green)}.btn.ghost:hover{background:var(--mint)}
 .controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}

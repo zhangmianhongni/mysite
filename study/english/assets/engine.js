@@ -11,7 +11,7 @@ window.ENG={
     box.innerHTML=qs.map(function(q,i){
       var a=ans[i],isDone=a!==undefined;
       if(isDone){done++;if(a.ok)ok++;}
-      var h='<div class="q-card"><span class="tag">'+esc(q.tag||'')+'</span>'+(isDone?'<span class="etag">'+(a.ok?'✓ 正确':'✗ 答错')+'</span>':'')+
+      var h='<div class="q-card">'+(q.tag?'<span class="tag">'+esc(q.tag)+'</span>':'')+(isDone?'<span class="etag">'+(a.ok?'✓ 正确':'✗ 答错')+'</span>':'')+
         '<div class="qt">'+(i+1)+'. '+esc(q.q)+'</div>';
       if(q.ctx)h+='<div class="explain ex-ctx"><b>相关上下文：</b>'+esc(q.ctx)+'</div>';
       h+=q.opts.map(function(o,j){var c=isDone?(j===q.a?'ok':(j===a?'bad':'')):'';
