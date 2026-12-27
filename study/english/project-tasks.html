@@ -46,7 +46,7 @@
     <div class="rule"><span class="rk">自检四问</span><span class="rb">① 每个问词都答了吗？② 每个采分点都写到了吗？③ 时态、主谓一致、拼写核过了吗？④ 开放性答案回扣文中情境了吗？</span></div>
   </div>
 
-  <div class="section-head" id="sec4"><h2>四、30 篇项目情境随机训练</h2><p>每次显示一篇完整项目材料 + 5 道选择题 + 5 道简答题；每句旁可点「译」查看该句中文、再点取消；点「换一篇」随机切换，简答可先自答再对照采分点自评</p></div>
+  <div class="section-head" id="sec4"><h2>四、30 篇项目情境随机训练</h2><p>每次显示一篇完整项目材料 + 5 道选择题 + 5 道简答题；文章每句旁可点「译」、选择题题干旁可点「显示中文」，再点即取消；点「换一篇」随机切换，简答可先自答再对照采分点自评</p></div>
   <div class="card">
     <div class="pill-row" id="filters"></div>
     <div class="controls">
@@ -97,13 +97,14 @@
       ENG.renderBilingual(cur.text,CN[cur.id])+'</div>';
     $('passageBox').innerHTML=html;
     var qs=cur.qs.map(function(q){
-      return {tag:'第 '+q.n+' 题 · 2 分',q:q.q,opts:q.opts,a:q.a,why:q.why,clue:'【定位原句】'+q.clue,other:q.other};
+      return {tag:'第 '+q.n+' 题 · 2 分',q:q.q,cn:q.cn,opts:q.opts,a:q.a,why:q.why,clue:'【定位原句】'+q.clue,other:q.other};
     });
     var s=ENG.renderQuiz($('quizBox'),qs,ans);
     var shHtml=cur.shorts.map(function(q,i){
       var st=sh[i]||{};
       var h='<div class="q-card"><span class="tag">第 '+q.n+' 题 · 2 分</span>'+(st.show?(st.adequate?'<span class="etag">✓ 采分点已覆盖</span>':'<span class="etag">待改进</span>'):'')+
-        '<div class="qt">'+(i+1)+'. '+esc(q.q)+'</div>'+
+        '<div class="qt">'+(i+1)+'. '+esc(q.q)+(q.cn?' <button type="button" class="cn-btn" data-cn="'+i+'">显示中文</button>':'')+'</div>'+
+        (q.cn?'<div class="cn-line hidden" data-cnline="'+i+'">'+esc(q.cn)+'</div>':'')+
         '<div class="controls"><button type="button" class="btn ghost" data-show="'+i+'">'+(st.show?'收起采分点与范例':'对照采分点与范例')+'</button>'+
         (st.show?'<button type="button" class="pill'+(st.adequate?' on':'')+'" data-ok="'+i+'">✓ 我答到了</button><button type="button" class="pill'+(st.adequate===false?' on':'')+'" data-no="'+i+'">○ 还差一点</button>':'')+
         '</div>';
@@ -126,6 +127,7 @@
     ans[i]={got:got,ok:got===cur.qs[i].a};ENG.save('eng_project_ans_'+cur.id,ans);render();
   });
   ENG.bindCn($('passageBox'));
+  ENG.bindCn($('quizBox'));
   $('shortBox').addEventListener('click',function(e){
     if(!cur)return;
     var b=e.target.closest('[data-show]');

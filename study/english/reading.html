@@ -42,7 +42,7 @@
     <div class="rule"><span class="rk">第 3 步 · 代入复读</span><span class="rb">把所选句子代入全文通读，确认「已知信息→新信息」连贯；一词复现（原词/同义词）是最可靠的线索。</span></div>
   </div>
 
-  <div class="section-head" id="sec3"><h2>三、50 篇整篇随机训练</h2><p>每次显示一篇完整文章；每句旁可点「译」查看该句中文、再点取消；点「换一篇」随机切换，答后逐题看定位原句、为什么选它与其余选项辨析</p></div>
+  <div class="section-head" id="sec3"><h2>三、50 篇整篇随机训练</h2><p>每次显示一篇完整文章；文章每句旁可点「译」、选择题题干旁可点「显示中文」，再点即取消；点「换一篇」随机切换，答后逐题看定位原句、为什么选它与其余选项辨析</p></div>
   <div class="card">
     <div class="pill-row" id="filters"></div>
     <div class="controls">
@@ -92,14 +92,16 @@
       return {tag:'阅读填空 · 第 '+(i+1)+' 空',q:'第 '+(i+1)+' 空应填入哪一句？',opts:cur.opts,a:cur.ans[i],
         why:cur.whys[i],clue:'【衔接依据】'+cur.clues[i],other:cur.others[i]};
     }):cur.qs.map(function(q){
-      return {tag:q.type||q.tag||('第 '+q.n+' 题'),q:q.stem||q.q,opts:q.opts,a:q.a,why:q.why,clue:'【定位与依据】'+q.clue,other:q.other};
+      return {tag:q.type||q.tag||('第 '+q.n+' 题'),q:q.stem||q.q,cn:q.cn,opts:q.opts,a:q.a,why:q.why,clue:'【定位与依据】'+q.clue,other:q.other};
     });
     // 五选五选项 5 个，扩展渲染
     var done=0,ok=0;
     $('quizBox').innerHTML=qs.map(function(q,i){
       var a=ans[i],isDone=a!==undefined;
       if(isDone){done++;if(a.ok)ok++;}
-      var s='<div class="q-card"><span class="tag">'+esc(q.tag)+'</span>'+(isDone?'<span class="etag">'+(a.ok?'✓ 正确':'✗ 答错')+'</span>':'')+'<div class="qt">'+(i+1)+'. '+esc(q.q)+'</div>';
+      var s='<div class="q-card"><span class="tag">'+esc(q.tag)+'</span>'+(isDone?'<span class="etag">'+(a.ok?'✓ 正确':'✗ 答错')+'</span>':'')+
+        '<div class="qt">'+(i+1)+'. '+esc(q.q)+(q.cn?' <button type="button" class="cn-btn" data-cn="'+i+'">显示中文</button>':'')+'</div>'+
+        (q.cn?'<div class="cn-line hidden" data-cnline="'+i+'">'+esc(q.cn)+'</div>':'');
       s+=q.opts.map(function(o,j){var c=isDone?(j===q.a?'ok':(j===a?'bad':'')):'';
         return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCDE'[j]+'</span><span>'+esc(o)+'</span></div>';}).join('');
       if(isDone)s+='<div class="explain"><div class="ex-line"><b>正确答案：'+'ABCDE'[q.a]+' · '+esc(q.opts[q.a])+'</b></div>'+
@@ -112,6 +114,7 @@
     $('pScore').textContent='本篇已答 '+done+' / '+total+' · 正确 '+ok+(done?'（'+Math.round(ok/done*100)+'%）':'');
   }
   ENG.bindCn($('passageBox'));
+  ENG.bindCn($('quizBox'));
   $('quizBox').addEventListener('click',function(e){
     var o=e.target.closest('[data-o]');if(!o||!cur)return;
     var i=+o.getAttribute('data-i');if(ans[i]!==undefined)return;
