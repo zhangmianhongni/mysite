@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>书面表达模板与句型库 · 初中英语提分专题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="english-writing">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>初中英语提分专题</span>
+  <a href="index.html">← 专题导览</a>
+  <a href="sentences.html">语篇填词与完成句子</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">MODULE 06 · WRITING</div>
+    <h1><small>跨学期 · 对应广州中考书面表达 15 分</small>书面表达模板与高分句型库</h1>
+    <p class="lead">作文拿分靠「要点不漏 + 结构清晰 + 句式准确」。8 类广州高频话题各给分步模板、高分句与完整范文，配 60 道改错与句型优化训练，避免一写就错。</p>
+    <div class="badges"><span>8 类话题模板</span><span>8 篇范文</span><span>连接词与句型库</span><span>60 题改错训练</span><span>随机 10 / 15 / 20 题</span></div>
+  </header>
+
+  <nav class="secnav" aria-label="章节快速导航"><b>章节速达</b><a href="#sec1">1 · 评分标准</a><a href="#sec2">2 · 8 类话题模板与范文</a><a href="#sec3">3 · 连接词与句型库</a><a href="#sec4">4 · 60 题随机训练</a></nav>
+
+  <div class="section-head" id="sec1"><h2>一、书面表达 15 分怎么拿</h2><p>写作前先对照四条硬标准，比背难词更有效</p></div>
+  <div class="card rule-list">
+    <div class="rule"><span class="rk">内容完整（最关键）</span><span class="rb">题目给出的<b>每一个要点都要写到</b>，可在草稿上编号列要点；漏一个要点通常直接降一档。</span></div>
+    <div class="rule"><span class="rk">语言准确</span><span class="rb">优先写<b>有把握的简单句 + 1—2 个复合句</b>；时态、三单、名词单复数、冠词、拼写是扣分重灾区，宁可简单也不要硬写长句出错。</span></div>
+    <div class="rule"><span class="rk">篇章连贯</span><span class="rb">分 3 段（开头点题 / 主体展开 / 结尾升华），用 First / Second / Besides / However / Finally / In short 连接，不堆砌句子。</span></div>
+    <div class="rule"><span class="rk">格式与书写</span><span class="rb">书信/邮件要有称呼与落款；字数达标（通常 80—100 词左右，以题目为准）；卷面整洁、标点规范、不涂改成团。</span></div>
+  </div>
+
+  <div class="section-head" id="sec2"><h2>二、8 类高频话题模板与范文</h2><p>点选话题 → 看「审题 → 模板骨架 → 高分句 → 完整范文」</p></div>
+  <div class="pill-row" id="topicTabs"></div>
+  <div class="card" id="topicBox" style="margin-top:12px"></div>
+
+  <div class="section-head" id="sec3"><h2>三、连接词与加分句型速查</h2><p>按功能分类，写作时按需要取用</p></div>
+  <div class="card rule-list">
+    <div class="rule"><span class="rk">开头</span><span class="rb">Nowadays, ... / Recently, ... / I'm glad to hear from you. / I'm writing to tell you about ...</span></div>
+    <div class="rule"><span class="rk">列举递进</span><span class="rb">First of all, / Second, / Besides, / What's more, / Moreover, / In addition,</span></div>
+    <div class="rule"><span class="rk">转折让步</span><span class="rb">However, / Admittedly, ... but ... / Although ..., ...（注意不与 but 连用）</span></div>
+    <div class="rule"><span class="rk">因果</span><span class="rb">because + 句子 / because of + 名词 / so / Therefore, / Thanks to ...,</span></div>
+    <div class="rule"><span class="rk">举例</span><span class="rb">For example, / For instance, / such as ... / Take ... as an example.</span></div>
+    <div class="rule"><span class="rk">总结升华</span><span class="rb">In short, / All in all, / In conclusion, / From this experience, I learnt that ...</span></div>
+    <div class="rule"><span class="rk">加分句型</span><span class="rb">It is + adj. + for sb. + to do；not only...but also...（倒装）；so...that...；not...until...；As far as I am concerned, ...</span></div>
+  </div>
+
+  <div class="section-head" id="sec4"><h2>四、60 题改错与句型优化训练</h2><p>先自己找错再点选项；逐题给正确写法、语法依据与错误辨析</p></div>
+  <div class="card">
+    <div class="pill-row" id="tabs"></div>
+    <div class="controls">
+      <span class="mini muted">本组题量：</span>
+      <button type="button" class="pill" data-n="10">10 题</button>
+      <button type="button" class="pill on" data-n="15">15 题</button>
+      <button type="button" class="pill" data-n="20">20 题</button>
+      <button type="button" class="btn" id="drawBtn">随机换一组</button>
+      <button type="button" class="btn ghost" id="wrongBtn">只看错题</button>
+      <span class="mini muted" id="score"></span>
+    </div>
+    <div id="quizBox" style="margin-top:12px"></div>
+  </div>
+</main>
+<footer><div class="footer-inner"><span>初中英语提分专题 · 书面表达模板与句型库</span><span><a href="index.html">← 专题导览</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-writing.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);},esc=ENG.esc;
+  var D=window.ENG_WRITING,T=D.topics,qs=D.qs,curT=0;
+  $('topicTabs').innerHTML=T.map(function(t,i){return '<button type="button" class="pill'+(i===0?' on':'')+'" data-t="'+i+'">'+esc(t.name)+'</button>';}).join('');
+  function renderTopic(){
+    var t=T[curT];
+    $('topicBox').innerHTML='<h3 style="margin:0 0 6px;font-size:16px;color:var(--deep)">'+esc(t.name)+'</h3>'+
+      '<div class="essay-q" style="font-size:13.5px;line-height:1.8;background:#f7f9f6;border-left:3px solid var(--green);padding:9px 12px;border-radius:0 8px 8px 0"><b>典型设问：</b>'+esc(t.prompt)+'</div>'+
+      '<div style="font-weight:700;margin:12px 0 6px">① 分步模板骨架</div><div class="rule-list">'+
+      t.frame.map(function(f){return '<div class="rule"><span class="rb">'+esc(f)+'</span></div>';}).join('')+'</div>'+
+      '<div style="font-weight:700;margin:12px 0 6px">② 可直接套用的高分句</div><div class="rule-list">'+
+      t.sentences.map(function(s){return '<div class="rule"><span class="rb">'+esc(s)+'</span></div>';}).join('')+'</div>'+
+      '<div style="font-weight:700;margin:12px 0 6px">③ 完整范文（表述成文）</div><div class="essay-txt" style="white-space:pre-line;font-size:14px;line-height:2">'+esc(t.model)+'</div>';
+  }
+  $('topicTabs').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;curT=+b.getAttribute('data-t');
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});renderTopic();});
+  renderTopic();
+  var cats=['全部'].concat(Array.from(new Set(qs.map(function(q){return q.cat;}))));
+  var cur='全部',num=15,onlyWrong=false,pool=[],ans={};
+  $('tabs').innerHTML=cats.map(function(t){return '<button type="button" class="pill'+(t===cur?' on':'')+'" data-c="'+esc(t)+'">'+(t==='全部'?'全部 60 题':esc(t))+'</button>';}).join('');
+  function draw(){var src=qs.filter(function(q){return cur==='全部'||q.cat===cur;});pool=ENG.shuffle(src.slice()).slice(0,Math.min(num,src.length));ans={};render();}
+  function score(){var s=ENG.renderQuiz($('quizBox'),pool,ans);$('score').textContent='已答 '+s.done+' / '+pool.length+' · 正确 '+s.ok+(s.done?'（'+Math.round(s.ok/s.done*100)+'%）':'');}
+  function render(){
+    var list=pool.map(function(q,i){return {q:q,i:i};}).filter(function(x){return !onlyWrong||(ans[x.i]!==undefined&&!ans[x.i].ok);});
+    if(!list.length){$('quizBox').innerHTML='<div class="note">'+(onlyWrong?'当前筛选下没有错题。':'暂无题目。')+'</div>';$('score').textContent='';return;}
+    var tmp=document.createElement('div');
+    ENG.renderQuiz(tmp,list.map(function(x){return x.q;}),list.map(function(x){return ans[x.i];}));
+    tmp.innerHTML=tmp.innerHTML.replace(/<div class="qt">(\d+)\. /g,function(m,n){return '<div class="qt">'+list[+n-1].i+1+'. ';});
+    tmp.addEventListener('click',function(e){
+      var o=e.target.closest('[data-o]');if(!o)return;
+      var pos=+o.getAttribute('data-i'),i=list[pos].i;if(ans[i]!==undefined)return;
+      var got=+o.getAttribute('data-o');ans[i]={got:got,ok:got===list[pos].q.a};render();
+    });
+    $('quizBox').innerHTML='';$('quizBox').appendChild(tmp);score();
+  }
+  $('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;cur=b.getAttribute('data-c');
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});draw();});
+  document.querySelectorAll('[data-n]').forEach(function(b){b.addEventListener('click',function(){num=+b.getAttribute('data-n');
+    document.querySelectorAll('[data-n]').forEach(function(x){x.classList.toggle('on',x===b);});draw();});});
+  $('drawBtn').onclick=draw;
+  $('wrongBtn').onclick=function(){onlyWrong=!onlyWrong;this.classList.toggle('on',onlyWrong);render();};
+  draw();
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop');if(!b)return;var ticking=false;
+  function sync(){var y=window.scrollY||document.documentElement.scrollTop||0;b.classList.toggle('wb-show',y>320);ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;window.requestAnimationFrame(sync);}},{passive:true});
+  b.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});
+  sync();
+})();
+</script>
+</body>
+</html>

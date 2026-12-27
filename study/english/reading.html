@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>阅读理解与阅读填空 · 初中英语提分专题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="english-reading">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>初中英语提分专题</span>
+  <a href="index.html">← 专题导览</a>
+  <a href="cloze.html">完形填空</a>
+  <a href="sentences.html">语篇填词 →</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">MODULE 04 · READING</div>
+    <h1><small>跨学期 · 对应广州中考阅读 15 题 30 分 + 阅读填空 5 题 5 分</small>阅读理解与阅读填空</h1>
+    <p class="lead">阅读是全卷分值最高的板块（35 分），失分多在「推理判断、词义猜测、主旨大意」和「五选五衔接」。8 篇阅读理解 + 4 篇五选五阅读填空，每次随机切换一篇，逐题标出定位原句与推理依据。</p>
+    <div class="badges"><span>5 类题型技巧</span><span>8 篇阅读 32 题</span><span>4 篇五选五 20 空</span><span>定位原句 + 推理依据</span><span>随机切换</span></div>
+  </header>
+
+  <nav class="secnav" aria-label="章节快速导航"><b>章节速达</b><a href="#sec1">1 · 五大题型技巧</a><a href="#sec2">2 · 五选五三步法</a><a href="#sec3">3 · 12 篇整篇训练</a></nav>
+
+  <div class="section-head" id="sec1"><h2>一、阅读理解五大题型技巧</h2><p>先判题型，再按对应方法回原文定位</p></div>
+  <div class="card rule-list">
+    <div class="rule"><span class="rk">细节理解</span><span class="rb">题干圈出<b>人名、时间、地点、数字、专有名词</b>作定位词，回原文找原句；正确选项常是原句的同义改写，<b>与原文一字不差反而可能是陷阱</b>。</span></div>
+    <div class="rule"><span class="rk">推理判断</span><span class="rb">答案<b>不在字面</b>，但必须有原文依据：由一句事实推出人物态度、目的或结果。排除「文中没提」「过度推断」「绝对化 always / never / only」的选项。</span></div>
+    <div class="rule"><span class="rk">词义猜测</span><span class="rb">回到生词前后找<b>定义、解释、举例、转折、并列</b>：but 表反义，and 表近义，or 后常给解释，括号/破折号后常是定义。把选项代入原句读通顺。</span></div>
+    <div class="rule"><span class="rk">主旨大意 / 标题</span><span class="rb">看<b>首段末段 + 各段首句</b>，找反复出现的核心词；选项太窄（只概括一段）或太宽（超出文章）都排除。标题要既准确又简洁。</span></div>
+    <div class="rule"><span class="rk">作者态度</span><span class="rb">留意形容词、副词与直接引语：正面（supportive / hopeful / proud）、负面（critical / worried）、客观中立（objective / balanced）。不要把自己的想法当作者态度。</span></div>
+  </div>
+
+  <div class="section-head" id="sec2"><h2>二、阅读填空（五选五）三步法</h2><p>广州中考阅读填空 5 小题 5 分，考上下文衔接</p></div>
+  <div class="card rule-list">
+    <div class="rule"><span class="rk">第 1 步 · 读选项标词</span><span class="rb">先读 5 个句子，标出<b>代词（it / they / this）、连词（However / Also / Finally）、重复名词</b>，预判它该接在什么内容后面。</span></div>
+    <div class="rule"><span class="rk">第 2 步 · 看空前空后</span><span class="rb">空格前的末句与空格后的首句都要读：<b>代词必须有前文指代、转折递进要逻辑通、总起句要在段首、总结句要在段末</b>。</span></div>
+    <div class="rule"><span class="rk">第 3 步 · 代入复读</span><span class="rb">把所选句子代入全文通读，确认「已知信息→新信息」连贯；一词复现（原词/同义词）是最可靠的线索。</span></div>
+  </div>
+
+  <div class="section-head" id="sec3"><h2>三、12 篇整篇随机训练</h2><p>每次显示一篇完整文章；点「换一篇」随机切换，答后逐题看定位原句、为什么选它与其余选项辨析</p></div>
+  <div class="card">
+    <div class="pill-row" id="filters"></div>
+    <div class="controls">
+      <button type="button" class="btn" id="nextBtn">换一篇文章 →</button>
+      <button type="button" class="btn ghost" id="resetBtn">清空本篇作答</button>
+      <span class="mini muted" id="pMeta"></span>
+      <span class="mini muted" id="pScore"></span>
+    </div>
+    <div id="passageBox" style="margin-top:12px"></div>
+    <div id="quizBox" style="margin-top:14px"></div>
+  </div>
+</main>
+<footer><div class="footer-inner"><span>初中英语提分专题 · 阅读理解与阅读填空</span><span><a href="index.html">← 专题导览</a> · <a href="sentences.html">语篇填词与完成句子 →</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-reading.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);},esc=ENG.esc;
+  var P=window.ENG_READING.passages;
+  var filter='all',cur=null,ans={};
+  $('filters').innerHTML=['全部 12 篇','阅读理解 8 篇','阅读填空（五选五）4 篇'].map(function(t,i){
+    return '<button type="button" class="pill'+(i===0?' on':'')+'" data-f="'+['all','reading','five'][i]+'">'+t+'</button>';
+  }).join('');
+  function pool(){return P.filter(function(p){return filter==='all'||p.kind===filter;});}
+  function draw(){
+    var list=pool();if(!list.length)list=P;
+    var next=list[Math.floor(Math.random()*list.length)];
+    if(list.length>1&&cur&&next.id===cur.id)next=list[(list.indexOf(cur)+1)%list.length];
+    cur=next;ans=ENG.read('eng_read_ans_'+cur.id,{});render();
+  }
+  function render(){
+    if(!cur)return;
+    var isFive=cur.kind==='five',total=isFive?5:cur.qs.length;
+    var h='<div class="passage"><h3>'+esc(cur.title)+'</h3><div class="meta">'+esc(cur.level)+' · 约 '+cur.words+' 词 · '+(isFive?'5 空（五选五）':'4 小题')+' · 已答 '+Object.keys(ans).length+' / '+total+'</div>';
+    h+=cur.text.map(function(par){return '<p>'+par.replace(/__(\d+)__/g,function(m,n){return '<span class="blk">'+n+'</span>';})+'</p>';}).join('');
+    if(isFive)h+='<div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px"><b>备选句（A—E）：</b><br>'+
+      cur.opts.map(function(o,i){return '['+'ABCDE'[i]+'] '+esc(o);}).join('<br>')+'</div>';
+    h+='</div>';
+    $('passageBox').innerHTML=h;
+    var qs=isFive?cur.opts.map(function(o,i){
+      return {tag:'阅读填空 · 第 '+(i+1)+' 空',q:'第 '+(i+1)+' 空应填入哪一句？',opts:cur.opts,a:i,
+        why:cur.whys[i],clue:'【衔接依据】'+cur.clues[i],other:cur.others[i]};
+    }):cur.qs.map(function(q){
+      return {tag:q.type,q:q.stem,opts:q.opts,a:q.a,why:q.why,clue:'【定位与依据】'+q.clue,other:q.other};
+    });
+    // 五选五选项 5 个，扩展渲染
+    var done=0,ok=0;
+    $('quizBox').innerHTML=qs.map(function(q,i){
+      var a=ans[i],isDone=a!==undefined;
+      if(isDone){done++;if(a.ok)ok++;}
+      var s='<div class="q-card"><span class="tag">'+esc(q.tag)+'</span>'+(isDone?'<span class="etag">'+(a.ok?'✓ 正确':'✗ 答错')+'</span>':'')+'<div class="qt">'+(i+1)+'. '+esc(q.q)+'</div>';
+      s+=q.opts.map(function(o,j){var c=isDone?(j===q.a?'ok':(j===a?'bad':'')):'';
+        return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCDE'[j]+'</span><span>'+esc(o)+'</span></div>';}).join('');
+      if(isDone)s+='<div class="explain"><div class="ex-line"><b>正确答案：'+'ABCDE'[q.a]+' · '+esc(q.opts[q.a])+'</b></div>'+
+        '<div class="ex-line"><b>为什么选它：</b>'+esc(q.why)+'</div>'+
+        '<div class="ex-line"><b>依据：</b>'+esc(q.clue)+'</div>'+
+        '<div class="ex-line"><b>其他选项辨析：</b>'+esc(q.other)+'</div></div>';
+      return s+'</div>';
+    }).join('');
+    $('pMeta').textContent='当前：'+cur.title+'（第 '+P.indexOf(cur)+1+' / '+P.length+' 篇）';
+    $('pScore').textContent='本篇已答 '+done+' / '+total+' · 正确 '+ok+(done?'（'+Math.round(ok/done*100)+'%）':'');
+  }
+  $('quizBox').addEventListener('click',function(e){
+    var o=e.target.closest('[data-o]');if(!o||!cur)return;
+    var i=+o.getAttribute('data-i');if(ans[i]!==undefined)return;
+    var got=+o.getAttribute('data-o'),right=cur.kind==='five'?cur.ans[i]:cur.qs[i].a;
+    ans[i]={got:got,ok:got===right};ENG.save('eng_read_ans_'+cur.id,ans);render();
+  });
+  $('filters').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;filter=b.getAttribute('data-f');
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});draw();});
+  $('nextBtn').onclick=draw;
+  $('resetBtn').onclick=function(){if(!cur)return;ans={};ENG.save('eng_read_ans_'+cur.id,ans);render();};
+  draw();
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop');if(!b)return;var ticking=false;
+  function sync(){var y=window.scrollY||document.documentElement.scrollTop||0;b.classList.toggle('wb-show',y>320);ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;window.requestAnimationFrame(sync);}},{passive:true});
+  b.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});
+  sync();
+})();
+</script>
+</body>
+</html>
