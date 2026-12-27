@@ -5,12 +5,13 @@ window.HIS=(function(){
   function read(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
   function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
   function norm(s){return String(s==null?'':s).replace(/[\s，。！？；：、,.!?;:"'“”‘’（）()《》〈〉·—\-]/g,'');}
-  function words(s,sep){return String(s||'').split(sep||/[,，、;；\s]+/).map(function(x){return x.trim();}).filter(Boolean);}
+  function words(s,sep){return String(s||'').split(sep||/[,，、;；/\s]+/).map(function(x){return x.trim();}).filter(Boolean);}
   function renderQuiz(box,qs,ans,opt){
     opt=opt||{};var h='';
     qs.forEach(function(q,i){
       var a=ans[i],done=!!a,show=!!(a&&a.show);
       h+='<div class="q-card">'+(q.tag?'<span class="tag">'+esc(q.tag)+'</span>':'')+(done?'<span class="etag">'+(a.ok?'✓ 正确':'✗ 答错')+'</span>':'')+
+        (q.svg?'<div class="q-svg">'+q.svg+'</div>':'')+
         '<div class="qt">'+(i+1)+'. '+esc(q.q)+(q.cn?'<button type="button" class="cn-btn" data-cn="'+i+'">显示中文</button>':'')+'</div>'+
         (q.cn?'<div class="cn-line hidden" data-cnline="'+i+'">'+esc(q.cn)+'</div>':'')+
         '<div class="opts">'+q.opts.map(function(o,j){
@@ -38,19 +39,21 @@ window.HIS=(function(){
       var on=line.classList.toggle('hidden');b.textContent=on?'显示中文':'隐藏中文';
     });
   }
-  function bindQuiz(root,qs,ans,key,cb){
+  function bindQuiz(root,getState,key,cb){
     bindCn(root);
     root.addEventListener('click',function(e){
+      var st=typeof getState==='function'?getState():getState;
+      var qs=st.qs,ans=st.ans;if(!qs||!ans)return;
       var c=e.target.closest('[data-cn]');if(c)return;
       var o=e.target.closest('[data-o]');
-      if(o){var i=+o.getAttribute('data-i'),got=+o.getAttribute('data-o');if(ans[i]!==undefined)return;
+      if(o){var i=+o.getAttribute('data-i'),got=+o.getAttribute('data-o');if(!qs[i]||ans[i]!==undefined)return;
         ans[i]={got:got,ok:got===qs[i].a};save(key,ans);if(cb)cb();return;}
       var s=e.target.closest('[data-show]');
-      if(s){var t=+s.getAttribute('data-show');ans[t]=ans[t]||{got:-1,ok:false};ans[t].show=!ans[t].show;save(key,ans);if(cb)cb();}
+      if(s){var t=+s.getAttribute('data-show');if(!qs[t])return;ans[t]=ans[t]||{got:-1,ok:false};ans[t].show=!ans[t].show;save(key,ans);if(cb)cb();}
     });
   }
   function maskText(text,keys){
-    var s=esc(text),ks=words(keys).sort(function(a,b){return b.length-a.length;});
+    var s=esc(text),ks=(Array.isArray(keys)?keys:words(keys)).slice().sort(function(a,b){return b.length-a.length;});
     if(!ks.length)return s;
     var re=new RegExp(ks.map(function(k){return escRe(esc(k));}).join('|'),'g');
     return s.replace(re,function(m){return '<span class="mask" data-m="'+esc(m)+'">'+esc(m)+'</span>';});

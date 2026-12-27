@@ -12,33 +12,32 @@
 </div></div>
 <header class="hero">
   <h1><small>02 · 闭卷根基 · 应力求「背准课本结论句」</small>必背史实与核心结论速查</h1>
-  <p class="lead">按四大板块整理 <b>115 条课本规范结论</b>（时间—事件—地位/意义），支持关键词检索、遮挡背诵与默写自测；专列 <b>16 组程度词与历史地位对照</b>，解决「开始沦为 / 大大加深 / 完全陷入」这类高频失分。</p>
-  <div class="badges"><span>115 条必背</span><span>遮挡背诵</span><span>默写自测</span><span>16 组程度词</span><span>离线可用</span></div>
+  <p class="lead">按四大板块整理 <b>115 条课本规范结论</b>（时间—事件—地位/意义），每条均可单独切换遮挡 / 显示；自测改为 <b>四选一干扰选择题</b>，从同板块相近结论中挑选干扰项，逐题给依据与排除分析。</p>
+  <div class="badges"><span>115 条必背</span><span>每条独立遮挡</span><span>16 组程度词</span><span>干扰选择题自测</span><span>离线可用</span></div>
 </header>
 <div class="wrap">
-  <nav class="secnav" aria-label="章节快速导航"><b>章节速达</b><a href="#sec1">1 · 程度词对照</a><a href="#sec2">2 · 必背结论速查</a><a href="#sec3">3 · 默写自测</a></nav>
+  <nav class="secnav" aria-label="章节快速导航"><b>章节速达</b><a href="#sec1">1 · 程度词对照</a><a href="#sec2">2 · 必背结论速查</a><a href="#sec3">3 · 干扰选择题自测</a></nav>
 
   <div class="section-head" id="sec1"><h2>一、程度词与历史地位对照<span class="must">必须背★</span></h2><p>选择题最爱偷换程度，材料题写错一个词就丢采分点</p></div>
   <div class="card table-wrap"><table><thead><tr><th style="width:150px">程度 / 定位词</th><th style="width:270px">准确对应</th><th>规范表述与提醒</th></tr></thead><tbody id="degreeBody"></tbody></table></div>
 
-  <div class="section-head" id="sec2"><h2>二、必背结论速查（遮挡背诵）</h2><p>橙色底为采分关键词，点击可单独显示 / 隐藏；也可一键全部显示</p></div>
+  <div class="section-head" id="sec2"><h2>二、必背结论速查（逐条遮挡背诵）</h2><p>每条标题旁都有「遮挡 / 显示」按钮，橙色底为采分关键词，点击关键词也可单独揭示</p></div>
   <div class="controls" id="fFilters"></div>
   <div class="controls">
     <input class="txt" id="fSearch" placeholder="输入年份、事件或关键词，如 半殖民地、改革开放、明治维新">
     <button type="button" class="btn ghost" id="toggleAll">全部显示</button>
+    <button type="button" class="btn ghost" id="hideAll">全部遮挡</button>
   </div>
   <div id="factList"></div>
 
-  <div class="section-head" id="sec3"><h2>三、逐条默写自测</h2><p>随机抽 10 / 15 / 20 条，按采分关键词核对（命中 ≥ 七成通过）；答错自动记入本地错题</p></div>
+  <div class="section-head" id="sec3"><h2>三、干扰选择题自测</h2><p>从同板块相近结论中挑干扰项，随机抽 10 / 15 / 20 题；答后逐项说明「为什么选它 + 题眼 + 其余为何错」，错题自动记录</p></div>
   <div class="card">
+    <div class="controls" id="qFilters"></div>
     <div class="controls">
-      <span class="muted">范围：</span><span id="qFilters"></span>
-    </div>
-    <div class="controls">
-      <span class="muted">题量：</span><button type="button" class="pill" data-n="10">10 条</button>
-      <button type="button" class="pill on" data-n="15">15 条</button>
-      <button type="button" class="pill" data-n="20">20 条</button>
-      <button type="button" class="btn" id="drawBtn">换一批</button>
+      <span class="muted">题量：</span><button type="button" class="pill" data-n="10">10 题</button>
+      <button type="button" class="pill on" data-n="15">15 题</button>
+      <button type="button" class="pill" data-n="20">20 题</button>
+      <button type="button" class="btn" id="drawBtn">换一批题</button>
       <button type="button" class="btn ghost" id="wrongBtn">只看错题</button>
       <span class="score" id="score"></span>
     </div>
@@ -53,68 +52,93 @@
 (function(){
   var $=function(id){return document.getElementById(id);},esc=HIS.esc,D=window.HIS_FACTS,F=D.facts;
   var GROUPS=['全部','中国古代史','中国近代史','中国现代史','世界史'];
-  var fG='全部',fQ='',qG='全部',count=15,onlyWrong=false,pool=[],ans={},wrong=HIS.read('his_facts_wrong',[]);
+  var fG='全部',fQ='',qG='全部',count=15,onlyWrong=false,pool=[],ans={},wrong=HIS.read('his_facts_wrong2',[]);
 
   $('degreeBody').innerHTML=D.degree.map(function(d){return '<tr><td><b>'+esc(d.word)+'</b></td><td>'+esc(d.event)+'</td><td>'+esc(d.note)+'</td></tr>';}).join('');
   $('fFilters').innerHTML=GROUPS.map(function(g){return '<button type="button" class="pill'+(g===fG?' on':'')+'" data-fg="'+esc(g)+'">'+esc(g)+'</button>';}).join('');
-  $('qFilters').innerHTML=GROUPS.map(function(g){return '<button type="button" class="pill'+(g===qG?' on':'')+'" data-qg="'+esc(g)+'">'+esc(g)+'</button>';}).join('');
+  $('qFilters').innerHTML='<span class="muted">范围：</span>'+GROUPS.map(function(g){return '<button type="button" class="pill'+(g===qG?' on':'')+'" data-qg="'+esc(g)+'">'+esc(g)+'</button>';}).join('');
 
   function renderFacts(){
     var list=F.filter(function(f){return (fG==='全部'||f.g===fG)&&(!fQ||(f.t+f.e+f.c+f.k.join('')).indexOf(fQ)>=0);});
     $('factList').innerHTML=list.length?list.map(function(f){
-      return '<div class="card"><div style="margin-bottom:5px"><span class="tag">'+esc(f.g)+'</span><b>'+esc(f.t)+' · '+esc(f.e)+'</b></div>'+
-        '<div>'+HIS.maskText(f.c,f.k.join('/'))+'</div>'+
+      return '<div class="card" data-fid="'+f.id+'"><div style="margin-bottom:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+
+        '<span class="tag">'+esc(f.g)+'</span><b>'+esc(f.t)+' · '+esc(f.e)+'</b>'+
+        '<button type="button" class="cn-btn" data-mc="'+f.id+'">显示答案</button></div>'+
+        '<div class="fact-line">'+HIS.maskText(f.c,f.k)+'</div>'+
         '<div class="muted" style="margin-top:5px">采分词：'+f.k.map(function(k){return '<span class="wl">'+esc(k)+'</span>';}).join('')+'</div></div>';
     }).join(''):'<div class="note">没有匹配的史实，换个关键词试试。</div>';
-    HIS.bindMask($('factList'));
   }
+  function toggleCard(btn,show){
+    var card=btn.closest('[data-fid]');if(!card)return;
+    [].forEach.call(card.querySelectorAll('.mask'),function(m){m.classList.toggle('reveal',show);});
+    btn.textContent=show?'遮挡答案':'显示答案';
+  }
+  $('factList').addEventListener('click',function(e){
+    var b=e.target.closest('[data-mc]');if(b){toggleCard(b,!b.closest('[data-fid]').querySelector('.mask.reveal'));return;}
+    var m=e.target.closest('.mask');if(m)m.classList.toggle('reveal');
+  });
   $('fFilters').addEventListener('click',function(e){var b=e.target.closest('[data-fg]');if(!b)return;fG=b.getAttribute('data-fg');
     [].forEach.call(this.querySelectorAll('[data-fg]'),function(x){x.classList.toggle('on',x===b);});renderFacts();});
   $('fSearch').addEventListener('input',function(){fQ=this.value.trim();renderFacts();});
-  $('toggleAll').onclick=function(){var show=this.textContent==='全部显示';
-    [].forEach.call($('factList').querySelectorAll('.mask'),function(m){m.classList.toggle('reveal',show);});
-    this.textContent=show?'全部遮挡':'全部显示';};
+  $('toggleAll').onclick=function(){setAll(true);};
+  $('hideAll').onclick=function(){setAll(false);};
+  function setAll(show){
+    [].forEach.call($('factList').querySelectorAll('[data-fid]'),function(card){
+      [].forEach.call(card.querySelectorAll('.mask'),function(m){m.classList.toggle('reveal',show);});
+      var b=card.querySelector('[data-mc]');if(b)b.textContent=show?'遮挡答案':'显示答案';
+    });
+  }
 
+  // 同板块相近结论打分：用于构造有干扰性的选项
+  function similarity(a,b){
+    if(a.id===b.id)return -1;
+    var s=0,ca=HIS.norm(a.c),cb=HIS.norm(b.c);
+    var setA={};ca.split('').forEach(function(ch){setA[ch]=1;});
+    cb.split('').forEach(function(ch){if(setA[ch])s+=1;});
+    var ka=HIS.norm(a.k.join('')),kb=HIS.norm(b.k.join(''));
+    if(ka&&kb){var setK={};ka.split('').forEach(function(ch){setK[ch]=1;});kb.split('').forEach(function(ch){if(setK[ch])s+=3;});}
+    var ya=parseInt(a.t.replace(/[^\d]/g,''),10),yb=parseInt(b.t.replace(/[^\d]/g,''),10);
+    if(!isNaN(ya)&&!isNaN(yb)&&Math.abs(ya-yb)<=4)s+=8;
+    return s;
+  }
+  function pickDist(f,all){
+    var same=all.filter(function(x){return x.g===f.g&&x.e!==f.e&&x.c!==f.c;});
+    return HIS.shuffle(same).sort(function(x,y){return similarity(f,y)-similarity(f,x);}).slice(0,3);
+  }
+  function makeQ(f,all,i){
+    var dist=pickDist(f,all);if(dist.length<3)return null;
+    var mode=i%2;
+    if(mode===0){
+      var opts=HIS.shuffle([f.c].concat(dist.map(function(x){return x.c;})));
+      return {fid:f.id,tag:'结论辨析 · '+f.g,q:'「'+f.t+' '+f.e+'」对应的课本规范结论是（　）',opts:opts,a:opts.indexOf(f.c),
+        why:f.c+'（采分关键词：'+f.k.join('、')+'）。',
+        clue:'题眼是「'+f.t+' '+f.e+'」，先定时空，再核对程度词与课本结论句。',
+        other:dist.map(function(x){return '该项描述的是「'+x.t+' '+x.e+'」，与本题对象不符。';}).join('')};
+    }
+    var opts2=HIS.shuffle([f.e].concat(dist.map(function(x){return x.e;})));
+    return {fid:f.id,tag:'史实对应 · '+f.g,q:'「'+f.c+'」描述的历史事件或制度是（　）',opts:opts2,a:opts2.indexOf(f.e),
+      why:f.e+'（'+f.t+'）：'+f.c,
+      clue:'抓结论中的采分关键词「'+f.k.join('、')+'」，回扣对应事件。',
+      other:dist.map(function(x){return '「'+x.e+'」的规范结论是「'+x.c.slice(0,42)+'…」，与本题不符。';}).join('')};
+  }
   function draw(){
     var src=qG==='全部'?F:F.filter(function(f){return f.g===qG;});
     if(onlyWrong)src=src.filter(function(f){return wrong.indexOf(f.id)>=0;});
-    if(!src.length){pool=[];ans={};render();return;}
-    pool=HIS.shuffle(src).slice(0,Math.min(count,src.length));ans={};render();
+    var arr=HIS.shuffle(src).slice(0,Math.min(count,src.length));
+    pool=[];arr.forEach(function(f,i){var q=makeQ(f,F,i);if(q)pool.push(q);});
+    ans={};render();
   }
   function render(){
     if(!pool.length){$('quizBox').innerHTML='<div class="note">'+(onlyWrong?'暂无错题，先做一批自测吧。':'暂无题目。')+'</div>';$('score').textContent='';return;}
-    var h='';
-    pool.forEach(function(f,i){
-      var a=ans[i],done=!!a,hit=a?a.hit:0,total=f.k.length;
-      h+='<div class="q-card"><span class="tag">'+esc(f.g)+' · '+esc(f.t)+'</span><b>'+esc(f.e)+'</b>'+(done?'<span class="etag">'+(a.ok?'✓ 通过':'✗ 待改进')+'</span>':'')+
-        '<div class="qt" style="margin-top:6px">'+HIS.maskText(f.c,f.k.join('/'))+'</div>'+
-        '<div class="controls"><input class="txt" data-in="'+i+'" placeholder="输入采分关键词，多个用逗号隔开"'+(done?' disabled':'')+' value="'+(done?esc(a.got):'')+'">'+
-        '<button type="button" class="btn" data-check="'+i+'"'+(done?' disabled':'')+'>核对</button>'+
-        '<button type="button" class="btn ghost" data-reveal="'+i+'">'+(a&&a.reveal?'收起':'看答案')+'</button></div>';
-      if(done||(a&&a.reveal)){
-        h+='<div class="explain"><b>完整结论：</b>'+esc(f.c)+'<br><b>采分关键词：</b>'+f.k.map(function(k){return '<span class="wl">'+esc(k)+'</span>';}).join('')+
-          '<br><span class="muted">命中 '+hit+' / '+total+'（≥七成通过）：'+(done?(a.ok?'已掌握，可继续':'建议回看上方速查表并重新默写'):'核对后自动判定')+'</span></div>';
-      }
-      h+='</div>';
-    });
-    $('quizBox').innerHTML=h;
-    var d=0,ok=0;pool.forEach(function(f,i){if(ans[i]!==undefined){d++;if(ans[i].ok)ok++;}});
-    $('score').textContent='已测 '+d+' / '+pool.length+' · 通过 '+ok+(d?'（'+Math.round(ok/d*100)+'%）':'');
+    var s=HIS.renderQuiz($('quizBox'),pool,ans);
+    $('score').textContent='已答 '+s.done+' / '+pool.length+' · 正确 '+s.ok+(s.done?'（'+Math.round(s.ok/s.done*100)+'%）':'');
   }
-  $('quizBox').addEventListener('click',function(e){
-    var c=e.target.closest('[data-check]');
-    if(c){var i=+c.getAttribute('data-check'),inp=this.querySelector('[data-in="'+i+'"]'),got=inp?inp.value.trim():'',f=pool[i];
-      var norm=HIS.norm(got),hit=f.k.filter(function(k){return norm.indexOf(HIS.norm(k))>=0;}).length;
-      var ok=got.length>0&&hit>=Math.ceil(f.k.length*0.7);
-      ans[i]={got:got,hit:hit,ok:ok};
-      var idx=wrong.indexOf(f.id);if(!ok&&idx<0)wrong.push(f.id);if(ok&&idx>=0)wrong.splice(idx,1);
-      HIS.save('his_facts_wrong',wrong);render();return;}
-    var r=e.target.closest('[data-reveal]');
-    if(r){var j=+r.getAttribute('data-reveal');ans[j]=ans[j]||{got:'',hit:0,ok:false};ans[j].reveal=!ans[j].reveal;render();return;}
-    var m=e.target.closest('.mask');if(m)m.classList.toggle('reveal');
+  HIS.bindQuiz($('quizBox'),function(){return {qs:pool,ans:ans};},'his_facts_ans2',function(){
+    pool.forEach(function(q,i){if(ans[i]!==undefined){var k=wrong.indexOf(q.fid);if(!ans[i].ok&&k<0)wrong.push(q.fid);if(ans[i].ok&&k>=0)wrong.splice(k,1);}});
+    HIS.save('his_facts_wrong2',wrong);render();
   });
   $('qFilters').addEventListener('click',function(e){var b=e.target.closest('[data-qg]');if(!b)return;qG=b.getAttribute('data-qg');
-    [].forEach.call($('qFilters').querySelectorAll('[data-qg]'),function(x){x.classList.toggle('on',x===b);});draw();});
+    [].forEach.call($('qFilters').querySelectorAll('[data-qg]'),function(x){x.classList.toggle('on',x===b);});onlyWrong=false;$('wrongBtn').classList.remove('on');draw();});
   document.addEventListener('click',function(e){var n=e.target.closest('[data-n]');if(!n)return;count=+n.getAttribute('data-n');
     [].forEach.call(document.querySelectorAll('[data-n]'),function(x){x.classList.toggle('on',x===n);});draw();});
   $('drawBtn').onclick=function(){onlyWrong=false;$('wrongBtn').classList.remove('on');draw();};

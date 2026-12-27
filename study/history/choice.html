@@ -71,7 +71,7 @@
     var s=HIS.renderQuiz($('quizBox'),pool,ans);
     $('score').textContent='已答 '+s.done+' / '+pool.length+' · 正确 '+s.ok+(s.done?'（'+Math.round(s.ok/s.done*100)+'%）':'');
   }
-  HIS.bindQuiz($('quizBox'),pool,ans,'his_choice_ans',function(){
+  HIS.bindQuiz($('quizBox'),function(){return {qs:pool,ans:ans};},'his_choice_ans',function(){
     pool.forEach(function(q,i){if(ans[i]!==undefined){var k=wrong.indexOf(q.id);if(!ans[i].ok&&k<0)wrong.push(q.id);if(ans[i].ok&&k>=0)wrong.splice(k,1);}});
     HIS.save('his_choice_wrong',wrong);render();
   });

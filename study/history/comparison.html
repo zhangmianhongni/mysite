@@ -12,8 +12,8 @@
 </div></div>
 <header class="hero">
   <h1><small>06 · 应对综合性、探究性命题 · 中外关联双史实</small>中外专题纵横对照</h1>
-  <p class="lead">新中考强调「中外联系、综合运用」，论述题也常要求中外各举一例。这里按 <b>10 大高频专题</b> 给「时间对照 + 相同点 + 不同点 + 常考设问 + 可用史实」，并配 <b>20 道比较训练题</b>。</p>
-  <div class="badges"><span>10 大专题</span><span>中外时间对照</span><span>异同配对</span><span>20 题比较训练</span><span>离线可用</span></div>
+  <p class="lead">新中考强调「中外联系、综合运用」，论述题也常要求中外各举一例。这里按 <b>10 大高频专题</b> 给「时间对照 + 相同点 + 不同点 + 常考设问 + 可用史实」，并配 <b>50 道比较训练题</b>。</p>
+  <div class="badges"><span>10 大专题</span><span>中外时间对照</span><span>异同配对</span><span>50 题比较训练</span><span>离线可用</span></div>
 </header>
 <div class="wrap">
   <nav class="secnav" aria-label="章节快速导航"><b>章节速达</b><a href="#sec1">1 · 十大专题速览</a><a href="#sec2">2 · 专题对照详解</a><a href="#sec3">3 · 比较训练</a></nav>
@@ -24,7 +24,7 @@
   <div class="section-head" id="sec2"><h2>二、专题对照详解</h2><p>先横向看同期中外事件，再纵向归纳异同与可用史实</p></div>
   <div id="tDetail"></div>
 
-  <div class="section-head" id="sec3"><h2>三、比较类选择题训练（20 题）</h2><p>每次随机抽 10 / 15 / 20 题，逐题给比较依据与其余选项辨析</p></div>
+  <div class="section-head" id="sec3"><h2>三、比较类选择题训练（50 题）</h2><p>每次随机抽 10 / 15 / 20 题，逐题给比较依据与其余选项辨析</p></div>
   <div class="card">
     <div class="controls">
       <span class="muted">题量：</span><button type="button" class="pill" data-n="10">10 题</button>
@@ -63,7 +63,7 @@
     var s=HIS.renderQuiz($('quizBox'),pool,ans);
     $('score').textContent='已答 '+s.done+' / '+pool.length+' · 正确 '+s.ok+(s.done?'（'+Math.round(s.ok/s.done*100)+'%）':'');
   }
-  HIS.bindQuiz($('quizBox'),pool,ans,'his_compare_ans',render);
+  HIS.bindQuiz($('quizBox'),function(){return {qs:pool,ans:ans};},'his_compare_ans',render);
   document.addEventListener('click',function(e){var n=e.target.closest('[data-n]');if(!n)return;count=+n.getAttribute('data-n');
     [].forEach.call(document.querySelectorAll('[data-n]'),function(x){x.classList.toggle('on',x===n);});draw();});
   $('drawBtn').onclick=draw;

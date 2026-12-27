@@ -64,11 +64,13 @@
   var g='全部',cur=null,shown={},checks=HIS.read('his_essay_checks',{});
 
   function renderViews(q){
-    var list=V.filter(function(v){return !q||(v.view+v.theme+v.facts.join('')).indexOf(q)>=0;});
+    var list=V.filter(function(v){return !q||(v.view+v.theme+v.facts.map(function(f){return f.name+f.detail;}).join('')).indexOf(q)>=0;});
     $('viewList').innerHTML=list.length?list.map(function(v,i){
       return '<div class="card"><div class="essay-line v" style="margin-bottom:5px"><b>'+esc(v.view)+'</b></div>'+
-        '<div class="muted">适用主题：'+esc(v.theme)+'</div>'+
-        '<div style="margin-top:5px">可用史实：'+v.facts.map(function(f){return '<span class="wl b">'+esc(f)+'</span>';}).join('')+'</div></div>';
+        '<div class="muted">适用主题：'+esc(v.theme)+'　·　可用史实 '+v.facts.length+' 条</div>'+
+        '<div style="margin-top:8px;font-size:13px;color:var(--green);font-weight:700">可用史实与论证说明（时间 + 内容 + 怎样扣观点）</div>'+
+        v.facts.map(function(f,j){return '<div class="step-row" style="margin:6px 0"><span class="step-no" style="background:var(--blue)">'+(j+1)+'</span>'+
+          '<div class="step-body"><span class="wl b">'+esc(f.name)+'</span><br>'+esc(f.detail)+'</div></div>';}).join('')+'</div>';
     }).join(''):'<div class="note">没有匹配的观点，换个关键词试试。</div>';
   }
   $('vSearch').addEventListener('input',function(){renderViews(this.value.trim());});
