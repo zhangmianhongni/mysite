@@ -61,7 +61,7 @@
     <div class="rule"><span class="rk">第一步别急着看选项</span><span class="rb">小红书「孩子做完形填空，第一步就错了」point 在于：很多孩子一上来就逐空比对四个选项，忽略首句通读。<b>正确第一步是跳过空格读完整篇首段与尾段</b>，确定人物、时间、情绪基调，再逐空回扣上下文。</span></div>
   </div>
 
-  <div class="section-head" id="sec4"><h2>四、50 篇整篇随机训练</h2><p>每次显示一篇完整文章 + 10 小题；点「换一篇文章」随机切换，答后逐空展开上下文与选项辨析</p></div>
+  <div class="section-head" id="sec4"><h2>四、50 篇整篇随机训练</h2><p>每次显示一篇完整文章 + 10 小题；文章中每句旁可点「译」查看该句中文、再点取消；点「换一篇文章」随机切换，答后逐空展开上下文与选项辨析</p></div>
   <div class="card">
     <div class="pill-row" id="filters"></div>
     <div class="controls">
@@ -79,6 +79,7 @@
 <script src="assets/engine.js"></script>
 <script src="assets/data-cloze.js"></script>
 <script src="assets/data-cloze-more.js"></script>
+<script src="assets/data-cloze-cn.js"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);},esc=ENG.esc;
@@ -98,7 +99,8 @@
   function render(){
     if(!cur)return;
     var html='<div class="passage"><h3>'+esc(cur.title)+'</h3><div class="meta">'+esc(cur.level)+' · 约 '+cur.words+' 词 · 10 空 · 已练 '+Object.keys(ans).length+' / 10</div>';
-    html+=cur.text.map(function(par){return '<p>'+par.replace(/__(\d+)__/g,function(m,n){return '<span class="blk">'+n+'</span>';})+'</p>';}).join('');
+    var parsed=cur.text.map(function(par){return par.replace(/__(\d+)__/g,function(m,n){return '〔'+n+'〕';});});
+    html+=ENG.renderBilingual(parsed,(window.ENG_CLOZE_CN||{})[cur.id]).replace(/〔(\d+)〕/g,function(m,n){return '<span class="blk">'+n+'</span>';});
     html+='</div>';
     $('passageBox').innerHTML=html;
     var qs=cur.qs.map(function(q){
@@ -108,6 +110,7 @@
     $('pMeta').textContent='当前：'+cur.title+'（第 '+P.indexOf(cur)+1+' / '+P.length+' 篇）';
     $('pScore').textContent='本篇已答 '+s.done+' / 10 · 正确 '+s.ok+(s.done?'（'+Math.round(s.ok/s.done*100)+'%）':'');
   }
+  ENG.bindCn($('passageBox'));
   $('quizBox').addEventListener('click',function(e){
     var o=e.target.closest('[data-o]');if(!o||!cur)return;
     var i=+o.getAttribute('data-i');if(ans[i]!==undefined)return;

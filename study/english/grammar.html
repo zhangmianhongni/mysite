@@ -65,7 +65,7 @@
     <div class="rule"><span class="rk">避坑 · 1.5 分一题别丢基础分</span><span class="rb">语法选择单题分值高，最容易错在三处：<b>① 忽略全文主时态（多为过去时）；② 只凭中文顺口选词忽略词性；③ 动词填空忘记主谓一致或被动</b>。每选完一空，把整句默读一遍再往下走。</span></div>
   </div>
 
-  <div class="section-head" id="sec4"><h2>四、12 类考点随机训练（180 题）</h2><p>选类别后随机抽 10 / 15 / 20 题；逐题给为什么选它、题眼依据与其余选项辨析</p></div>
+  <div class="section-head" id="sec4"><h2>四、12 类考点随机训练（180 题）</h2><p>选类别后随机抽 10 / 15 / 20 题；点「显示中文」可看句意、再点取消；答后逐题给为什么选它、题眼依据与其余选项辨析</p></div>
   <div class="card">
     <div class="pill-row" id="tabs"></div>
     <div class="controls">
@@ -96,14 +96,16 @@
     pool=ENG.shuffle(src.slice()).slice(0,Math.min(num,src.length));ans={};render();
   }
   function score(){
-    var s=ENG.renderQuiz($('quizBox'),pool,ans);
-    $('score').textContent='已答 '+s.done+' / '+pool.length+' · 正确 '+s.ok+(s.done?'（'+Math.round(s.ok/s.done*100)+'%）':'');
+    var done=0,ok=0;
+    pool.forEach(function(q,i){if(ans[i]!==undefined){done++;if(ans[i].ok)ok++;}});
+    $('score').textContent='已答 '+done+' / '+pool.length+' · 正确 '+ok+(done?'（'+Math.round(ok/done*100)+'%）':'');
   }
+  function view(q){return {tag:q.cat,q:q.q,opts:q.opts,a:q.a,why:q.why,clue:q.clue,other:q.other,cn:q.cn};}
   function render(){
     var list=pool.map(function(q,i){return {q:q,i:i};}).filter(function(x){return !onlyWrong||(ans[x.i]!==undefined&&!ans[x.i].ok);});
-    if(!list.length){$('quizBox').innerHTML='<div class="note">'+(onlyWrong?'当前筛选下没有错题。':'暂无题目。')+'</div>';$('score').textContent='';return;}
+    if(!list.length){$('quizBox').innerHTML='<div class="note">'+(onlyWrong?'当前筛选下没有错题。':'暂无题目。')+'</div>';score();return;}
     var tmp=document.createElement('div');
-    ENG.renderQuiz(tmp,list.map(function(x){return x.q;}),list.map(function(x){return ans[x.i];}));
+    ENG.renderQuiz(tmp,list.map(function(x){return view(x.q);}),list.map(function(x){return ans[x.i];}));
     tmp.innerHTML=tmp.innerHTML.replace(/<div class="qt">(\d+)\. /g,function(m,n){return '<div class="qt">'+list[+n-1].i+1+'. ';});
     tmp.addEventListener('click',function(e){
       var o=e.target.closest('[data-o]');if(!o)return;
@@ -112,6 +114,7 @@
     });
     $('quizBox').innerHTML='';$('quizBox').appendChild(tmp);score();
   }
+  ENG.bindCn($('quizBox'));
   $('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;cur=b.getAttribute('data-t');
     Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});draw();});
   document.querySelectorAll('[data-n]').forEach(function(b){b.addEventListener('click',function(){num=+b.getAttribute('data-n');

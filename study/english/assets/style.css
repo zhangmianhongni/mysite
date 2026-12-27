@@ -29,6 +29,10 @@ button,input,select{font:inherit;color:inherit;-webkit-tap-highlight-color:trans
 .wl{display:inline-block;font-size:12px;line-height:1.5;padding:2px 8px;margin:2px 4px 2px 0;border-radius:6px;background:#edf5f0;border:1px solid #cfe3d6;color:#1e6048;font-weight:600;white-space:nowrap}
 .wl.o{background:#fff3e9;border-color:#f2d5be;color:#a34b1c}
 .wl.b{background:#eaf1fa;border-color:#cfdff0;color:#24486e}
+.cn-btn{display:inline-block;border:1px solid #cfe3d6;background:#f4faf6;color:var(--green);font-size:11px;line-height:1.4;padding:2px 7px;border-radius:5px;cursor:pointer;margin:0 5px;vertical-align:middle;white-space:nowrap}
+.cn-btn:hover,.cn-btn.on{background:var(--mint);border-color:var(--green);font-weight:700}
+.cn-s{display:inline-block;color:var(--muted);font-size:13px;background:#f7f9f6;border-left:2px solid #cfe3d6;padding:2px 8px;margin:2px 4px;border-radius:0 5px 5px 0}
+.cn-line{margin:5px 0 9px;padding:7px 10px;background:#f7f9f6;border-left:3px solid #9ec7b0;border-radius:0 6px 6px 0;font-size:13.5px;color:var(--muted);line-height:1.8}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 15px;border-radius:10px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:13px;font-weight:600}
 .btn:hover{background:#0d554a;color:#fff;text-decoration:none}.btn.ghost{background:#fff;color:var(--green)}.btn.ghost:hover{background:var(--mint)}
 .controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}

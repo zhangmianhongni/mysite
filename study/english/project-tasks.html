@@ -18,8 +18,8 @@
   <header class="hero">
     <div class="eyebrow">MODULE 07 · PROJECT-BASED READING & WRITING</div>
     <h1><small>跨学期 · 对应 2027—2029 广州新中考新增「项目情境（读写综合）」10 小题 20 分</small>项目情境读写综合</h1>
-    <p class="lead">新中考在阅读后增设「项目情境」，以真实任务串起信息提炼、语篇逻辑与解决新问题，含 5 道选择题（每题 2 分）与 5 道简答题（每题 2 分）。6 个完整项目情境随机切换，逐题给定位原句、选择依据与简答采分要点。</p>
-    <div class="badges"><span>新增 20 分</span><span>6 个项目情境</span><span>选择 + 简答</span><span>简答采分点对照</span><span>离线可用</span></div>
+    <p class="lead">新中考在阅读后增设「项目情境」，以真实任务串起信息提炼、语篇逻辑与解决新问题，含 5 道选择题（每题 2 分）与 5 道简答题（每题 2 分）。30 个完整项目情境随机切换，逐句可点「译」看中文，逐题给定位原句、选择依据与简答采分要点。</p>
+    <div class="badges"><span>新增 20 分</span><span>30 个项目情境</span><span>逐句中英对照</span><span>选择 + 简答</span><span>简答采分点对照</span></div>
   </header>
 
   <nav class="secnav" aria-label="章节快速导航"><b>章节速达</b><a href="#sec1">1 · 新题型怎么考</a><a href="#sec2">2 · 四步作答法</a><a href="#sec3">3 · 简答规范</a><a href="#sec4">4 · 6 篇项目随机训练</a></nav>
@@ -46,7 +46,7 @@
     <div class="rule"><span class="rk">自检四问</span><span class="rb">① 每个问词都答了吗？② 每个采分点都写到了吗？③ 时态、主谓一致、拼写核过了吗？④ 开放性答案回扣文中情境了吗？</span></div>
   </div>
 
-  <div class="section-head" id="sec4"><h2>四、6 篇项目情境随机训练</h2><p>每次显示一篇完整项目材料 + 5 道选择题 + 5 道简答题；点「换一篇」随机切换，简答可先自答再对照采分点自评</p></div>
+  <div class="section-head" id="sec4"><h2>四、30 篇项目情境随机训练</h2><p>每次显示一篇完整项目材料 + 5 道选择题 + 5 道简答题；每句旁可点「译」查看该句中文、再点取消；点「换一篇」随机切换，简答可先自答再对照采分点自评</p></div>
   <div class="card">
     <div class="pill-row" id="filters"></div>
     <div class="controls">
@@ -62,16 +62,20 @@
     <div id="shortBox" style="margin-top:10px"></div>
   </div>
 </main>
-<footer><div class="footer-inner"><span>初中英语提分专题 · 项目情境读写综合 6 篇 60 小题</span><span><a href="index.html">← 专题导览</a> · <a href="writing.html">书面表达 →</a></span></div></footer>
+<footer><div class="footer-inner"><span>初中英语提分专题 · 项目情境读写综合 30 篇 300 小题</span><span><a href="index.html">← 专题导览</a> · <a href="writing.html">书面表达 →</a></span></div></footer>
 <button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="assets/engine.js"></script>
 <script src="assets/data-project.js"></script>
+<script src="assets/data-project-cn.js"></script>
+<script src="assets/data-project-more.js"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);},esc=ENG.esc;
-  var P=window.ENG_PROJECT.passages;
+  var P=window.ENG_PROJECT.passages.concat(window.ENG_PROJECT_MORE.passages);
+  var CN=Object.assign({},window.ENG_PROJECT_CN||{});
+  window.ENG_PROJECT_MORE.passages.forEach(function(p){CN[p.id]=p.cn;});
   var filter='all',cur=null,ans={},sh={};
-  $('filters').innerHTML=['全部 6 篇','★ 基础','★★ 中档','▲ 提升'].map(function(t,i){
+  $('filters').innerHTML=['全部 30 篇','★ 基础','★★ 中档','▲ 提升'].map(function(t,i){
     return '<button type="button" class="pill'+(i===0?' on':'')+'" data-f="'+['all','base','mid','hard'][i]+'">'+t+'</button>';
   }).join('');
   function pool(){return P.filter(function(p){return filter==='all'||(filter==='base'&&p.level.indexOf('★ 基础')===0)||(filter==='mid'&&p.level.indexOf('★★ 中档')===0)||(filter==='hard'&&p.level.indexOf('▲ 提升')===0);});}
@@ -90,7 +94,7 @@
     var html='<div class="passage"><h3>'+esc(cur.title)+'</h3>'+
       '<div class="meta">'+esc(cur.level)+' · 约 '+cur.words+' 词 · 主题：'+esc(cur.theme)+' · 已练 '+doneS+' / 5 选择、'+doneW+' / 5 简答</div>'+
       '<div class="explain ex-ctx"><b>项目任务：</b>'+esc(cur.context)+'</div>'+
-      cur.text.map(function(par){return '<p>'+esc(par)+'</p>';}).join('')+'</div>';
+      ENG.renderBilingual(cur.text,CN[cur.id])+'</div>';
     $('passageBox').innerHTML=html;
     var qs=cur.qs.map(function(q){
       return {tag:'第 '+q.n+' 题 · 2 分',q:q.q,opts:q.opts,a:q.a,why:q.why,clue:'【定位原句】'+q.clue,other:q.other};
@@ -121,6 +125,7 @@
     var got=+o.getAttribute('data-o');
     ans[i]={got:got,ok:got===cur.qs[i].a};ENG.save('eng_project_ans_'+cur.id,ans);render();
   });
+  ENG.bindCn($('passageBox'));
   $('shortBox').addEventListener('click',function(e){
     if(!cur)return;
     var b=e.target.closest('[data-show]');
