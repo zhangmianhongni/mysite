@@ -42,8 +42,9 @@ window.ENG={
       var a=ans[i],isDone=a!==undefined;
       if(isDone){done++;if(a.ok)ok++;}
       var h='<div class="q-card">'+(q.tag?'<span class="tag">'+esc(q.tag)+'</span>':'')+(isDone?'<span class="etag">'+(a.ok?'✓ 正确':'✗ 答错')+'</span>':'')+
-        '<div class="qt">'+(i+1)+'. '+esc(q.q)+'</div>'+
-        (q.cn?'<button type="button" class="cn-btn" data-cn="'+i+'">显示中文</button><div class="cn-line hidden" data-cnline="'+i+'">'+esc(q.cn)+'</div>':'');
+        '<div class="qt">'+(i+1)+'. '+esc(q.q)+
+        (q.cn?' <button type="button" class="cn-btn" data-cn="'+i+'">显示中文</button>':'')+'</div>'+
+        (q.cn?'<div class="cn-line hidden" data-cnline="'+i+'">'+esc(q.cn)+'</div>':'');
       if(q.ctx)h+='<div class="explain ex-ctx"><b>相关上下文：</b>'+esc(q.ctx)+'</div>';
       h+=q.opts.map(function(o,j){var c=isDone?(j===q.a?'ok':(j===a?'bad':'')):'';
         return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></div>';}).join('');

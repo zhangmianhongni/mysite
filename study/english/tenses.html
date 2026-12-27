@@ -86,7 +86,7 @@
     $('score').textContent='已答 '+done+' / '+pool.length+' · 正确 '+ok+(done?'（'+Math.round(ok/done*100)+'%）':'');
   }
   // 题干不预先暴露时态，答完展开解析时才说明
-  function mask(q){return {q:q.q,opts:q.opts,a:q.a,why:'【时态：'+q.tag+'】'+q.why,clue:q.clue,other:q.other};}
+  function mask(q){return {q:q.q,opts:q.opts,a:q.a,why:'【时态：'+q.tag+'】'+q.why,clue:q.clue,other:q.other,cn:q.cn};}
   function render(){
     var list=pool.map(function(q,i){return {q:q,i:i};}).filter(function(x){
       return !onlyWrong||(ans[x.i]!==undefined&&!ans[x.i].ok);
