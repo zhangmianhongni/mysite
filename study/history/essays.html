@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论述小论文模板与观点库 · 初中历史冲分专题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in"><b>初中历史冲分专题</b><span class="sp"></span>
+<a href="../index.html">← 学习总入口</a><a href="index.html">专题导览</a><a href="materials.html">← 材料题</a><a href="comparison.html">中外对照 →</a>
+</div></div>
+<header class="hero">
+  <h1><small>05 · 开放性、探究性高分题 · 沿用八上冲刺页已验证四步法</small>论述小论文模板与观点库</h1>
+  <p class="lead">严格按「<b>观点—史实（≥2）—论证—结论</b>」组织：<b>25 道论述题</b>每题先四步逐项拆解，再合成带彩色标签的完整成文示范，一眼看清模板怎样变成答案；配 <b>20 条高频观点</b>与每条可用史实。</p>
+  <div class="badges"><span>25 题四步拆解</span><span>20 条高频观点</span><span>彩色标签成文</span><span>自评量表</span><span>离线可用</span></div>
+</header>
+<div class="wrap">
+  <nav class="secnav" aria-label="章节快速导航"><b>章节速达</b><a href="#sec1">1 · 四步模板与避坑</a><a href="#sec2">2 · 20 条高频观点库</a><a href="#sec3">3 · 25 题拆解与范文</a></nav>
+
+  <div class="section-head" id="sec1"><h2>一、四步模板与自评量表</h2><p>观点明确、至少两个准确史实支撑、史论结合、表述成文，不空喊口号</p></div>
+  <div class="card">
+    <div class="step-row"><span class="step-no">1</span><div class="step-body"><span class="essay-line v" style="display:inline-block;margin:0">亮观点</span> <b>必须用陈述句</b>，针对主题表达明确主张（如「改革是推动社会发展的重要动力」），<b>不把主题照抄当观点</b>，不写反问句，不大而空。</div></div>
+    <div class="step-row"><span class="step-no">2</span><div class="step-body"><span class="essay-line f" style="display:inline-block;margin:0">选史实（≥2）</span> 选用材料或课本中<b>准确且按时间先后排列</b>的史实，中国史与世界史可各举一例体现中外关联。</div></div>
+    <div class="step-row"><span class="step-no">3</span><div class="step-body"><span class="essay-line a" style="display:inline-block;margin:0">作论证</span> 按「<b>史实 + 意义/作用/地位</b>」成对写，绝不只罗列事件；每个史实都要回扣观点。</div></div>
+    <div class="step-row"><span class="step-no">4</span><div class="step-body"><span class="essay-line c" style="display:inline-block;margin:0">下结论</span> 用「综上所述」收尾，<b>回扣观点并上升到规律或启示</b>，不只复述前文，不空喊口号。</div></div>
+  </div>
+  <div class="card">
+    <h3>常见失分点（对照自查）</h3>
+    <div class="rule-list">
+      <div class="rule"><span class="rk">把主题当观点</span><span class="rb">主题是范围（如「近代化探索」），观点是主张（如<span class="wl">「近代化探索由浅入深、逐步深入」</span>）。</span></div>
+      <div class="rule"><span class="rk">只列史实无论证</span><span class="rb">「商鞅变法、明治维新、改革开放」只是清单；必须补上<span class="wl b">各自的作用与与观点的联系</span>。</span></div>
+      <div class="rule"><span class="rk">时序混乱 / 史实错误</span><span class="rb">两个史实按时间先后写；年份、条约、人物、意义不能张冠李戴。</span></div>
+      <div class="rule"><span class="rk">结论不升华</span><span class="rb">结尾只重复观点不得高分，应点出<span class="wl p">规律、启示或当代价值</span>；字数按题目要求写足。</span></div>
+    </div>
+  </div>
+
+  <div class="section-head" id="sec2"><h2>二、20 条高频观点库<span class="must">必须背★</span></h2><p>每条观点配 2—4 个可直接调用的准确史实，按主题筛选或检索</p></div>
+  <div class="controls">
+    <input class="txt" id="vSearch" placeholder="搜索观点或史实，如 改革、罗斯福、民族交融">
+    <button type="button" class="btn ghost" id="vReset">显示全部</button>
+  </div>
+  <div id="viewList"></div>
+
+  <div class="section-head" id="sec3"><h2>三、25 题四步拆解与成文示范</h2><p>点「换一题」随机切换，先自己列观点与史实，再展开四步拆解与彩色标签范文</p></div>
+  <div class="card">
+    <div class="controls" id="eFilters"></div>
+    <div class="controls">
+      <button type="button" class="btn" id="drawBtn">换一题</button>
+      <select class="txt" id="eSelect" aria-label="选择论述题"></select>
+      <span class="score" id="eScore"></span>
+    </div>
+    <div id="eBox"></div>
+  </div>
+</div>
+<footer><div class="footer-in"><span>初中历史冲分专题 · 论述小论文模板与观点库</span><span><a href="index.html">← 专题导览</a> · <a href="comparison.html">中外专题纵横对照 →</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-essays.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);},esc=HIS.esc,D=window.HIS_ESSAYS,V=D.views,E=D.essays;
+  var CL={v:'观点',f:'史实',a:'论证',c:'结论'};
+  var g='全部',cur=null,shown={},checks=HIS.read('his_essay_checks',{});
+
+  function renderViews(q){
+    var list=V.filter(function(v){return !q||(v.view+v.theme+v.facts.join('')).indexOf(q)>=0;});
+    $('viewList').innerHTML=list.length?list.map(function(v,i){
+      return '<div class="card"><div class="essay-line v" style="margin-bottom:5px"><b>'+esc(v.view)+'</b></div>'+
+        '<div class="muted">适用主题：'+esc(v.theme)+'</div>'+
+        '<div style="margin-top:5px">可用史实：'+v.facts.map(function(f){return '<span class="wl b">'+esc(f)+'</span>';}).join('')+'</div></div>';
+    }).join(''):'<div class="note">没有匹配的观点，换个关键词试试。</div>';
+  }
+  $('vSearch').addEventListener('input',function(){renderViews(this.value.trim());});
+  $('vReset').onclick=function(){$('vSearch').value='';renderViews('');};
+
+  var GROUPS=['全部','中国古代史','中国近代史','中国现代史','世界史','中外关联'];
+  $('eFilters').innerHTML='<span class="muted">板块：</span>'+GROUPS.map(function(x){return '<button type="button" class="pill'+(x===g?' on':'')+'" data-g="'+esc(x)+'">'+esc(x)+'</button>';}).join('');
+  function opts(){return E.filter(function(e){return g==='全部'||e.g===g;});}
+  function fillSelect(){
+    $('eSelect').innerHTML=opts().map(function(e){return '<option value="'+e.id+'">'+esc(e.g+' · '+e.view.slice(0,26))+'</option>';}).join('');
+  }
+  function draw(){var l=opts();if(!l.length)return;cur=l[Math.floor(Math.random()*l.length)];$('eSelect').value=cur.id;render();}
+  function render(){
+    if(!cur)return;
+    var e=cur,show=shown[e.id],ck=checks[e.id]||[];
+    var h='<div style="margin-bottom:6px"><span class="tag">'+esc(e.g)+'</span><b>'+esc(e.theme)+'</b></div>'+
+      '<div class="note"><b>设问示例：</b>围绕上述主题自拟观点，结合至少两个准确史实写一篇历史小短文。（要求：观点明确，史论结合，表述成文，不空喊口号）</div>'+
+      '<div class="controls"><button type="button" class="btn ghost" id="toggleSteps">'+(show?'收起拆解与范文':'展开四步拆解与成文示范')+'</button></div>';
+    if(show){
+      h+='<h3 style="font-size:15px;margin:10px 0 6px">四步拆解（模板怎样一步步变成答案）</h3>';
+      e.steps.forEach(function(s,i){
+        h+='<div class="step-row"><span class="step-no">'+(i+1)+'</span><div class="step-body">'+esc(s)+'</div></div>';
+      });
+      h+='<h3 style="font-size:15px;margin:14px 0 6px">完整成文示范（彩色标签对应模板四步）</h3><div class="card" style="background:#fcfdfb">'+
+        e.essay.map(function(p){return '<div class="essay-line '+p[0]+'"><b>['+CL[p[0]]+']</b> '+esc(p[1])+'</div>';}).join('')+'</div>'+
+        '<div class="note"><b>易错提醒：</b>'+esc(e.note)+'</div>'+
+        '<div class="card"><h3>自评量表（勾选记录，本地保存）</h3>'+
+        e.rubric.map(function(r,i){return '<label class="chk"><input type="checkbox" data-r="'+i+'"'+(ck.indexOf(i)>=0?' checked':'')+'><span>'+esc(r)+'</span></label>';}).join('')+'</div>';
+    }
+    $('eBox').innerHTML=h;
+    $('toggleSteps').onclick=function(){shown[e.id]=!shown[e.id];render();};
+    var boxes=$('eBox').querySelectorAll('input[data-r]');
+    [].forEach.call(boxes,function(b){b.addEventListener('change',function(){
+      var k=+b.getAttribute('data-r'),arr=checks[e.id]||[];
+      var p=arr.indexOf(k);if(b.checked&&p<0)arr.push(k);if(!b.checked&&p>=0)arr.splice(p,1);
+      checks[e.id]=arr;HIS.save('his_essay_checks',checks);
+      var done=Object.keys(checks).filter(function(x){return checks[x].length===4;}).length;
+      $('eScore').textContent='四步全达标 '+done+' / '+E.length+' 题';
+    });});
+    var done=Object.keys(checks).filter(function(x){return checks[x].length===4;}).length;
+    $('eScore').textContent='四步全达标 '+done+' / '+E.length+' 题';
+  }
+  $('eFilters').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;g=b.getAttribute('data-g');
+    [].forEach.call(this.querySelectorAll('[data-g]'),function(x){x.classList.toggle('on',x===b);});fillSelect();draw();});
+  $('eSelect').addEventListener('change',function(){var id=this.value;cur=E.filter(function(e){return e.id===id;})[0];render();});
+  $('drawBtn').onclick=draw;
+  renderViews('');fillSelect();draw();HIS.bindSecNav();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<script>(function(){var b=document.getElementById('wbBackTop');if(!b)return;function f(){b.classList.toggle('wb-show',(window.scrollY||document.documentElement.scrollTop||0)>320);}window.addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script>
+</body>
+</html>

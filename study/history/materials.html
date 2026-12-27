@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>材料题四步法与模板库 · 初中历史冲分专题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in"><b>初中历史冲分专题</b><span class="sp"></span>
+<a href="../index.html">← 学习总入口</a><a href="index.html">专题导览</a><a href="choice.html">← 选择题</a><a href="essays.html">小论文 →</a>
+</div></div>
+<header class="hero">
+  <h1><small>04 · 对应新中考非选择题 3 题 30 分（每题 6~14 分）</small>材料题四步法与模板库</h1>
+  <p class="lead">材料题失分多在「没看清设问、分值答不够点、分不清根据材料还是结合所学、写大段不序号化」。这里给出 <b>12 类设问模板</b> 与 <b>20 则逐句批注示范</b>，直观看出材料原句怎样变成采分答案。</p>
+  <div class="badges"><span>四步法</span><span>12 类模板</span><span>20 则批注示范</span><span>分值→点数</span><span>离线可用</span></div>
+</header>
+<div class="wrap">
+  <nav class="secnav" aria-label="章节快速导航"><b>章节速达</b><a href="#sec1">1 · 四步法与分值定点数</a><a href="#sec2">2 · 12 类设问模板</a><a href="#sec3">3 · 20 则材料批注示范</a></nav>
+
+  <div class="section-head" id="sec1"><h2>一、材料题四步法与分值定点数</h2><p>先看设问再读材料，按分值决定答几点</p></div>
+  <div class="card">
+    <div class="step-row"><span class="step-no">1</span><div class="step-body"><b>审设问：</b>看清有几问、问什么、依据哪则材料、分值多少、有没有「不得摘抄原文」「结合所学」等限定。<span class="wl">分值 ÷ 1或2 = 至少答题点数</span>，6 分一般 3 点、4 分一般 2—4 点。</div></div>
+    <div class="step-row"><span class="step-no">2</span><div class="step-body"><b>分层读材：</b>按句号、分号、转折词分层，圈出时间、人物、政策、数据、观点。<span class="wl b">「根据材料」</span>答案主要来自材料概括；<span class="wl b">「结合所学」</span>必须调课本结论；<span class="wl b">「根据材料并结合所学」</span>双向整合。</div></div>
+    <div class="step-row"><span class="step-no">3</span><div class="step-body"><b>联史转化：</b>把材料信息翻译成课本规范术语（如「废井田、奖励耕战」→「确立封建制度、国力大增」），不写口语、不写「半殖半封」这类简称。</div></div>
+    <div class="step-row"><span class="step-no">4</span><div class="step-body"><b>分点书写：</b>用 <span class="wl">①②③</span> 序号化，一问一段、一点一句，先写最有把握的采分点，宁可多答一点，不空喊口号。</div></div>
+  </div>
+  <div class="card table-wrap"><table><thead><tr><th style="width:110px">分值</th><th style="width:140px">建议点数</th><th>书写策略</th></tr></thead><tbody>
+    <tr><td>2—3 分</td><td>1—2 点</td><td>一句话一点，直接给课本结论或材料概括，不铺陈</td></tr>
+    <tr><td>4 分</td><td>2—4 点</td><td>按「材料有几层就答几点」；两层明确则每点展开成「概括 + 说明」</td></tr>
+    <tr><td>6 分</td><td>3 点</td><td>每点 1 分或 2 分，序号化；启示题可多答 1 点保底</td></tr>
+    <tr><td>8—14 分</td><td>4—6 点 / 小论文</td><td>分「背景—内容—影响」或「观点—史实≥2—论证—结论」组织，表述成文</td></tr>
+  </tbody></table></div>
+
+  <div class="section-head" id="sec2"><h2>二、12 类高频设问模板</h2><p>一行一类，答题骨架 + 规范术语 + 常见失分点</p></div>
+  <div id="tplList"></div>
+
+  <div class="section-head" id="sec3"><h2>三、20 则材料批注示范</h2><p>点击材料中的句子可高亮对应批注，直观看出「材料原句 → 提取信息 → 课本观点 → 采分答案」</p></div>
+  <div class="card">
+    <div class="controls" id="mFilters"></div>
+    <div class="controls">
+      <button type="button" class="btn" id="drawBtn">换一则材料</button>
+      <select class="txt" id="mSelect" aria-label="选择材料"></select>
+      <span class="score" id="mScore"></span>
+    </div>
+    <div id="mBox"></div>
+  </div>
+</div>
+<footer><div class="footer-in"><span>初中历史冲分专题 · 材料题四步法与模板库</span><span><a href="index.html">← 专题导览</a> · <a href="essays.html">论述小论文模板与观点库 →</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-materials.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);},esc=HIS.esc,D=window.HIS_MATERIALS,P=D.passages;
+  var GROUPS=['全部','中国古代史','中国近代史','中国现代史','世界史'];
+  var g='全部',cur=null,selfAns={},shown={};
+
+  $('tplList').innerHTML=D.templates.map(function(t,i){
+    return '<div class="card"><h3>'+(i+1)+'. '+esc(t.name)+'</h3>'+
+      '<div class="rule-list"><div class="rule"><span class="rk">典型问法</span><span class="rb">'+esc(t.ask)+'</span></div>'+
+      '<div class="rule"><span class="rk">答题骨架</span><span class="rb">'+esc(t.frame)+'</span></div>'+
+      '<div class="rule"><span class="rk">规范术语</span><span class="rb">'+t.terms.split('/').map(function(x){return '<span class="wl">'+esc(x)+'</span>';}).join('')+'</span></div>'+
+      '<div class="rule"><span class="rk">常见失分</span><span class="rb">'+esc(t.trap)+'</span></div></div></div>';
+  }).join('');
+
+  $('mFilters').innerHTML=GROUPS.map(function(x){return '<button type="button" class="pill'+(x===g?' on':'')+'" data-g="'+esc(x)+'">'+esc(x)+'</button>';}).join('');
+  function opts(){
+    return P.filter(function(p){return g==='全部'||p.g===g;});
+  }
+  function fillSelect(){
+    var list=opts();
+    $('mSelect').innerHTML=list.map(function(p){return '<option value="'+p.id+'">'+esc(p.g+' · '+p.title)+'</option>';}).join('');
+  }
+  function draw(){
+    var list=opts();if(!list.length)return;
+    cur=list[Math.floor(Math.random()*list.length)];$('mSelect').value=cur.id;render();
+  }
+  function render(){
+    if(!cur)return;
+    var m=cur,a=selfAns[m.id]||{},show=shown[m.id];
+    var h='<div style="margin-bottom:6px"><span class="tag">'+esc(m.g)+'</span><b>'+esc(m.title)+'</b></div>'+
+      '<div class="muted">材料来源口径：'+esc(m.source)+'</div>'+
+      '<div class="card" style="margin-top:8px;background:#fcfdfb">'+
+      m.text.map(function(par,pi){
+        return '<p>['+(pi+1)+'] '+esc(par)+'</p>';
+      }).join('')+'</div>'+
+      '<div class="section-head" style="margin:14px 0 6px"><h3 style="font-size:15px">逐句批注（点句子高亮对应信息）</h3></div>'+
+      '<div class="card table-wrap"><table><thead><tr><th style="width:32%">材料原句</th><th style="width:28%">提取信息</th><th>对应教材观点 / 采分方向</th></tr></thead><tbody>'+
+      m.clauses.map(function(c,i){
+        return '<tr data-c="'+i+'"><td style="cursor:pointer" data-hit="'+i+'">'+esc(c.s)+'</td><td>'+esc(c.info)+'</td><td>'+esc(c.point)+'</td></tr>';
+      }).join('')+'</tbody></table></div>'+
+      '<div class="card"><h3>设问（'+m.ask.score+' 分）</h3>'+
+      '<p style="margin:4px 0 8px"><b>'+esc(m.ask.q)+'</b></p>'+
+      '<div class="controls"><textarea class="txt" id="selfBox" style="width:100%;min-height:66px;resize:vertical" placeholder="先自己按 ①②③ 分点作答，再对照采分点与示范答案">'+(a.text||'')+'</textarea></div>'+
+      '<div class="controls"><button type="button" class="btn" id="saveSelf">保存自答</button><button type="button" class="btn ghost" id="toggleAns">'+(show?'收起采分点与范文':'对照采分点与示范答案')+'</button>'+
+      '<button type="button" class="btn ghost" id="selfCheck">✓ 自评已覆盖采分点</button></div>';
+    if(show){
+      h+='<div class="explain"><b>采分点（'+m.ask.pts.length+' 点，每点约 '+(m.ask.score/m.ask.pts.length).toFixed(1)+' 分）：</b><br>'+
+        m.ask.pts.map(function(p,i){return '　'+(i+1)+'. '+esc(p);}).join('<br>')+
+        '<br><br><b>规范示范答案：</b><br>'+esc(m.ask.sample)+
+        '<br><br><span class="muted"><b>答题提醒：</b>'+esc(m.ask.tip)+'</span></div>';
+    }
+    h+='</div>';
+    $('mBox').innerHTML=h;
+    var done=Object.keys(selfAns).filter(function(k){return selfAns[k].checked;}).length;
+    $('mScore').textContent='已自评 '+done+' / '+P.length+' 则';
+    $('saveSelf').onclick=function(){selfAns[m.id]=selfAns[m.id]||{};selfAns[m.id].text=$('selfBox').value;HIS.save('his_material_self',selfAns);};
+    $('toggleAns').onclick=function(){shown[m.id]=!shown[m.id];render();};
+    $('selfCheck').onclick=function(){selfAns[m.id]=selfAns[m.id]||{};selfAns[m.id].checked=true;selfAns[m.id].text=$('selfBox').value;HIS.save('his_material_self',selfAns);render();};
+  }
+  $('mBox').addEventListener('click',function(e){
+    var c=e.target.closest('[data-hit]');if(!c)return;
+    [].forEach.call(this.querySelectorAll('tr[data-c]'),function(tr){tr.style.background='';});
+    c.closest('tr').style.background='var(--mint)';
+  });
+  $('mFilters').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;g=b.getAttribute('data-g');
+    [].forEach.call(this.querySelectorAll('[data-g]'),function(x){x.classList.toggle('on',x===b);});fillSelect();draw();});
+  $('mSelect').addEventListener('change',function(){cur=P.filter(function(p){return p.id===this.value;}.bind(this))[0];render();});
+  $('drawBtn').onclick=draw;
+  selfAns=HIS.read('his_material_self',{});
+  fillSelect();draw();HIS.bindSecNav();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<script>(function(){var b=document.getElementById('wbBackTop');if(!b)return;function f(){b.classList.toggle('wb-show',(window.scrollY||document.documentElement.scrollTop||0)>320);}window.addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script>
+</body>
+</html>

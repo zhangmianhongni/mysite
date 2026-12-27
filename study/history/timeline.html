@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>时间轴与关键节点考核 · 初中历史冲分专题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in"><b>初中历史冲分专题</b><span class="sp"></span>
+<a href="../index.html">← 学习总入口</a><a href="index.html">专题导览</a><a href="facts.html">必背史实 →</a>
+</div></div>
+<header class="hero">
+  <h1><small>01 · 时空观念 · 对应选择题 40 分与小论文时序</small>时间轴与关键节点考核</h1>
+  <p class="lead">全初中 <b>181 个关键节点</b>（古代史 54 / 近代史 49 / 现代史 24 / 世界史 54），中国史与世界史双轨对照。考核支持「事件选时间 / 时间选事件 / 时间排序」，每次随机 10 / 15 / 20 题，逐题给意义定位与干扰项辨析。</p>
+  <div class="badges"><span>181 个节点</span><span>三大题型</span><span>随机 10/15/20 题</span><span>15 组易混时间</span><span>离线可用</span></div>
+</header>
+<div class="wrap">
+  <nav class="secnav" aria-label="章节快速导航"><b>章节速达</b><a href="#sec1">1 · 双轨时间轴</a><a href="#sec2">2 · 易混时间对照</a><a href="#sec3">3 · 关键节点考核</a></nav>
+
+  <div class="section-head" id="sec1"><h2>一、双轨时间轴速查</h2><p>按板块筛选或输入关键词检索，点击节点可查看详细意义</p></div>
+  <div class="controls" id="tlFilters"></div>
+  <div class="controls"><input class="txt" id="tlSearch" placeholder="输入年份、事件或关键词，如 1895、马关、五四"></div>
+  <div class="card" id="tlList"></div>
+  <div class="note"><b>背诵方法：</b>不要孤立背年份。按「时间 + 事件 + 地位/意义」三件套记，例如「1895 年《马关条约》→ 大大加深半殖民地化程度」，选择题排在干扰项里的往往是「开始沦为 / 完全陷入」这类程度词错位。</div>
+
+  <div class="section-head" id="sec2"><h2>二、易混时间对照<span class="must">必须背★</span></h2><p>中考最爱把相邻年份、相似事件混在一起考，逐组对照记牢</p></div>
+  <div class="card table-wrap"><table><thead><tr><th style="width:140px">易混时间</th><th style="width:230px">分别对应</th><th>程度 / 意义区分</th><th style="width:220px">关联节点</th></tr></thead><tbody id="confuseBody"></tbody></table></div>
+
+  <div class="section-head" id="sec3"><h2>三、关键节点随机考核</h2><p>选模式与板块后随机抽题，逐题给正确时间 / 事件、意义依据与其余选项辨析</p></div>
+  <div class="card">
+    <div class="controls">
+      <span class="muted">模式：</span><button type="button" class="pill on" data-mode="event">事件选时间</button>
+      <button type="button" class="pill" data-mode="time">时间选事件</button>
+      <button type="button" class="pill" data-mode="order">时间排序</button>
+    </div>
+    <div class="controls" id="groupFilters"></div>
+    <div class="controls">
+      <span class="muted">题量：</span><button type="button" class="pill" data-n="10">10 题</button>
+      <button type="button" class="pill on" data-n="15">15 题</button>
+      <button type="button" class="pill" data-n="20">20 题</button>
+      <button type="button" class="btn" id="drawBtn">换一批题</button>
+      <button type="button" class="btn ghost" id="wrongBtn">只看错题</button>
+      <span class="score" id="score"></span>
+    </div>
+    <div id="quizBox"></div>
+  </div>
+</div>
+<footer><div class="footer-in"><span>初中历史冲分专题 · 时间轴与关键节点考核</span><span><a href="index.html">← 专题导览</a> · <a href="facts.html">必背史实与默写 →</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-timeline.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);},esc=HIS.esc,D=window.HIS_TIMELINE,N=D.nodes;
+  var GROUPS=['全部','中国古代史','中国近代史','中国现代史','世界史'];
+  var tlG='全部',tlQ='',qG='全部',mode='event',count=15,onlyWrong=false,pool=[],ans={};
+
+  $('tlFilters').innerHTML=GROUPS.map(function(g){return '<button type="button" class="pill'+(g===tlG?' on':'')+'" data-tg="'+esc(g)+'">'+esc(g)+'</button>';}).join('');
+  $('groupFilters').innerHTML='<span class="muted">范围：</span>'+GROUPS.map(function(g){return '<button type="button" class="pill'+(g===qG?' on':'')+'" data-qg="'+esc(g)+'">'+esc(g)+'</button>';}).join('');
+  $('confuseBody').innerHTML=D.confuse.map(function(c){return '<tr><td><b>'+esc(c.k)+'</b></td><td>'+esc(c.a)+'</td><td>'+esc(c.b)+'</td><td class="muted">'+esc(c.other)+'</td></tr>';}).join('');
+
+  function renderTL(){
+    var list=N.filter(function(n){return (tlG==='全部'||n.g===tlG)&&(!tlQ||(n.t+n.e+n.d+n.g).indexOf(tlQ)>=0);});
+    $('tlList').innerHTML=list.length?list.map(function(n){return '<div class="tl-item"><span class="tl-year">'+esc(n.t)+'</span><span class="tl-body"><b>'+esc(n.e)+'</b>　<span class="muted">['+esc(n.g)+']</span><br>'+esc(n.d)+'</span></div>';}).join(''):'<div class="note">没有匹配的节点，换个关键词试试。</div>';
+  }
+  $('tlFilters').addEventListener('click',function(e){var b=e.target.closest('[data-tg]');if(!b)return;tlG=b.getAttribute('data-tg');
+    [].forEach.call(this.querySelectorAll('[data-tg]'),function(x){x.classList.toggle('on',x===b);});renderTL();});
+  $('tlSearch').addEventListener('input',function(){tlQ=this.value.trim();renderTL();});
+
+  function subset(){return qG==='全部'?N:N.filter(function(n){return n.g===qG;});}
+  function pickDistinct(base,arr,k,keyFn){
+    var out=[],seen={};seen[keyFn(base)]=1;
+    var pool=HIS.shuffle(arr.filter(function(x){return keyFn(x)!==keyFn(base);}));
+    for(var i=0;i<pool.length&&out.length<k;i++){var v=keyFn(pool[i]);if(!seen[v]){seen[v]=1;out.push(pool[i]);}}
+    return out;
+  }
+  function makeEventQ(sub,i){
+    var n=sub[i],near=sub.slice().sort(function(a,b){return Math.abs(a.y-n.y)-Math.abs(b.y-n.y);}).slice(0,14);
+    var dist=pickDistinct(n,near,3,function(x){return x.t;});
+    if(dist.length<3)dist=pickDistinct(n,N,3,function(x){return x.t;});
+    var opts=HIS.shuffle([n.t].concat(dist.map(function(x){return x.t;})));
+    return {tag:'事件选时间 · '+n.g,q:'「'+n.e+'」发生在（　）',opts:opts,a:opts.indexOf(n.t),
+      why:n.e+' 发生于 '+n.t+'：'+n.d+'。',
+      clue:'所属板块：'+n.g+'；记忆三件套「'+n.t+' + '+n.e+' + '+n.d.split('，')[0]+'」。',
+      other:dist.map(function(x){return '「'+x.t+'」对应的是 '+x.e+'，不是本题事件。';}).join('')};
+  }
+  function makeTimeQ(sub,i){
+    var n=sub[i],near=sub.slice().sort(function(a,b){return Math.abs(a.y-n.y)-Math.abs(b.y-n.y);}).slice(0,14);
+    var dist=pickDistinct(n,near,3,function(x){return x.e;});
+    if(dist.length<3)dist=pickDistinct(n,N,3,function(x){return x.e;});
+    var opts=HIS.shuffle([n.e].concat(dist.map(function(x){return x.e;})));
+    return {tag:'时间选事件 · '+n.g,q:'「'+n.t+'」发生的历史事件是（　）',opts:opts,a:opts.indexOf(n.e),
+      why:n.t+' 对应 '+n.e+'：'+n.d+'。',
+      clue:'先定位年代与板块（'+n.g+'），再用意义反向验证。',
+      other:dist.map(function(x){return '「'+x.e+'」发生在 '+x.t+'，与本题时间不符。';}).join('')};
+  }
+  function makeOrderQ(sub,i){
+    var sorted=sub.slice().sort(function(a,b){return a.y-b.y;});
+    var idx=(i*7)%Math.max(1,sorted.length-4),four=sorted.slice(idx,idx+4);
+    if(four.length<4)four=sorted.slice(0,4);
+    var right=four.map(function(x){return x.e;}).join(' → ');
+    function chain(arr){return arr.map(function(x){return x.e;}).join(' → ');}
+    var cand=[
+      chain([four[1],four[0],four[2],four[3]]),
+      chain([four[0],four[2],four[1],four[3]]),
+      chain([four[0],four[1],four[3],four[2]])
+    ];
+    var opts=HIS.shuffle([right].concat(cand));
+    return {tag:'时间排序 · '+four[0].g,q:'下列事件按时间先后顺序排列正确的是（　）',opts:opts,a:opts.indexOf(right),
+      why:'正确顺序：'+four.map(function(x){return x.t+' '+x.e;}).join(' → ')+'。',
+      clue:'先用首尾两个事件定界（'+four[0].t+' 与 '+four[3].t+'），再排中间两项。',
+      other:'其余排列与上述准确年代顺序不符；注意区分相近年份。'};
+  }
+  function draw(){
+    var sub=subset();if(sub.length<4)sub=N;
+    var idxs=HIS.shuffle(sub.map(function(_,i){return i;})).slice(0,Math.min(count,sub.length));
+    pool=idxs.map(function(i){return mode==='event'?makeEventQ(sub,i):(mode==='time'?makeTimeQ(sub,i):makeOrderQ(sub,i));});
+    ans={};onlyWrong=false;$('wrongBtn').classList.remove('on');render();
+  }
+  function render(){
+    var list=pool.map(function(q,i){return {q:q,i:i};}).filter(function(x){return !onlyWrong||(ans[x.i]!==undefined&&!ans[x.i].ok);});
+    if(!list.length){$('quizBox').innerHTML='<div class="note">'+(onlyWrong?'当前筛选下没有错题。':'暂无题目。')+'</div>';$('score').textContent='';return;}
+    var box=document.createElement('div');
+    var s=HIS.renderQuiz(box,list.map(function(x){return x.q;}),list.map(function(x){return ans[x.i];}));
+    box.innerHTML=box.innerHTML.replace(/<div class="qt">(\d+)\. /g,function(m,n){return '<div class="qt">'+list[+n-1].i+1+'. ';});
+    box.addEventListener('click',function(e){
+      var o=e.target.closest('[data-o]');
+      if(o){var pos=+o.getAttribute('data-i'),i=list[pos].i;if(ans[i]!==undefined)return;
+        ans[i]={got:+o.getAttribute('data-o')};ans[i].ok=ans[i].got===list[pos].q.a;HIS.save('his_timeline_ans',{mode:mode,group:qG,ans:ans});render();return;}
+      var sh=e.target.closest('[data-show]');
+      if(sh){var t=+sh.getAttribute('data-show'),i2=list[t].i;ans[i2]=ans[i2]||{got:-1,ok:false};ans[i2].show=!ans[i2].show;HIS.save('his_timeline_ans',{mode:mode,group:qG,ans:ans});render();}
+    });
+    $('quizBox').innerHTML='';$('quizBox').appendChild(box);
+    var d=0,ok=0;pool.forEach(function(q,i){if(ans[i]!==undefined){d++;if(ans[i].ok)ok++;}});
+    $('score').textContent='已答 '+d+' / '+pool.length+' · 正确 '+ok+(d?'（'+Math.round(ok/d*100)+'%）':'');
+  }
+  $('groupFilters').addEventListener('click',function(e){var b=e.target.closest('[data-qg]');if(!b)return;qG=b.getAttribute('data-qg');
+    [].forEach.call(this.querySelectorAll('[data-qg]'),function(x){x.classList.toggle('on',x===b);});draw();});
+  document.addEventListener('click',function(e){
+    var m=e.target.closest('[data-mode]');if(m){mode=m.getAttribute('data-mode');
+      [].forEach.call(document.querySelectorAll('[data-mode]'),function(x){x.classList.toggle('on',x===m);});draw();return;}
+    var n=e.target.closest('[data-n]');if(n){count=+n.getAttribute('data-n');
+      [].forEach.call(document.querySelectorAll('[data-n]'),function(x){x.classList.toggle('on',x===n);});draw();}
+  });
+  $('drawBtn').onclick=draw;
+  $('wrongBtn').onclick=function(){onlyWrong=!onlyWrong;this.classList.toggle('on',onlyWrong);render();};
+  renderTL();draw();HIS.bindSecNav();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<script>(function(){var b=document.getElementById('wbBackTop');if(!b)return;function f(){b.classList.toggle('wb-show',(window.scrollY||document.documentElement.scrollTop||0)>320);}window.addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script>
+</body>
+</html>

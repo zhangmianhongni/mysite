@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>史料实证与图表解读 · 初中历史冲分专题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in"><b>初中历史冲分专题</b><span class="sp"></span>
+<a href="../index.html">← 学习总入口</a><a href="index.html">专题导览</a><a href="comparison.html">← 中外对照</a><a href="essays.html">小论文 →</a>
+</div></div>
+<header class="hero">
+  <h1><small>07 · 对应新中考探究性、创新性题型 · 史料实证核心素养</small>史料实证与图表解读</h1>
+  <p class="lead">新中考强调「论从史出、多源互证」与真实情境。<b>5 类史料价值与局限</b>、<b>8 类图表读法</b>，配 <b>66 道</b>史料判断、地图、年代尺、数据与漫画解读题，题干自带关键信息，逐题给依据与干扰项辨析。</p>
+  <div class="badges"><span>5 类史料</span><span>8 类图表</span><span>66 道题</span><span>随机 10/15/20 题</span><span>离线可用</span></div>
+</header>
+<div class="wrap">
+  <nav class="secnav" aria-label="章节快速导航"><b>章节速达</b><a href="#sec1">1 · 史料类型与价值</a><a href="#sec2">2 · 八类图表读法</a><a href="#sec3">3 · 66 题专项训练</a></nav>
+
+  <div class="section-head" id="sec1"><h2>一、史料类型、价值与局限</h2><p>先判类型与一手/二手，再谈价值与局限，坚持「孤证不立、多源互证」</p></div>
+  <div class="card table-wrap"><table><thead><tr><th style="width:110px">类型</th><th style="width:250px">常见形态</th><th>史料价值</th><th style="width:250px">局限与注意</th></tr></thead><tbody id="kindBody"></tbody></table></div>
+  <div class="note"><b>实证三原则：</b>①<b>先看来源</b>：谁、何时、为何而作；②<b>区分事实与解释</b>：能直接验证的是史实，性质与意义判断是解释；③<b>多源互证</b>：文献、实物、口述、图像互相印证，不凭单一材料定论。</div>
+
+  <div class="section-head" id="sec2"><h2>二、八类图表读法</h2><p>一行一类，固定动作 + 常见坑</p></div>
+  <div id="chartList"></div>
+
+  <div class="section-head" id="sec3"><h2>三、史料与图表解读训练（66 题）</h2><p>按题型筛选，每次随机抽 10 / 15 / 20 题，逐题给「依据 + 定位 + 其余选项为何错」</p></div>
+  <div class="card">
+    <div class="controls" id="catFilters"></div>
+    <div class="controls">
+      <span class="muted">题量：</span><button type="button" class="pill" data-n="10">10 题</button>
+      <button type="button" class="pill on" data-n="15">15 题</button>
+      <button type="button" class="pill" data-n="20">20 题</button>
+      <button type="button" class="btn" id="drawBtn">换一批题</button>
+      <button type="button" class="btn ghost" id="wrongBtn">只看错题</button>
+      <span class="score" id="score"></span>
+    </div>
+    <div id="quizBox"></div>
+  </div>
+</div>
+<footer><div class="footer-in"><span>初中历史冲分专题 · 史料实证与图表解读</span><span><a href="index.html">← 专题导览</a> · <a href="timeline.html">回到 01 时间轴 →</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-sources.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);},esc=HIS.esc,D=window.HIS_SOURCES,Q=D.qs;
+  var CATS=['全部','史料类型','史料价值','地图解读','年代尺','数据图表','表格解读','漫画解读','图片解读','图表综合'];
+  var cat='全部',count=15,onlyWrong=false,pool=[],ans={},wrong=HIS.read('his_sources_wrong',[]);
+  $('kindBody').innerHTML=D.kinds.map(function(k){return '<tr><td><b>'+esc(k.name)+'</b></td><td>'+esc(k.form)+'</td><td>'+esc(k.value)+'</td><td class="muted">'+esc(k.limit)+'</td></tr>';}).join('');
+  $('chartList').innerHTML=D.charts.map(function(c,i){return '<div class="card"><h3>'+(i+1)+'. '+esc(c.name)+'</h3>'+esc(c.steps)+'<div class="muted" style="margin-top:4px">常见坑：'+esc(c.trap)+'</div></div>';}).join('');
+  $('catFilters').innerHTML='<span class="muted">类别：</span>'+CATS.map(function(x){return '<button type="button" class="pill'+(x===cat?' on':'')+'" data-cat="'+esc(x)+'">'+esc(x)+'</button>';}).join('');
+  function draw(){
+    var src=Q.filter(function(q){return (cat==='全部'||q.cat===cat)&&(!onlyWrong||wrong.indexOf(q.id)>=0);});
+    pool=HIS.shuffle(src).slice(0,count);ans={};render();
+  }
+  function render(){
+    if(!pool.length){$('quizBox').innerHTML='<div class="note">'+(onlyWrong?'当前条件下没有错题。':'暂无题目。')+'</div>';$('score').textContent='';return;}
+    var s=HIS.renderQuiz($('quizBox'),pool,ans);
+    $('score').textContent='已答 '+s.done+' / '+pool.length+' · 正确 '+s.ok+(s.done?'（'+Math.round(s.ok/s.done*100)+'%）':'');
+  }
+  HIS.bindQuiz($('quizBox'),pool,ans,'his_sources_ans',function(){
+    pool.forEach(function(q,i){if(ans[i]!==undefined){var k=wrong.indexOf(q.id);if(!ans[i].ok&&k<0)wrong.push(q.id);if(ans[i].ok&&k>=0)wrong.splice(k,1);}});
+    HIS.save('his_sources_wrong',wrong);render();
+  });
+  $('catFilters').addEventListener('click',function(e){var b=e.target.closest('[data-cat]');if(!b)return;cat=b.getAttribute('data-cat');
+    [].forEach.call(this.querySelectorAll('[data-cat]'),function(x){x.classList.toggle('on',x===b);});onlyWrong=false;$('wrongBtn').classList.remove('on');draw();});
+  document.addEventListener('click',function(e){var n=e.target.closest('[data-n]');if(!n)return;count=+n.getAttribute('data-n');
+    [].forEach.call(document.querySelectorAll('[data-n]'),function(x){x.classList.toggle('on',x===n);});draw();});
+  $('drawBtn').onclick=function(){onlyWrong=false;$('wrongBtn').classList.remove('on');draw();};
+  $('wrongBtn').onclick=function(){onlyWrong=!onlyWrong;this.classList.toggle('on',onlyWrong);draw();};
+  draw();HIS.bindSecNav();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<script>(function(){var b=document.getElementById('wbBackTop');if(!b)return;function f(){b.classList.toggle('wb-show',(window.scrollY||document.documentElement.scrollTop||0)>320);}window.addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script>
+</body>
+</html>
