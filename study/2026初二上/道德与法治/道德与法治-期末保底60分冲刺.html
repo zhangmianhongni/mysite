@@ -30,6 +30,7 @@ th{background:rgba(18,106,92,.05);color:var(--green);font-weight:700;white-space
   <a href="../../index.html">← 栏目导览</a>
   <a href="../../index.html#/semesters/2026初二上/%E9%81%93%E5%BE%B7%E4%B8%8E%E6%B3%95%E6%B2%BB">本学期道法目录</a>
   <a href="../../politics/templates.html">主观题模板库</a>
+  <a href="../期末两周冲刺总控.html">两周冲刺总控</a>
 </div>
 <main class="wrap">
   <header class="hero">
@@ -73,6 +74,7 @@ th{background:rgba(18,106,92,.05);color:var(--green);font-weight:700;white-space
 <script src="../../politics/assets/data-viewpoints.js"></script>
 <script src="../../politics/assets/data-units.js"></script>
 <script src="../../politics/assets/data-templates.js"></script>
+<script src="../assets/sprint-boost.js"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);},esc=POL.esc;
@@ -139,6 +141,7 @@ th{background:rgba(18,106,92,.05);color:var(--green);font-weight:700;white-space
   $('checkList').innerHTML=checks.map(function(t,i){return '<label class="chk"><input type="checkbox" data-c="'+i+'"'+(saved.indexOf(i)>=0?' checked':'')+'> '+t+'</label>';}).join('');
   $('checkList').addEventListener('change',function(e){var i=+e.target.getAttribute('data-c');if(e.target.checked&&saved.indexOf(i)<0)saved.push(i);if(!e.target.checked)saved=saved.filter(function(x){return x!==i;});POL.save('politics_sprint_8a_checks',saved);});
   render();
+  if(window.SPRINT_BOOST)window.SPRINT_BOOST.init({label:'道法',qs:QS,getAns:function(){return ans;},render:render,storageKey:'politics_sprint_8a_ans'});
 })();
 </script>
 <!-- back-to-top (non-invasive) -->

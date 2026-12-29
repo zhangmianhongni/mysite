@@ -243,7 +243,7 @@
         {"number":4,"label":"第4单元","title":"生活在法治社会","file":"道德与法治-第4单元-生活在法治社会.html"}
       ]
     }},
-    {"id":"2026初二上","grade":"初二","term":"上学期","year":2026,"chapters":{
+    {"id":"2026初二上","grade":"初二","term":"上学期","year":2026,"sprintHub":"期末两周冲刺总控.html","chapters":{
       "数学":[
         {"number":13,"title":"三角形","file":"数学-第13章-三角形.html"},
         {"number":14,"title":"全等三角形","file":"数学-第14章-全等三角形.html"},
@@ -298,6 +298,9 @@
         {"number":3,"label":"第3单元","title":"勇担社会责任","file":"道德与法治-第3单元-勇担社会责任.html"},
         {"number":4,"label":"第4单元","title":"维护国家利益","file":"道德与法治-第4单元-维护国家利益.html"},
         {"number":5,"label":"期末冲刺","title":"期末保底 60 分冲刺","file":"道德与法治-期末保底60分冲刺.html"}
+      ],
+      "语文":[
+        {"number":1,"label":"期末冲刺","title":"期末保底 60 分冲刺","file":"语文-期末保底60分冲刺.html"}
       ]
     }},
     {"id":"2026初二下","grade":"初二","term":"下学期","year":2026,"chapters":{
@@ -555,7 +558,8 @@ function topicView(topic){
   return html;
 }
 function subjectView(semester){
-  return sectionHead('03 / 选择科目',semesterTitle(semester),'按年级显示本项目科目；制作状态随讲义更新。',route(SEM),'返回学期')+'<div class="grid" id="subject-grid">'+subjectsFor(semester).map(subject=>{
+  const hub=semester.sprintHub?'<a class="completion-banner" href="'+escapeHTML(encodeURI(semester.id+'/'+semester.sprintHub))+'" style="text-decoration:none"><div><strong>八上期末 · 两周冲刺总控</strong><p>六科基础冲刺汇总、每日 8 题切片、错题回炉与 14 天清单，点此进入 →</p></div><span class="completion-count">2 周</span></a>':'';
+  return sectionHead('03 / 选择科目',semesterTitle(semester),'按年级显示本项目科目；制作状态随讲义更新。',route(SEM),'返回学期')+hub+'<div class="grid" id="subject-grid">'+subjectsFor(semester).map(subject=>{
     const items=chapters(semester,subject),count=readyCount(items),pending=items.length-count,complete=items.length>0&&pending===0,unit=subject==='英语'?'项':subject==='化学'?'单元':subject==='历史'?'课':'章';
     return '<a class="card subject-card'+(complete?' is-complete':'')+'" data-subject="'+escapeHTML(subject)+'" href="'+route(SEM,semester.id,subject)+'"><div class="card-top"><span class="subject-mark" aria-hidden="true">'+escapeHTML(subject==='道德与法治'?'德':subject.slice(0,1))+'</span><span class="year">'+semester.year+' 学年</span></div><h3>'+escapeHTML(subject)+'</h3><p>'+(items.length?'已列 '+items.length+' '+unit+(pending?' · '+pending+' '+unit+'待制作':' · 全部可用'):'章节后续补充')+'</p><div class="card-bottom"><span class="status '+(complete?'complete':count?'ready':'empty')+'">'+(complete?count+' / '+items.length+' '+unit+'已完成':count?count+' '+unit+'已完成':items.length?'待制作':'尚未制作')+'</span><span class="arrow" aria-hidden="true">↗</span></div></a>';
   }).join('')+'</div>';

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>八上期末 · 两周冲刺总控</title>
+<style>
+:root{--ink:#172d38;--muted:#60717a;--bg:#f4f5ef;--green:#126a5c;--deep:#133e37;--mint:#e6f3eb;--orange:#cd6637;--line:rgba(23,45,56,.12);--shadow:0 12px 32px #203e3009}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);background-image:radial-gradient(900px 500px at 8% -8%,rgba(18,106,92,.10),transparent 60%),radial-gradient(760px 460px at 94% 4%,rgba(205,102,55,.08),transparent 60%),linear-gradient(rgba(18,106,92,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(18,106,92,.025) 1px,transparent 1px);background-size:auto,auto,36px 36px,36px 36px}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+button,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}
+.wrap{max-width:1024px;width:calc(100% - 56px);margin:0 auto}
+.topbar{position:sticky;top:12px;z-index:60;max-width:1024px;width:calc(100% - 56px);margin:14px auto 0;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 8px 30px rgba(15,23,42,.07);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar .brand{font-weight:700;color:var(--green);margin-right:auto;display:flex;align-items:center;gap:8px;font-size:13px}
+.topbar .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.topbar a{font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap;color:var(--muted)}
+.topbar a:hover{background:var(--mint);color:var(--green);font-weight:700;text-decoration:none}
+.hero{padding:34px 0 16px}.eyebrow{font-size:11px;letter-spacing:2.5px;color:var(--green);font-weight:700}
+.hero h1{font-size:clamp(25px,4vw,38px);line-height:1.3;margin:10px 0 8px}
+.hero h1 small{display:block;font-size:13px;letter-spacing:1px;color:var(--muted);font-weight:400;margin-bottom:6px}
+.hero .lead{color:var(--muted);margin:0;max-width:800px;font-size:14px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badges span{font-size:12px;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid var(--line);color:var(--muted)}
+.muted{color:var(--muted)}.mini{font-size:12px}
+.card{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:13px}
+.section-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:24px 0 11px}
+.section-head h2{font-size:19px;margin:0}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 13px;border-radius:10px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:12.5px;font-weight:600}
+.btn:hover{background:#0d554a;color:#fff;text-decoration:none}.btn.ghost{background:#fff;color:var(--green)}.btn.ghost:hover{background:var(--mint)}
+.note{padding:11px 15px;border-left:3px solid #a1c1ae;background:#eaf0e7;color:#5f7568;font-size:13px;border-radius:0 10px 10px 0;margin-top:12px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.metric{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.metric .lb{font-size:12px;color:var(--muted)}.metric .vl{font-size:24px;font-weight:700;color:var(--green);line-height:1.3}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.sub-card{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:13px;padding:14px 16px;box-shadow:var(--shadow)}
+.sub-card .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sub-card .name{font-size:16px;font-weight:700;color:var(--deep)}
+.bar{height:7px;border-radius:999px;background:#e8eee9;overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .3s}
+.acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.day{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.day:last-child{border-bottom:0}.day.done .txt{opacity:.55;text-decoration:line-through}
+.day .dk{flex:none;font-size:11.5px;font-weight:700;color:var(--green);background:var(--mint);border:1px solid #c9dfd0;padding:2px 9px;border-radius:6px;min-width:66px;text-align:center}
+.day input{margin-top:5px;flex:none}.day .txt{flex:1}
+.err-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.err-row:last-child{border-bottom:0}
+.err-row .cnt{flex:none;font-size:12px;font-weight:700;color:#a34b1c;background:#fdf0e7;padding:2px 9px;border-radius:6px}
+footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,255,.6)}
+.footer-inner{max-width:1024px;width:calc(100% - 56px);margin:0 auto;padding:17px 0;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.wb-backtop-btn{position:fixed;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;z-index:50;display:flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);color:#0891b2;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+.wb-backtop-btn:hover{background:#0891b2;color:#fff}.wb-backtop-btn.wb-show{opacity:1;visibility:visible;transform:translateY(0)}
+.wb-backtop-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+@media(max-width:640px){.wrap,.topbar,.footer-inner{width:calc(100% - 28px)}.topbar{border-radius:14px;gap:5px;padding:8px 10px}.topbar .brand{width:100%;margin-right:0}.topbar a{font-size:12px;padding:3px 8px}.hero{padding:22px 0 10px}.card,.sub-card{padding:14px}.day{flex-wrap:wrap;gap:8px}.day .txt{flex-basis:100%}.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+</style>
+</head>
+<body data-page="sprint-hub-8a">
+<div class="topbar">
+  <span class="brand"><span class="dot"></span>八上期末 · 两周冲刺总控</span>
+  <a href="../../index.html">← 栏目导览</a>
+  <a href="../../index.html#/semesters/2026初二上">本学期目录</a>
+</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">GRADE 8 · TWO-WEEK SPRINT HUB</div>
+    <h1><small>2026 初二上 · 六科 40—50 分 → 60+ 提分闭环</small>八上期末 · 两周冲刺总控</h1>
+    <p class="lead">不用自己挑题：每天只做 2 科、每科 8 题切片（约 25—30 分钟）。这里汇总六科进度与错题，点一下直接进入限时训练或错题重做。</p>
+    <div class="badges"><span>每天 25—30 分钟</span><span>每次 8 题</span><span>先选择题后填空</span><span>错题不过夜</span><span>离线可用</span></div>
+  </header>
+
+  <div class="metrics">
+    <div class="metric"><div class="lb">六科已作答</div><div class="vl" id="mDone">0 / 144</div></div>
+    <div class="metric"><div class="lb">总正确率</div><div class="vl" id="mRate">—</div></div>
+    <div class="metric"><div class="lb">待攻错题</div><div class="vl" id="mWrong">0</div></div>
+    <div class="metric"><div class="lb">14 天清单完成</div><div class="vl" id="mDays">0 / 14</div></div>
+  </div>
+
+  <div class="note" id="nextTip"><b>下一步：</b>勾选下方第 1 天任务，点对应学科的「随机 8 题」开始。</div>
+
+  <div class="section-head"><h2>一、六科进度与直达训练</h2><p>每科 24 题基础保底；「随机 8 题」带 8 分钟倒计时，「重做错题」答对后自动消化错题本</p></div>
+  <div class="grid" id="subGrid"></div>
+
+  <div class="section-head"><h2>二、高频错因 Top 6</h2><p>按各科错题自动汇总，先改错因再刷题，比多刷十道题更有用</p></div>
+  <div class="card" id="errBox"></div>
+
+  <div class="section-head"><h2>三、14 天任务清单</h2><p>勾选状态保存在本机浏览器；每天完成后打个勾，不追求额外加练</p></div>
+  <div class="card" id="planBox"></div>
+
+  <div class="section-head"><h2>四、三条执行规则</h2><p>给专注力弱、想快速收基础分的情况</p></div>
+  <div class="card">
+    <div class="day"><span class="dk">规则 1</span><div class="txt"><b>8 题一结算</b>：一次只做一个 8 题切片，答完即停；不要一页 24 题连续刷到底。</div></div>
+    <div class="day"><span class="dk">规则 2</span><div class="txt"><b>先选后填</b>：数/物/史先只做四选一，选择题正确率稳定到 80% 再碰填空；道法主观题先口述采分点、分点序号化。</div></div>
+    <div class="day"><span class="dk">规则 3</span><div class="txt"><b>错题不过夜 + 考前只回看</b>：D7、D14 只点「重做错题」与「一行一个」速查清单，不刷新题。</div></div>
+  </div>
+</main>
+<footer><div class="footer-inner"><span>2026初二上 · 期末两周冲刺总控</span><span><a href="../../index.html#/semesters/2026初二上">← 返回本学期目录</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/sprint-err-map.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);},esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  var SUBS=[
+    {id:'chinese',name:'语文',file:'语文/语文-期末保底60分冲刺.html',tip:'默写 8 + 字词 6 + 词语 5 + 文言 5'},
+    {id:'politics',name:'道法',file:'道德与法治/道德与法治-期末保底60分冲刺.html',tip:'全闭卷：16 选择 + 8 主观采分点'},
+    {id:'history',name:'历史',file:'历史/历史-期末保底60分冲刺.html',tip:'4 板块史实 + 26 条必背'},
+    {id:'physics',name:'物理',file:'物理/物理-期末保底60分冲刺.html',tip:'公式 + 单位换算 + 规范读数'},
+    {id:'english',name:'英语',file:'英语/英语-期末保底60分冲刺.html',tip:'核心词汇与短语 + 作文三段式'},
+    {id:'math',name:'数学',file:'数学/数学-期末保底60分冲刺.html',tip:'只抓基础规则与计算，不碰压轴'}
+  ];
+  var PLAN=[
+    ['D1','语文：八上课内 10 首默写 + 历史：板块一 8 题'],
+    ['D2','道法：第 1–2 单元 8 题选择 + 物理：第 1–2 章 8 题'],
+    ['D3','语文：易错字词 31 条 + 课外 8 首 + 英语：U1–U2 8 题'],
+    ['D4','数学：13–14 章 8 题（先选）+ 物理：第 3–4 章 8 题'],
+    ['D5','历史：板块二 8 题 + 道法：第 3–4 单元 8 题、背 9 条观点'],
+    ['D6','语文：四字词语 18 条 + 文言多义 + 英语：U3–U5 8 题'],
+    ['D7','错题回炉：六科「重做错题」，各过一遍「一行一个」速查清单'],
+    ['D8','数学：15–16 章 8 题 + 物理：第 5–6 章 8 题'],
+    ['D9','语文：18 首全默 1 遍 + 错字重做 + 历史：板块三 8 题'],
+    ['D10','英语：U6–U8 8 题 + 作文三段式 + 道法：18 观点默写、主观题口述'],
+    ['D11','数学：17 章分式 8 题 + 计算错因 + 物理：23 条速查、读数错题'],
+    ['D12','历史：板块四 8 题 + 26 条史实 + 道法：16 选择错题重做'],
+    ['D13','限时模拟：六科各抽 8–10 题，按考试节奏连做，只对答案'],
+    ['D14','考前收口：只看错题 + 速查清单 + 考场检查单，不刷新题']
+  ];
+  var ACTIONS=[
+    ['默写','默写题错了：把整句手写 1 遍，再回「诗歌背诵」按八上范围抽默'],
+    ['字词','字词错了：按词义定读音，回「易错字词」八上范围再过一轮'],
+    ['词语','成语错了：看感情色彩与搭配对象，回「四字词语」辨析相似项'],
+    ['文言','文言错了：把义项代回原句读通再选，回「文言多义」练八上例句'],
+    ['单位','单位错了：先统一单位再代数，抄一遍物理 23 条速查中的换算'],
+    ['读数','读数错了：查分度值、估读位、视线与凹液面，回「实验读数」'],
+    ['概念','概念错了：对照物理 18 组易混概念，只记辨析关键那一句'],
+    ['公式','公式错了：先写公式原形再代数，不要直接写结果'],
+    ['规范','规范错了：按考场检查单逐条打勾后再交卷'],
+    ['计算','计算错了：回「计算保底」按符号/通分/公式/变号归类重做'],
+    ['程度','程度词错了：历史「开始/大大加深/完全陷入」与「起点/全民族抗战」对照背'],
+    ['时间','时间错了：回历史 26 条必背史实，按时间轴重排一遍'],
+    ['史实','史实错了：把人物—事件—条约—意义连成一行，不孤立记'],
+    ['观点','观点错了：回道法 18 条核心观点，按单元默写'],
+    ['词汇','词汇错了：回英语单词表核对词形，用「单词背诵」小量多次'],
+    ['短语','短语错了：按课本原短语整条背，不自行造搭配'],
+    ['三单','语法错了：交卷前四查（三单 -s、过去式、复数、大小写）']
+  ];
+  function read(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function actionFor(t){
+    for(var i=0;i<ACTIONS.length;i++)if(String(t).indexOf(ACTIONS[i][0])>=0)return ACTIONS[i][1];
+    return '回到对应冲刺页「只看错题」，只记错因标签与正确步骤首行，不抄整题。';
+  }
+  var ans={},totalDone=0,totalOk=0,wrongList=[];
+  SUBS.forEach(function(s){
+    var a=read(s.id+'_sprint_8a_ans',{}),done=Object.keys(a).length,ok=0,wrong=0;
+    Object.keys(a).forEach(function(i){if(a[i]&&a[i].ok)ok++;else wrong++;});
+    ans[s.id]=a;totalDone+=done;totalOk+=ok;
+    var errs=window.SPRINT_ERR_MAP&&window.SPRINT_ERR_MAP[s.id]||[];
+    Object.keys(a).forEach(function(i){if(!(a[i]&&a[i].ok))wrongList.push({sub:s.name,err:errs[+i]||'基础题错因待归类'});});
+    var pct=Math.round(ok/Math.max(1,done)*100);
+    $('subGrid').innerHTML+='<div class="sub-card"><div class="top"><span class="name">'+esc(s.name)+'</span>'+
+      '<span class="mini muted">'+esc(s.tip)+'</span><span class="mini muted" style="margin-left:auto">'+done+' / 24 · 正确 '+ok+(done?'（'+pct+'%）':'')+' · 错题 '+wrong+'</span></div>'+
+      '<div class="bar"><i style="width:'+Math.round(done/24*100)+'%"></i></div>'+
+      '<div class="acts"><a class="btn" href="'+encodeURI(s.file)+'#drill=random8">随机 8 题</a>'+
+      '<a class="btn ghost" href="'+encodeURI(s.file)+'#drill=wrong">重做错题</a>'+
+      '<a class="btn ghost" href="'+encodeURI(s.file)+'">打开冲刺页</a></div></div>';
+  });
+  $('mDone').textContent=totalDone+' / 144';
+  $('mRate').textContent=totalDone?Math.round(totalOk/totalDone*100)+'%':'—';
+  $('mWrong').textContent=wrongList.length;
+  var counter={};wrongList.forEach(function(x){counter[x.err]=(counter[x.err]||0)+1;});
+  var top=Object.keys(counter).sort(function(a,b){return counter[b]-counter[a];}).slice(0,6);
+  $('errBox').innerHTML=top.length?top.map(function(k){
+    return '<div class="err-row"><span class="cnt">'+counter[k]+' 题</span><div><b>'+esc(k)+'</b><br><span class="muted">'+esc(actionFor(k))+'</span></div></div>';
+  }).join(''):'<div class="muted">还没有错题数据。做完任意一科的基础题后，这里会自动汇总高频错因与对应动作。</div>';
+  var plan=read('sprint_8a_plan',[]);
+  $('planBox').innerHTML=PLAN.map(function(p,i){
+    var on=plan.indexOf(i)>=0;
+    return '<div class="day'+(on?' done':'')+'"><input type="checkbox" data-p="'+i+'"'+(on?' checked':'')+'><span class="dk">'+p[0]+'</span><div class="txt">'+esc(p[1])+'</div></div>';
+  }).join('');
+  $('planBox').addEventListener('change',function(e){
+    var i=+e.target.getAttribute('data-p');
+    if(e.target.checked&&plan.indexOf(i)<0)plan.push(i);
+    if(!e.target.checked)plan=plan.filter(function(x){return x!==i;});
+    save('sprint_8a_plan',plan);renderPlan();
+  });
+  function renderPlan(){
+    $('mDays').textContent=plan.length+' / 14';
+    var next=-1;for(var i=0;i<PLAN.length;i++)if(plan.indexOf(i)<0){next=i;break;}
+    $('nextTip').innerHTML='<b>下一步：</b>'+(next<0?'14 天清单已全部完成，考前只看错题与速查清单。':'第 '+(next+1)+' 天 · '+esc(PLAN[next][1])+'（完成后回来打勾）');
+  }
+  renderPlan();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<script>
+(function(){
+  var b=document.getElementById('wbBackTop'); if(!b) return;
+  var ticking=false;
+  function sync(){var y=window.scrollY||document.documentElement.scrollTop||0;b.classList.toggle('wb-show',y>320);ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;window.requestAnimationFrame(sync);}},{passive:true});
+  b.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}});
+  sync();
+})();
+</script>
+</body>
+</html>

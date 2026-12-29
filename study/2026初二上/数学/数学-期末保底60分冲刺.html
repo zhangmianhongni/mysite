@@ -74,6 +74,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
   <a href="../../index.html">← 栏目导览</a>
   <a href="../../index.html#/semesters/2026初二上/数学">本学期数学目录</a>
   <a href="../物理/物理-期末保底60分冲刺.html">物理冲刺包</a>
+  <a href="../期末两周冲刺总控.html">两周冲刺总控</a>
 </div>
 <main class="wrap">
   <header class="hero">
@@ -132,6 +133,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
 </main>
 <footer><div class="footer-inner"><span>2026初二上 · 数学期末保底 60 分冲刺 · 人教版</span><span><a href="../../index.html#/semesters/2026初二上/数学">← 返回本学期数学目录</a> · <a href="../物理/物理-期末保底60分冲刺.html">物理冲刺包 →</a></span></div></footer>
 <button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="../assets/sprint-boost.js"></script>
 <script>
 var MUST=[
  {ch:'第13章 三角形',file:'数学-第13章-三角形.html',pts:['三角形内角和 180°、外角等于不相邻两内角和（选择填空送分）','三边关系判断能否组成三角形','n 边形内角和 (n−2)×180°']},
@@ -217,6 +219,7 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
   $('checkList').innerHTML=CHECKS.map(function(t,i){return '<label class="chk"><input type="checkbox" data-c="'+i+'"'+(checks.indexOf(i)>=0?' checked':'')+'> '+t+'</label>';}).join('');
   $('checkList').addEventListener('change',function(e){var i=+e.target.getAttribute('data-c');if(e.target.checked&&checks.indexOf(i)<0)checks.push(i);if(!e.target.checked)checks=checks.filter(function(x){return x!==i;});POL.save('math_sprint_8a_checks',checks);});
   render();
+  if(window.SPRINT_BOOST)window.SPRINT_BOOST.init({label:'数学',qs:QS,getAns:function(){return ans;},render:render,storageKey:'math_sprint_8a_ans'});
 })();
 </script>
 <!-- back-to-top (non-invasive) -->

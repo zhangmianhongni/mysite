@@ -73,6 +73,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
   <a href="../../index.html">← 栏目导览</a>
   <a href="../../index.html#/semesters/2026初二上/物理">本学期物理目录</a>
   <a href="../数学/数学-期末保底60分冲刺.html">数学冲刺包</a>
+  <a href="../期末两周冲刺总控.html">两周冲刺总控</a>
 </div>
 <main class="wrap">
   <header class="hero">
@@ -135,6 +136,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
 </main>
 <footer><div class="footer-inner"><span>2026初二上 · 物理期末保底 60 分冲刺 · 人教版</span><span><a href="../../index.html#/semesters/2026初二上/物理">← 返回本学期物理目录</a> · <a href="../数学/数学-期末保底60分冲刺.html">数学冲刺包 →</a></span></div></footer>
 <button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="../assets/sprint-boost.js"></script>
 <script>
 var MUST=[
  {ch:'第1章 机械运动',file:'物理-第1章-机械运动.html',pts:['速度公式 v=s/t 与单位换算（1 m/s=3.6 km/h）','刻度尺读数（估读到分度值下一位）、停表读数','s-t、v-t 图像判断运动状态与平均速度']},
@@ -221,6 +223,7 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
   $('checkList').innerHTML=CHECKS.map(function(t,i){return '<label class="chk"><input type="checkbox" data-c="'+i+'"'+(checks.indexOf(i)>=0?' checked':'')+'> '+t+'</label>';}).join('');
   $('checkList').addEventListener('change',function(e){var i=+e.target.getAttribute('data-c');if(e.target.checked&&checks.indexOf(i)<0)checks.push(i);if(!e.target.checked)checks=checks.filter(function(x){return x!==i;});POL.save('physics_sprint_8a_checks',checks);});
   render();
+  if(window.SPRINT_BOOST)window.SPRINT_BOOST.init({label:'物理',qs:QS,getAns:function(){return ans;},render:render,storageKey:'physics_sprint_8a_ans'});
 })();
 </script>
 <!-- back-to-top (non-invasive) -->

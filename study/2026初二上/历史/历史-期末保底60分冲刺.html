@@ -71,6 +71,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
   <a href="../../index.html">← 栏目导览</a>
   <a href="../../index.html#/semesters/2026初二上/%E5%8E%86%E5%8F%B2">本学期历史目录</a>
   <a href="../../../history/modern-china.html">全局近代史库</a>
+  <a href="../期末两周冲刺总控.html">两周冲刺总控</a>
 </div>
 <main class="wrap">
   <header class="hero">
@@ -113,6 +114,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
 </main>
 <footer><div class="footer-inner"><span>2026初二上 · 历史期末保底 60 分冲刺 · 统编人教版（2024 修订版）</span><span><a href="../../index.html#/semesters/2026初二上/%E5%8E%86%E5%8F%B2">← 返回本学期历史目录</a></span></div></footer>
 <button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="../assets/sprint-boost.js"></script>
 <script>
 var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},save:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 var MUST=[
@@ -222,6 +224,7 @@ var QS=[
   $('checkList').innerHTML=checks.map(function(t,i){return '<label class="chk"><input type="checkbox" data-c="'+i+'"'+(saved.indexOf(i)>=0?' checked':'')+'> '+t+'</label>';}).join('');
   $('checkList').addEventListener('change',function(e){var i=+e.target.getAttribute('data-c');if(e.target.checked&&saved.indexOf(i)<0)saved.push(i);if(!e.target.checked)saved=saved.filter(function(x){return x!==i;});POL.save('history_sprint_8a_checks',saved);});
   render();
+  if(window.SPRINT_BOOST)window.SPRINT_BOOST.init({label:'历史',qs:QS,getAns:function(){return ans;},render:render,storageKey:'history_sprint_8a_ans'});
 })();
 </script>
 <!-- back-to-top (non-invasive) -->
