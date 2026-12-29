@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>必背史实与核心结论速查 · 初中历史冲分专题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in"><b>初中历史冲分专题</b><span class="sp"></span>
+<a href="../index.html">← 学习总入口</a><a href="index.html">专题导览</a><a href="timeline.html">← 时间轴</a><a href="choice.html">选择题 →</a>
+</div></div>
+<header class="hero">
+  <h1><small>02 · 闭卷根基 · 应力求「背准课本结论句」</small>必背史实与核心结论速查</h1>
+  <p class="lead">按四大板块整理 <b>115 条课本规范结论</b>（时间—事件—地位/意义），每条均可单独切换遮挡 / 显示；自测改为 <b>四选一干扰选择题</b>，从同板块相近结论中挑选干扰项，逐题给依据与排除分析。</p>
+  <div class="badges"><span>115 条必背</span><span>每条独立遮挡</span><span>16 组程度词</span><span>干扰选择题自测</span><span>离线可用</span></div>
+</header>
+<div class="wrap">
+  <nav class="secnav" aria-label="章节快速导航"><b>章节速达</b><a href="#sec1">1 · 程度词对照</a><a href="#sec2">2 · 必背结论速查</a><a href="#sec3">3 · 干扰选择题自测</a></nav>
+
+  <div class="section-head" id="sec1"><h2>一、程度词与历史地位对照<span class="must">必须背★</span></h2><p>选择题最爱偷换程度，材料题写错一个词就丢采分点</p></div>
+  <div class="card table-wrap"><table><thead><tr><th style="width:150px">程度 / 定位词</th><th style="width:270px">准确对应</th><th>规范表述与提醒</th></tr></thead><tbody id="degreeBody"></tbody></table></div>
+
+  <div class="section-head" id="sec2"><h2>二、必背结论速查（逐条遮挡背诵）</h2><p>每条标题旁都有「遮挡 / 显示」按钮，橙色底为遮挡空位（不预先显示答案），点击空位可单独揭示</p></div>
+  <div class="controls" id="fFilters"></div>
+  <div class="controls">
+    <input class="txt" id="fSearch" placeholder="输入年份、事件或关键词，如 半殖民地、改革开放、明治维新">
+    <button type="button" class="btn ghost" id="toggleAll">全部显示</button>
+    <button type="button" class="btn ghost" id="hideAll">全部遮挡</button>
+  </div>
+  <div id="factList"></div>
+
+  <div class="section-head" id="sec3"><h2>三、干扰选择题自测</h2><p>从同板块相近结论中挑干扰项，随机抽 10 / 15 / 20 题；答后逐项说明「为什么选它 + 题眼 + 其余为何错」，错题自动记录</p></div>
+  <div class="card">
+    <div class="controls" id="qFilters"></div>
+    <div class="controls">
+      <span class="muted">题量：</span><button type="button" class="pill" data-n="10">10 题</button>
+      <button type="button" class="pill on" data-n="15">15 题</button>
+      <button type="button" class="pill" data-n="20">20 题</button>
+      <button type="button" class="btn" id="drawBtn">换一批题</button>
+      <button type="button" class="btn ghost" id="wrongBtn">只看错题</button>
+      <span class="score" id="score"></span>
+    </div>
+    <div id="quizBox"></div>
+  </div>
+</div>
+<footer><div class="footer-in"><span>初中历史冲分专题 · 必背史实与核心结论速查</span><span><a href="index.html">← 专题导览</a> · <a href="choice.html">选择题干扰项辨析 →</a></span></div></footer>
+<button type="button" class="wb-backtop-btn" id="wbBackTop" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="assets/engine.js"></script>
+<script src="assets/data-facts.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);},esc=HIS.esc,D=window.HIS_FACTS,F=D.facts;
+  var GROUPS=['全部','中国古代史','中国近代史','中国现代史','世界史'];
+  var fG='全部',fQ='',qG='全部',count=15,onlyWrong=false,pool=[],ans={},wrong=HIS.read('his_facts_wrong2',[]);
+
+  $('degreeBody').innerHTML=D.degree.map(function(d){return '<tr><td><b>'+esc(d.word)+'</b></td><td>'+esc(d.event)+'</td><td>'+esc(d.note)+'</td></tr>';}).join('');
+  $('fFilters').innerHTML=GROUPS.map(function(g){return '<button type="button" class="pill'+(g===fG?' on':'')+'" data-fg="'+esc(g)+'">'+esc(g)+'</button>';}).join('');
+  $('qFilters').innerHTML='<span class="muted">范围：</span>'+GROUPS.map(function(g){return '<button type="button" class="pill'+(g===qG?' on':'')+'" data-qg="'+esc(g)+'">'+esc(g)+'</button>';}).join('');
+
+  function renderFacts(){
+    var list=F.filter(function(f){return (fG==='全部'||f.g===fG)&&(!fQ||(f.t+f.e+f.c+f.k.join('')).indexOf(fQ)>=0);});
+    $('factList').innerHTML=list.length?list.map(function(f){
+      return '<div class="card" data-fid="'+f.id+'"><div style="margin-bottom:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+
+        '<span class="tag">'+esc(f.g)+'</span><b>'+esc(f.t)+' · '+esc(f.e)+'</b>'+
+        '<button type="button" class="cn-btn" data-mc="'+f.id+'">显示答案</button></div>'+
+        '<div class="fact-line">'+HIS.maskText(f.c,f.k)+'</div></div>';
+    }).join(''):'<div class="note">没有匹配的史实，换个关键词试试。</div>';
+  }
+  function toggleCard(btn,show){
+    var card=btn.closest('[data-fid]');if(!card)return;
+    [].forEach.call(card.querySelectorAll('.mask'),function(m){m.classList.toggle('reveal',show);});
+    btn.textContent=show?'遮挡答案':'显示答案';
+  }
+  $('factList').addEventListener('click',function(e){
+    var b=e.target.closest('[data-mc]');if(b){toggleCard(b,!b.closest('[data-fid]').querySelector('.mask.reveal'));return;}
+    var m=e.target.closest('.mask');if(m)m.classList.toggle('reveal');
+  });
+  $('fFilters').addEventListener('click',function(e){var b=e.target.closest('[data-fg]');if(!b)return;fG=b.getAttribute('data-fg');
+    [].forEach.call(this.querySelectorAll('[data-fg]'),function(x){x.classList.toggle('on',x===b);});renderFacts();});
+  $('fSearch').addEventListener('input',function(){fQ=this.value.trim();renderFacts();});
+  $('toggleAll').onclick=function(){setAll(true);};
+  $('hideAll').onclick=function(){setAll(false);};
+  function setAll(show){
+    [].forEach.call($('factList').querySelectorAll('[data-fid]'),function(card){
+      [].forEach.call(card.querySelectorAll('.mask'),function(m){m.classList.toggle('reveal',show);});
+      var b=card.querySelector('[data-mc]');if(b)b.textContent=show?'遮挡答案':'显示答案';
+    });
+  }
+
+  // 同板块相近结论打分：用于构造有干扰性的选项
+  function similarity(a,b){
+    if(a.id===b.id)return -1;
+    var s=0,ca=HIS.norm(a.c),cb=HIS.norm(b.c);
+    var setA={};ca.split('').forEach(function(ch){setA[ch]=1;});
+    cb.split('').forEach(function(ch){if(setA[ch])s+=1;});
+    var ka=HIS.norm(a.k.join('')),kb=HIS.norm(b.k.join(''));
+    if(ka&&kb){var setK={};ka.split('').forEach(function(ch){setK[ch]=1;});kb.split('').forEach(function(ch){if(setK[ch])s+=3;});}
+    var ya=parseInt(a.t.replace(/[^\d]/g,''),10),yb=parseInt(b.t.replace(/[^\d]/g,''),10);
+    if(!isNaN(ya)&&!isNaN(yb)&&Math.abs(ya-yb)<=4)s+=8;
+    return s;
+  }
+  function pickDist(f,all){
+    var same=all.filter(function(x){return x.g===f.g&&x.e!==f.e&&x.c!==f.c;});
+    return HIS.shuffle(same).sort(function(x,y){return similarity(f,y)-similarity(f,x);}).slice(0,3);
+  }
+  function maskEvent(text,ev){
+    var s=text,parts=ev.split(/[、，,/\/与及]/).map(function(x){return x.trim();}).filter(function(x){return x.length>=2;});
+    var keys=[];
+    parts.forEach(function(p){
+      keys.push(p);
+      if(p.length>=4){
+        var core=p.replace(/(爆发|开始|签订|颁布|建立|成立|改革|运动|战争|事件|召开|胜利|结束|回归|解放|创建|设置|设立|发明|改进|开通|开凿|迁都)$/,'');
+        if(core.length>=2)keys.push(core);
+      }
+    });
+    keys.sort(function(a,b){return b.length-a.length;});
+    keys.forEach(function(k){if(k.length>=2)s=s.split(k).join('______');});
+    // 兜底：若答案专名仍出现在题干中，继续挖去
+    parts.forEach(function(p){var c=p.replace(/(爆发|开始|签订|颁布|建立|成立)$/,'');if(c.length>=3)s=s.split(c).join('______');});
+    return s.replace(/(______[、，,\s]*)+/g,'______');
+  }
+  function makeQ(f,all,i){
+    var dist=pickDist(f,all);if(dist.length<3)return null;
+    var mode=i%2;
+    if(mode===0){
+      var opts=HIS.shuffle([f.c].concat(dist.map(function(x){return x.c;})));
+      return {fid:f.id,tag:'结论辨析 · '+f.g,q:'「'+f.t+' '+f.e+'」对应的课本规范结论是（　）',opts:opts,a:opts.indexOf(f.c),
+        why:f.c+'（采分关键词：'+f.k.join('、')+'）。',
+        clue:'题眼是「'+f.t+' '+f.e+'」，先定时空，再核对程度词与课本结论句。',
+        other:dist.map(function(x){return '该项描述的是「'+x.t+' '+x.e+'」，与本题对象不符。';}).join('')};
+    }
+    var opts2=HIS.shuffle([f.e].concat(dist.map(function(x){return x.e;})));
+    var stem=maskEvent(f.c,f.e),left=f.k.filter(function(k){return stem.indexOf(k)>=0;});
+    return {fid:f.id,tag:'史实对应 · '+f.g,q:'「'+stem+'」描述的历史事件或制度是（　）',opts:opts2,a:opts2.indexOf(f.e),
+      why:f.e+'（'+f.t+'）：'+f.c,
+      clue:left.length?'抓结论中保留的线索「'+left.join('、')+'」，回扣对应事件。':'结合题干保留的史实线索与「'+f.t+'」所属板块，回扣对应事件。',
+      other:dist.map(function(x){return '「'+x.e+'」的规范结论是「'+x.c.slice(0,42)+'…」，与本题不符。';}).join('')};
+  }
+  function draw(){
+    var src=qG==='全部'?F:F.filter(function(f){return f.g===qG;});
+    if(onlyWrong)src=src.filter(function(f){return wrong.indexOf(f.id)>=0;});
+    var arr=HIS.shuffle(src).slice(0,Math.min(count,src.length));
+    pool=[];arr.forEach(function(f,i){var q=makeQ(f,F,i);if(q)pool.push(q);});
+    ans={};render();
+  }
+  function render(){
+    if(!pool.length){$('quizBox').innerHTML='<div class="note">'+(onlyWrong?'暂无错题，先做一批自测吧。':'暂无题目。')+'</div>';$('score').textContent='';return;}
+    var s=HIS.renderQuiz($('quizBox'),pool,ans);
+    $('score').textContent='已答 '+s.done+' / '+pool.length+' · 正确 '+s.ok+(s.done?'（'+Math.round(s.ok/s.done*100)+'%）':'');
+  }
+  HIS.bindQuiz($('quizBox'),function(){return {qs:pool,ans:ans};},'his_facts_ans2',function(){
+    pool.forEach(function(q,i){if(ans[i]!==undefined){var k=wrong.indexOf(q.fid);if(!ans[i].ok&&k<0)wrong.push(q.fid);if(ans[i].ok&&k>=0)wrong.splice(k,1);}});
+    HIS.save('his_facts_wrong2',wrong);render();
+  });
+  $('qFilters').addEventListener('click',function(e){var b=e.target.closest('[data-qg]');if(!b)return;qG=b.getAttribute('data-qg');
+    [].forEach.call($('qFilters').querySelectorAll('[data-qg]'),function(x){x.classList.toggle('on',x===b);});onlyWrong=false;$('wrongBtn').classList.remove('on');draw();});
+  document.addEventListener('click',function(e){var n=e.target.closest('[data-n]');if(!n)return;count=+n.getAttribute('data-n');
+    [].forEach.call(document.querySelectorAll('[data-n]'),function(x){x.classList.toggle('on',x===n);});draw();});
+  $('drawBtn').onclick=function(){onlyWrong=false;$('wrongBtn').classList.remove('on');draw();};
+  $('wrongBtn').onclick=function(){onlyWrong=!onlyWrong;this.classList.toggle('on',onlyWrong);draw();};
+  renderFacts();draw();HIS.bindSecNav();
+})();
+</script>
+<!-- back-to-top (non-invasive) -->
+<script>(function(){var b=document.getElementById('wbBackTop');if(!b)return;function f(){b.classList.toggle('wb-show',(window.scrollY||document.documentElement.scrollTop||0)>320);}window.addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script>
+</body>
+</html>
