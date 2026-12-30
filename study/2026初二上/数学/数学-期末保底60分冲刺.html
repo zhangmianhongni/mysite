@@ -60,6 +60,17 @@ button,input,select{font:inherit;color:inherit;-webkit-tap-highlight-color:trans
 .sp-card .cnt{float:right;font-size:11px;color:var(--green);font-weight:700}
 .qfig{background:#fbfcfa;border:1px solid var(--line);border-radius:9px;padding:8px;margin:8px 0;text-align:center}
 .qfig svg{max-width:100%;height:auto;display:inline-block}
+.mode-pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.mode-pill{border:1px solid var(--line);background:#fff;color:var(--muted);padding:6px 13px;border-radius:999px;font-size:12.5px;cursor:pointer}
+.mode-pill:hover{border-color:var(--green);color:var(--green)}
+.mode-pill.on{border-color:var(--green);background:var(--green);color:#fff;font-weight:700}
+.step-list{margin:9px 0;padding:10px 13px;border-radius:9px;background:#f7f9f6;border-left:3px solid var(--green);font-size:13.5px;line-height:1.9}
+.step-list div{padding:2px 0}
+.step-list .st-no{display:inline-block;min-width:22px;color:var(--green);font-weight:700}
+.self-btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.self-btn{border:1px solid var(--line);background:#fff;color:var(--muted);padding:5px 12px;border-radius:8px;font-size:12.5px;cursor:pointer}
+.self-btn.ok{border-color:#7cc79b;background:#eef8f1;color:#126a5c;font-weight:700}
+.self-btn.bad{border-color:#e2a07e;background:#fff4ed;color:#a34b1c;font-weight:700}
 .chk{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;padding:5px 0;cursor:pointer}
 .chk input{margin-top:5px}
 table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
@@ -108,10 +119,11 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
   <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><button type="button" class="btn ghost" id="resetBtn">清空作答重做</button><span class="mini muted" id="qScore"></span></div>
   <div id="qArea" style="margin-top:12px"></div>
 
-  <div class="section-head" id="sec3"><h2>三、专项提分训练（7 个小专题）</h2><p>中等难度，按人教版（2024 修订版）第 14、16、17、18 章口径；选专题后每次随机抽 10 题</p></div>
+  <div class="section-head" id="sec3"><h2>三、专项提分训练（7 个小专题）</h2><p>中等难度，按人教版（2024 修订版）第 14、16、17、18 章口径；每个专题含 50 道选择题 + 30 道计算大题（大部分附几何/面积配图），可切换题型</p></div>
   <div class="card">
     <div class="sp-grid" id="spTabs"></div>
-    <div class="controls" style="margin-top:14px"><button type="button" class="btn" id="spStart">开始本专题（随机 10 题）</button><button type="button" class="btn ghost" id="spRedraw">换 10 题</button><span class="mini muted" id="spScore"></span></div>
+    <div class="mode-pills" id="spMode"><button type="button" class="mode-pill on" data-m="choice">选择题（随机 10 题）</button><button type="button" class="mode-pill" data-m="calc">计算大题（随机 5 题）</button></div>
+    <div class="controls" style="margin-top:12px"><button type="button" class="btn" id="spStart">开始本专题（随机 10 题）</button><button type="button" class="btn ghost" id="spRedraw">换 10 题</button><span class="mini muted" id="spScore"></span></div>
     <div id="spArea" style="margin-top:12px"></div>
   </div>
 
@@ -236,37 +248,62 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
 })();
 </script>
 <script src="数学-期末保底60分冲刺-专题题库.js"></script>
+<script src="数学-期末保底60分冲刺-计算题库.js"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);};
   var T=(window.MATH_SPRINT_TOPICS&&window.MATH_SPRINT_TOPICS.topics)||[];
+  var C=(window.MATH_SPRINT_CALC_TOPICS&&window.MATH_SPRINT_CALC_TOPICS.topics)||[];
   if(!T.length){$('spArea').innerHTML='<div class="note">题库未加载，请确认同目录的「数学-期末保底60分冲刺-专题题库.js」存在。</div>';return;}
+  C.forEach(function(c){T.forEach(function(t){if(t.id===c.id)t.calcQs=c.qs;});});
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
   function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-  var cur=T[0],qs=[],ans={},times=0;
+  var cur=T[0],qs=[],ans={},shown={},times=0,mode='choice';
   $('spTabs').innerHTML=T.map(function(t,i){
-    return '<div class="sp-card'+(i===0?' on':'')+'" data-t="'+t.id+'"><span class="cnt">'+t.count+' 题</span><b>'+esc(t.name)+'</b><span class="sub">'+esc(t.desc)+'</span></div>';
+    var cn=t.calcQs?t.calcQs.length:0;
+    return '<div class="sp-card'+(i===0?' on':'')+'" data-t="'+t.id+'"><span class="cnt">'+t.count+' 选 + '+cn+' 算</span><b>'+esc(t.name)+'</b><span class="sub">'+esc(t.desc)+'</span></div>';
   }).join('');
   function draw(){
-    qs=shuf(cur.qs.slice()).slice(0,10);ans={};times++;
-    $('spScore').textContent='题库 '+cur.count+' 题 · 本次随机 10 题（第 '+times+' 组）';
+    var pool=mode==='calc'?(cur.calcQs||[]):cur.qs,n=mode==='calc'?5:10;
+    qs=shuf(pool.slice()).slice(0,n);ans={};shown={};times++;
+    var label=mode==='calc'?'计算大题':'选择题';
+    $('spStart').textContent='开始本专题（随机 '+n+' 题）';
+    $('spRedraw').textContent='换 '+n+' 题';
+    $('spScore').textContent='题库 '+cur.count+' 选择 + '+(cur.calcQs?cur.calcQs.length:0)+' 计算 · 本次随机 '+n+' 道'+label+'（第 '+times+' 组）';
     render();
   }
   function render(){
-    var done=0,ok=0;
+    var done=0,ok=0,n=mode==='calc'?5:10;
     $('spArea').innerHTML=qs.map(function(q,i){
       var a=ans[i],isDone=a!==undefined;
       if(isDone){done++;if(a.ok)ok++;}
-      var h='<div class="q-card"><span class="tag">'+esc(cur.name)+' · 中等</span>'+(isDone?'<span class="etag" style="margin-left:6px">'+esc(q.err)+'</span>':'')+'<div class="qt">'+(i+1)+'. '+esc(q.q)+'</div>';
+      var h='<div class="q-card"><span class="tag">'+esc(cur.name)+' · '+(mode==='calc'?'中等计算大题':'中等')+'</span>'+
+        (isDone?'<span class="etag" style="margin-left:6px">'+esc(q.err)+'</span>':'')+'<div class="qt">'+(i+1)+'. '+esc(q.q)+'</div>';
       if(q.svg)h+='<div class="qfig">'+q.svg+'</div>';
-      h+=q.opts.map(function(o,j){
-        var c=isDone?(j===q.a?'ok':(j===a?'bad':'')):'';
-        return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></div>';
-      }).join('');
-      if(isDone)h+='<div class="explain"><b>'+(a===q.a?'✓ 正确':'✗ 答错')+'</b> · 答案：'+'ABCD'[q.a]+'<br>'+esc(q.sol)+'<br><span class="muted">错因提醒：'+esc(q.err)+'</span></div>';
+      if(mode==='choice'){
+        h+=q.opts.map(function(o,j){
+          var c=isDone?(j===q.a?'ok':(j===a?'bad':'')):'';
+          return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></div>';
+        }).join('');
+        if(isDone)h+='<div class="explain"><b>'+(a===q.a?'✓ 正确':'✗ 答错')+'</b> · 答案：'+'ABCD'[q.a]+'<br>'+esc(q.sol)+'<br><span class="muted">错因提醒：'+esc(q.err)+'</span></div>';
+      }else{
+        h+='<div class="controls" style="margin-top:8px"><button type="button" class="btn ghost" data-show="'+i+'">'+(shown[i]?'收起分步解答':'展开分步解答')+'</button>';
+        if(isDone){
+          h+='<span class="self-btn '+(a.ok?'ok':'bad')+'">'+(a.ok?'✓ 已记做对':'✗ 已记做错')+'</span>'+
+             '<button type="button" class="self-btn" data-self="'+i+'" data-ok="'+(a.ok?0:1)+'">改评</button>';
+        }else{
+          h+='<button type="button" class="self-btn" data-self="'+i+'" data-ok="1">✓ 我做对了</button>'+
+             '<button type="button" class="self-btn" data-self="'+i+'" data-ok="0">✗ 我做错了</button>';
+        }
+        h+='</div>';
+        if(shown[i]){
+          h+='<div class="step-list">'+q.steps.map(function(st,k){return '<div><span class="st-no">'+(k+1)+'.</span>'+esc(st)+'</div>';}).join('')+'</div>';
+          h+='<div class="explain"><b>最终答案：</b>'+esc(q.ans)+'<br><span class="muted">错因提醒：'+esc(q.err)+'</span></div>';
+        }
+      }
       return h+'</div>';
     }).join('');
-    if(done===qs.length)$('spScore').textContent='本组完成 · 正确 '+ok+' / '+qs.length+'（'+Math.round(ok/qs.length*100)+'%）· 可点「换 10 题」继续';
+    if(done===qs.length)$('spScore').textContent='本组完成 · '+(mode==='calc'?'自评':'')+'正确 '+ok+' / '+qs.length+'（'+Math.round(ok/qs.length*100)+'%）· 可点「换 '+n+' 题」继续';
   }
   $('spTabs').addEventListener('click',function(e){
     var c=e.target.closest('[data-t]');if(!c)return;
@@ -274,8 +311,18 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
     Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===c);});
     draw();
   });
+  $('spMode').addEventListener('click',function(e){
+    var b=e.target.closest('[data-m]');if(!b)return;
+    mode=b.getAttribute('data-m');times=0;
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});
+    draw();
+  });
   $('spStart').onclick=draw;$('spRedraw').onclick=draw;
   $('spArea').addEventListener('click',function(e){
+    var s=e.target.closest('[data-show]');
+    if(s){var si=+s.getAttribute('data-show');shown[si]=!shown[si];render();return;}
+    var sf=e.target.closest('[data-self]');
+    if(sf){var fi=+sf.getAttribute('data-self');ans[fi]={ok:sf.getAttribute('data-ok')==='1'};render();return;}
     var o=e.target.closest('[data-o]');if(!o)return;
     var i=+o.getAttribute('data-i');if(ans[i]!==undefined)return;
     ans[i]=+o.getAttribute('data-o');render();
