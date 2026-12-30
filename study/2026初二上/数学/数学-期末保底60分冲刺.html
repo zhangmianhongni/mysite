@@ -119,10 +119,10 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
   <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><button type="button" class="btn ghost" id="resetBtn">清空作答重做</button><span class="mini muted" id="qScore"></span></div>
   <div id="qArea" style="margin-top:12px"></div>
 
-  <div class="section-head" id="sec3"><h2>三、专项提分训练（7 个小专题）</h2><p>中等难度，按人教版（2024 修订版）第 14、16、17、18 章口径；每个专题含 50 道选择题 + 30 道计算大题（大部分附几何/面积配图），可切换题型</p></div>
+  <div class="section-head" id="sec3"><h2>三、专项提分训练（7 个小专题）</h2><p>按人教版（2024 修订版）第 14、16、17、18 章口径；每专题含 50 道选择题 + 30 道中等计算大题 + 20 道提高计算大题，三档分开切换，配图默认干净、展开解答时才显示辅助标注</p></div>
   <div class="card">
     <div class="sp-grid" id="spTabs"></div>
-    <div class="mode-pills" id="spMode"><button type="button" class="mode-pill on" data-m="choice">选择题（随机 10 题）</button><button type="button" class="mode-pill" data-m="calc">计算大题（随机 5 题）</button></div>
+    <div class="mode-pills" id="spMode"><button type="button" class="mode-pill on" data-m="choice">选择题（随机 10 题）</button><button type="button" class="mode-pill" data-m="calc">中等计算大题（随机 5 题）</button><button type="button" class="mode-pill" data-m="adv">提高计算大题（随机 3 题）</button></div>
     <div class="controls" style="margin-top:12px"><button type="button" class="btn" id="spStart">开始本专题（随机 10 题）</button><button type="button" class="btn ghost" id="spRedraw">换 10 题</button><span class="mini muted" id="spScore"></span></div>
     <div id="spArea" style="margin-top:12px"></div>
   </div>
@@ -249,35 +249,39 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
 </script>
 <script src="数学-期末保底60分冲刺-专题题库.js"></script>
 <script src="数学-期末保底60分冲刺-计算题库.js"></script>
+<script src="数学-期末保底60分冲刺-提高题库.js"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);};
   var T=(window.MATH_SPRINT_TOPICS&&window.MATH_SPRINT_TOPICS.topics)||[];
   var C=(window.MATH_SPRINT_CALC_TOPICS&&window.MATH_SPRINT_CALC_TOPICS.topics)||[];
-  if(!T.length){$('spArea').innerHTML='<div class="note">题库未加载，请确认同目录的「数学-期末保底60分冲刺-专题题库.js」存在。</div>';return;}
+  var A=(window.MATH_SPRINT_ADV_TOPICS&&window.MATH_SPRINT_ADV_TOPICS.topics)||[];
+  if(!T.length){$('spArea').innerHTML='<div class="note">题库未加载，请确认同目录的题库 JS 文件存在。</div>';return;}
   C.forEach(function(c){T.forEach(function(t){if(t.id===c.id)t.calcQs=c.qs;});});
+  A.forEach(function(a){T.forEach(function(t){if(t.id===a.id)t.advQs=a.qs;});});
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
   function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
   var cur=T[0],qs=[],ans={},shown={},times=0,mode='choice';
   $('spTabs').innerHTML=T.map(function(t,i){
-    var cn=t.calcQs?t.calcQs.length:0;
-    return '<div class="sp-card'+(i===0?' on':'')+'" data-t="'+t.id+'"><span class="cnt">'+t.count+' 选 + '+cn+' 算</span><b>'+esc(t.name)+'</b><span class="sub">'+esc(t.desc)+'</span></div>';
+    var cn=t.calcQs?t.calcQs.length:0,an=t.advQs?t.advQs.length:0;
+    return '<div class="sp-card'+(i===0?' on':'')+'" data-t="'+t.id+'"><span class="cnt">'+t.count+' 选 + '+cn+' 中 + '+an+' 提</span><b>'+esc(t.name)+'</b><span class="sub">'+esc(t.desc)+'</span></div>';
   }).join('');
+  function size(){return mode==='calc'?5:mode==='adv'?3:10;}
   function draw(){
-    var pool=mode==='calc'?(cur.calcQs||[]):cur.qs,n=mode==='calc'?5:10;
+    var pool=mode==='calc'?(cur.calcQs||[]):mode==='adv'?(cur.advQs||[]):cur.qs,n=size();
     qs=shuf(pool.slice()).slice(0,n);ans={};shown={};times++;
-    var label=mode==='calc'?'计算大题':'选择题';
+    var label=mode==='calc'?'中等计算大题':mode==='adv'?'提高计算大题':'选择题';
     $('spStart').textContent='开始本专题（随机 '+n+' 题）';
     $('spRedraw').textContent='换 '+n+' 题';
-    $('spScore').textContent='题库 '+cur.count+' 选择 + '+(cur.calcQs?cur.calcQs.length:0)+' 计算 · 本次随机 '+n+' 道'+label+'（第 '+times+' 组）';
+    $('spScore').textContent='题库 '+cur.count+' 选择 + '+(cur.calcQs?cur.calcQs.length:0)+' 中等 + '+(cur.advQs?cur.advQs.length:0)+' 提高 · 本次随机 '+n+' 道'+label+'（第 '+times+' 组）';
     render();
   }
   function render(){
-    var done=0,ok=0,n=mode==='calc'?5:10;
+    var done=0,ok=0,n=size(),tag=mode==='calc'?'中等计算大题':mode==='adv'?'提高计算大题':'中等';
     $('spArea').innerHTML=qs.map(function(q,i){
       var a=ans[i],isDone=a!==undefined;
       if(isDone){done++;if(a.ok)ok++;}
-      var h='<div class="q-card"><span class="tag">'+esc(cur.name)+' · '+(mode==='calc'?'中等计算大题':'中等')+'</span>'+
+      var h='<div class="q-card"><span class="tag">'+esc(cur.name)+' · '+tag+'</span>'+
         (isDone?'<span class="etag" style="margin-left:6px">'+esc(q.err)+'</span>':'')+'<div class="qt">'+(i+1)+'. '+esc(q.q)+'</div>';
       if(q.svg)h+='<div class="qfig">'+q.svg+'</div>';
       if(mode==='choice'){
@@ -287,7 +291,7 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
         }).join('');
         if(isDone)h+='<div class="explain"><b>'+(a===q.a?'✓ 正确':'✗ 答错')+'</b> · 答案：'+'ABCD'[q.a]+'<br>'+esc(q.sol)+'<br><span class="muted">错因提醒：'+esc(q.err)+'</span></div>';
       }else{
-        h+='<div class="controls" style="margin-top:8px"><button type="button" class="btn ghost" data-show="'+i+'">'+(shown[i]?'收起分步解答':'展开分步解答')+'</button>';
+        h+='<div class="controls" style="margin-top:8px"><button type="button" class="btn ghost" data-show="'+i+'">'+(shown[i]?'收起分步解答':'展开分步解答（含图中标注）')+'</button>';
         if(isDone){
           h+='<span class="self-btn '+(a.ok?'ok':'bad')+'">'+(a.ok?'✓ 已记做对':'✗ 已记做错')+'</span>'+
              '<button type="button" class="self-btn" data-self="'+i+'" data-ok="'+(a.ok?0:1)+'">改评</button>';
@@ -303,7 +307,12 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
       }
       return h+'</div>';
     }).join('');
-    if(done===qs.length)$('spScore').textContent='本组完成 · '+(mode==='calc'?'自评':'')+'正确 '+ok+' / '+qs.length+'（'+Math.round(ok/qs.length*100)+'%）· 可点「换 '+n+' 题」继续';
+    if(mode!=='choice')Array.prototype.forEach.call($('spArea').querySelectorAll('.q-card'),function(card,ci){
+      Array.prototype.forEach.call(card.querySelectorAll('svg'),function(sv){
+        if(shown[ci])sv.classList.add('revealed');else sv.classList.remove('revealed');
+      });
+    });
+    if(done===qs.length)$('spScore').textContent='本组完成 · '+(mode==='calc'||mode==='adv'?'自评':'')+'正确 '+ok+' / '+qs.length+'（'+Math.round(ok/qs.length*100)+'%）· 可点「换 '+n+' 题」继续';
   }
   $('spTabs').addEventListener('click',function(e){
     var c=e.target.closest('[data-t]');if(!c)return;
