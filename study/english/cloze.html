@@ -61,9 +61,10 @@
     <div class="rule"><span class="rk">第一步别急着看选项</span><span class="rb">小红书「孩子做完形填空，第一步就错了」point 在于：很多孩子一上来就逐空比对四个选项，忽略首句通读。<b>正确第一步是跳过空格读完整篇首段与尾段</b>，确定人物、时间、情绪基调，再逐空回扣上下文。</span></div>
   </div>
 
-  <div class="section-head" id="sec4"><h2>四、50 篇整篇随机训练</h2><p>每次显示一篇完整文章 + 10 小题；文章中每句旁可点「译」查看该句中文、再点取消；点「换一篇文章」随机切换，答后逐空展开上下文与选项辨析</p></div>
+  <div class="section-head" id="sec4"><h2>四、50 篇整篇随机训练</h2><p>手机 / 平板上直接点文中〔1〕—〔10〕就近选词，答案立刻填回原文；下方同步给出逐空解析，每句旁可点「译」看中文</p></div>
   <div class="card">
     <div class="pill-row" id="filters"></div>
+    <div class="note" style="margin-top:10px"><b>手机上不用往下翻：</b>点文章里带橙色下划线的 <b>〔1〕…〔10〕</b>，在旁边浮出 4 个选项；选中后单词填回原文（<span style="color:#166349;font-weight:700">绿色=对</span>、<span style="color:#a34b1c;font-weight:700">橙色=错</span>），<b>再次点序号可重新选</b>。下方逐空题与文章同步，答后展开上下文与辨析。</div>
     <div class="controls">
       <button type="button" class="btn" id="nextBtn">换一篇文章 →</button>
       <button type="button" class="btn ghost" id="resetBtn">清空本篇作答</button>
@@ -84,25 +85,73 @@
 (function(){
   var $=function(id){return document.getElementById(id);},esc=ENG.esc;
   var P=window.ENG_CLOZE.passages.concat(window.ENG_CLOZE_MORE.passages);
-  var filter='all',cur=null,ans={};
+  var filter='all',cur=null,ans={},popIdx=-1;
+  var storeKey=function(){return 'eng_cloze_ans_v2_'+cur.id;};
   $('filters').innerHTML=['全部 50 篇','★ 基础','★★ 中档','▲ 提升'].map(function(t,i){
     return '<button type="button" class="pill'+(i===0?' on':'')+'" data-f="'+['all','base','mid','hard'][i]+'">'+t+'</button>';
   }).join('');
   function pool(){return P.filter(function(p){return filter==='all'||(filter==='base'&&p.level.indexOf('★ 基础')===0)||(filter==='mid'&&p.level.indexOf('★★ 中档')===0)||(filter==='hard'&&p.level.indexOf('▲ 提升')===0);});}
+  function closePop(){popIdx=-1;var el=$('clozePop');if(el){el.classList.add('hidden');el.innerHTML='';}}
   function draw(){
+    closePop();
     var list=pool();if(!list.length)list=P;
     var next=list[Math.floor(Math.random()*list.length)];
     if(list.length>1&&cur&&next.id===cur.id)next=list[(list.indexOf(cur)+1)%list.length];
-    cur=next;ans=ENG.read('eng_cloze_ans_v2_'+cur.id,{});
+    cur=next;ans=ENG.read(storeKey(),{});
+    render();
+  }
+  function syncBlks(){
+    if(!cur)return;
+    Array.prototype.forEach.call($('passageBox').querySelectorAll('[data-blk]'),function(b){
+      var i=+b.getAttribute('data-blk'),q=cur.qs[i],a=ans[i];
+      if(a){
+        b.className='blk filled'+(a.ok?'':' bad');
+        b.innerHTML=esc(q.opts[a.got])+'<i class="blk-no">'+(i+1)+'</i>';
+        b.setAttribute('aria-label','第 '+(i+1)+' 空，已选 '+q.opts[a.got]+'，点击重选');
+      }else{
+        b.className='blk';b.textContent=String(i+1);
+        b.setAttribute('aria-label','第 '+(i+1)+' 空，点击选词');
+      }
+    });
+  }
+  function openPop(btn){
+    var i=+btn.getAttribute('data-blk'),q=cur.qs[i],a=ans[i],el=$('clozePop');
+    if(!q||!el)return;
+    popIdx=i;
+    var h='<div class="pop-h"><span>第 '+(i+1)+' 空 · 选词填入</span><button type="button" class="pop-close" aria-label="关闭">×</button></div>';
+    h+=q.opts.map(function(o,j){
+      var cls='opt';
+      if(a){if(j===q.a)cls+=' right';else if(j===a.got)cls+=' bad';}
+      return '<div class="'+cls+'" data-pop-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></div>';
+    }).join('');
+    h+='<div class="pop-tip">'+(a?('已选 '+esc(q.opts[a.got])+'，正确答案 '+esc(q.opts[q.a])+' · 点选项可改选'):'点选即填入原文；再次点序号可重选')+'</div>';
+    el.innerHTML=h;el.classList.remove('hidden');
+    var pr=$('passageBox').querySelector('.passage').getBoundingClientRect();
+    var br=btn.getBoundingClientRect(),pw=el.offsetWidth||300,ph=el.offsetHeight||200;
+    var left=br.left-pr.left+br.width/2-pw/2;
+    left=Math.max(8,Math.min(left,pr.width-pw-8));
+    var top=br.bottom-pr.top+6;
+    if(top+ph>pr.height+30&&br.top-pr.top-ph-6>8)top=br.top-pr.top-ph-6;
+    el.style.left=Math.round(left)+'px';el.style.top=Math.round(top)+'px';
+  }
+  function setAnswer(i,got){
+    ans[i]={got:got,ok:got===cur.qs[i].a};
+    ENG.save(storeKey(),ans);
     render();
   }
   function render(){
     if(!cur)return;
-    var html='<div class="passage"><h3>'+esc(cur.title)+'</h3><div class="meta">'+esc(cur.level)+' · 约 '+cur.words+' 词 · 10 空 · 已练 '+Object.keys(ans).length+' / 10</div>';
+    closePop();
+    var cn=(window.ENG_CLOZE_CN||{})[cur.id];
+    var cnLines=cn?cn.map(function(s){return s.replace(/__(\d+)__/g,'〔$1〕');}):null;
     var parsed=cur.text.map(function(par){return par.replace(/__(\d+)__/g,function(m,n){return '〔'+n+'〕';});});
-    html+=ENG.renderBilingual(parsed,(window.ENG_CLOZE_CN||{})[cur.id]).replace(/〔(\d+)〕/g,function(m,n){return '<span class="blk">'+n+'</span>';});
-    html+='</div>';
+    var html='<div class="passage"><h3>'+esc(cur.title)+'</h3><div class="meta">'+esc(cur.level)+' · 约 '+cur.words+' 词 · 10 空 · 已练 '+Object.keys(ans).length+' / 10</div>';
+    html+=ENG.renderBilingual(parsed,cnLines).replace(/〔(\d+)〕/g,function(m,n){
+      return '<button type="button" class="blk" data-blk="'+(+n-1)+'" aria-label="第 '+n+' 空，点击选词">'+n+'</button>';
+    });
+    html+='<div class="cloze-pop hidden" id="clozePop"></div></div>';
     $('passageBox').innerHTML=html;
+    syncBlks();
     var qs=cur.qs.map(function(q){
       return {tag:'第 '+q.n+' 空',q:'第 '+q.n+' 空：',opts:q.opts,a:q.a,why:q.why,clue:'【上下文原句】'+q.ctx,other:q.other};
     });
@@ -110,17 +159,27 @@
     $('pMeta').textContent='当前：'+cur.title+'（第 '+P.indexOf(cur)+1+' / '+P.length+' 篇）';
     $('pScore').textContent='本篇已答 '+s.done+' / 10 · 正确 '+s.ok+(s.done?'（'+Math.round(s.ok/s.done*100)+'%）':'');
   }
+  $('passageBox').addEventListener('click',function(e){
+    var blk=e.target.closest('[data-blk]');
+    if(blk){e.stopImmediatePropagation();var i=+blk.getAttribute('data-blk');
+      if(popIdx===i&&!$('clozePop').classList.contains('hidden'))closePop();else openPop(blk);return;}
+    var po=e.target.closest('[data-pop-o]');
+    if(po){e.stopImmediatePropagation();var got=+po.getAttribute('data-pop-o');
+      if(popIdx>=0)setAnswer(popIdx,got);else closePop();return;}
+    if(e.target.closest('.pop-close')){e.stopImmediatePropagation();closePop();return;}
+    if(popIdx>=0)closePop();
+  });
   ENG.bindCn($('passageBox'));
+  document.addEventListener('click',function(e){if(popIdx>=0&&!e.target.closest('#passageBox'))closePop();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
   $('quizBox').addEventListener('click',function(e){
     var o=e.target.closest('[data-o]');if(!o||!cur)return;
-    var i=+o.getAttribute('data-i');if(ans[i]!==undefined)return;
-    var got=+o.getAttribute('data-o');
-    ans[i]={got:got,ok:got===cur.qs[i].a};ENG.save('eng_cloze_ans_v2_'+cur.id,ans);render();
+    setAnswer(+o.getAttribute('data-i'),+o.getAttribute('data-o'));
   });
   $('filters').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;filter=b.getAttribute('data-f');
     Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});draw();});
   $('nextBtn').onclick=draw;
-  $('resetBtn').onclick=function(){if(!cur)return;ans={};ENG.save('eng_cloze_ans_v2_'+cur.id,ans);render();};
+  $('resetBtn').onclick=function(){if(!cur)return;ans={};ENG.save(storeKey(),ans);render();};
   draw();
 })();
 </script>

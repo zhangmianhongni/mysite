@@ -59,6 +59,45 @@ window.ENG={
     }).join('');
     return {done:done,ok:ok};
   },
+  // 文章内题号/空号快答浮层：getItems() 返回 [{tag,opts,letters,ans,right}]，onPick(i,got) 统一写入作答
+  inlinePop:function(box,getItems,onPick){
+    var esc=this.esc,popIdx=-1;
+    function el(){return box.querySelector('.cloze-pop');}
+    function close(){popIdx=-1;var p=el();if(p){p.classList.add('hidden');p.innerHTML='';}}
+    function open(btn,items){
+      var i=+btn.getAttribute('data-qpick'),it=items[i],p=el();
+      if(!it||!p)return;
+      popIdx=i;var L=it.letters||'ABCD';
+      var h='<div class="pop-h"><span>'+esc(it.tag||('第 '+(i+1)+' 题'))+' · 选答案</span><button type="button" class="pop-close" aria-label="关闭">×</button></div>';
+      h+=it.opts.map(function(o,j){
+        var cls='opt';
+        if(it.ans){if(j===it.right)cls+=' right';else if(j===it.ans.got)cls+=' bad';}
+        return '<div class="'+cls+'" data-qo="'+j+'"><span class="letter">'+L[j]+'</span><span>'+esc(o)+'</span></div>';
+      }).join('');
+      h+='<div class="pop-tip">'+(it.ans?('已选 '+L[it.ans.got]+'，正确答案 '+L[it.right]+' · 点选项可改选'):'点选即判；再次点题号可重选')+'</div>';
+      p.innerHTML=h;p.classList.remove('hidden');
+      var host=box.querySelector('.passage'),pr=(host||box).getBoundingClientRect(),br=btn.getBoundingClientRect();
+      var pw=p.offsetWidth||300,ph=p.offsetHeight||200;
+      var left=br.left-pr.left+br.width/2-pw/2;
+      left=Math.max(8,Math.min(left,Math.max(8,pr.width-pw-8)));
+      var top=br.bottom-pr.top+6;
+      if(top+ph>pr.height+30&&br.top-pr.top-ph-6>8)top=br.top-pr.top-ph-6;
+      p.style.left=Math.round(left)+'px';p.style.top=Math.round(top)+'px';
+    }
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('[data-qpick]');
+      if(b){e.stopImmediatePropagation();var items=getItems();
+        if(popIdx===+b.getAttribute('data-qpick')&&el()&&!el().classList.contains('hidden'))close();else open(b,items);return;}
+      var o=e.target.closest('[data-qo]');
+      if(o){e.stopImmediatePropagation();var got=+o.getAttribute('data-qo');
+        if(popIdx>=0)onPick(popIdx,got);close();return;}
+      if(e.target.closest('.pop-close')){e.stopImmediatePropagation();close();return;}
+      if(popIdx>=0)close();
+    });
+    document.addEventListener('click',function(e){if(popIdx>=0&&!box.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+    return {close:close};
+  },
   secnav:function(){
     var bar=document.querySelector('.secnav');if(!bar)return;
     var links=[].slice.call(bar.querySelectorAll('a[href^="#sec"]'));
