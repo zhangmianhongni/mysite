@@ -58,6 +58,16 @@ button,input,select{font:inherit;color:inherit;-webkit-tap-highlight-color:trans
 .sp-card b{display:block;font-size:13.5px;color:var(--deep)}
 .sp-card .sub{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
 .sp-card .cnt{float:right;font-size:11px;color:var(--green);font-weight:700}
+.dir-box{background:#f4faf6;border:1px solid #cfe3d6;border-radius:11px;padding:11px 14px;margin-top:11px}
+.dir-box h3{margin:0 0 7px;font-size:13.5px;color:var(--green)}
+.dir-row{display:flex;gap:8px;align-items:baseline;font-size:13px;line-height:1.75;padding:3px 0;border-bottom:1px dashed rgba(23,45,56,.09)}
+.dir-row:last-child{border-bottom:0}
+.dir-see{flex:none;color:#a34b1c;font-weight:700}
+.dir-think{flex:1;color:var(--deep)}
+.dir-hint{margin-top:8px;padding:9px 12px;border-radius:8px;background:#fff9f2;border-left:3px solid var(--orange);font-size:13px;line-height:1.8}
+.dir-hint b{color:#a34b1c}
+.dir-btn{border:1px solid #e9c4ab;background:#fff7f1;color:#a34b1c;border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer}
+.dir-btn:hover{background:#ffede0}
 .qfig{background:#fbfcfa;border:1px solid var(--line);border-radius:9px;padding:8px;margin:8px 0;text-align:center}
 .qfig svg{max-width:100%;height:auto;display:inline-block}
 .mode-pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
@@ -88,7 +98,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
 .secnav a:hover,.secnav a.on{background:var(--mint);border-color:var(--green);color:var(--green);font-weight:700;text-decoration:none}
 .section-head{scroll-margin-top:82px}
 
-@media(max-width:640px){.wrap,.topbar,.footer-inner{width:calc(100% - 28px)}.topbar{border-radius:14px;gap:5px;padding:8px 10px}.topbar .brand{width:100%;margin-right:0}.topbar a{font-size:12px;padding:3px 8px}.hero{padding:22px 0 10px}.card{padding:14px}.list-row{flex-direction:column;gap:5px}.list-row .ch{min-width:0}.formula{flex-direction:column;gap:4px;font-size:14.5px;padding:10px 12px}.formula .fch{min-width:0}.q-card{padding:11px 12px}.table-wrap{overflow-x:auto}.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+@media(max-width:640px){.wrap,.topbar,.footer-inner{width:calc(100% - 28px)}.topbar{border-radius:14px;gap:5px;padding:8px 10px}.topbar .brand{width:100%;margin-right:0}.topbar a{font-size:12px;padding:3px 8px}.hero{padding:22px 0 10px}.card{padding:14px}.list-row{flex-direction:column;gap:5px}.list-row .ch{min-width:0}.formula{flex-direction:column;gap:4px;font-size:14.5px;padding:10px 12px}.formula .fch{min-width:0}.q-card{padding:11px 12px}.dir-row{flex-direction:column;gap:1px}.dir-box{padding:10px 11px}.table-wrap{overflow-x:auto}.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
 </style>
 </head>
 <body data-page="math-sprint-8a">
@@ -119,9 +129,10 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
   <div class="controls"><button type="button" class="btn ghost" id="wrongOnly">只看错题</button><button type="button" class="btn ghost" id="resetBtn">清空作答重做</button><span class="mini muted" id="qScore"></span></div>
   <div id="qArea" style="margin-top:12px"></div>
 
-  <div class="section-head" id="sec3"><h2>三、专项提分训练（7 个小专题）</h2><p>按人教版（2024 修订版）第 14、16、17、18 章口径；每专题含 50 道选择题 + 30 道中等计算大题 + 30 道提高计算大题（后 10 道需自行添加辅助线或综合高阶技巧），三档分开切换，配图默认干净、展开解答时才显示辅助标注</p></div>
+  <div class="section-head" id="sec3"><h2>三、专项提分训练（7 个小专题）</h2><p>按人教版（2024 修订版）第 14、16、17、18 章口径；每专题含 50 道选择题 + 30 道中等计算大题 + 30 道提高计算大题（后 10 道需自行添加辅助线或综合高阶技巧），三档分开切换；先过「看到 → 想到」方向卡，大题还可单题看方向（只给思路不泄答案），配图默认干净、展开解答时才显示辅助标注</p></div>
   <div class="card">
     <div class="sp-grid" id="spTabs"></div>
+    <div id="dirBox"></div>
     <div class="mode-pills" id="spMode"><button type="button" class="mode-pill on" data-m="choice">选择题（随机 10 题）</button><button type="button" class="mode-pill" data-m="calc">中等计算大题（随机 5 题）</button><button type="button" class="mode-pill" data-m="adv">提高计算大题（随机 3 题）</button></div>
     <div class="controls" style="margin-top:12px"><button type="button" class="btn" id="spStart">开始本专题（随机 10 题）</button><button type="button" class="btn ghost" id="spRedraw">换 10 题</button><span class="mini muted" id="spScore"></span></div>
     <div id="spArea" style="margin-top:12px"></div>
@@ -251,6 +262,7 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
 <script src="数学-期末保底60分冲刺-专题题库.js"></script>
 <script src="数学-期末保底60分冲刺-计算题库.js"></script>
 <script src="数学-期末保底60分冲刺-提高题库.js"></script>
+<script src="../assets/sprint-direction.js?v=7"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);};
@@ -262,7 +274,7 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
   A.forEach(function(a){T.forEach(function(t){if(t.id===a.id)t.advQs=a.qs;});});
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
   function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-  var cur=T[0],qs=[],ans={},shown={},times=0,mode='choice';
+  var cur=T[0],qs=[],ans={},shown={},hinted={},times=0,mode='choice';
   $('spTabs').innerHTML=T.map(function(t,i){
     var cn=t.calcQs?t.calcQs.length:0,an=t.advQs?t.advQs.length:0;
     return '<div class="sp-card'+(i===0?' on':'')+'" data-t="'+t.id+'"><span class="cnt">'+t.count+' 选 + '+cn+' 中 + '+an+' 提</span><b>'+esc(t.name)+'</b><span class="sub">'+esc(t.desc)+'</span></div>';
@@ -270,7 +282,8 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
   function size(){return mode==='calc'?5:mode==='adv'?3:10;}
   function draw(){
     var pool=mode==='calc'?(cur.calcQs||[]):mode==='adv'?(cur.advQs||[]):cur.qs,n=size();
-    qs=shuf(pool.slice()).slice(0,n);ans={};shown={};times++;
+    qs=shuf(pool.slice()).slice(0,n);ans={};shown={};hinted={};times++;
+    if(window.SPRINT_DIRECTION)$('dirBox').innerHTML=SPRINT_DIRECTION.renderTopic('math',cur.id);
     var label=mode==='calc'?'中等计算大题':mode==='adv'?'提高计算大题':'选择题';
     $('spStart').textContent='开始本专题（随机 '+n+' 题）';
     $('spRedraw').textContent='换 '+n+' 题';
@@ -292,7 +305,9 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
         }).join('');
         if(isDone)h+='<div class="explain"><b>'+(a===q.a?'✓ 正确':'✗ 答错')+'</b> · 答案：'+'ABCD'[q.a]+'<br>'+esc(q.sol)+'<br><span class="muted">错因提醒：'+esc(q.err)+'</span></div>';
       }else{
-        h+='<div class="controls" style="margin-top:8px"><button type="button" class="btn ghost" data-show="'+i+'">'+(shown[i]?'收起分步解答':'展开分步解答（含图中标注）')+'</button>';
+        h+='<div class="controls" style="margin-top:8px">'+
+          (window.SPRINT_DIRECTION?'<button type="button" class="dir-btn" data-hint="'+i+'">'+(hinted[i]?'收起解题方向':'看解题方向（不泄答案）')+'</button>':'')+
+          '<button type="button" class="btn ghost" data-show="'+i+'">'+(shown[i]?'收起分步解答':'展开分步解答（含图中标注）')+'</button>';
         if(isDone){
           h+='<span class="self-btn '+(a.ok?'ok':'bad')+'">'+(a.ok?'✓ 已记做对':'✗ 已记做错')+'</span>'+
              '<button type="button" class="self-btn" data-self="'+i+'" data-ok="'+(a.ok?0:1)+'">改评</button>';
@@ -301,6 +316,7 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
              '<button type="button" class="self-btn" data-self="'+i+'" data-ok="0">✗ 我做错了</button>';
         }
         h+='</div>';
+        if(hinted[i]&&window.SPRINT_DIRECTION)h+=SPRINT_DIRECTION.renderHint('math',cur.id,q.q);
         if(shown[i]){
           h+='<div class="step-list">'+q.steps.map(function(st,k){return '<div><span class="st-no">'+(k+1)+'.</span>'+esc(st)+'</div>';}).join('')+'</div>';
           h+='<div class="explain"><b>最终答案：</b>'+esc(q.ans)+'<br><span class="muted">错因提醒：'+esc(q.err)+'</span></div>';
@@ -329,6 +345,8 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
   });
   $('spStart').onclick=draw;$('spRedraw').onclick=draw;
   $('spArea').addEventListener('click',function(e){
+    var dh=e.target.closest('[data-hint]');
+    if(dh){var hi=+dh.getAttribute('data-hint');hinted[hi]=!hinted[hi];render();return;}
     var s=e.target.closest('[data-show]');
     if(s){var si=+s.getAttribute('data-show');shown[si]=!shown[si];render();return;}
     var sf=e.target.closest('[data-self]');

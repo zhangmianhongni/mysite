@@ -58,6 +58,17 @@ button,input,select{font:inherit;color:inherit;-webkit-tap-highlight-color:trans
 .sp-card b{display:block;font-size:13.5px;color:var(--deep)}
 .sp-card .sub{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
 .sp-card .cnt{float:right;font-size:11px;color:var(--green);font-weight:700}
+.dir-box{background:#f4faf6;border:1px solid #cfe3d6;border-radius:11px;padding:11px 14px;margin-top:11px}
+.dir-box h3{margin:0 0 7px;font-size:13.5px;color:var(--green)}
+.dir-row{display:flex;gap:8px;align-items:baseline;font-size:13px;line-height:1.75;padding:3px 0;border-bottom:1px dashed rgba(23,45,56,.09)}
+.dir-row:last-child{border-bottom:0}
+.dir-see{flex:none;color:#a34b1c;font-weight:700}
+.dir-think{flex:1;color:var(--deep)}
+.dir-hint{margin-top:8px;padding:9px 12px;border-radius:8px;background:#fff9f2;border-left:3px solid var(--orange);font-size:13px;line-height:1.8}
+.dir-hint b{color:#a34b1c}
+.dir-btn{border:1px solid #e9c4ab;background:#fff7f1;color:#a34b1c;border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer}
+.dir-btn:hover{background:#ffede0}
+.m8-see{margin:6px 0;padding:6px 10px;border-radius:7px;background:#fff9f2;border-left:3px solid var(--orange);font-size:12.5px;color:#a34b1c;line-height:1.7}
 .qfig{background:#fbfcfa;border:1px solid var(--line);border-radius:9px;padding:8px;margin:8px 0;text-align:center}
 .qfig svg{max-width:100%;height:auto;display:inline-block}
 .chk{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;padding:5px 0;cursor:pointer}
@@ -88,7 +99,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
 .m8-key{background:#eaf5ef;border-left:3px solid #126a5c;color:#14604f;border-radius:0 8px 8px 0;padding:8px 12px;font-size:13px;line-height:1.75;margin-top:8px}
 .m8-warn{background:#fdf0e6;border-left:3px solid #cd6637;color:#8a421e;border-radius:0 8px 8px 0;padding:8px 12px;font-size:13px;line-height:1.75;margin-top:6px}
 @media(max-width:640px){
- .m8-card{padding:12px}.m8-head h3{font-size:15px}.m8-sub{font-size:11.5px}.wrap,.topbar,.footer-inner{width:calc(100% - 28px)}.topbar{border-radius:14px;gap:5px;padding:8px 10px}.topbar .brand{width:100%;margin-right:0}.topbar a{font-size:12px;padding:3px 8px}.hero{padding:22px 0 10px}.card{padding:14px}.list-row{flex-direction:column;gap:5px}.list-row .ch{min-width:0}.formula{flex-direction:column;gap:4px;font-size:14.5px;padding:10px 12px}.formula .fch{min-width:0}.q-card{padding:11px 12px}.table-wrap{overflow-x:auto}.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
+ .m8-card{padding:12px}.m8-head h3{font-size:15px}.m8-sub{font-size:11.5px}.wrap,.topbar,.footer-inner{width:calc(100% - 28px)}.topbar{border-radius:14px;gap:5px;padding:8px 10px}.topbar .brand{width:100%;margin-right:0}.topbar a{font-size:12px;padding:3px 8px}.hero{padding:22px 0 10px}.card{padding:14px}.list-row{flex-direction:column;gap:5px}.list-row .ch{min-width:0}.formula{flex-direction:column;gap:4px;font-size:14.5px;padding:10px 12px}.formula .fch{min-width:0}.q-card{padding:11px 12px}.dir-row{flex-direction:column;gap:1px}.dir-box{padding:10px 11px}.table-wrap{overflow-x:auto}.wb-backtop-btn{right:14px;bottom:76px;width:40px;height:40px}}
 </style>
 </head>
 <body data-page="physics-sprint-8a">
@@ -123,9 +134,10 @@ footer{border-top:1px solid var(--line);margin-top:32px;background:rgba(255,255,
   <div class="note"><b>使用建议：</b>凸透镜与火车过桥放最前面，红橙色提醒多为容易写反、漏前提的地方。人教版同学记得另外再看质量和密度，本章集中梳理声、光、热和运动。</div>
   <div id="model8Box"></div>
 
-  <div class="section-head" id="sec4"><h2>四、专项提分训练（6 个小专题）</h2><p>中等难度，按人教版（2024 修订版）八上口径；选专题后每次随机抽 10 题，波形图 / 曲线图 / 光路图随题显示</p></div>
+  <div class="section-head" id="sec4"><h2>四、专项提分训练（6 个小专题）</h2><p>中等难度，按人教版（2024 修订版）八上口径；先过「看到 → 想到」方向卡，再选专题随机抽 10 题，每题还可单看解题方向（只给思路不泄答案），波形图 / 曲线图 / 光路图随题显示</p></div>
   <div class="card">
     <div class="sp-grid" id="spTabs"></div>
+    <div id="dirBox"></div>
     <div class="controls" style="margin-top:14px"><button type="button" class="btn" id="spStart">开始本专题（随机 10 题）</button><button type="button" class="btn ghost" id="spRedraw">换 10 题</button><span class="mini muted" id="spScore"></span></div>
     <div id="spArea" style="margin-top:12px"></div>
   </div>
@@ -257,12 +269,14 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
 </script>
 <script src="物理-期末保底60分冲刺-专题题库.js"></script>
 <script src="物理-期末保底60分冲刺-8大模型.js"></script>
+<script src="../assets/sprint-direction.js?v=7"></script>
 <script>
 (function(){
   var box=document.getElementById('model8Box'),list=window.PHY_8MODELS||[];
   if(!box)return;
   box.innerHTML=list.map(function(m){
     return '<div class="m8-card"><div class="m8-head"><span class="m8-no">'+m.no+'</span><h3>'+m.title+'</h3><span class="m8-sub">'+m.sub+'</span></div>'+
+      (window.SPRINT_DIRECTION?'<div class="m8-see">'+SPRINT_DIRECTION.getModel(m.no)+'</div>':'')+
       '<div class="m8-svg">'+m.svg+'</div>'+
       '<ol class="m8-points">'+m.points.map(function(p){return '<li>'+p+'</li>';}).join('')+'</ol>'+
       '<div class="m8-key"><b>★ 速记：</b>'+m.tip+'</div>'+
@@ -277,12 +291,13 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
   if(!T.length){$('spArea').innerHTML='<div class="note">题库未加载，请确认同目录的「物理-期末保底60分冲刺-专题题库.js」存在。</div>';return;}
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});};
   function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-  var cur=T[0],qs=[],ans={},times=0;
+  var cur=T[0],qs=[],ans={},hinted={},times=0;
   $('spTabs').innerHTML=T.map(function(t,i){
     return '<div class="sp-card'+(i===0?' on':'')+'" data-t="'+t.id+'"><span class="cnt">'+t.count+' 题</span><b>'+esc(t.name)+'</b><span class="sub">'+esc(t.desc)+'</span></div>';
   }).join('');
   function draw(){
-    qs=shuf(cur.qs.slice()).slice(0,10);ans={};times++;
+    qs=shuf(cur.qs.slice()).slice(0,10);ans={};hinted={};times++;
+    if(window.SPRINT_DIRECTION)$('dirBox').innerHTML=SPRINT_DIRECTION.renderTopic('physics',cur.id);
     $('spScore').textContent='题库 '+cur.count+' 题 · 本次随机 10 题（第 '+times+' 组）';
     render();
   }
@@ -293,6 +308,10 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
       if(isDone){done++;if(a.ok)ok++;}
       var h='<div class="q-card"><span class="tag">'+esc(cur.name)+' · 中等</span>'+(isDone?'<span class="etag" style="margin-left:6px">'+esc(q.err)+'</span>':'')+'<div class="qt">'+(i+1)+'. '+esc(q.q)+'</div>';
       if(q.svg)h+='<div class="qfig">'+q.svg+'</div>';
+      if(window.SPRINT_DIRECTION){
+        h+='<div class="controls" style="margin-top:6px"><button type="button" class="dir-btn" data-hint="'+i+'">'+(hinted[i]?'收起解题方向':'看解题方向（不泄答案）')+'</button></div>';
+        if(hinted[i])h+=SPRINT_DIRECTION.renderHint('physics',cur.id,q.q);
+      }
       h+=q.opts.map(function(o,j){
         var c=isDone?(j===q.a?'ok':(j===a?'bad':'')):'';
         return '<div class="opt '+c+'" data-i="'+i+'" data-o="'+j+'"><span class="letter">'+'ABCD'[j]+'</span><span>'+esc(o)+'</span></div>';
@@ -310,6 +329,8 @@ var POL={read:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.pars
   });
   $('spStart').onclick=draw;$('spRedraw').onclick=draw;
   $('spArea').addEventListener('click',function(e){
+    var dh=e.target.closest('[data-hint]');
+    if(dh){var hi=+dh.getAttribute('data-hint');hinted[hi]=!hinted[hi];render();return;}
     var o=e.target.closest('[data-o]');if(!o)return;
     var i=+o.getAttribute('data-i');if(ans[i]!==undefined)return;
     ans[i]=+o.getAttribute('data-o');render();
