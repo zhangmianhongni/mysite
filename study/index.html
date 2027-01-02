@@ -48,6 +48,8 @@
 .topic-card.is-planned:hover{transform:none;border-color:var(--line)}
 .topic-card .topic-status{align-self:flex-start;font-size:11px;padding:2px 9px;border-radius:999px;background:#fff0ce;border-color:#efd9a8;color:#a15a1c;font-weight:600}
 .topic-card .topic-status.open{background:var(--mint);color:var(--green);border-color:#c9dfd0}
+.module-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.module-tags i{font-style:normal;font-size:12px;color:#15594f;background:#e7f3ec;border-radius:6px;padding:3px 8px}
 .topic-card .topic-modules{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .topic-card .topic-modules i{font-style:normal;font-size:11.5px;color:var(--muted);background:#f4f7f3;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
 @media(max-width:800px){.path-grid{grid-template-columns:1fr;gap:14px}.path-card{min-height:auto;padding:22px}.path-card h3{font-size:21px;margin-top:14px}}
@@ -131,13 +133,13 @@
       "base": "math/",
       "index": "index.html",
       "modules": [
-        {"number": 1, "label": "01 · 已开放", "title": "计算保底训练", "desc": "有理数、整式与因式分解、分式、方程与不等式 32 题，按符号/通分/公式/变号归类错因。", "file": "calculation.html"},
-        {"number": 2, "label": "02 · 已开放", "title": "几何证明模板库", "desc": "全等、平行、等腰、四边形、圆五大模型的 4 步引导、规范格式与 6 道分步核对。", "file": "geometry.html"},
-        {"number": 3, "label": "03 · 已开放", "title": "函数与方程基础通关", "desc": "方程与不等式、一次/反比例/二次函数 24 道基础题与 8 条核心规律。", "file": "functions.html"},
-        {"number": 4, "label": "04 · 已开放", "title": "公式与易错点速查", "desc": "六册 47 条公式与定理一行一个，逐条附高频易错提醒，支持筛选检索。", "file": "formulas.html"},
-        {"number": 5, "label": "05 · 已开放", "title": "全等三角形的八种辅助线模型", "desc": "先查口诀与解题顺序，再按八种模型查看辅助线、证明、例题和易错点。", "file": "congruence-models.html"},
-        {"number": 6, "label": "06 · 已开放", "title": "因式分解九大题型", "desc": "提因式、认公式、分组与换元，按原页练习并验算。", "file": "factor-patterns.html"},
-        {"number": 7, "label": "07 · 已开放", "title": "角平分线九大模型", "desc": "按模型核对作图、角度关系、证明过程与例题。", "file": "angle-bisectors.html"}
+        {"number": 1, "label": "01 · 已开放", "title": "计算保底训练", "desc": "有理数、整式与因式分解、分式、方程与不等式 32 题，按符号/通分/公式/变号归类错因。", "tags": ["纯计算", "错因归类", "即时判分"], "file": "calculation.html"},
+        {"number": 2, "label": "02 · 已开放", "title": "几何证明模板库", "desc": "全等、平行、等腰、四边形、圆五大模型的 4 步引导、规范格式与 6 道分步核对。", "tags": ["证明骨架", "判定速配", "规范格式"], "file": "geometry.html"},
+        {"number": 3, "label": "03 · 已开放", "title": "函数与方程基础通关", "desc": "方程与不等式、一次/反比例/二次函数 24 道基础题与 8 条核心规律。", "tags": ["方程", "不等式", "三类函数"], "file": "functions.html"},
+        {"number": 4, "label": "04 · 已开放", "title": "公式与易错点速查", "desc": "六册 47 条公式与定理一行一个，逐条附高频易错提醒，支持筛选检索。", "tags": ["必须背★", "一行一定理", "易错提醒"], "file": "formulas.html"},
+        {"number": 5, "label": "05 · 已开放", "title": "全等三角形的八种辅助线模型", "desc": "先查口诀与解题顺序，再按八种模型查看辅助线、证明、例题和易错点。", "tags": ["辅助线画法", "全等证明", "八种模型"], "file": "congruence-models.html"},
+        {"number": 6, "label": "06 · 已开放", "title": "因式分解九大题型", "desc": "提因式、认公式、分组与换元，按原页练习并验算。", "tags": ["九类题型", "公式辨析", "分解验算"], "file": "factor-patterns.html"},
+        {"number": 7, "label": "07 · 已开放", "title": "角平分线九大模型", "desc": "按模型核对作图、角度关系、证明过程与例题。", "tags": ["辅助线", "夹角计算", "面积比"], "file": "angle-bisectors.html"}
       ]
     },
     {
@@ -592,7 +594,11 @@ function topicsView(){
 }
 function topicView(topic){
   let html=sectionHead('03 / 选择模块',topic.name,topic.subtitle+' · '+topic.modules.length+' 个模块；'+topic.desc,route(TOP),'返回专题列表');
-  html+='<div class="ch-grid" id="topic-module-grid">'+topic.modules.map(module=>'<a class="ch-card" data-module="'+escapeHTML(module.title)+'" href="'+escapeHTML(encodeURI(topic.base+module.file))+'"><span>'+escapeHTML(module.label)+'</span><h3>'+escapeHTML(module.title)+'</h3><p>'+escapeHTML(module.desc)+'</p></a>').join('')+'</div>';
+  function moduleTags(module){
+    if (!module.tags?.length) return '';
+    return '<div class="module-tags">'+module.tags.map(tag=>'<i>'+escapeHTML(tag)+'</i>').join('')+'</div>';
+  }
+  html+='<div class="ch-grid" id="topic-module-grid">'+topic.modules.map(module=>'<a class="ch-card" data-module="'+escapeHTML(module.title)+'" href="'+escapeHTML(encodeURI(topic.base+module.file))+'"><span>'+escapeHTML(module.label)+'</span><h3>'+escapeHTML(module.title)+'</h3><p>'+escapeHTML(module.desc)+'</p>'+moduleTags(module)+'</a>').join('')+'</div>';
   if(topic.index)html+='<p class="note" style="margin-top:18px"><a href="'+escapeHTML(encodeURI(topic.base+topic.index))+'">查看「'+escapeHTML(topic.name)+'」专题导览与教材口径表 →</a></p>';
   return html;
 }
