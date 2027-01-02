@@ -1,7 +1,17 @@
 .sheet { margin: 20px 0; scroll-margin-top: 88px; }
 .sheet h2 { margin-top: 0; }
 .sheet strong { color: #a52633; }
-.sheet img { display: block; width: 100%; height: auto; max-width: 864px; margin: 12px auto; cursor: zoom-in; }
+.sheet { background-color:#fffcf3; background-image:linear-gradient(#968c6c10 1px,transparent 1px),linear-gradient(90deg,#968c6c10 1px,transparent 1px); background-size:20px 20px; }
+.lesson-box,.model-index>div { padding:14px 18px; margin:12px 0; background:#fffdf9; border:1px solid #b9b4a3; border-radius:6px; min-width:0; }
+.lesson-box h3,.model-index h3 { margin:0 0 10px; color:#203e68; }
+.lesson-box ol { padding-left:1.6em; } .lesson-box li { margin:.35em 0; }
+.answer,.flow { color:#b5292b; font-weight:700; } .equation { color:#244b87; margin:.45em 0; } .sheet aside { padding:10px 14px; background:#feeadf; margin:14px 0; }
+.model-index { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr)); gap:10px; } .model-index>div { margin:0; }
+.with-fig { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:center; } .with-fig h4 {margin:8px 0 0;} .with-fig p {margin:3px 0;}
+.lesson-fig,.algebra-fig {display:block;width:100%;max-width:350px;height:auto;margin:auto;} .lesson-fig text,.algebra-fig text {text-anchor:middle;font:14px Georgia,serif;fill:#212935;} .lesson-fig .measure {font-size:12px;fill:#a22829;}
+.lesson-fig polyline,.lesson-fig path {fill:none;stroke:#27313b;stroke-width:1.6;stroke-linejoin:round;} .lesson-fig .red {stroke:#c33132;stroke-width:2;} .lesson-fig .dash {stroke:#4182af;stroke-dasharray:5 3;} .lesson-fig .mark {stroke:#417fa4;stroke-width:1.2;}
+.lesson-table table {border-collapse:collapse;width:100%;} .lesson-table td {border-bottom:1px solid #d9d7cb;padding:6px;overflow-wrap:anywhere;} .sheet {overflow-wrap:break-word;}
+@media(max-width:600px){.with-fig{grid-template-columns:1fr}.lesson-box{padding:12px}.lesson-table td{padding:4px;font-size:.88rem}}
 .jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; padding-left: 28px; }
 @media (max-width: 640px) {
   .sheet { padding: 12px; scroll-margin-top: 110px; }
