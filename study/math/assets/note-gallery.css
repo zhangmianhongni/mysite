@@ -1,0 +1,9 @@
+.sheet { margin: 20px 0; scroll-margin-top: 88px; }
+.sheet h2 { margin-top: 0; }
+.sheet strong { color: #a52633; }
+.sheet img { display: block; width: 100%; height: auto; max-width: 864px; margin: 12px auto; cursor: zoom-in; }
+.jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; padding-left: 28px; }
+@media (max-width: 640px) {
+  .sheet { padding: 12px; scroll-margin-top: 110px; }
+  .jump { gap: 8px 20px; }
+}

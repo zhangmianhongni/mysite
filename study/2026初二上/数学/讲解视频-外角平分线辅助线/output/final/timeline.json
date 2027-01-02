@@ -1,0 +1,831 @@
+{
+  "provider": "edge",
+  "fps": 30,
+  "voice": "zh-CN-YunyangNeural",
+  "rate": "+0%",
+  "offline": false,
+  "audio": "narration.mp3",
+  "totalFrames": 7375,
+  "tailFrames": 30,
+  "chapters": [
+    {
+      "id": "hook",
+      "name": "先想方向，再画辅助线",
+      "index": 1,
+      "startFrame": 0,
+      "endFrame": 476
+    },
+    {
+      "id": "setup",
+      "name": "先找定理缺什么",
+      "index": 2,
+      "startFrame": 476,
+      "endFrame": 1905
+    },
+    {
+      "id": "direction",
+      "name": "辅助线：补一座桥",
+      "index": 3,
+      "startFrame": 1905,
+      "endFrame": 3046
+    },
+    {
+      "id": "proof1",
+      "name": "把桥写成规范证明",
+      "index": 4,
+      "startFrame": 3046,
+      "endFrame": 4160
+    },
+    {
+      "id": "route",
+      "name": "解题方向怎么定",
+      "index": 5,
+      "startFrame": 4160,
+      "endFrame": 4911
+    },
+    {
+      "id": "direction2",
+      "name": "第(2)问：AP 是什么线",
+      "index": 6,
+      "startFrame": 4911,
+      "endFrame": 6292
+    },
+    {
+      "id": "ending",
+      "name": "收尾：角度只剩 ∠B",
+      "index": 7,
+      "startFrame": 6292,
+      "endFrame": 7345
+    }
+  ],
+  "lines": [
+    {
+      "id": "q1",
+      "chapter": "hook",
+      "chapterName": "先想方向，再画辅助线",
+      "chapterIndex": 1,
+      "text": "题目要证 PE = PF，可图中只给了两条垂线：一条靠 BP，一条靠 CP，看起来谁也不挨谁。",
+      "segs": [
+        {
+          "text": "题目要证 PE = PF，可图中只给了两条垂线：一条靠 BP，一条靠 CP，看起来谁也不挨谁。",
+          "tone": "normal",
+          "startFrame": 2
+        }
+      ],
+      "startFrame": 2,
+      "frames": 251,
+      "seconds": 8.367
+    },
+    {
+      "id": "q2",
+      "chapter": "hook",
+      "chapterName": "先想方向，再画辅助线",
+      "chapterIndex": 1,
+      "text": "辅助线到底该补在哪？解题方向又怎么定？今天把这两件事一次讲透。",
+      "segs": [
+        {
+          "text": "辅助线到底该补在哪？解题方向又怎么定？今天把这两件事一次讲透。",
+          "tone": "normal",
+          "startFrame": 269
+        }
+      ],
+      "startFrame": 269,
+      "frames": 190,
+      "seconds": 6.333
+    },
+    {
+      "id": "s_base",
+      "chapter": "setup",
+      "chapterName": "先找定理缺什么",
+      "chapterIndex": 2,
+      "text": "先把图读清楚：A、B、D 共线，A、C、H 共线；BP 平分外角 ∠CBD，CP 平分外角 ∠BCH。",
+      "segs": [
+        {
+          "text": "先把图读清楚：",
+          "tone": "normal",
+          "startFrame": 476
+        },
+        {
+          "text": "A、B、D 共线",
+          "tone": "accent",
+          "startFrame": 518
+        },
+        {
+          "text": "，",
+          "tone": "normal",
+          "startFrame": 581
+        },
+        {
+          "text": "A、C、H 共线",
+          "tone": "accent",
+          "startFrame": 581
+        },
+        {
+          "text": "；BP 平分外角 ∠CBD，CP 平分外角 ∠BCH。",
+          "tone": "normal",
+          "startFrame": 649
+        }
+      ],
+      "startFrame": 476,
+      "frames": 333,
+      "seconds": 11.1
+    },
+    {
+      "id": "s_bis",
+      "chapter": "setup",
+      "chapterName": "先找定理缺什么",
+      "chapterIndex": 2,
+      "text": "两条角平分线交于 P，又给出 PE ⟂ AD、PF ⟂ AC。这就是题目的全部已知。",
+      "segs": [
+        {
+          "text": "两条角平分线交于 P，又给出 PE ⟂ AD、PF ⟂ AC。这就是题目的全部已知。",
+          "tone": "normal",
+          "startFrame": 825
+        }
+      ],
+      "startFrame": 825,
+      "frames": 206,
+      "seconds": 6.867
+    },
+    {
+      "id": "s_rule",
+      "chapter": "setup",
+      "chapterName": "先找定理缺什么",
+      "chapterIndex": 2,
+      "text": "目标 PE = PF 是两条垂线段相等。看到「角平分线配垂线段」，就想到：角平分线上的点，到角两边距离相等。",
+      "segs": [
+        {
+          "text": "目标 PE = PF 是两条",
+          "tone": "normal",
+          "startFrame": 1047
+        },
+        {
+          "text": "垂线段",
+          "tone": "accent",
+          "startFrame": 1126
+        },
+        {
+          "text": "相等。看到「角平分线配垂线段」，就想到：",
+          "tone": "normal",
+          "startFrame": 1141
+        },
+        {
+          "text": "角平分线上的点，到角两边距离相等",
+          "tone": "accent",
+          "startFrame": 1255
+        },
+        {
+          "text": "。",
+          "tone": "normal",
+          "startFrame": 1338
+        }
+      ],
+      "startFrame": 1047,
+      "frames": 304,
+      "seconds": 10.133
+    },
+    {
+      "id": "s_gap",
+      "chapter": "setup",
+      "chapterName": "先找定理缺什么",
+      "chapterIndex": 2,
+      "text": "检验一下：PE 管 BP 的一边 BD，PF 管 CP 的一边 CH；可两条角平分线都挨着的 BC，偏偏没画垂线。",
+      "segs": [
+        {
+          "text": "检验一下：PE 管 BP 的一边 BD，PF 管 CP 的一边 CH；可两条角平分线都挨着的 ",
+          "tone": "normal",
+          "startFrame": 1368
+        },
+        {
+          "text": "BC",
+          "tone": "accent",
+          "startFrame": 1590
+        },
+        {
+          "text": "，偏偏没画垂线。",
+          "tone": "normal",
+          "startFrame": 1608
+        }
+      ],
+      "startFrame": 1368,
+      "frames": 277,
+      "seconds": 9.233
+    },
+    {
+      "id": "s_dir",
+      "chapter": "setup",
+      "chapterName": "先找定理缺什么",
+      "chapterIndex": 2,
+      "text": "所以方向不是乱猜：缺的是「P 到 BC 的距离」，把它补上，两条角平分线就能各配齐一对距离。",
+      "segs": [
+        {
+          "text": "所以方向不是乱猜：缺的是「P 到 BC 的距离」，把它补上，两条角平分线就能各配齐一对距离。",
+          "tone": "normal",
+          "startFrame": 1662
+        }
+      ],
+      "startFrame": 1662,
+      "frames": 226,
+      "seconds": 7.533
+    },
+    {
+      "id": "d_recap",
+      "chapter": "direction",
+      "chapterName": "辅助线：补一座桥",
+      "chapterIndex": 3,
+      "text": "回到刚才的缺口：P 到 BC 还没有垂线，两条角平分线没法接起来。",
+      "segs": [
+        {
+          "text": "回到刚才的缺口：P 到 BC 还没有垂线，两条角平分线没法接起来。",
+          "tone": "normal",
+          "startFrame": 1905
+        }
+      ],
+      "startFrame": 1905,
+      "frames": 169,
+      "seconds": 5.633
+    },
+    {
+      "id": "d_bridge",
+      "chapter": "direction",
+      "chapterName": "辅助线：补一座桥",
+      "chapterIndex": 3,
+      "text": "过 P 作 PG ⟂ BC，垂足为 G。这一条，就是整道题唯一的辅助线。",
+      "segs": [
+        {
+          "text": "过 P 作 PG ⟂ BC，垂足为 G",
+          "tone": "accent",
+          "startFrame": 2090
+        },
+        {
+          "text": "。这一条，就是整道题唯一的辅助线。",
+          "tone": "normal",
+          "startFrame": 2189
+        }
+      ],
+      "startFrame": 2090,
+      "frames": 181,
+      "seconds": 6.033
+    },
+    {
+      "id": "d_why",
+      "chapter": "direction",
+      "chapterName": "辅助线：补一座桥",
+      "chapterIndex": 3,
+      "text": "为什么偏偏是 BC？BP 的两边是 BD 和 BC，CP 的两边是 CB 和 CH，BC 是公共边。",
+      "segs": [
+        {
+          "text": "为什么偏偏是 BC？BP 的两边是 ",
+          "tone": "normal",
+          "startFrame": 2288
+        },
+        {
+          "text": "BD 和 BC",
+          "tone": "accent",
+          "startFrame": 2386
+        },
+        {
+          "text": "，CP 的两边是 ",
+          "tone": "normal",
+          "startFrame": 2426
+        },
+        {
+          "text": "CB 和 CH",
+          "tone": "accent",
+          "startFrame": 2462
+        },
+        {
+          "text": "，BC 是公共边。",
+          "tone": "normal",
+          "startFrame": 2509
+        }
+      ],
+      "startFrame": 2288,
+      "frames": 263,
+      "seconds": 8.767
+    },
+    {
+      "id": "d_chain",
+      "chapter": "direction",
+      "chapterName": "辅助线：补一座桥",
+      "chapterIndex": 3,
+      "text": "补完以后，P 到三条直线的距离全齐了：PE ⟂ AD，PG ⟂ BC，PF ⟂ AC。",
+      "segs": [
+        {
+          "text": "补完以后，P 到三条直线的距离全齐了：PE ⟂ AD，PG ⟂ BC，PF ⟂ AC。",
+          "tone": "normal",
+          "startFrame": 2568
+        }
+      ],
+      "startFrame": 2568,
+      "frames": 181,
+      "seconds": 6.033
+    },
+    {
+      "id": "d_eq",
+      "chapter": "direction",
+      "chapterName": "辅助线：补一座桥",
+      "chapterIndex": 3,
+      "text": "于是 PE = PG，PG = PF，中间这条 PG 就是把两端连起来的桥，所以 PE = PF。",
+      "segs": [
+        {
+          "text": "于是 PE = PG，PG = PF，中间这条 PG 就是把两端连起来的",
+          "tone": "normal",
+          "startFrame": 2765
+        },
+        {
+          "text": "桥",
+          "tone": "accent",
+          "startFrame": 2957
+        },
+        {
+          "text": "，所以 PE = PF。",
+          "tone": "normal",
+          "startFrame": 2977
+        }
+      ],
+      "startFrame": 2765,
+      "frames": 265,
+      "seconds": 8.833
+    },
+    {
+      "id": "p_b",
+      "chapter": "proof1",
+      "chapterName": "把桥写成规范证明",
+      "chapterIndex": 4,
+      "text": "先看左边：∠PEB = ∠PGB = 90°，BP 平分 ∠CBD，所以 ∠EBP = ∠GBP。",
+      "segs": [
+        {
+          "text": "先看左边：∠PEB = ∠PGB = 90°，BP 平分 ∠CBD，所以 ",
+          "tone": "normal",
+          "startFrame": 3046
+        },
+        {
+          "text": "∠EBP = ∠GBP",
+          "tone": "accent",
+          "startFrame": 3256
+        },
+        {
+          "text": "。",
+          "tone": "normal",
+          "startFrame": 3318
+        }
+      ],
+      "startFrame": 3046,
+      "frames": 280,
+      "seconds": 9.333
+    },
+    {
+      "id": "p_cong1",
+      "chapter": "proof1",
+      "chapterName": "把桥写成规范证明",
+      "chapterIndex": 4,
+      "text": "再加公共斜边 PB = PB，角角边可得 △PBE ≌ △PBG，于是 PE = PG。",
+      "segs": [
+        {
+          "text": "再加公共斜边 ",
+          "tone": "normal",
+          "startFrame": 3342
+        },
+        {
+          "text": "PB = PB",
+          "tone": "accent",
+          "startFrame": 3382
+        },
+        {
+          "text": "，角角边可得 ",
+          "tone": "normal",
+          "startFrame": 3420
+        },
+        {
+          "text": "△PBE ≌ △PBG",
+          "tone": "accent",
+          "startFrame": 3450
+        },
+        {
+          "text": "，于是 PE = PG。",
+          "tone": "normal",
+          "startFrame": 3491
+        }
+      ],
+      "startFrame": 3342,
+      "frames": 198,
+      "seconds": 6.6
+    },
+    {
+      "id": "p_c",
+      "chapter": "proof1",
+      "chapterName": "把桥写成规范证明",
+      "chapterIndex": 4,
+      "text": "右边同理：∠PGC = ∠PFC = 90°，∠GCP = ∠FCP，公共斜边 PC，得 △PGC ≌ △PFC。",
+      "segs": [
+        {
+          "text": "右边同理：∠PGC = ∠PFC = 90°，∠GCP = ∠FCP，公共斜边 PC，得 ",
+          "tone": "normal",
+          "startFrame": 3556
+        },
+        {
+          "text": "△PGC ≌ △PFC",
+          "tone": "accent",
+          "startFrame": 3816
+        },
+        {
+          "text": "。",
+          "tone": "normal",
+          "startFrame": 3831
+        }
+      ],
+      "startFrame": 3556,
+      "frames": 297,
+      "seconds": 9.9
+    },
+    {
+      "id": "p_end",
+      "chapter": "proof1",
+      "chapterName": "把桥写成规范证明",
+      "chapterIndex": 4,
+      "text": "所以 PE = PG = PF，PE = PF 得证。写证明时先交代「作 PG ⟂ BC」，再证两次全等。",
+      "segs": [
+        {
+          "text": "所以 PE = PG = PF，",
+          "tone": "normal",
+          "startFrame": 3870
+        },
+        {
+          "text": "PE = PF",
+          "tone": "accent",
+          "startFrame": 3951
+        },
+        {
+          "text": " 得证。写证明时先交代「作 PG ⟂ BC」，再证两次全等。",
+          "tone": "normal",
+          "startFrame": 3992
+        }
+      ],
+      "startFrame": 3870,
+      "frames": 273,
+      "seconds": 9.1
+    },
+    {
+      "id": "r_goal",
+      "chapter": "route",
+      "chapterName": "解题方向怎么定",
+      "chapterIndex": 5,
+      "text": "把这套思路提炼一下，以后遇到同类题，方向就能自己找出来。",
+      "segs": [
+        {
+          "text": "把这套思路提炼一下，以后遇到同类题，方向就能自己找出来。",
+          "tone": "normal",
+          "startFrame": 4160
+        }
+      ],
+      "startFrame": 4160,
+      "frames": 149,
+      "seconds": 4.967
+    },
+    {
+      "id": "r_theorem",
+      "chapter": "route",
+      "chapterName": "解题方向怎么定",
+      "chapterIndex": 5,
+      "text": "第一步看目标：垂线段相等，就配角平分线；再检查哪条边没配到垂线。",
+      "segs": [
+        {
+          "text": "第一步看",
+          "tone": "normal",
+          "startFrame": 4325
+        },
+        {
+          "text": "目标",
+          "tone": "accent",
+          "startFrame": 4342
+        },
+        {
+          "text": "：垂线段相等，就配角平分线；再检查哪条边",
+          "tone": "normal",
+          "startFrame": 4357
+        },
+        {
+          "text": "没配到垂线",
+          "tone": "accent",
+          "startFrame": 4478
+        },
+        {
+          "text": "。",
+          "tone": "normal",
+          "startFrame": 4493
+        }
+      ],
+      "startFrame": 4325,
+      "frames": 182,
+      "seconds": 6.067
+    },
+    {
+      "id": "r_aux",
+      "chapter": "route",
+      "chapterName": "解题方向怎么定",
+      "chapterIndex": 5,
+      "text": "第二步补这条缺口作辅助线，用一个「中间量」把两段距离接起来。",
+      "segs": [
+        {
+          "text": "第二步",
+          "tone": "normal",
+          "startFrame": 4524
+        },
+        {
+          "text": "补这条缺口",
+          "tone": "accent",
+          "startFrame": 4537
+        },
+        {
+          "text": "作辅助线，用一个「中间量」把两段距离接起来。",
+          "tone": "normal",
+          "startFrame": 4565
+        }
+      ],
+      "startFrame": 4524,
+      "frames": 145,
+      "seconds": 4.833
+    },
+    {
+      "id": "r_reverse",
+      "chapter": "route",
+      "chapterName": "解题方向怎么定",
+      "chapterIndex": 5,
+      "text": "第三步倒过来用：刚证出的 PE = PF，正好用来确定第(2)问里 AP 的身份。",
+      "segs": [
+        {
+          "text": "第三步",
+          "tone": "normal",
+          "startFrame": 4685
+        },
+        {
+          "text": "倒过来用",
+          "tone": "accent",
+          "startFrame": 4703
+        },
+        {
+          "text": "：刚证出的 PE = PF，正好用来确定第(2)问里 AP 的身份。",
+          "tone": "normal",
+          "startFrame": 4727
+        }
+      ],
+      "startFrame": 4685,
+      "frames": 209,
+      "seconds": 6.967
+    },
+    {
+      "id": "a_reverse",
+      "chapter": "direction2",
+      "chapterName": "第(2)问：AP 是什么线",
+      "chapterIndex": 6,
+      "text": "连 AP 前先定它的身份。把第(1)问倒过来读：到角两边距离相等的点，在角的平分线上。",
+      "segs": [
+        {
+          "text": "连 AP 前先定它的身份。把第(1)问倒过来读：",
+          "tone": "normal",
+          "startFrame": 4911
+        },
+        {
+          "text": "到角两边距离相等的点，在角的平分线上",
+          "tone": "accent",
+          "startFrame": 5050
+        },
+        {
+          "text": "。",
+          "tone": "normal",
+          "startFrame": 5141
+        }
+      ],
+      "startFrame": 4911,
+      "frames": 238,
+      "seconds": 7.933
+    },
+    {
+      "id": "a_ap",
+      "chapter": "direction2",
+      "chapterName": "第(2)问：AP 是什么线",
+      "chapterIndex": 6,
+      "text": "因为 PE ⟂ AD、PF ⟂ AC 且 PE = PF，而 P 在 ∠A 内部，所以 AP 平分 ∠A。",
+      "segs": [
+        {
+          "text": "因为 PE ⟂ AD、PF ⟂ AC 且 PE = PF，而 ",
+          "tone": "normal",
+          "startFrame": 5165
+        },
+        {
+          "text": "P 在 ∠A 内部",
+          "tone": "accent",
+          "startFrame": 5305
+        },
+        {
+          "text": "，所以 AP 平分 ∠A。",
+          "tone": "normal",
+          "startFrame": 5354
+        }
+      ],
+      "startFrame": 5165,
+      "frames": 250,
+      "seconds": 8.333
+    },
+    {
+      "id": "a_pa",
+      "chapter": "direction2",
+      "chapterName": "第(2)问：AP 是什么线",
+      "chapterIndex": 6,
+      "text": "记 ∠A = α、∠B = β、∠C = γ。由 AP 平分 ∠A，得 ∠PAC = α/2。",
+      "segs": [
+        {
+          "text": "记 ∠A = α、∠B = β、∠C = γ。由 AP 平分 ∠A，得 ",
+          "tone": "normal",
+          "startFrame": 5431
+        },
+        {
+          "text": "∠PAC = α/2",
+          "tone": "accent",
+          "startFrame": 5669
+        },
+        {
+          "text": "。",
+          "tone": "normal",
+          "startFrame": 5720
+        }
+      ],
+      "startFrame": 5431,
+      "frames": 296,
+      "seconds": 9.867
+    },
+    {
+      "id": "a_pch",
+      "chapter": "direction2",
+      "chapterName": "第(2)问：AP 是什么线",
+      "chapterIndex": 6,
+      "text": "看 C 点：外角 ∠BCH = 180° − γ，CP 平分它，所以 ∠PCH = 90° − γ/2。",
+      "segs": [
+        {
+          "text": "看 C 点：外角 ∠BCH = 180° − γ，CP 平分它，所以 ",
+          "tone": "normal",
+          "startFrame": 5744
+        },
+        {
+          "text": "∠PCH = 90° − γ/2",
+          "tone": "accent",
+          "startFrame": 5940
+        },
+        {
+          "text": "。",
+          "tone": "normal",
+          "startFrame": 6010
+        }
+      ],
+      "startFrame": 5744,
+      "frames": 274,
+      "seconds": 9.133
+    },
+    {
+      "id": "a_acp",
+      "chapter": "direction2",
+      "chapterName": "第(2)问：AP 是什么线",
+      "chapterIndex": 6,
+      "text": "CA 与 CH 是反向射线，所以 ∠ACP = 180° − ∠PCH = 90° + γ/2。",
+      "segs": [
+        {
+          "text": "CA 与 CH 是反向射线，所以 ",
+          "tone": "normal",
+          "startFrame": 6035
+        },
+        {
+          "text": "∠ACP = 180° − ∠PCH = 90° + γ/2",
+          "tone": "accent",
+          "startFrame": 6132
+        },
+        {
+          "text": "。",
+          "tone": "normal",
+          "startFrame": 6267
+        }
+      ],
+      "startFrame": 6035,
+      "frames": 241,
+      "seconds": 8.033
+    },
+    {
+      "id": "e_sum",
+      "chapter": "ending",
+      "chapterName": "收尾：角度只剩 ∠B",
+      "chapterIndex": 7,
+      "text": "在 △APC 中用内角和：∠APC = 180° − α/2 − (90° + γ/2) = 90° − (α + γ)/2。",
+      "segs": [
+        {
+          "text": "在 △APC 中用内角和：",
+          "tone": "normal",
+          "startFrame": 6292
+        },
+        {
+          "text": "∠APC = 180° − α/2 − (90° + γ/2) = 90° − (α + γ)/2",
+          "tone": "accent",
+          "startFrame": 6348
+        },
+        {
+          "text": "。",
+          "tone": "normal",
+          "startFrame": 6565
+        }
+      ],
+      "startFrame": 6292,
+      "frames": 282,
+      "seconds": 9.4
+    },
+    {
+      "id": "e_beta",
+      "chapter": "ending",
+      "chapterName": "收尾：角度只剩 ∠B",
+      "chapterIndex": 7,
+      "text": "而 α + β + γ = 180°，所以 α + γ = 180° − β，代进去恰好只剩 ∠APC = β/2。",
+      "segs": [
+        {
+          "text": "而 α + β + γ = 180°，所以 α + γ = 180° − β，代进去恰好只剩 ",
+          "tone": "normal",
+          "startFrame": 6591
+        },
+        {
+          "text": "∠APC = β/2",
+          "tone": "accent",
+          "startFrame": 6875
+        },
+        {
+          "text": "。",
+          "tone": "normal",
+          "startFrame": 6922
+        }
+      ],
+      "startFrame": 6591,
+      "frames": 341,
+      "seconds": 11.367
+    },
+    {
+      "id": "e_ans",
+      "chapter": "ending",
+      "chapterName": "收尾：角度只剩 ∠B",
+      "chapterIndex": 7,
+      "text": "题目给 ∠ABC = 36°，所以 ∠APC = 18°。",
+      "segs": [
+        {
+          "text": "题目给 ∠ABC = 36°，所以 ",
+          "tone": "normal",
+          "startFrame": 6948
+        },
+        {
+          "text": "∠APC = 18°",
+          "tone": "accent",
+          "startFrame": 7053
+        },
+        {
+          "text": "。",
+          "tone": "normal",
+          "startFrame": 7084
+        }
+      ],
+      "startFrame": 6948,
+      "frames": 163,
+      "seconds": 5.433
+    },
+    {
+      "id": "e_take",
+      "chapter": "ending",
+      "chapterName": "收尾：角度只剩 ∠B",
+      "chapterIndex": 7,
+      "text": "记住两句话：辅助线补定理的缺口，方向跟着定理走——正用证相等，逆用定平分线。",
+      "segs": [
+        {
+          "text": "记住两句话：辅助线",
+          "tone": "normal",
+          "startFrame": 7127
+        },
+        {
+          "text": "补定理的缺口",
+          "tone": "accent",
+          "startFrame": 7175
+        },
+        {
+          "text": "，方向",
+          "tone": "normal",
+          "startFrame": 7207
+        },
+        {
+          "text": "跟着定理走",
+          "tone": "accent",
+          "startFrame": 7222
+        },
+        {
+          "text": "——正用证相等，逆用定平分线。",
+          "tone": "normal",
+          "startFrame": 7256
+        }
+      ],
+      "startFrame": 7127,
+      "frames": 201,
+      "seconds": 6.7
+    }
+  ]
+}
